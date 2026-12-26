@@ -33,7 +33,7 @@ def wrong_fields(want: dict[str, Any], got: ParsedClaim) -> list[str]:
 def run_one(claim: dict[str, Any], language: str) -> dict[str, Any]:
     reply = llm.ask(SYSTEM, claim[language], SCHEMA)
     try:
-        wrong = wrong_fields(claim["want"], read_answer(reply.text))
+        wrong = wrong_fields(claim["want"], read_answer(reply.text, claim[language]))
     except ValueError as error:
         wrong = [f"unusable: {error}"]
     return {

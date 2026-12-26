@@ -7,7 +7,7 @@ import urllib.request
 from dataclasses import dataclass
 from typing import Any
 
-DEFAULT_URL = "http://127.0.0.1:8080/v1"
+DEFAULT_URL = "http://127.0.0.1:8089/v1"
 TIMEOUT_S = 300
 
 
