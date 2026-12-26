@@ -1,0 +1,144 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/eo/v1.1.0/schema.json",
+  "https://stac-extensions.github.io/processing/v1.1.0/schema.json",
+  "https://stac-extensions.github.io/raster/v1.1.0/schema.json",
+  "https://stac-extensions.github.io/grid/v1.1.0/schema.json",
+  "https://stac-extensions.github.io/mgrs/v1.0.0/schema.json",
+  "https://stac-extensions.github.io/view/v1.0.0/schema.json",
+  "https://stac-extensions.github.io/sentinel-2/v1.0.0/schema.json",
+  "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+ ],
+ "id": "S2B_31TBF_20250628_0_L2A",
+ "collection": "sentinel-2-l2a",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -0.5941120972459544,
+     41.49563781972409
+    ],
+    [
+     -0.5408112954729916,
+     40.50847217859142
+    ],
+    [
+     0.7538017810308304,
+     40.540918766897036
+    ],
+    [
+     0.7199364544076161,
+     41.52922626241911
+    ],
+    [
+     -0.5941120972459544,
+     41.49563781972409
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -0.594112,
+  40.508472,
+  0.753802,
+  41.529226
+ ],
+ "properties": {
+  "datetime": "2025-06-28T10:59:48.229000Z",
+  "grid:code": "MGRS-31TBF",
+  "proj:code": "EPSG:32631",
+  "s2:datatake_id": "GS2B_20250628T104619_043406_N05.11",
+  "s2:processing_baseline": "05.11",
+  "s2:generation_time": "2025-06-28T13:19:05.000000Z"
+ },
+ "links": [],
+ "assets": {
+  "nir08": {
+   "href": "S2B_31TBF_20250628_0_L2A_nir08.tif",
+   "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+   "roles": [
+    "data",
+    "reflectance"
+   ],
+   "raster:bands": [
+    {
+     "nodata": 0,
+     "data_type": "uint16",
+     "spatial_resolution": 20,
+     "scale": 0.0001,
+     "offset": -0.1
+    }
+   ],
+   "proj:shape": [
+    135,
+    150
+   ],
+   "proj:transform": [
+    20.0,
+    0.0,
+    286580.0,
+    0.0,
+    -20.0,
+    4529280.0
+   ]
+  },
+  "swir22": {
+   "href": "S2B_31TBF_20250628_0_L2A_swir22.tif",
+   "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+   "roles": [
+    "data",
+    "reflectance"
+   ],
+   "raster:bands": [
+    {
+     "nodata": 0,
+     "data_type": "uint16",
+     "spatial_resolution": 20,
+     "scale": 0.0001,
+     "offset": -0.1
+    }
+   ],
+   "proj:shape": [
+    135,
+    150
+   ],
+   "proj:transform": [
+    20.0,
+    0.0,
+    286580.0,
+    0.0,
+    -20.0,
+    4529280.0
+   ]
+  },
+  "scl": {
+   "href": "S2B_31TBF_20250628_0_L2A_scl.tif",
+   "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+   "roles": [
+    "data"
+   ],
+   "raster:bands": [
+    {
+     "nodata": 0,
+     "data_type": "uint8",
+     "spatial_resolution": 20
+    }
+   ],
+   "proj:shape": [
+    135,
+    150
+   ],
+   "proj:transform": [
+    20.0,
+    0.0,
+    286580.0,
+    0.0,
+    -20.0,
+    4529280.0
+   ]
+  }
+ }
+}
