@@ -12,7 +12,8 @@ All entries were checked on **26 December 2026**, unless marked otherwise. "Test
 - **Limits:** none published. Element 84 says the service is not guaranteed.
 - **Watch out:**
   - Pixels are already corrected for the 2022 offset, whatever the metadata says. See [ADR 0001](adr/0001-imagery-source-and-offset.md).
-  - The same pass can appear more than once.
+  - The same pass can appear more than once, processed by different versions. Example: tile 29TNE on 7 August 2021, versions 03.01 and 05.00. Keep the newest.
+  - The number at the end of an item name (`_0`, `_1`) does not mark duplicates. On 29 November 2024, two satellites passed over tile 31SEA 25 seconds apart. These are two passes. Compare `s2:datatake_id` without its version.
   - A version 2 of the API is in beta and changes the collections.
 
 ### Sentinel-2 Collection 1 on Earth Search: for cross-checks
