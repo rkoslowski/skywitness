@@ -1,0 +1,8 @@
+#!/bin/sh
+# Block commits that contain secrets. Enable with: git config core.hooksPath .githooks
+set -eu
+if command -v gitleaks >/dev/null; then
+    exec gitleaks git --staged --redact --no-banner
+fi
+exec podman run --rm --security-opt=label=disable -v "$PWD:/repo:ro" -w /repo \
+    ghcr.io/gitleaks/gitleaks:v8.30.1 git --staged --redact --no-banner
