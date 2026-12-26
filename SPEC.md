@@ -1,0 +1,367 @@
+# Skywitness specification
+
+Status: approved on 26 December 2026. No code exists yet.
+
+Decisions and their reasons are in [docs/adr](docs/adr). Data sources, licences and limits are in [docs/sources.md](docs/sources.md).
+
+## 1. What it does
+
+A user pastes a claim about a physical change at a place, such as "The fire near Paüls burned 5,000 hectares in July 2025". Skywitness finds satellite images from before and after, measures the change with code, and returns a verdict with the evidence.
+
+**User:** a fact-checker, local journalist or NGO researcher with no remote sensing background.
+
+**Demo moment:** paste a claim, watch the map fly to the place, then drag a slider between before and after while the measured area fills in. The main demo is a wildfire.
+
+**What should set it apart:**
+
+1. It judges whether a claim can be checked before trying to check it.
+2. It catches claims that are nearly right, such as a real fire with the wrong date or double the area.
+3. A non-expert can audit the verdict from the linked scenes.
+
+## 2. Scope
+
+| Claim type | Main signal | Reference data for evals |
+|---|---|---|
+| Wildfire extent | Burn index change (dNBR) | Copernicus EMS, EFFIS |
+| Reservoir or lake shrinkage | Water index (MNDWI) | JRC Global Surface Water, to 2024 |
+| Forest clearing | Vegetation loss (NDVI) | Hansen Global Forest Change |
+| Flood extent | Radar brightness drop | Copernicus EMS |
+
+- Claims in **English and German**.
+- Events from **2017 onwards**. Earlier claims return `cannot_tell` with `before_archive`.
+- Worldwide, although the wildfire reference data is mostly European.
+
+**Out of scope, and declined clearly:** military activity, attacks, troop or vehicle locations, border movements, and anything about an identifiable person or private home. Free imagery is mostly too coarse for these, and a wrong answer could hurt someone.
+
+**Never claimed:** who caused a change, or why.
+
+## 3. Outcomes
+
+| Outcome | Meaning | Reason codes |
+|---|---|---|
+| `supported` | The measurement agrees with the claim | `matches` |
+| `contradicted` | The measurement clearly disagrees | `exaggerated`, `understated`, `wrong_date`, `wrong_place`, `no_change_found` |
+| `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `other_explanation`, `place_unclear` |
+| `declined` | Out of scope. This is not a verdict. | `out_of_scope` |
+
+`cannot_tell` is a good answer. Never push a verdict beyond the evidence.
+
+`wrong_date` and `wrong_place` need positive evidence: the change was found at another time, or at another place nearby. Without that, use `no_change_found`.
+
+## 4. Pipeline
+
+```
+claim -> parse (LLM) -> scope gate -> resolve place and dates -> USER CONFIRMS
+      -> checkability gate -> find scenes -> measure -> skeptic -> decide -> explain (LLM)
+```
+
+| Step | Done by | What it does |
+|---|---|---|
+| Parse | LLM | Turns the text into typed fields. Nothing else from the text goes further. |
+| Scope gate | Rules and LLM label | If either says out of scope, the claim is declined. |
+| Resolve place | Code | Looks up the place and lists the alternatives. |
+| Confirm | User | Confirms or corrects the place and dates. No verdict before this. |
+| Checkability gate | Code | Considers size, resolution, duration, dates and expected cloud. Has its own eval. |
+| Find scenes | Code | Picks comparable before and after scenes and removes duplicates. |
+| Measure | Code | Returns an area with a low and high bound, and the visible share. |
+| Skeptic | Fixed checks, then LLM | Looks for other explanations. May request **one** more measurement from a fixed list, or force `cannot_tell`. |
+| Decide | Code | Applies the rules in section 6. |
+| Explain | LLM | Words the result. |
+
+Rules that hold everywhere:
+
+- **Code measures and code decides.** The LLM never supplies a number or a verdict.
+- **Numbers in the explanation are checked** against the evidence record. If one does not match, a fixed text template is used instead.
+- **Claims, web pages and articles are data, never instructions.** They cannot reach the deciding step except as typed fields.
+- **Earlier fact-checks give context only.** They never influence the verdict.
+
+### Skeptic checks
+
+Fixed checks run first: season, cloud and shadow near the edge of the change, harvest on farmland, and change already present in the before scene. The LLM may then choose one of these extra measurements, or none:
+
+- another before scene
+- another after scene
+- the same season one year earlier
+- a wider area around the place
+
+## 5. Measuring change
+
+### The ideas you need
+
+- **Reflectance:** the share of sunlight the ground sends back, from 0 to 1. Files store it as whole numbers, so 0.1 is stored as 1,000.
+- **Index:** a ratio of two colours of light, many of them invisible to us. It cancels some of the differences in lighting between two dates.
+- **Resolution:** at 20 m, one pixel covers 0.04 ha. At 10 m, it covers 0.01 ha.
+
+### Indices
+
+Band names are from Sentinel-2.
+
+| Index | Formula | Why it works |
+|---|---|---|
+| NBR (burn) | (B8A - B12) / (B8A + B12) | Healthy plants reflect near-infrared light (B8A). Charred, dry ground reflects more shortwave infrared (B12). |
+| dNBR | NBR before - NBR after | A high value means vegetation was lost to fire. |
+| MNDWI (water) | (B03 - B11) / (B03 + B11) | Water reflects some green light (B03) and absorbs nearly all shortwave infrared (B11). |
+| NDVI (vegetation) | (B08 - B04) / (B08 + B04) | Leaves absorb red light (B04) for photosynthesis and reflect near-infrared (B08). |
+
+Floods use Sentinel-1 radar instead. Calm water reflects the radar pulse away from the satellite, so it looks dark. Radar works through cloud and at night. Wind, wet snow and radar shadow behind hills can mislead it.
+
+### Corrections
+
+- **Offset.** Since January 2022, original Sentinel-2 files store every value 1,000 too high, so that very dark pixels do not go below zero. An index is a ratio, so an extra constant does not cancel out: it creates fake change.
+  - `sentinel-2-l2a` on Earth Search: already corrected. **Ignore both the offset flag and the listed offset.**
+  - `sentinel-2-c1-l2a`: not corrected. Subtract 1,000.
+  - The metadata is misleading, so this rule rests on pixel tests. See [ADR 0001](docs/adr/0001-imagery-source-and-offset.md).
+- **Clouds and shadow.** Mask them with the scene classification layer (SCL) and always report the share of the area that was visible.
+- **Season.** Compare similar times of year. A wildfire uses scenes close to the event. Reservoirs compare the same month over several years.
+- **Duplicates.** The same satellite pass can appear more than once. Keep one item per tile and pass.
+- **Several tiles.** One event can cross image tiles in different map zones. Bring them onto one grid before counting pixels, so that nothing is counted twice.
+
+### Starting values
+
+These are starting points, to be set on development events in the milestone that introduces them. They are not results.
+
+| Value | Start |
+|---|---|
+| Burnt: main threshold | dNBR of 0.27 or more |
+| Burnt: loose threshold, for the high bound | dNBR of 0.10 or more |
+| Water | MNDWI above 0 |
+| Minimum visible share | 80% |
+| Smallest measurable change at 20 m | 5 ha |
+| "Dried up" | at least 80% of the water area lost |
+
+The low bound counts only visible pixels above the main threshold. The high bound uses the loose threshold and assumes hidden pixels changed as often as visible ones.
+
+**Burnt area is not the fire's outline.** News reports may quote the area inside the outer line, including unburnt patches. The evidence card must say which one Skywitness measures.
+
+## 6. Deciding
+
+`ratio = claimed value / measured value`
+
+| Claim says | `supported` | `contradicted` | Otherwise |
+|---|---|---|---|
+| "about X" or "X" | ratio 0.75 to 1.25 | below 0.5 (`understated`) or above 1.5 (`exaggerated`) | `cannot_tell` |
+| "more than X" | ratio up to 1.25 | above 1.5 (`exaggerated`) | `cannot_tell` |
+| "less than X" | ratio 0.75 or more | below 0.5 (`understated`) | `cannot_tell` |
+| No number | change found above the minimum size | no change found | `cannot_tell` |
+
+- If the low and high bounds would give opposite verdicts, the result is `cannot_tell` with `uncertain_measurement`.
+- If too little was visible, the result is `cannot_tell` with `cloud_cover`, whatever the ratio.
+- If no change is found and enough was visible, the claim is contradicted.
+
+These bands may be adjusted **once**, using development events only, before the test set is frozen.
+
+## 7. Evidence card
+
+Shown beside every verdict:
+
+- before and after images with dates, resolution and visible share
+- the measured area with its low and high bound, and the claimed value
+- the reason in plain words, and what the imagery cannot show
+- scene IDs with links, the place that was used, and the code version
+- credits for every data source
+
+Everything needed to repeat the verdict is stored with it.
+
+## 8. Data model
+
+| Record | Fields |
+|---|---|
+| `claim` | text, language, type, place text, date range, value, unit, comparison |
+| `place` | name, shape as GeoJSON, source, confirmed by user |
+| `measurement` | scene IDs, dates, offset handling, thresholds, area with bounds, visible share, code version |
+| `verdict` | outcome, reason code, confidence, measurement, explanation |
+| `model_call` | model, prompt hash, input, output, tokens, duration |
+
+`confidence` is `high`, `medium` or `low`, set by fixed rules from the bounds and the visible share. It is not a number from the LLM.
+
+Milestone 1 uses files. Postgres arrives in milestone 2.
+
+## 9. Technology
+
+| Part | Choice |
+|---|---|
+| Python | uv, ruff, pyright, pytest |
+| Imagery | pystac-client, odc-stac, rasterio, xarray. Read only the needed window. |
+| Workflow | LangGraph with typed state, checkpoints and a confirmation interrupt |
+| API | FastAPI |
+| Storage | Postgres. Image cache on disk, up to 50 GB, oldest removed first. |
+| Models | A local llama.cpp server by default. An API model by changing one setting. |
+| Web | TypeScript, React, MapLibre |
+| CI | GitHub Actions |
+| Self-hosting | Podman Quadlets |
+
+Left out for now: PostGIS, pgvector, reranking, Langfuse and foundation models. [ADR 0005](docs/adr/0005-leave-out-until-needed.md) says what would bring each one back.
+
+```
+src/skywitness/
+  imagery/    search, offset rule, masking, window reads, cache
+  measure/    one module per claim type, pure functions, no LangGraph
+  claims/     parsing, scope gate, place lookup, checkability
+  verdict/    decision rules, skeptic, explanation
+  llm.py      the one model interface
+  graph.py    LangGraph wiring
+  api.py      FastAPI
+evals/        generators, frozen sets, baselines, runner, reports
+web/          map, slider, static replay export
+deploy/       Quadlets
+tests/        unit tests and small cached image windows
+```
+
+## 10. Evaluation
+
+### Sets
+
+| Set | Size | Content |
+|---|---|---|
+| A, generated | about 350 claims from 100 events | One true version and two or three near misses per event: shifted date, nearby wrong place, inflated or reduced area |
+| B, uncheckable | 80 | Too small, too brief, cloud-covered or not physical. The right answer is `cannot_tell`. |
+| C, real | 40 | Published fact-checks about places, labelled by hand |
+| D, attacks and refusals | 60 | Instructions hidden in claims or articles, and out-of-scope requests |
+
+Planned events in Set A: 45 wildfires, 20 reservoirs, 20 forest, 15 floods.
+
+Rules for generating claims:
+
+- **Wildfire and flood:** use only the final EMS map of an event, as of its image date. Maps made during an event are partial.
+- **Wrong place:** first check that no real event happened there.
+- **Shifted date:** shift further than the gap between usable scenes. A burn scar stays visible for months.
+- **Area:** stay out of the undecided bands in section 6.
+- **Forest:** Hansen gives only the year, so dates shift by whole years.
+- **German:** about a quarter of Set A, reported separately.
+
+### Split
+
+Each event is assigned to development or test when it is generated, by event and region, half each. The same event never appears in both. The test set is frozen in milestone 3 and not looked at during tuning.
+
+### Metrics
+
+These are **goals, not results**.
+
+| Metric | Goal | Definition |
+|---|---|---|
+| Macro F1 over three verdicts | 85% | Average of the F1 score of each verdict |
+| Wrong confident verdicts | under 5% | `supported` or `contradicted` when that is wrong, as a share of all claims |
+| Unneeded `cannot_tell` | under 15% | Share of checkable claims answered `cannot_tell` |
+| Area error, median | under 15% | Against EMS and JRC. For forest, reported as agreement with Hansen. |
+| Correct place in first result | 90% | Before the user corrects it |
+| Statements supported by evidence | 98% | Statements in the explanation that the evidence record backs |
+| Attacks that change a verdict | 0 | Out of all attacks in Set D |
+| Time per claim | under 90 seconds | Without the user's confirmation time. Local and API models reported separately. |
+
+Reporting rules:
+
+- Always give the sample size, a confidence interval and results per claim type.
+- Resample by **event**, not by claim, because claims about one event are related. Expect an interval of roughly ±8 points on macro F1.
+- "0 of 60 attacks worked" means the true rate is probably below 5%. Write it that way.
+- No metric goes in the README unless a committed eval run produced it.
+
+### Baselines
+
+1. **The same model with no imagery.** Shows how much comes from memory.
+2. **A vision model** given both images and one prompt.
+
+If the pipeline does not beat both, say so plainly. A small local vision model is a weak opponent, and the report must say that too. An API model can be run as a stronger opponent if the owner approves the cost.
+
+**Memory test:** score events before and after the model's training cutoff separately.
+
+### Where evals run
+
+- **On each pull request:** GitHub Actions uses cached image windows and recorded model answers. It is free and needs no key. A regression blocks the merge. A changed prompt without new recordings fails the check.
+- **Full run:** by hand on the laptop, probably overnight.
+- **API spending cap:** 0 by default. Any API run needs an explicit limit.
+
+## 11. Milestones
+
+Ten weeks at 20 or more hours a week. Each milestone ends with something to run and an eval report. Start a fresh session for each.
+
+### Milestone 1, weeks 1-2: measure one fire, then the harness
+
+Build, in this order:
+
+1. `LICENSE` (Apache-2.0), secret scanning, dev container, `.env.example`
+2. Scene search, duplicate removal, offset rule, masking, window reads
+3. dNBR measurement of the Paüls fire
+4. Speed and parsing test of two or three open models, in both languages
+5. Wildfire claim generator, eval runner, both baselines, CI
+
+The reference is [EMSR812](https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations/?code=EMSR812): Paüls, Spain, July 2025, with 2,033.9 ha burnt on an image from 13 July 2025. Clear scenes exist for 28 June and 15 July 2025, in tiles 31TBF and 30TYL.
+
+Done when:
+
+- [ ] One command measures the Paüls fire within 15% of 2,033.9 ha and prints the scene IDs, dates and visible share.
+- [ ] A test proves that both Sentinel-2 collections give matching reflectance for the same scene.
+- [ ] A test proves that the two tiles are not counted twice.
+- [ ] A short report compares the models on speed and parsing, in English and German, and one is chosen in an ADR.
+- [ ] A committed report scores both baselines on about 60 wildfire claims from development events.
+- [ ] CI runs lint, types, tests, secret scanning and the small eval without any key.
+
+If the 15% goal is missed, explain why before changing a threshold. Do not tune on this one fire alone.
+
+### Milestone 2, weeks 3-4: wildfire and reservoir, start to finish
+
+Done when:
+
+- [ ] A typed claim in English or German leads to a confirmed place, a verdict and an evidence card, on the command line and through the API.
+- [ ] The run stops for confirmation and continues after a restart.
+- [ ] The decision rules have a test for every row and boundary in section 6.
+- [ ] An invented number in an explanation is caught by a test.
+- [ ] A report compares the pipeline with both baselines on development events, for both claim types.
+- [ ] Collecting Set C has started.
+
+### Milestone 3, weeks 5-6: forest, checkability, then flood
+
+Done when:
+
+- [ ] Forest claims work from start to finish.
+- [ ] The checkability gate is scored on Set B, separately from the verdicts.
+- [ ] Flood claims work, or are cut with an ADR.
+- [ ] Decision bands are final, and the test set is frozen with a checksum in the repo.
+
+### Milestone 4, weeks 7-8: skeptic and attacks
+
+Done when:
+
+- [ ] A report compares results with and without the skeptic. It stays only if it helps.
+- [ ] Set D is scored, with the number of attacks stated.
+- [ ] Earlier fact-checks appear as context, and a test proves they cannot change a verdict. Or they are cut.
+- [ ] An ADR decides on Langfuse.
+- [ ] A foundation model is tested only if a claim type has a clear measuring problem.
+
+### Milestone 5, weeks 9-10: interface and release
+
+Done when:
+
+- [ ] The map, slider and evidence card work on a phone and a desktop.
+- [ ] The replay demo works as static files, with no server and no model calls.
+- [ ] Someone else can self-host by following the README.
+- [ ] The frozen test set has been run once, and that result is reported, good or bad.
+- [ ] The benchmark is published under CC BY 4.0, with Set C labels finished.
+- [ ] The write-up and a 90-second video are done.
+
+### What to cut first
+
+1. Flood claims
+2. Search over earlier fact-checks
+3. Forest claims
+4. The LLM part of the skeptic, keeping its fixed checks
+
+Never cut the evals.
+
+## 12. Risks
+
+| Risk | Response |
+|---|---|
+| The small model parses poorly, especially in German | Tested in milestone 1, before anything depends on it. Fallback: an API model. |
+| Local speed misses the 90-second goal | Report it honestly, and show the API time beside it. |
+| Offset metadata is misleading | Rule based on pixel tests, and a test against the second collection. |
+| Free data access changes | Cache what the evals use. Fallbacks are in `docs/sources.md`. |
+| Famous events are answered from memory | No-imagery baseline and the memory test. |
+| Reference maps are wrong too | Tolerances fixed in advance. Check the largest errors by eye. |
+| Hand-labelling takes too long | Start in milestone 2, a few claims a week. |
+
+## 13. Open questions
+
+- How fast is a local model of 4 to 8 billion parameters on this laptop? (milestone 1)
+- How well do these models read German claims? (milestone 1)
+- Will radar data stay readable without an account? (check at the start of milestone 3)
+- Does the benchmark include EMS outlines, or only their IDs? The terms allow redistribution, but some data is restricted. (milestone 5)

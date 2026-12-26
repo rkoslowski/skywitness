@@ -1,0 +1,119 @@
+# Data sources
+
+All entries were checked on **26 December 2026**, unless marked otherwise. "Tested" means a real request was made. "Read" means it comes from the provider's page. Check again before relying on a limit or licence.
+
+## Imagery
+
+### Sentinel-2 on Earth Search: main source
+
+- **Address:** https://earth-search.aws.element84.com/v1, collection `sentinel-2-l2a`
+- **Licence:** free, full and open Copernicus data. Credit: "Contains modified Copernicus Sentinel data [year]". Wording taken from secondary copies, because the official notice could not be opened. **Confirm before release.**
+- **Access:** no account. Tested.
+- **Limits:** none published. Element 84 says the service is not guaranteed.
+- **Watch out:**
+  - Pixels are already corrected for the 2022 offset, whatever the metadata says. See [ADR 0001](adr/0001-imagery-source-and-offset.md).
+  - The same pass can appear more than once.
+  - A version 2 of the API is in beta and changes the collections.
+
+### Sentinel-2 Collection 1 on Earth Search: for cross-checks
+
+- **Address:** same API, collection `sentinel-2-c1-l2a`
+- **Licence and access:** as above
+- **Watch out:** pixels are **not** corrected, so subtract 1,000. Most of 2022 is missing: 6 scenes against 76 in `sentinel-2-l2a` at a site in Portugal, 14 against 149 in Greece, and 6 against 75 in California.
+
+### Sentinel-1 radar on Planetary Computer: floods
+
+- **Address:** https://planetarycomputer.microsoft.com/api/stac/v1, collection `sentinel-1-rtc`
+- **Licence:** CC BY 4.0, from the collection metadata
+- **Access:** an anonymous token and read worked. Tested. The metadata says an account is required, so this may stop.
+- **Limits:** tokens last about 45 minutes. The terms page could not be read. **Unverified.**
+- **Alternative:** Earth Search `sentinel-1-grd` is requester-pays, so reading it costs money. Do not use it without asking.
+
+### Copernicus Data Space: fallback
+
+- **Address:** https://stac.dataspace.copernicus.eu/v1
+- **Licence:** the same Copernicus Sentinel terms as above
+- **Access:** searching is open. Tested. Image files use S3 addresses that need credentials from a free account.
+- **Limits:** 12 TB per 30 days, 4 connections, 20 MB/s each. Read at second hand from the [quota page](https://documentation.dataspace.copernicus.eu/Quotas.html), so confirm before relying on them.
+
+### Landsat
+
+Not used in version 1, so its licence and limits are **unverified**. Files on Earth Search point to the `usgs-landsat` S3 bucket. Planetary Computer also lists Landsat.
+
+## Reference data for evals
+
+### Copernicus EMS Rapid Mapping: fires and floods
+
+- **Activation list:** https://mapping.emergency.copernicus.eu/activations/api/activations/
+- **One activation, with products:** https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations/?code=EMSR812
+- **Terms:** [free to reproduce, distribute and adapt](https://mapping.emergency.copernicus.eu/terms-and-conditions/). Some data is restricted. Credit "© European Union, Copernicus Emergency Management Service".
+- **Content:** 363 fire and 272 flood activations since 2017. Some are risk studies (codes starting `EMSN`), not events, so filter them out.
+- **Limits:** none published.
+- **Watch out:** maps made during an event are partial. One area of EMSR831 had 10 updates. Use the final map, as of its image date. Many maps come from sharper commercial images than ours.
+
+### EFFIS burnt areas
+
+- **Address:** https://forest-fire.emergency.copernicus.eu/applications/data-and-services
+- **Licence:** CC BY 4.0
+- **Access:** the current burnt area file (`effis_layer.zip`, 263 MB) downloads without an account. The address was tested, the content was not. Older data needs a request form.
+- **Watch out:** covers Europe and nearby regions. Before 2018 it was based on 250 m images and fires of about 30 ha or more. Sentinel-2 was added in 2018.
+
+### Hansen Global Forest Change
+
+- **Version:** [v1.13](https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html), covering 2000 to 2025
+- **Licence:** CC BY 4.0. Credit "Source: Hansen/UMD/Google/USGS/NASA" and cite Hansen et al. 2013.
+- **Watch out:** gives the year of loss, not the date. The authors advise against measuring area by counting pixels, so we report agreement with Hansen and not area error. Loss includes fire and harvest, not only clearing.
+
+### JRC Global Surface Water
+
+- **Version:** [v1.5](https://global-surface-water.appspot.com/download), covering 1984 to 2024
+- **Licence:** free, without restriction of use. Credit "Source: EC JRC/Google" and cite Pekel et al. 2016.
+- **Watch out:** ends in 2024. The v1.5 monthly data covers only 2022 to 2024, so join it with v1.4 for earlier months. Images can be shifted by up to a 30 m pixel in some areas.
+
+## Places
+
+### Nominatim (OpenStreetMap)
+
+- **Policy:** https://operations.osmfoundation.org/policies/nominatim/. **Read it before running Skywitness.**
+- **Limits:** at most 1 request a second for the whole application. No autocomplete, and bulk use is discouraged. Results must be cached. The app must identify itself.
+- **Licence:** ODbL. Credit OpenStreetMap visibly. Do not copy its shapes into the CC BY benchmark, because ODbL has share-alike terms.
+- **In evals:** use saved places, never live lookups.
+
+### GeoNames: alternative
+
+- **Address:** https://www.geonames.org/export/
+- **Licence:** CC BY. 10,000 requests a day, 1,000 an hour, or a full download.
+
+## Claims
+
+### Google Fact Check Tools API
+
+- **Address:** https://developers.google.com/fact-check/tools/api
+- **Access:** needs an API key. A request without one was refused. Tested.
+- **Limits:** quota not published on the pages read. **Unverified.**
+- **Terms:** Google API terms. The linked articles belong to their publishers: store the claim, the verdict and the link, not the article.
+
+## Models
+
+| Model | Licence | Parameters | Use |
+|---|---|---|---|
+| [Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) | Apache-2.0 | 4.4 billion | Candidate |
+| [Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) | Apache-2.0 | 8.8 billion | Candidate |
+| [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it) | Apache-2.0 | 8.0 billion | Candidate |
+| [Ministral 3 8B](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512) | Apache-2.0 | 8.9 billion | Candidate |
+| [Prithvi-EO-2.0 BurnScars](https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-BurnScars) | Apache-2.0 | about 300 million | Only if evals show a need |
+| [TerraMind 1.0](https://huggingface.co/ibm-esa-geospatial/TerraMind-1.0-base) | Apache-2.0 | not stated | Only if evals show a need |
+| [OlmoEarth](https://huggingface.co/allenai/OlmoEarth-v1-Base) | Restricted | 89 million | **Not used.** Its licence limits use and passes the limits on. |
+
+Speed and German quality of the candidates are **not tested yet**.
+
+## Related research
+
+| Work | What matters here |
+|---|---|
+| [EarthRecord](https://arxiv.org/abs/2611.12934) | 238 questions. Six leading models scored 92.0% on questions computed from the record and 61.1% on mapping questions. Has no claim-checking task. |
+| [ThinkGeo](https://arxiv.org/abs/2505.23752) | 486 tasks for remote sensing agents. Licence CC BY-NC-SA 4.0. |
+| [GeoMMBench](https://arxiv.org/abs/2604.08896) | 1,053 multiple-choice questions on general tasks. |
+| [GEO-Bench-2](https://arxiv.org/abs/2511.15658) | Compares foundation models. Burn scar results drop most when the invisible bands are removed. |
+
+A short search found no benchmark for checking claims against satellite images. Search properly before saying so in public.
