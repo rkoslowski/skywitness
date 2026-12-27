@@ -1,4 +1,4 @@
-"""Compare how fast and how well a model reads claims, in English and German.
+"""Compare how fast and how well a model reads claims.
 
 Start a llama.cpp server first, then: uv run python -m evals.parsing.run round2 NAME
 Writes evals/parsing/results/round2/NAME.json.
@@ -53,12 +53,13 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("round", choices=["round1", "round2"], help="which set of claims")
     parser.add_argument("name", help="name for the result file")
+    parser.add_argument("--languages", nargs="+", choices=["en", "de"], default=["en"])
     parser.add_argument("--limit", type=int, help="only the first claims, for a quick look")
     args = parser.parse_args()
     claims = json.loads((HERE / f"claims_{args.round}.json").read_text())[: args.limit]
     # The first request also reads the instructions, so it is reported on its own.
     first = llm.ask(SYSTEM, "Nothing happened.", SCHEMA)
-    results = [run_one(claim, language) for language in ("en", "de") for claim in claims]
+    results = [run_one(claim, language) for language in args.languages for claim in claims]
     record = {
         "model": args.name,
         "first_request_s": round(first.duration_s, 2),
@@ -71,7 +72,7 @@ def main() -> None:
     (folder / f"{args.name}.json").write_text(
         json.dumps(record, indent=1, ensure_ascii=False) + "\n"
     )
-    for language in ("en", "de"):
+    for language in args.languages:
         mine = [r for r in results if r["language"] == language]
         times = sorted(r["duration_s"] for r in mine)
         right = sum(not r["wrong"] for r in mine)

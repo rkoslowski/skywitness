@@ -287,10 +287,10 @@ The reference is [EMSR812](https://rapidmapping.emergency.copernicus.eu/backend/
 
 Done when:
 
-- [ ] One command measures the Paüls fire within 15% of 2,033.9 ha and prints the scene IDs, dates and visible share.
-- [ ] A test proves that both Sentinel-2 collections give matching reflectance for the same scene.
-- [ ] A test proves that the two tiles are not counted twice.
-- [ ] A short report compares the models on speed and parsing, and one is chosen in an ADR.
+- [x] One command measures the Paüls fire within 15% of 2,033.9 ha and prints the scene IDs, dates and visible share.
+- [x] A test proves that both Sentinel-2 collections give matching reflectance for the same scene.
+- [x] A test proves that the two tiles are not counted twice.
+- [x] A short report compares the models on speed and parsing, and one is chosen in an ADR.
 - [ ] A committed report scores both baselines on about 60 wildfire claims from development events.
 - [ ] CI runs lint, types, tests, secret scanning and the small eval without any key.
 
@@ -360,6 +360,5 @@ Never cut the evals.
 
 ## 13. Open questions
 
-- How fast is a local model of 4 to 8 billion parameters on this laptop? (milestone 1)
 - Will radar data stay readable without an account? (check at the start of milestone 3)
 - Does the benchmark include EMS outlines, or only their IDs? The terms allow redistribution, but some data is restricted. (milestone 5)

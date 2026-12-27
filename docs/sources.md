@@ -106,7 +106,7 @@ Not used in version 1, so its licence and limits are **unverified**. Files on Ea
 | [TerraMind 1.0](https://huggingface.co/ibm-esa-geospatial/TerraMind-1.0-base) | Apache-2.0 | not stated | Only if evals show a need |
 | [OlmoEarth](https://huggingface.co/allenai/OlmoEarth-v1-Base) | Restricted | 89 million | **Not used.** Its licence limits use and passes the limits on. |
 
-Speed and German quality of the candidates are **not tested yet**.
+The first, third and fourth were tested on reading claims on 27 December 2026, see the [report](../evals/reports/2026-12-27-parsing.md). **Gemma 4 E4B was chosen**, see [ADR 0011](adr/0011-gemma-as-local-model.md). The files came from `Qwen/Qwen3-VL-4B-Instruct-GGUF`, `ggml-org/gemma-4-E4B-it-GGUF` and `mistralai/Ministral-3-8B-Instruct-2512-GGUF`.
 
 ## Related research
 
