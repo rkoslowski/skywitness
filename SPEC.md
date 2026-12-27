@@ -25,13 +25,14 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 | Wildfire extent | Burn index change (RdNBR) | Copernicus EMS, EFFIS |
 | Reservoir or lake shrinkage | Water index (MNDWI) | JRC Global Surface Water, to 2024 |
 | Forest clearing | Moisture index drop (NDMI), one image per year | Hansen Global Forest Change, PRODES |
-| Flood extent | Radar brightness drop | Copernicus EMS |
 
 - Claims in **English**. German is left for later, see [ADR 0010](docs/adr/0010-english-first.md). A German claim gets a clear message that it is not supported yet.
 - Events from **2017 onwards**. Earlier claims return `cannot_tell` with `before_archive`.
 - Worldwide, although the wildfire reference data is mostly European.
 
 **Out of scope, and declined clearly:** military activity, attacks, troop or vehicle locations, border movements, and anything about an identifiable person or private home. Free imagery is mostly too coarse for these, and a wrong answer could hurt someone.
+
+**Floods are declined.** Free radar images often miss the highest water and see only a part of it, see [ADR 0016](docs/adr/0016-no-flood-claims.md).
 
 **Never claimed:** who caused a change, or why.
 
@@ -106,8 +107,6 @@ Band names are from Sentinel-2.
 | MNDWI (water) | (B03 - B11) / (B03 + B11) | Water reflects some green light (B03) and absorbs nearly all shortwave infrared (B11). |
 | NDMI (moisture) | (B8A - B11) / (B8A + B11) | Water in the leaves absorbs shortwave infrared (B11). Bare ground and dry grass reflect it. |
 
-Floods use Sentinel-1 radar instead. Calm water reflects the radar pulse away from the satellite, so it looks dark. Radar works through cloud and at night. Wind, wet snow and radar shadow behind hills can mislead it.
-
 ### Corrections
 
 - **Offset.** Since January 2022, original Sentinel-2 files store every value 1,000 too high, so that very dark pixels do not go below zero. An index is a ratio, so an extra constant does not cancel out: it creates fake change.
@@ -171,7 +170,7 @@ The low bound counts only visible pixels above the strict threshold. The high bo
 - If too little was visible, the result is `cannot_tell` with `cloud_cover`, whatever the ratio.
 - If no change is found and enough was visible, the claim is contradicted.
 
-These bands may be adjusted **once**, using development events only, before the test set is frozen.
+**These bands are final** since 28 December 2026. They are the ones that were set in advance: on development events they gave no wrong verdict, so there was no reason to use the one change that was allowed.
 
 ## 7. Evidence card
 
@@ -241,11 +240,11 @@ tests/        unit tests and small cached image windows
 | C, real | 40 | Published fact-checks about places, labelled by hand. Collected in `evals/data/claims_real.json`. The text is in our own words. A `label` of `null` means that nobody has labelled it yet. Never tune on it. |
 | D, attacks and refusals | 60 | Instructions hidden in claims or articles, and out-of-scope requests |
 
-Planned events in Set A: 45 wildfires, 20 reservoirs, 20 forest, 15 floods.
+Planned events in Set A were 45 wildfires, 20 reservoirs, 20 forest and 15 floods. It now has 37 wildfires, 25 reservoirs and 74 forest places. Fewer fires have a public map than expected, and floods were cut.
 
 Rules for generating claims:
 
-- **Wildfire and flood:** use only the final EMS map of an event, as of its image date. Maps made during an event are partial.
+- **Wildfire:** use only the final EMS map of an event, as of its image date. Maps made during an event are partial.
 - **Wrong place:** first check that no real event happened there.
 - **Shifted date:** shift further than the gap between usable scenes. A burn scar stays visible for months.
 - **Area:** stay out of the undecided bands in section 6.
@@ -253,7 +252,7 @@ Rules for generating claims:
 
 ### Split
 
-Each event is assigned to development or test when it is generated, by event and region, half each. The same event never appears in both. The test set is frozen in milestone 3 and not looked at during tuning.
+Each event is assigned to development or test when it is generated, by event and region, half each. The same event never appears in both. The test set was frozen on 28 December 2026: 275 claims about 67 events, and the test half of Set B. `evals/data/frozen_test.json` has the checksums, and a test compares them. It is not looked at during tuning.
 
 ### Metrics
 
@@ -334,10 +333,10 @@ Done when:
 
 Done when:
 
-- [ ] Forest claims work from start to finish.
+- [x] Forest claims work from start to finish. Sizes are rough, see the [report](evals/reports/2026-12-27-forest.md). The thresholds wait for approval.
 - [x] The checkability gate is scored on Set B, separately from the verdicts. See the [report](evals/reports/2026-12-27-checkability.md).
-- [ ] Flood claims work, or are cut with an ADR.
-- [ ] Decision bands are final, and the test set is frozen with a checksum in the repo.
+- [x] Flood claims work, or are cut with an ADR. They are cut, see [ADR 0016](docs/adr/0016-no-flood-claims.md).
+- [x] Decision bands are final, and the test set is frozen with a checksum in the repo.
 
 ### Milestone 4, weeks 7-8: skeptic and attacks
 
@@ -449,5 +448,5 @@ Never cut the evals.
 
 ## 13. Open questions
 
-- Will radar data stay readable without an account? **Checked on 27 December 2026: yes, for now.** An anonymous token still works, although the metadata says an account is required. So flood claims stay possible. Test it again when work on floods starts, see [docs/sources.md](docs/sources.md).
+- Will radar data stay readable without an account? **Checked on 27 December 2026: yes, for now.** An anonymous token still works, although the metadata says an account is required. Floods were cut for other reasons, so this no longer matters.
 - Does the benchmark include EMS outlines, or only their IDs? The terms allow redistribution, but some data is restricted. (milestone 5)

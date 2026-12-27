@@ -1,0 +1,678 @@
+{
+ "wildfire": {
+  "EMSR690": {
+   "bbox": [
+    23.6685,
+    38.1496,
+    23.6685,
+    38.1496
+   ],
+   "kind": "place",
+   "source": "user"
+  },
+  "EMSR731": {
+   "bbox": [
+    21.354984,
+    37.7138864,
+    21.394984,
+    37.7538864
+   ],
+   "kind": "place",
+   "source": "node/297539897"
+  },
+  "EMSR735": {
+   "bbox": [
+    26.9171931,
+    36.671645,
+    27.3559734,
+    36.915591
+   ],
+   "kind": "place",
+   "source": "relation/536480"
+  },
+  "EMSR736": {
+   "bbox": [
+    20.2139024,
+    39.9463362,
+    20.2539024,
+    39.9863362
+   ],
+   "kind": "place",
+   "source": "node/728419709"
+  },
+  "EMSR738": {
+   "bbox": [
+    26.9166999,
+    42.09516,
+    26.9566999,
+    42.13516
+   ],
+   "kind": "place",
+   "source": "node/273813132"
+  },
+  "EMSR744": {
+   "bbox": [
+    23.7014936,
+    38.5069538,
+    23.7414936,
+    38.5469538
+   ],
+   "kind": "place",
+   "source": "node/1776361315"
+  },
+  "EMSR746": {
+   "bbox": [
+    23.903496,
+    38.2036445,
+    23.943496,
+    38.2436445
+   ],
+   "kind": "place",
+   "source": "node/358806128"
+  },
+  "EMSR747": {
+   "bbox": [
+    23.3898031,
+    40.9310711,
+    23.7098031,
+    41.2510711
+   ],
+   "kind": "place",
+   "source": "node/136904436"
+  },
+  "EMSR767": {
+   "bbox": [
+    22.3772674,
+    38.0992893,
+    22.4172674,
+    38.1392893
+   ],
+   "kind": "place",
+   "source": "node/1765500560"
+  },
+  "EMSR769": {
+   "bbox": [
+    21.374997,
+    37.7741534,
+    21.414997,
+    37.8141534
+   ],
+   "kind": "place",
+   "source": "node/1746775487"
+  },
+  "EMSR784": {
+   "bbox": [
+    166.8036745,
+    -22.3399593,
+    166.8436745,
+    -22.2999593
+   ],
+   "kind": "place",
+   "source": "node/344376500"
+  },
+  "EMSR811": {
+   "bbox": [
+    35.9712,
+    35.7977,
+    35.9712,
+    35.7977
+   ],
+   "kind": "place",
+   "source": "user"
+  },
+  "EMSR819": {
+   "bbox": [
+    23.7014936,
+    38.5069538,
+    23.7414936,
+    38.5469538
+   ],
+   "kind": "place",
+   "source": "node/1776361315"
+  },
+  "EMSR820": {
+   "bbox": [
+    23.8247,
+    38.1456,
+    23.8247,
+    38.1456
+   ],
+   "kind": "place",
+   "source": "user"
+  },
+  "EMSR821": {
+   "bbox": [
+    21.834,
+    37.2253,
+    21.834,
+    37.2253
+   ],
+   "kind": "place",
+   "source": "user"
+  },
+  "EMSR823": {
+   "bbox": [
+    23.7132807,
+    35.2714727,
+    23.7532807,
+    35.3114727
+   ],
+   "kind": "place",
+   "source": "node/1880511364"
+  },
+  "EMSR825": {
+   "bbox": [
+    22.9915078,
+    40.7810021,
+    23.0715078,
+    40.8610021
+   ],
+   "kind": "place",
+   "source": "node/6405204941"
+  },
+  "EMSR829": {
+   "bbox": [
+    21.5813,
+    37.69,
+    21.5813,
+    37.69
+   ],
+   "kind": "place",
+   "source": "user"
+  },
+  "EMSR830": {
+   "bbox": [
+    14.4370319,
+    40.7751612,
+    14.5246647,
+    40.8249429
+   ],
+   "kind": "place",
+   "source": "relation/40777"
+  },
+  "EMSR832": {
+   "bbox": [
+    20.6184257,
+    37.6442841,
+    20.9941778,
+    37.9338691
+   ],
+   "kind": "place",
+   "source": "relation/543822"
+  },
+  "EMSR835": {
+   "bbox": [
+    20.8835755,
+    39.2705382,
+    20.9235755,
+    39.3105382
+   ],
+   "kind": "place",
+   "source": "node/356483856"
+  }
+ },
+ "water_loss": {
+  "Pantà de Sau": {
+   "bbox": [
+    2.32967,
+    41.95873,
+    2.42158,
+    42.01917
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "Pantà de Darnius Boadella": {
+   "bbox": [
+    2.7805,
+    42.32681,
+    2.84344,
+    42.37684
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "Lago Pozzillo": {
+   "bbox": [
+    14.58906,
+    37.64937,
+    14.62209,
+    37.67802
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "Mornos Lake": {
+   "bbox": [
+    22.11211,
+    38.47338,
+    22.21007,
+    38.59449
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "Amistad Reservoir": {
+   "bbox": [
+    -101.62654,
+    29.43092,
+    -100.8782,
+    29.81677
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "Elephant Butte Lake": {
+   "bbox": [
+    -107.21985,
+    33.14162,
+    -107.13781,
+    33.32335
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "Lago Toronto": {
+   "bbox": [
+    -105.71634,
+    27.47199,
+    -105.37449,
+    27.58366
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "Tungabhadra Reservoir": {
+   "bbox": [
+    75.96352,
+    15.11108,
+    76.3779,
+    15.30281
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "Nagarjuna Sagar": {
+   "bbox": [
+    79.07124,
+    16.32364,
+    79.31804,
+    16.66646
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "Hartbeespoort Dam": {
+   "bbox": [
+    27.78166,
+    -25.78321,
+    27.90989,
+    -25.72092
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "Barrage Idriss I": {
+   "bbox": [
+    -4.76534,
+    34.08087,
+    -4.50656,
+    34.17168
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "Lake Travis": {
+   "bbox": [
+    -98.26238,
+    30.35331,
+    -97.86677,
+    30.57587
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "O. C. Fisher Lake": {
+   "bbox": [
+    -100.51878,
+    31.46992,
+    -100.47725,
+    31.50382
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "Embalse La Paloma": {
+   "bbox": [
+    -71.04951,
+    -30.78093,
+    -70.94611,
+    -30.69389
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  }
+ },
+ "forest_loss": {
+  "São Félix do Xingu": {
+   "bbox": [
+    -51.9788,
+    -6.6387,
+    -51.9788,
+    -6.6387
+   ],
+   "kind": "place",
+   "source": "relation/185669"
+  },
+  "Juína": {
+   "bbox": [
+    -59.1744,
+    -11.4933,
+    -59.1744,
+    -11.4933
+   ],
+   "kind": "place",
+   "source": "relation/333633"
+  },
+  "Buriticupu": {
+   "bbox": [
+    -46.4517,
+    -4.3227,
+    -46.4517,
+    -4.3227
+   ],
+   "kind": "place",
+   "source": "relation/332852"
+  },
+  "Mariscal Estigarribia": {
+   "bbox": [
+    -60.5984,
+    -22.0298,
+    -60.5984,
+    -22.0298
+   ],
+   "kind": "place",
+   "source": "relation/6584436"
+  },
+  "Concepción": {
+   "bbox": [
+    -57.1675,
+    -23.1775,
+    -57.1675,
+    -23.1775
+   ],
+   "kind": "place",
+   "source": "relation/389885"
+  },
+  "San José de Chiquitos": {
+   "bbox": [
+    -60.7422,
+    -17.8455,
+    -60.7422,
+    -17.8455
+   ],
+   "kind": "place",
+   "source": "node/795493542"
+  },
+  "Ascensión de Guarayos": {
+   "bbox": [
+    -63.1877,
+    -15.8967,
+    -63.1877,
+    -15.8967
+   ],
+   "kind": "place",
+   "source": "node/495027200"
+  },
+  "Pampa del Infierno": {
+   "bbox": [
+    -61.1765,
+    -26.5035,
+    -61.1765,
+    -26.5035
+   ],
+   "kind": "place",
+   "source": "relation/1666175"
+  },
+  "Pucallpa": {
+   "bbox": [
+    -74.5388,
+    -8.3821,
+    -74.5388,
+    -8.3821
+   ],
+   "kind": "place",
+   "source": "node/2875442305"
+  },
+  "Puerto Maldonado": {
+   "bbox": [
+    -69.1867,
+    -12.5939,
+    -69.1867,
+    -12.5939
+   ],
+   "kind": "place",
+   "source": "node/268802158"
+  },
+  "San José del Guaviare": {
+   "bbox": [
+    -72.6427,
+    2.5716,
+    -72.6427,
+    2.5716
+   ],
+   "kind": "place",
+   "source": "relation/11378346"
+  },
+  "Cartagena del Chairá": {
+   "bbox": [
+    -74.8414,
+    1.3345,
+    -74.8414,
+    1.3345
+   ],
+   "kind": "place",
+   "source": "relation/1342117"
+  },
+  "Nueva Loja": {
+   "bbox": [
+    -76.8835,
+    0.0851,
+    -76.8835,
+    0.0851
+   ],
+   "kind": "place",
+   "source": "relation/1698352"
+  },
+  "Ketapang": {
+   "bbox": [
+    109.9784,
+    -1.8447,
+    109.9784,
+    -1.8447
+   ],
+   "kind": "place",
+   "source": "relation/10617337"
+  },
+  "Kratie": {
+   "bbox": [
+    106.0582,
+    12.6783,
+    106.0582,
+    12.6783
+   ],
+   "kind": "place",
+   "source": "relation/2200456"
+  },
+  "Sen Monorom": {
+   "bbox": [
+    107.1596,
+    12.442,
+    107.1596,
+    12.442
+   ],
+   "kind": "place",
+   "source": "node/2601243364"
+  },
+  "Attapeu": {
+   "bbox": [
+    106.8131,
+    14.8006,
+    106.8131,
+    14.8006
+   ],
+   "kind": "place",
+   "source": "relation/5831653"
+  },
+  "Dawei": {
+   "bbox": [
+    98.199,
+    14.0797,
+    98.199,
+    14.0797
+   ],
+   "kind": "place",
+   "source": "node/26576200"
+  },
+  "Buta": {
+   "bbox": [
+    24.7287,
+    2.7933,
+    24.7287,
+    2.7933
+   ],
+   "kind": "place",
+   "source": "node/435380660"
+  },
+  "Kribi": {
+   "bbox": [
+    9.9127,
+    2.9434,
+    9.9127,
+    2.9434
+   ],
+   "kind": "place",
+   "source": "node/331134393"
+  },
+  "Soubré": {
+   "bbox": [
+    -6.5933,
+    5.785,
+    -6.5933,
+    5.785
+   ],
+   "kind": "place",
+   "source": "node/1599891204"
+  },
+  "Zwedru": {
+   "bbox": [
+    -8.1343,
+    6.0687,
+    -8.1343,
+    6.0687
+   ],
+   "kind": "place",
+   "source": "node/321350099"
+  },
+  "Tarkwa": {
+   "bbox": [
+    -1.9924,
+    5.3109,
+    -1.9924,
+    5.3109
+   ],
+   "kind": "place",
+   "source": "node/443417664"
+  },
+  "Grünheide": {
+   "bbox": [
+    13.8226,
+    52.4262,
+    13.8226,
+    52.4262
+   ],
+   "kind": "place",
+   "source": "relation/1384848"
+  },
+  "Braunlage": {
+   "bbox": [
+    10.6095,
+    51.7266,
+    10.6095,
+    51.7266
+   ],
+   "kind": "place",
+   "source": "relation/1421444"
+  },
+  "Schierke": {
+   "bbox": [
+    10.6597,
+    51.7647,
+    10.6597,
+    51.7647
+   ],
+   "kind": "place",
+   "source": "relation/3998985"
+  },
+  "Kuhmo": {
+   "bbox": [
+    29.5195,
+    64.1262,
+    29.5195,
+    64.1262
+   ],
+   "kind": "place",
+   "source": "relation/2525694"
+  },
+  "Kuldīga": {
+   "bbox": [
+    21.9608,
+    56.9686,
+    21.9608,
+    56.9686
+   ],
+   "kind": "place",
+   "source": "relation/1837722"
+  },
+  "Coos Bay": {
+   "bbox": [
+    -124.2175,
+    43.3679,
+    -124.2175,
+    43.3679
+   ],
+   "kind": "place",
+   "source": "relation/186285"
+  },
+  "Forks": {
+   "bbox": [
+    -124.3862,
+    47.9502,
+    -124.3862,
+    47.9502
+   ],
+   "kind": "place",
+   "source": "relation/237796"
+  },
+  "Prince George": {
+   "bbox": [
+    -122.7454,
+    53.9129,
+    -122.7454,
+    53.9129
+   ],
+   "kind": "place",
+   "source": "relation/2243544"
+  },
+  "Quesnel": {
+   "bbox": [
+    -122.4936,
+    52.9794,
+    -122.4936,
+    52.9794
+   ],
+   "kind": "place",
+   "source": "relation/2222267"
+  }
+ }
+}
