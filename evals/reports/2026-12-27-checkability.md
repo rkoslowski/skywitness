@@ -49,7 +49,7 @@ The verdict scores did not change. For 5 periods without a clear image, the reas
 
 ## Possible next steps
 
-1. **Claims about blame or cause,** the most serious gap: `supported` reads as if we confirmed the blame. Partly solved by a word list and a clearer answer, see the next section. The verdict of such a claim is still `supported`. A verdict of its own for "only partly checked" would be the next step, and changes the outcomes in the spec.
+1. **Claims about blame or cause,** the most serious gap: `supported` reads as if we confirmed the blame. Solved for claims without a size, see the next section.
 2. **Short periods:** treat a lake claim whose dates span 2 to 4 days as too brief.
 3. **Small lakes marked by hand:** if the user marks a pond by hand, the gate cannot know its size, and "dried up" has no minimum size later on. Found by reading the code, not tested here.
 
@@ -75,9 +75,9 @@ As a fairer test, 8 new wordings were written after the list and read by the mod
 
 The list was not extended with these words, because then they would no longer be a fair test.
 
-**The answer now says what is confirmed.** Code cannot see every kind of blame, so every supported claim comes with a fixed sentence. Without a size it reads: "The claim is supported in one point only: the images show that land burned near this place in this period. They do not show how the fire started, who was to blame or anything else in the claim." With a size: "This covers the size, the place and the dates, not the cause." Two of the four claims above, the cigarette and Medina Lake, were run as real checks and show it.
+**The answer now says what is confirmed.** Code cannot see every kind of blame, so the answer always comes with a fixed sentence. Without a size it reads: "We could check only a part of the claim. The images show that land burned near this place in this period. They do not show how the fire started, who was to blame or anything else in the claim." With a size: "This covers the size, the place and the dates, not the cause." Two of the four claims above, the cigarette and Medina Lake, were run as real checks and show it.
 
-This changes the words, not the verdict, so no score changes. Someone who reads only the word "supported" can still be misled.
+**And the label says it too.** Such a claim is now `partly_checked` instead of `supported`, with the same facts in the text, see [ADR 0014](../../docs/adr/0014-partly-checked.md). No recorded claim gets this outcome, so no score changes. A claim with a size and a cause in words that are not on the list is still `supported`.
 
 ## How Set B was made
 

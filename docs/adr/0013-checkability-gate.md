@@ -17,7 +17,7 @@ A step of pure functions, `claims/checkability.py`, runs after the user confirms
 | `before_archive` | The image needed from before the change of a lake would be older than 2017. |
 
 - **Code reads the length from the text,** such as "for two days". The prompt for the model stays the same. "In two days" says how fast something happened, so it does not count.
-- **Blame and cause.** Before the gate, when the claim is read, a list of words such as "caused by" or "to blame" stops claims that give no size, with `not_physical`. Confirming the fire would look like confirming the blame. The list misses other wordings, see the [report](../../evals/reports/2026-12-27-checkability.md). So the answer to every supported claim also says what is confirmed, and that the cause is not.
+- **Blame and cause.** Before the gate, when the claim is read, a list of words such as "caused by" or "to blame" stops claims that give no size, with `not_physical`. Confirming the fire would look like confirming the blame. The list misses other wordings, see the [report](../../evals/reports/2026-12-27-checkability.md). So the answer also says what was checked, and a claim checked only in part has its own outcome, see [ADR 0014](0014-partly-checked.md).
 - **Only a part.** If the user marks or searches another place, and the searched area covers less than half of the place that the claim names, the measured area counts only as a lower limit. This does not stop the check. Until now, this rule applied only to places over 80 km.
 - **When in doubt, let it through.** A stop is final, and a measurement can still say `cannot_tell`.
 

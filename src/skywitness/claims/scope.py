@@ -65,9 +65,13 @@ def check_text(text: str, language: str) -> Stop | None:
     return GERMAN if language == "de" else None
 
 
+def names_cause(text: str) -> bool:
+    return bool(_BLAME.search(text))
+
+
 def check_blame(text: str, has_size: bool) -> Stop | None:
     """Stop a claim about blame or cause, unless it also gives a size that can be measured."""
-    if has_size or not _BLAME.search(text):
+    if has_size or not names_cause(text):
         return None
     return Stop(
         "cannot_tell",

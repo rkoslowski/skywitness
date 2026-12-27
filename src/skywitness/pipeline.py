@@ -22,7 +22,14 @@ from skywitness.claims.checkability import (
 from skywitness.claims.numbers import detect_language
 from skywitness.claims.parse import ParsedClaim, parse_claim
 from skywitness.claims.places import MAX_PLACE_KM, Place, widen
-from skywitness.claims.scope import ARCHIVE_START, Stop, check_blame, check_claim, check_text
+from skywitness.claims.scope import (
+    ARCHIVE_START,
+    Stop,
+    check_blame,
+    check_claim,
+    check_text,
+    names_cause,
+)
 from skywitness.imagery.offset import STORED_OFFSET
 from skywitness.imagery.picture import save_picture
 from skywitness.imagery.search import Bbox, acquired
@@ -30,7 +37,13 @@ from skywitness.imagery.select import NoClearPass, closest_clear_pass, nearest_c
 from skywitness.imagery.window import Window, make_grid
 from skywitness.measure import water, wildfire
 from skywitness.verdict.explain import explain, is_cut_off
-from skywitness.verdict.rules import MIN_CHANGE_HA, Measured, Verdict, decide
+from skywitness.verdict.rules import (
+    MIN_CHANGE_HA,
+    Measured,
+    Verdict,
+    decide,
+    only_what_was_checked,
+)
 from skywitness.version import code_version
 
 Record = dict[str, Any]
@@ -107,6 +120,7 @@ def read_claim(
             "comparison": claim.comparison,
             "dried_up": size == (None, "percent"),
             "lasted_days": lasted_days(text),
+            "names_cause": names_cause(text),
         }
     }
 
@@ -284,6 +298,8 @@ def judge(claim: Record, measurement: Record) -> Record:
     share = measurement["unit"] == "percent" and verdict.outcome != "cannot_tell"
     if region and (share or verdict.reason == "cut_off"):
         verdict = Verdict("cannot_tell", "part_of_region")
+    has_size = claim["claimed"] is not None or claim["dried_up"]
+    verdict = only_what_was_checked(verdict, has_size, claim.get("names_cause", False))
     return {"verdict": asdict(verdict)}
 
 

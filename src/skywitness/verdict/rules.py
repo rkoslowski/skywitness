@@ -36,6 +36,19 @@ class Verdict:
     confidence: str | None = None  # only for `supported` and `contradicted`
 
 
+def only_what_was_checked(verdict: Verdict, has_size: bool, names_cause: bool) -> Verdict:
+    """Support for a part of a claim is not support for the claim. ADR 0014.
+
+    Without a size, only a change was confirmed, and the claim may be about something else. A cause
+    is never checked. If the checked part is wrong or unclear, that holds for the whole claim.
+    """
+    if verdict.outcome != "supported":
+        return verdict
+    if not has_size:
+        return Verdict("partly_checked", "change_found")
+    return Verdict("partly_checked", "cause_not_checked") if names_cause else verdict
+
+
 def compare(claimed: float | None, comparison: str | None, value: float, smallest: float) -> str:
     """What the claim would be worth if exactly `value` had changed."""
     if value < smallest:

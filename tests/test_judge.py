@@ -1,4 +1,4 @@
-"""The rules for claims about a region that was checked at one place. SPEC section 6."""
+"""The rules for claims that were checked only in part. SPEC section 6."""
 
 from typing import Any
 
@@ -11,10 +11,12 @@ DRY = {"claimed": None, "claimed_unit": "percent", "comparison": None, "dried_up
 HALF = {"claimed": 50.0, "claimed_unit": "percent", "comparison": "about", "dried_up": False}
 
 
-def verdict(claim: dict[str, Any], best: float, visible: float = 1.0) -> tuple[str, str]:
+def verdict(
+    claim: dict[str, Any], best: float, visible: float = 1.0, region: bool = True
+) -> tuple[str, str]:
     found = {"best": best, "low": best, "high": best, "visible_share": visible}
     found |= {"unit": claim["claimed_unit"], "water": {"before_ha": 1000.0}}
-    result = judge(claim | {"region": True}, found)["verdict"]
+    result = judge(claim | {"region": region}, found)["verdict"]
     return result["outcome"], result["reason"]
 
 
@@ -38,3 +40,33 @@ def test_a_share_at_one_place_says_nothing_about_the_region(
 
 def test_clouds_are_named_first() -> None:
     assert verdict(FIRE, 1000, 0.5) == verdict(DRY, 50, 0.5) == ("cannot_tell", "cloud_cover")
+
+
+NO_SIZE = FIRE | {"claimed": None, "comparison": None}
+BLAME = {"names_cause": True}
+
+
+@pytest.mark.parametrize(
+    ("claim", "best", "expected"),
+    [
+        (NO_SIZE, 1000, ("partly_checked", "change_found")),
+        (NO_SIZE | BLAME, 1000, ("partly_checked", "change_found")),
+        (FIRE | BLAME, 9000, ("partly_checked", "cause_not_checked")),
+        (DRY | BLAME, 100, ("partly_checked", "cause_not_checked")),
+        # All that the claim says was checked.
+        (FIRE, 9000, ("supported", "matches")),
+        (DRY, 100, ("supported", "matches")),
+        # Wrong in the part that was checked, so the whole claim is wrong.
+        (NO_SIZE, 0, ("contradicted", "no_change_found")),
+        (FIRE | BLAME, 1000, ("contradicted", "exaggerated")),
+        (FIRE | BLAME, 7000, ("cannot_tell", "uncertain_measurement")),
+    ],
+)
+def test_support_for_a_part_is_not_support_for_the_claim(
+    claim: dict[str, Any], best: float, expected: tuple[str, str]
+) -> None:
+    assert verdict(claim, best, region=False) == expected
+
+
+def test_a_change_at_one_place_in_a_region_is_also_only_a_part() -> None:
+    assert verdict(NO_SIZE, 1000) == ("partly_checked", "change_found")

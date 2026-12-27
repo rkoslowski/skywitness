@@ -15,7 +15,7 @@ from typing import Any
 
 from evals import pipeline
 from evals.images import DATA
-from evals.score import Scored, interval, right
+from evals.score import CONFIDENT, Scored, interval, right
 from evals.uncheckable import path
 from skywitness import pipeline as steps
 
@@ -110,7 +110,7 @@ def report(details: bool = False) -> dict[str, float]:
             passed.append(Scored(claim["event"], "go", "stop" if early_stop else "go"))
             if early_stop:
                 misses.append(f"- {claim['id']}: stopped by mistake, {state['stop']['reason']}")
-    wrong = [c["id"] for c, s in rows if end_of(s)["outcome"] in ("supported", "contradicted")]
+    wrong = [c["id"] for c, s in rows if end_of(s)["outcome"] in CONFIDENT]
     print(f"\n- Uncheckable claims stopped early: {_share(stopped)}")
     print(f"- Checkable claims let through: {_share(passed)}")
     print(f"- Confident verdicts on uncheckable claims: {len(wrong)} of {len(rows)}")

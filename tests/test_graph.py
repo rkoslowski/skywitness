@@ -137,10 +137,37 @@ def test_blame_stops_only_if_there_is_nothing_to_measure(
     fire = PARSED | {"number": number, "comparison": number and "about"}
     monkeypatch.setattr(llm, "ask", lambda *_: llm.Reply(json.dumps(fire), "test", 0, 1, 1, {}))
     size = " and burned 5,000 hectares" if number else ""
-    check = Checks(InMemorySaver()).start(f"Tourists are to blame for the fire near Paüls{size}.")
+    saver = InMemorySaver()
+    check = Checks(saver).start(f"Tourists are to blame for the fire near Paüls{size}.")
     assert check["status"] == status
     if status == "done":
         assert check["result"]["reason"] == "not_physical"
+        return
+    # The size decides: 5,000 is far from the measured 2,144.
+    done = Checks(saver).confirm(check["id"], {"place": 0})
+    assert done["result"]["outcome"] == "contradicted"
+
+
+@pytest.mark.parametrize(
+    ("text", "number", "heading"),
+    [
+        ("A wildfire burned land near Paüls.", None, "PARTLY_CHECKED (change_found)"),
+        (
+            "Tourists caused the fire: 2,100 ha burned, caused by a barbecue.",
+            "2,100",
+            "PARTLY_CHECKED (cause_not_checked)",
+        ),
+        ("The fire near Paüls burned 2,100 ha.", "2,100", "SUPPORTED (matches, high confidence)"),
+    ],
+)
+def test_the_label_never_supports_what_was_not_checked(
+    monkeypatch: pytest.MonkeyPatch, text: str, number: str | None, heading: str
+) -> None:
+    fire = PARSED | {"number": number, "comparison": number and "about"}
+    monkeypatch.setattr(llm, "ask", lambda *_: llm.Reply(json.dumps(fire), "test", 0, 1, 1, {}))
+    checks = Checks(InMemorySaver())
+    done = checks.confirm(checks.start(text)["id"], {"place": 0})
+    assert as_text(done).startswith(heading)
 
 
 def test_the_gate_stops_after_the_confirmation_and_before_the_images(

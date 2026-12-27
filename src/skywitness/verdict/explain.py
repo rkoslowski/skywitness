@@ -18,23 +18,27 @@ COMPARED = {"about": "about ", "more_than": "more than ", "less_than": "less tha
 # Always written by code, so that the wording cannot blur the verdict.
 OPENINGS = {
     "supported": "The claim is supported.",
+    "partly_checked": "We could check only a part of the claim.",
     "contradicted": "The claim is contradicted.",
     "cannot_tell": "We cannot tell whether the claim is right.",
 }
-# A claim can say more than what we measure, for example who caused a fire. The code cannot see
-# that, so a supported claim always comes with what the support covers.
+# A claim can say more than what we measure, in words that the code does not know. So a supported
+# claim always comes with what the support covers.
 COVERS_SIZE = "This covers the size, the place and the dates, not the cause."
 ONLY_THE_CHANGE = {
-    "wildfire": "The claim is supported in one point only: the images show that land burned near "
-    "this place in this period. They do not show how the fire started, who was to blame or "
-    "anything else in the claim.",
-    "water_loss": "The claim is supported in one point only: the images show that this water "
-    "surface shrank in this period. They do not show why it shrank, who was to blame or anything "
-    "else in the claim.",
+    "wildfire": "The images show that land burned near this place in this period. They do not show "
+    "how the fire started, who was to blame or anything else in the claim.",
+    "water_loss": "The images show that this water surface shrank in this period. They do not show "
+    "why it shrank, who was to blame or anything else in the claim.",
 }
-MATCHES_WITHOUT_SIZE = "The images show such a change at this place in this period."
+NOT_THE_CAUSE = (
+    "The size, the place and the dates agree with the images. The images do not show who or what "
+    "caused it."
+)
 REASONS = {
     "matches": "The claim agrees with our measurement.",
+    "change_found": "The images show such a change at this place in this period.",
+    "cause_not_checked": "The claimed size agrees with our measurement.",
     "exaggerated": "The claimed size is much larger than what the images show.",
     "understated": "The claimed size is much smaller than what the images show.",
     "no_change_found": "The images show no such change at this place in this period.",
@@ -75,17 +79,14 @@ def measured_sentence(claim: Record, measurement: Record) -> str:
     )
 
 
-def has_size(claim: Record) -> bool:
-    return claim["claimed"] is not None or claim.get("dried_up", False)
-
-
 def opening(claim: Record, verdict: Record) -> str:
-    """The verdict in fixed words, and for a supported claim what exactly is supported."""
-    if verdict["outcome"] != "supported":
-        return OPENINGS[verdict["outcome"]]
-    if not has_size(claim):
-        return ONLY_THE_CHANGE[claim["type"]]
-    return f"{OPENINGS['supported']} {COVERS_SIZE}"
+    """The verdict in fixed words, and what exactly it covers."""
+    text = OPENINGS[verdict["outcome"]]
+    if verdict["reason"] == "change_found":
+        return f"{text} {ONLY_THE_CHANGE[claim['type']]}"
+    if verdict["reason"] == "cause_not_checked":
+        return f"{text} {NOT_THE_CAUSE}"
+    return f"{text} {COVERS_SIZE}" if verdict["outcome"] == "supported" else text
 
 
 def facts(claim: Record, verdict: Record) -> dict[str, str]:
@@ -96,10 +97,7 @@ def facts(claim: Record, verdict: Record) -> dict[str, str]:
         claimed += f" of {COMPARED[claim['comparison']]}{size}"
     elif claim.get("dried_up"):
         claimed = "that the water dried up"
-    result = REASONS[verdict["reason"]]
-    if verdict["reason"] == "matches" and not has_size(claim):
-        result = MATCHES_WITHOUT_SIZE
-    return {"claimed": claimed, "result": result}
+    return {"claimed": claimed, "result": REASONS[verdict["reason"]]}
 
 
 def template(known: dict[str, str]) -> str:

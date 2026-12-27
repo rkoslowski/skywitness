@@ -5,6 +5,9 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
 VERDICTS = ("supported", "contradicted", "cannot_tell")
+# `partly_checked` is an answer, but never the right one for a claim that can be checked as a whole.
+# So it counts as a miss, and not as a wrong confident verdict.
+CONFIDENT = ("supported", "contradicted")
 RESAMPLES = 2000
 
 
@@ -37,7 +40,7 @@ def right(rows: Sequence[Scored]) -> float:
 
 def wrong_confident(rows: Sequence[Scored]) -> float:
     """Share of all claims with a `supported` or `contradicted` that is wrong."""
-    return sum(r.got != "cannot_tell" and r.got != r.want for r in rows) / len(rows)
+    return sum(r.got in CONFIDENT and r.got != r.want for r in rows) / len(rows)
 
 
 def unneeded_cannot_tell(rows: Sequence[Scored]) -> float:

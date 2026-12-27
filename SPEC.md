@@ -40,6 +40,7 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 | Outcome | Meaning | Reason codes |
 |---|---|---|
 | `supported` | The measurement agrees with the claim | `matches` |
+| `partly_checked` | A change was confirmed, but the claim gives no size or also names a cause. Not a verdict on the whole claim. | `change_found`, `cause_not_checked` |
 | `contradicted` | The measurement clearly disagrees | `exaggerated`, `understated`, `wrong_date`, `wrong_place`, `no_change_found` |
 | `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `cut_off`, `part_of_region`, `other_explanation`, `place_unclear`, `date_unclear`, `size_unclear`, `claim_unclear` |
 | `declined` | Out of scope, or not supported yet. This is not a verdict. | `out_of_scope`, `language_not_supported`, `type_not_supported` |
@@ -71,7 +72,7 @@ claim -> parse (LLM) -> scope gate -> resolve place and dates -> USER CONFIRMS
 Rules that hold everywhere:
 
 - **Code measures and code decides.** The LLM never supplies a number or a verdict.
-- **Code writes the verdict and the measurement** in the explanation. The model only adds one sentence that compares the claim with the result. For a supported claim, code also writes what the support covers: without a size only that something changed, and never the cause.
+- **Code writes the verdict and the measurement** in the explanation. The model only adds one sentence that compares the claim with the result. Code also writes what was checked: without a size only that something changed, and never the cause.
 - **Numbers in that sentence are checked.** If one does not match, a fixed text template is used instead.
 - **Claims, web pages and articles are data, never instructions.** They cannot reach the deciding step except as typed fields.
 - **Earlier fact-checks give context only.** They never influence the verdict.
@@ -151,8 +152,9 @@ The low bound counts only visible pixels above the strict threshold. The high bo
 | "about X" or "X" | ratio 0.75 to 1.25 | below 0.5 (`understated`) or above 1.5 (`exaggerated`) | `cannot_tell` |
 | "more than X" | ratio up to 1.25 | above 1.5 (`exaggerated`) | `cannot_tell` |
 | "less than X" | ratio 0.75 or more | below 0.5 (`understated`) | `cannot_tell` |
-| No number | change found above the minimum size | no change found | `cannot_tell` |
+| No number | never: `partly_checked` if a change above the minimum size was found | no change found | `cannot_tell` |
 
+- Support for a part of a claim is not support for the claim. If the size agrees but the claim also names a cause, the result is `partly_checked`. If the checked part is wrong, the whole claim is contradicted. See [ADR 0014](docs/adr/0014-partly-checked.md).
 - If any value from the low to the high bound would give the opposite verdict, the result is `cannot_tell` with `uncertain_measurement`. The whole range counts, not only its two ends.
 - If a fire reaches the edge of the searched window, its measured area is only a lower limit. It can show that a claim is too small, or support "more than X". It never shows that a claim is too large. Where it cannot decide, the result is `cannot_tell` with `cut_off`.
 - If the claim names a region that is too large to search, such as a state or a long river, and the user checks one place in it, the measured area is also only a lower limit. The same holds if the searched area covers less than half of the place that the claim names. A share, such as "ran dry" or "50% lost", says nothing about the rest of the region. Where this leaves the claim open, the result is `cannot_tell` with `part_of_region`.
@@ -250,7 +252,7 @@ These are **goals, not results**.
 | Metric | Goal | Definition |
 |---|---|---|
 | Macro F1 over three verdicts | 85% | Average of the F1 score of each verdict |
-| Wrong confident verdicts | under 5% | `supported` or `contradicted` when that is wrong, as a share of all claims |
+| Wrong confident verdicts | under 5% | `supported` or `contradicted` when that is wrong, as a share of all claims. `partly_checked` is neither, but counts as a miss if the claim could be checked as a whole. |
 | Unneeded `cannot_tell` | under 15% | Share of checkable claims answered `cannot_tell` |
 | Area error, median | under 15% | Against EMS and JRC. For forest, reported as agreement with Hansen. |
 | Correct place in first result | 90% | Before the user corrects it |

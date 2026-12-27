@@ -106,12 +106,13 @@ def test_the_measurement_is_always_in_fixed_words(monkeypatch: pytest.MonkeyPatc
 
 
 SUPPORTED = {"outcome": "supported", "reason": "matches", "confidence": "high"}
+PARTLY = {"outcome": "partly_checked", "confidence": None}
 NO_SIZE = {"type": "wildfire", "claimed": None, "claimed_unit": "ha", "comparison": None}
 
 
-def explained(claim: explain.Record, verdict: explain.Record, answer: str = "") -> str:
+def explained(claim: explain.Record, verdict: explain.Record) -> str:
     with pytest.MonkeyPatch.context() as patch:
-        patch.setattr(llm, "ask", lambda *_: reply(json.dumps({"text": answer})))
+        patch.setattr(llm, "ask", lambda *_: reply("not json"))
         return explain.explain(claim, verdict, MEASUREMENT)[0]["text"]
 
 
@@ -126,20 +127,20 @@ def test_without_a_size_only_the_change_is_confirmed(
     topic: str, confirmed: str, left_out: str
 ) -> None:
     """The claim may be about more, such as blame, and the code cannot see that."""
-    text = explained(NO_SIZE | {"type": topic}, SUPPORTED)
-    assert text.startswith("The claim is supported in one point only: ")
-    assert confirmed in text and left_out in text
-    assert "The claim is supported." not in text and "The claim agrees" not in text
-    # The model is not told that the whole claim agrees either.
-    known = explain.facts(NO_SIZE | {"type": topic}, SUPPORTED)
-    assert known["result"] == "The images show such a change at this place in this period."
-    assert explain.problems(explain.template(known), known) == []
+    claim = NO_SIZE | {"type": topic}
+    text = explained(claim, PARTLY | {"reason": "change_found"})
+    assert text.startswith("We could check only a part of the claim. The images show ")
+    assert confirmed in text and left_out in text and "is supported" not in text
 
 
-@pytest.mark.parametrize("claim", [CLAIM, NO_SIZE | {"type": "water_loss", "dried_up": True}])
-def test_with_a_size_the_answer_says_what_was_compared(claim: explain.Record) -> None:
-    text = explained(claim, SUPPORTED)
-    assert text.startswith(
+def test_a_size_with_a_cause_names_what_was_not_checked() -> None:
+    text = explained(CLAIM, PARTLY | {"reason": "cause_not_checked"})
+    assert text.startswith("We could check only a part of the claim. The size, the place and the ")
+    assert "do not show who or what caused it" in text and "is supported" not in text
+
+
+def test_a_supported_claim_says_what_was_compared() -> None:
+    assert explained(CLAIM, SUPPORTED).startswith(
         "The claim is supported. This covers the size, the place and the dates, not the cause."
     )
 
