@@ -1,0 +1,18 @@
+{
+ "EMSR719": {"chosen": "first result", "source": "relation/345601", "bbox": [-0.1503613, 38.6758994, -0.0495498, 38.7375162]},
+ "EMSR737": {"chosen": "marked by hand", "source": null, "bbox": [22.6791, 37.8773, 22.6791, 37.8773]},
+ "EMSR743": {"chosen": "first result", "source": "node/1775244868", "bbox": [24.1478114, 38.3854569, 24.1878114, 38.4254569]},
+ "EMSR745": {"chosen": "marked by hand", "source": null, "bbox": [24.727, 35.1512, 24.727, 35.1512]},
+ "EMSR748": {"chosen": "marked by hand", "source": null, "bbox": [-17.0347, 32.7334, -17.0347, 32.7334]},
+ "EMSR749": {"chosen": "first result", "source": "relation/2346653", "bbox": [23.8599576, 40.7178488, 24.35776, 41.0060903]},
+ "EMSR801": {"chosen": "first result", "source": "relation/270329", "bbox": [22.4302655, 53.2143024, 23.5110126, 53.7428794]},
+ "EMSR807": {"chosen": "first result", "source": "node/906803027", "bbox": [23.925156, 37.6784974, 23.965156, 37.7184974]},
+ "EMSR809": {"chosen": "other result", "source": "node/6450628041", "bbox": [25.8547543, 35.0044629, 25.8947543, 35.0444629]},
+ "EMSR812": {"chosen": "first result", "source": "relation/340533", "bbox": [0.3602632, 40.8808156, 0.4670309, 40.9651315]},
+ "EMSR815": {"chosen": "other result", "source": "node/1765500546", "bbox": [22.3627989, 37.8466208, 22.4027989, 37.8866208]},
+ "EMSR817": {"chosen": "first result", "source": "relation/342367", "bbox": [-4.7536, 40.3574384, -4.6198365, 40.4387965]},
+ "EMSR818": {"chosen": "first result", "source": "relation/957728", "bbox": [22.8910148, 36.1302411, 23.1049239, 36.3857798]},
+ "EMSR826": {"chosen": "first result", "source": "relation/347936", "bbox": [-5.1227291, 40.2452962, -5.0529913, 40.312107]},
+ "EMSR828": {"chosen": "first result", "source": "node/358783239", "bbox": [23.9376656, 37.7683817, 24.0176656, 37.8483817]},
+ "EMSR834": {"chosen": "first result", "source": "node/1833294843", "bbox": [25.9066803, 38.4634205, 25.9466803, 38.5034205]}
+}

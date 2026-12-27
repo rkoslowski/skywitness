@@ -80,6 +80,8 @@ Not used in version 1, so its licence and limits are **unverified**. Files on Ea
 - **Limits:** at most 1 request a second for the whole application. No autocomplete, and bulk use is discouraged. Results must be cached. The app must identify itself.
 - **Licence:** ODbL. Credit OpenStreetMap visibly. Do not copy its shapes into the CC BY benchmark, because ODbL has share-alike terms.
 - **In evals:** use saved places, never live lookups.
+- **How well it finds places:** for 11 of 16 development fires, the first result was near the fire (27 December 2026). For 2 it was another result, and for 3 there was none. So the user must be able to pick another result or mark the place by hand.
+- **Saved places:** `evals/data/places_dev.json` holds the outer box of 13 places, "© OpenStreetMap contributors", ODbL. Keep this file out of the CC BY benchmark.
 
 ### GeoNames: alternative
 
