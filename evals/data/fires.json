@@ -1,0 +1,804 @@
+[
+ {
+  "code": "EMSR690",
+  "place": "Parnitha Mountain",
+  "country": "Greece",
+  "start": "2023-08-22",
+  "map_day": "2023-08-28",
+  "burnt_ha": 6193.1,
+  "bbox": [
+   23.51293,
+   38.05201,
+   23.82402,
+   38.24727
+  ],
+  "cell": "11_19",
+  "fire_years": [
+   2018,
+   2019,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "split": "test"
+ },
+ {
+  "code": "EMSR719",
+  "place": "Tàrbena",
+  "country": "Spain",
+  "start": "2024-04-14",
+  "map_day": "2024-04-20",
+  "burnt_ha": 627.6,
+  "bbox": [
+   -0.11749,
+   38.66245,
+   -0.01607,
+   38.75412
+  ],
+  "cell": "-1_19",
+  "fire_years": [
+   2018,
+   2023,
+   2024
+  ],
+  "split": "dev"
+ },
+ {
+  "code": "EMSR731",
+  "place": "Alpochori",
+  "country": "Greece",
+  "start": "2024-06-21",
+  "map_day": "2024-06-24",
+  "burnt_ha": 103.3,
+  "bbox": [
+   21.33619,
+   37.70925,
+   21.40734,
+   37.75402
+  ],
+  "cell": "10_18",
+  "fire_years": [
+   2017,
+   2021,
+   2022,
+   2024,
+   2025
+  ],
+  "split": "test"
+ },
+ {
+  "code": "EMSR735",
+  "place": "Kos",
+  "country": "Greece",
+  "start": "2024-07-01",
+  "map_day": "2024-07-03",
+  "burnt_ha": 439.8,
+  "bbox": [
+   27.07528,
+   36.76309,
+   27.18977,
+   36.86894
+  ],
+  "cell": "13_18",
+  "fire_years": [
+   2024
+  ],
+  "split": "test"
+ },
+ {
+  "code": "EMSR736",
+  "place": "Frashtan",
+  "country": "Albania",
+  "start": "2024-07-09",
+  "map_day": "2024-07-13",
+  "burnt_ha": 4126.9,
+  "bbox": [
+   20.04969,
+   39.85723,
+   20.30823,
+   40.07584
+  ],
+  "cell": "10_19",
+  "fire_years": [
+   2023,
+   2024,
+   2026
+  ],
+  "split": "test"
+ },
+ {
+  "code": "EMSR737",
+  "place": "Stimagka",
+  "country": "Greece",
+  "start": "2024-07-11",
+  "map_day": "2024-07-14",
+  "burnt_ha": 536.5,
+  "bbox": [
+   22.62989,
+   37.84606,
+   22.72828,
+   37.90849
+  ],
+  "cell": "11_18",
+  "fire_years": [
+   2017,
+   2019,
+   2020,
+   2021,
+   2023,
+   2024,
+   2025
+  ],
+  "split": "dev"
+ },
+ {
+  "code": "EMSR738",
+  "place": "Gorska Polyana",
+  "country": "Bulgaria",
+  "start": "2024-07-18",
+  "map_day": "2024-07-26",
+  "burnt_ha": 7703.4,
+  "bbox": [
+   26.80121,
+   41.97449,
+   27.03298,
+   42.16194
+  ],
+  "cell": "13_21",
+  "fire_years": [],
+  "split": "test"
+ },
+ {
+  "code": "EMSR743",
+  "place": "Petries",
+  "country": "Greece",
+  "start": "2024-07-29",
+  "map_day": "2024-07-31",
+  "burnt_ha": 784.4,
+  "bbox": [
+   24.10178,
+   38.32959,
+   24.22208,
+   38.44554
+  ],
+  "cell": "12_19",
+  "fire_years": [
+   2018,
+   2019,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "split": "dev"
+ },
+ {
+  "code": "EMSR744",
+  "place": "Pissonas",
+  "country": "Greece",
+  "start": "2024-07-31",
+  "map_day": "2024-08-02",
+  "burnt_ha": 970.4,
+  "bbox": [
+   23.67681,
+   38.41524,
+   23.80158,
+   38.53564
+  ],
+  "cell": "11_19",
+  "fire_years": [
+   2018,
+   2019,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "split": "test"
+ },
+ {
+  "code": "EMSR745",
+  "place": "Agia Paraskevi",
+  "country": "Greece",
+  "start": "2024-08-07",
+  "map_day": "2024-08-09",
+  "burnt_ha": 976.1,
+  "bbox": [
+   24.66634,
+   35.10694,
+   24.78758,
+   35.19541
+  ],
+  "cell": "12_17",
+  "fire_years": [
+   2022,
+   2024,
+   2026
+  ],
+  "split": "dev"
+ },
+ {
+  "code": "EMSR746",
+  "place": "Varnavas",
+  "country": "Greece",
+  "start": "2024-08-11",
+  "map_day": "2024-08-15",
+  "burnt_ha": 10413.8,
+  "bbox": [
+   23.82306,
+   37.99535,
+   23.98691,
+   38.25292
+  ],
+  "cell": "11_19",
+  "fire_years": [
+   2018,
+   2019,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "split": "test"
+ },
+ {
+  "code": "EMSR747",
+  "place": "Serres",
+  "country": "Greece",
+  "start": "2024-08-09",
+  "map_day": "2024-08-17",
+  "burnt_ha": 1170.8,
+  "bbox": [
+   23.61014,
+   41.14628,
+   23.76384,
+   41.23751
+  ],
+  "cell": "11_20",
+  "fire_years": [
+   2024
+  ],
+  "split": "test"
+ },
+ {
+  "code": "EMSR748",
+  "place": "Central Madeira",
+  "country": "Portugal",
+  "start": "2024-08-14",
+  "map_day": "2024-08-26",
+  "burnt_ha": 5104.1,
+  "bbox": [
+   -17.16243,
+   32.66619,
+   -16.90691,
+   32.80064
+  ],
+  "cell": "-9_16",
+  "fire_years": [
+   2016,
+   2024
+  ],
+  "split": "dev"
+ },
+ {
+  "code": "EMSR749",
+  "place": "Paggaio",
+  "country": "Greece",
+  "start": "2024-08-22",
+  "map_day": "2024-09-04",
+  "burnt_ha": 1526.2,
+  "bbox": [
+   23.9042,
+   40.79673,
+   24.19984,
+   40.95983
+  ],
+  "cell": "12_20",
+  "fire_years": [
+   2016,
+   2024
+  ],
+  "split": "dev"
+ },
+ {
+  "code": "EMSR767",
+  "place": "Rozena",
+  "country": "Greece",
+  "start": "2024-09-29",
+  "map_day": "2024-10-04",
+  "burnt_ha": 5829.9,
+  "bbox": [
+   22.36767,
+   37.99896,
+   22.71524,
+   38.14749
+  ],
+  "cell": "11_19",
+  "fire_years": [
+   2017,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "split": "test"
+ },
+ {
+  "code": "EMSR769",
+  "place": "Geraki",
+  "country": "Greece",
+  "start": "2024-10-04",
+  "map_day": "2024-10-11",
+  "burnt_ha": 107.3,
+  "bbox": [
+   21.31514,
+   37.75395,
+   21.52635,
+   37.92712
+  ],
+  "cell": "10_18",
+  "fire_years": [
+   2017,
+   2021,
+   2022,
+   2024,
+   2025
+  ],
+  "split": "test"
+ },
+ {
+  "code": "EMSR784",
+  "place": "Prony",
+  "country": "France",
+  "start": "2025-01-08",
+  "map_day": "2025-01-11",
+  "burnt_ha": 955.3,
+  "bbox": [
+   166.70014,
+   -22.38427,
+   166.87867,
+   -22.21083
+  ],
+  "cell": "83_-12",
+  "fire_years": [
+   2025
+  ],
+  "split": "test"
+ },
+ {
+  "code": "EMSR801",
+  "place": "Biebrza National Park",
+  "country": "Poland",
+  "start": "2025-04-20",
+  "map_day": "2025-04-23",
+  "burnt_ha": 175.2,
+  "bbox": [
+   22.72758,
+   53.50881,
+   23.03752,
+   53.70072
+  ],
+  "cell": "11_26",
+  "fire_years": [
+   2020,
+   2025
+  ],
+  "split": "dev"
+ },
+ {
+  "code": "EMSR807",
+  "place": "Thymari",
+  "country": "Greece",
+  "start": "2025-06-26",
+  "map_day": "2025-06-28",
+  "burnt_ha": 250.3,
+  "bbox": [
+   23.93293,
+   37.65374,
+   24.02057,
+   37.72186
+  ],
+  "cell": "11_18",
+  "fire_years": [
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "split": "dev"
+ },
+ {
+  "code": "EMSR809",
+  "place": "Agia Fotia",
+  "country": "Greece",
+  "start": "2025-07-02",
+  "map_day": "2025-07-04",
+  "burnt_ha": 480.4,
+  "bbox": [
+   25.75409,
+   34.99719,
+   25.98031,
+   35.10012
+  ],
+  "cell": "12_17",
+  "fire_years": [
+   2025
+  ],
+  "split": "dev"
+ },
+ {
+  "code": "EMSR811",
+  "place": "Turkmen Mountain",
+  "country": "Syria",
+  "start": "2025-07-03",
+  "map_day": "2025-07-24",
+  "burnt_ha": 10041.2,
+  "bbox": [
+   35.87649,
+   35.69665,
+   36.06587,
+   35.89868
+  ],
+  "cell": "17_17",
+  "fire_years": [
+   2025
+  ],
+  "split": "test"
+ },
+ {
+  "code": "EMSR812",
+  "place": "Pauls",
+  "country": "Spain",
+  "start": "2025-07-07",
+  "map_day": "2025-07-13",
+  "burnt_ha": 2033.9,
+  "bbox": [
+   0.35914,
+   40.81616,
+   0.62226,
+   40.95172
+  ],
+  "cell": "0_20",
+  "fire_years": [
+   2019,
+   2025
+  ],
+  "split": "dev"
+ },
+ {
+  "code": "EMSR815",
+  "place": "Kastania",
+  "country": "Greece",
+  "start": "2025-07-22",
+  "map_day": "2025-07-25",
+  "burnt_ha": 1578.9,
+  "bbox": [
+   22.3117,
+   37.79612,
+   22.44941,
+   37.90555
+  ],
+  "cell": "11_18",
+  "fire_years": [
+   2017,
+   2021,
+   2023,
+   2024,
+   2025
+  ],
+  "split": "dev"
+ },
+ {
+  "code": "EMSR817",
+  "place": "Navaluenga",
+  "country": "Spain",
+  "start": "2025-07-18",
+  "map_day": "2025-07-25",
+  "burnt_ha": 1351.0,
+  "bbox": [
+   -4.78468,
+   40.37217,
+   -4.66935,
+   40.47927
+  ],
+  "cell": "-3_20",
+  "fire_years": [
+   2019,
+   2021,
+   2022,
+   2025
+  ],
+  "split": "dev"
+ },
+ {
+  "code": "EMSR818",
+  "place": "Kythira",
+  "country": "Greece",
+  "start": "2025-07-26",
+  "map_day": "2025-07-29",
+  "burnt_ha": 2812.2,
+  "bbox": [
+   22.90173,
+   36.16566,
+   23.03047,
+   36.28801
+  ],
+  "cell": "11_18",
+  "fire_years": [
+   2025
+  ],
+  "split": "dev"
+ },
+ {
+  "code": "EMSR819",
+  "place": "Pissonas",
+  "country": "Greece",
+  "start": "2025-07-26",
+  "map_day": "2025-07-27",
+  "burnt_ha": 1281.1,
+  "bbox": [
+   23.63711,
+   38.39227,
+   23.76845,
+   38.57629
+  ],
+  "cell": "11_19",
+  "fire_years": [
+   2018,
+   2019,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "split": "test"
+ },
+ {
+  "code": "EMSR820",
+  "place": "Krioneri",
+  "country": "Greece",
+  "start": "2025-07-26",
+  "map_day": "2025-07-27",
+  "burnt_ha": 226.9,
+  "bbox": [
+   23.78736,
+   38.11128,
+   23.86203,
+   38.17996
+  ],
+  "cell": "11_19",
+  "fire_years": [
+   2018,
+   2019,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "split": "test"
+ },
+ {
+  "code": "EMSR821",
+  "place": "Aetos",
+  "country": "Greece",
+  "start": "2025-07-26",
+  "map_day": "2025-07-28",
+  "burnt_ha": 650.2,
+  "bbox": [
+   21.76353,
+   37.15729,
+   21.90445,
+   37.2934
+  ],
+  "cell": "10_18",
+  "fire_years": [
+   2021,
+   2022,
+   2025
+  ],
+  "split": "test"
+ },
+ {
+  "code": "EMSR823",
+  "place": "Strati",
+  "country": "Greece",
+  "start": "2025-07-26",
+  "map_day": "2025-07-28",
+  "burnt_ha": 707.8,
+  "bbox": [
+   23.65657,
+   35.22364,
+   23.82871,
+   35.33539
+  ],
+  "cell": "11_17",
+  "fire_years": [
+   2025
+  ],
+  "split": "test"
+ },
+ {
+  "code": "EMSR825",
+  "place": "Assiros",
+  "country": "Greece",
+  "start": "2025-07-29",
+  "map_day": "2025-08-02",
+  "burnt_ha": 831.9,
+  "bbox": [
+   22.95659,
+   40.75876,
+   23.18239,
+   40.89553
+  ],
+  "cell": "11_20",
+  "fire_years": [
+   2024,
+   2025
+  ],
+  "split": "test"
+ },
+ {
+  "code": "EMSR826",
+  "place": "El Arenal",
+  "country": "Spain",
+  "start": "2025-07-28",
+  "map_day": "2025-08-09",
+  "burnt_ha": 1781.8,
+  "bbox": [
+   -5.1026,
+   40.23126,
+   -5.00254,
+   40.32153
+  ],
+  "cell": "-3_20",
+  "fire_years": [
+   2019,
+   2021,
+   2022,
+   2025
+  ],
+  "split": "dev"
+ },
+ {
+  "code": "EMSR828",
+  "place": "Keratea",
+  "country": "Greece",
+  "start": "2025-08-08",
+  "map_day": "2025-08-10",
+  "burnt_ha": 1580.8,
+  "bbox": [
+   23.93494,
+   37.64799,
+   24.04919,
+   37.791
+  ],
+  "cell": "11_18",
+  "fire_years": [
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "split": "dev"
+ },
+ {
+  "code": "EMSR829",
+  "place": "Hrakleia",
+  "country": "Greece",
+  "start": "2025-08-08",
+  "map_day": "2025-08-09",
+  "burnt_ha": 622.7,
+  "bbox": [
+   21.50963,
+   37.65178,
+   21.65297,
+   37.72831
+  ],
+  "cell": "10_18",
+  "fire_years": [
+   2017,
+   2021,
+   2022,
+   2024,
+   2025
+  ],
+  "split": "test"
+ },
+ {
+  "code": "EMSR830",
+  "place": "Terzigno",
+  "country": "Italy",
+  "start": "2025-08-09",
+  "map_day": "2025-08-13",
+  "burnt_ha": 641.4,
+  "bbox": [
+   14.39332,
+   40.76082,
+   14.53445,
+   40.84935
+  ],
+  "cell": "7_20",
+  "fire_years": [
+   2017,
+   2019,
+   2025
+  ],
+  "split": "test"
+ },
+ {
+  "code": "EMSR832",
+  "place": "Zakynthos Island",
+  "country": "Greece",
+  "start": "2025-08-12",
+  "map_day": "2025-08-14",
+  "burnt_ha": 2470.6,
+  "bbox": [
+   20.69059,
+   37.64162,
+   20.86884,
+   37.80053
+  ],
+  "cell": "10_18",
+  "fire_years": [
+   2019,
+   2021,
+   2025
+  ],
+  "split": "test"
+ },
+ {
+  "code": "EMSR834",
+  "place": "Volissos",
+  "country": "Greece",
+  "start": "2025-08-12",
+  "map_day": "2025-08-15",
+  "burnt_ha": 6656.0,
+  "bbox": [
+   25.82503,
+   38.42009,
+   26.17137,
+   38.61296
+  ],
+  "cell": "12_19",
+  "fire_years": [
+   2012,
+   2016,
+   2022,
+   2024,
+   2025
+  ],
+  "split": "dev"
+ },
+ {
+  "code": "EMSR835",
+  "place": "Gymnotopos",
+  "country": "Greece",
+  "start": "2025-08-12",
+  "map_day": "2025-08-16",
+  "burnt_ha": 3456.6,
+  "bbox": [
+   20.75113,
+   39.1582,
+   21.0262,
+   39.34659
+  ],
+  "cell": "10_19",
+  "fire_years": [
+   2025
+  ],
+  "split": "test"
+ }
+]
