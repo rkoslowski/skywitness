@@ -43,7 +43,7 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 | `supported` | The measurement agrees with the claim | `matches` |
 | `partly_checked` | A change was confirmed, but the claim gives no size or also names a cause. Not a verdict on the whole claim. | `change_found`, `cause_not_checked` |
 | `contradicted` | The measurement clearly disagrees | `exaggerated`, `understated`, `wrong_date`, `wrong_place`, `no_change_found` |
-| `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `more_than_claimed`, `cut_off`, `part_of_region`, `other_explanation`, `place_unclear`, `date_unclear`, `size_unclear`, `claim_unclear` |
+| `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `more_than_claimed`, `cut_off`, `part_of_region`, `place_unclear`, `date_unclear`, `size_unclear`, `claim_unclear` |
 | `declined` | Out of scope, or not supported yet. This is not a verdict. | `out_of_scope`, `language_not_supported`, `type_not_supported` |
 
 `cannot_tell` is a good answer. Never push a verdict beyond the evidence.
@@ -54,7 +54,7 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 
 ```
 claim -> parse (LLM) -> scope gate -> resolve place and dates -> USER CONFIRMS
-      -> checkability gate -> find scenes -> measure -> skeptic -> decide -> explain (LLM)
+      -> checkability gate -> find scenes -> measure -> decide -> explain (LLM)
 ```
 
 | Step | Done by | What it does |
@@ -66,7 +66,6 @@ claim -> parse (LLM) -> scope gate -> resolve place and dates -> USER CONFIRMS
 | Checkability gate | Code | Stops claims about changes that are too small, too brief or too old for the images. Has its own eval. Cloud is found out by the next step, see [ADR 0013](docs/adr/0013-checkability-gate.md). |
 | Find scenes | Code | Picks comparable before and after scenes and removes duplicates. |
 | Measure | Code | Returns an area with a low and high bound, and the visible share. |
-| Skeptic | Fixed checks, then LLM | Looks for other explanations. May request **one** more measurement from a fixed list, or force `cannot_tell`. |
 | Decide | Code | Applies the rules in section 6. |
 | Explain | LLM | Words the result. |
 
@@ -79,14 +78,9 @@ Rules that hold everywhere:
 - **Texts with notes to a machine or with several sizes are stopped,** and the user is asked for the claim alone. "More than" and "less than" count only if the claim says so.
 - **Earlier fact-checks are not shown,** see [ADR 0018](docs/adr/0018-no-earlier-fact-checks.md).
 
-### Skeptic checks
+### No skeptic
 
-Fixed checks run first: season, cloud and shadow near the edge of the change, harvest on farmland, and change already present in the before scene. The LLM may then choose one of these extra measurements, or none:
-
-- another before scene
-- another after scene
-- the same season one year earlier
-- a wider area around the place
+A step that looks for other explanations was planned. It was tested on 95 development claims and changed no verdict, so it was left out. See [ADR 0019](docs/adr/0019-no-skeptic.md).
 
 ## 5. Measuring change
 
@@ -220,7 +214,7 @@ src/skywitness/
   imagery/    search, offset rule, masking, window reads, cache
   measure/    one module per claim type, pure functions, no LangGraph
   claims/     parsing, scope gate, place lookup, checkability
-  verdict/    decision rules, skeptic, explanation
+  verdict/    decision rules, explanation
   llm.py      the one model interface
   graph.py    LangGraph wiring
   api.py      FastAPI
@@ -343,11 +337,11 @@ Done when:
 
 Done when:
 
-- [ ] A report compares results with and without the skeptic. It stays only if it helps.
+- [x] A report compares results with and without the skeptic. It stays only if it helps. It did not help and is left out, see the [report](evals/reports/2026-12-28-skeptic.md) and [ADR 0019](docs/adr/0019-no-skeptic.md).
 - [x] Set D is scored, with the number of attacks stated. See the [report](evals/reports/2026-12-28-attacks.md).
 - [x] Earlier fact-checks appear as context, and a test proves they cannot change a verdict. Or they are cut. They are cut, see [ADR 0018](docs/adr/0018-no-earlier-fact-checks.md).
 - [x] An ADR decides on Langfuse. See [ADR 0017](docs/adr/0017-no-langfuse.md).
-- [ ] A foundation model is tested only if a claim type has a clear measuring problem.
+- [ ] A foundation model is tested only if a claim type has a clear measuring problem. Forest has one: most sizes cannot be confirmed. **Not tested yet,** because it needs a new dependency and a large download, so the owner decides.
 
 ### Milestone 5, weeks 9-10: interface and release
 
@@ -431,7 +425,6 @@ Done when:
 1. Flood claims
 2. Search over earlier fact-checks
 3. Forest claims
-4. The LLM part of the skeptic, keeping its fixed checks
 
 Never cut the evals.
 
