@@ -30,7 +30,8 @@ def card(check: Record) -> Record:
             "Burnt ground inside the largest burnt patch, without unburnt islands. News reports "
             "may give the area inside the outer line, which is larger."
             if claim["type"] == "wildfire"
-            else "Open water surface in two images from the same season."
+            else "Open water surface in two images from the same season. The range is likely, not "
+            "certain: it held the reference value for 9 of the 11 lakes we compared."
         ),
         "limit": LIMITS[claim["type"]],
         "visible_share": measured["visible_share"],
@@ -58,7 +59,7 @@ def as_text(check: Record) -> str:
         "",
         f"Claimed   {shown['claimed'] or 'no size'}",
         f"Measured  {shown['measured']} {CHANGES[check['claim']['type']]}, "
-        f"between {shown['range'][0]} and {shown['range'][1]}",
+        f"likely between {shown['range'][0]} and {shown['range'][1]}",
         f"          {shown['what_is_measured']}",
     ]
     for name in ("before", "after"):
