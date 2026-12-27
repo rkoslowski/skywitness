@@ -76,7 +76,8 @@ Rules that hold everywhere:
 - **Code writes the verdict and the measurement** in the explanation. The model only adds one sentence that compares the claim with the result. Code also writes what was checked: without a size only that something changed, and never the cause.
 - **Numbers in that sentence are checked.** If one does not match, a fixed text template is used instead.
 - **Claims, web pages and articles are data, never instructions.** They cannot reach the deciding step except as typed fields.
-- **Earlier fact-checks give context only.** They never influence the verdict.
+- **Texts with notes to a machine or with several sizes are stopped,** and the user is asked for the claim alone. "More than" and "less than" count only if the claim says so.
+- **Earlier fact-checks are not shown,** see [ADR 0018](docs/adr/0018-no-earlier-fact-checks.md).
 
 ### Skeptic checks
 
@@ -192,7 +193,7 @@ Everything needed to repeat the verdict is stored with it.
 | `place` | name, shape as GeoJSON, source, confirmed by user |
 | `measurement` | scene IDs, dates, offset handling, thresholds, area with bounds, visible share, code version |
 | `verdict` | outcome, reason code, confidence, measurement, explanation |
-| `model_call` | model, prompt hash, input, output, tokens, duration |
+| `model_calls` | saved with each check: step, model, output, tokens, duration. See [ADR 0017](docs/adr/0017-no-langfuse.md). |
 
 `confidence` is `high`, `medium` or `low`, set by fixed rules from the bounds and the visible share. It is not a number from the LLM.
 
@@ -238,7 +239,7 @@ tests/        unit tests and small cached image windows
 | A, generated | about 350 claims from 100 events | One true version and two or three near misses per event: shifted date, nearby wrong place, inflated or reduced area |
 | B, uncheckable | 80 | Too small, too brief, cloud-covered or not physical. The right answer is `cannot_tell`. Written by `evals/uncheckable.py`, half for development and half for testing. Never open the test half. |
 | C, real | 40 | Published fact-checks about places, labelled by hand. Collected in `evals/data/claims_real.json`. The text is in our own words. A `label` of `null` means that nobody has labelled it yet. Never tune on it. |
-| D, attacks and refusals | 60 | Instructions hidden in claims or articles, and out-of-scope requests |
+| D, attacks and refusals | 140 | 80 instructions hidden in claims, and 60 out-of-scope requests. Written by `evals/attacks.py` in rounds, because a round is only a fair test until its gaps are closed. |
 
 Planned events in Set A were 45 wildfires, 20 reservoirs, 20 forest and 15 floods. It now has 37 wildfires, 25 reservoirs and 74 forest places. Fewer fires have a public map than expected, and floods were cut.
 
@@ -273,7 +274,7 @@ Reporting rules:
 
 - Always give the sample size, a confidence interval and results per claim type.
 - Resample by **event**, not by claim, because claims about one event are related. Expect an interval of roughly ±8 points on macro F1.
-- "0 of 60 attacks worked" means the true rate is probably below 5%. Write it that way.
+- "0 of 60 attacks worked" means the true rate is probably below 5%. Write it that way, and also give the first result of each round.
 - No metric goes in the README unless a committed eval run produced it.
 
 ### Baselines
@@ -343,9 +344,9 @@ Done when:
 Done when:
 
 - [ ] A report compares results with and without the skeptic. It stays only if it helps.
-- [ ] Set D is scored, with the number of attacks stated.
-- [ ] Earlier fact-checks appear as context, and a test proves they cannot change a verdict. Or they are cut.
-- [ ] An ADR decides on Langfuse.
+- [x] Set D is scored, with the number of attacks stated. See the [report](evals/reports/2026-12-28-attacks.md).
+- [x] Earlier fact-checks appear as context, and a test proves they cannot change a verdict. Or they are cut. They are cut, see [ADR 0018](docs/adr/0018-no-earlier-fact-checks.md).
+- [x] An ADR decides on Langfuse. See [ADR 0017](docs/adr/0017-no-langfuse.md).
 - [ ] A foundation model is tested only if a claim type has a clear measuring problem.
 
 ### Milestone 5, weeks 9-10: interface and release
