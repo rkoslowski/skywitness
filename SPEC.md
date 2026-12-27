@@ -134,6 +134,8 @@ These are starting points, to be set on development events in the milestone that
 
 The low bound counts only visible pixels above the strict threshold. The high bound uses the loose threshold and assumes hidden pixels changed as often as visible ones.
 
+**For water loss, both bounds are at least 20% away from the estimate.** Two satellites on two days never see quite the same lake. The margin was set on 11 development reservoirs, see the [report](evals/reports/2026-12-27-water-loss.md).
+
 **Only the largest fire counts.** The place is widened by 10 km, because a fire "near" a village rarely starts in it. Such a large window also holds harvested fields, which look a little like burnt ground. So the window is divided into cells of 200 m. Cells with at least a quarter burnt pixels that touch each other form one patch, and only the largest patch is measured. Two separate fires in the same period are therefore not added up.
 
 **Burnt area is not the fire's outline.** News reports may quote the area inside the outer line, including unburnt patches. The evidence card must say which one Skywitness measures.

@@ -34,21 +34,33 @@ def test_loss_in_hectares_and_percent() -> None:
         window([0.8] * 4 + [-0.5]), window([0.8, -0.5, -0.5, -0.5, -0.5]), 2
     )
     assert (result.before_ha, result.after_ha, result.loss_ha) == (8, 2, 6)
-    assert result.loss_percent == result.low_percent == result.high_percent == 75
+    assert result.loss_percent == 75
+
+
+def test_the_range_is_at_least_a_fifth_either_way() -> None:
+    before, after = window([0.8] * 4 + [-0.5]), window([0.8, 0.8, -0.5, -0.5, -0.5])
+    result = measure_water_loss(before, after, 5)
+    assert (result.low_ha, result.loss_ha, result.high_ha) == pytest.approx((8, 10, 12))
+    assert (result.low_percent, result.high_percent) == pytest.approx((40, 60))
+
+
+def test_no_lake_can_lose_more_than_all_its_water() -> None:
+    result = measure_water_loss(window([0.8, 0.8]), window([-0.5, -0.5]), 1)
+    assert (result.low_percent, result.loss_percent, result.high_percent) == (80, 100, 100)
 
 
 def test_glint_on_open_water_does_not_hide_the_lake() -> None:
     # Sun glint pushes the index of water below zero, but the scene classification still sees it.
     before = window([-0.05, -0.05, 0.8], water=[True, True, False])
     result = measure_water_loss(before, window([-0.5, 0.8, 0.8]), 1)
-    assert (result.before_ha, result.low_ha, result.loss_ha) == (3, 1, 1)
+    assert (result.before_ha, result.low_ha, result.loss_ha) == (3, 0.8, 1)
 
 
 def test_unsure_shore_pixels_widen_the_range() -> None:
     # Sure loss, unsure before (0.05), unsure after (-0.05), and water that stays.
     before, after = window([0.8, 0.05, 0.8, 0.8]), window([-0.5, -0.5, -0.05, 0.8])
     result = measure_water_loss(before, after, 1)
-    assert (result.low_ha, result.loss_ha, result.high_ha) == (1, 3, 3)
+    assert (result.low_ha, result.loss_ha) == (1, 3)  # wider than the fixed margin
 
 
 def test_hidden_pixels_raise_the_estimate_but_not_the_low_bound() -> None:

@@ -51,7 +51,7 @@ def measured_sentence(claim: Record, measurement: Record) -> str:
     first, second = measurement["before"]["day"], measurement["after"]["day"]
     return (
         f"Between the images of {first} and {second}, we measured a {CHANGES[claim['type']]} of "
-        f"{best}, with a possible range of {low} to {high}."
+        f"{best}, with a likely range of {low} to {high}."
     )
 
 

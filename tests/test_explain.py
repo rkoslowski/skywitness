@@ -20,7 +20,7 @@ FACTS = explain.facts(CLAIM, VERDICT)
 GOOD = "The claim says about 5,000 hectares burned, much more than what the images show."
 FIXED = (
     "The claim is contradicted. Between the images of 2025-06-28 and 2025-08-02, we measured a "
-    "burnt area of 2,144 hectares, with a possible range of 1,996 hectares to 3,313 hectares."
+    "burnt area of 2,144 hectares, with a likely range of 1,996 hectares to 3,313 hectares."
 )
 
 

@@ -15,6 +15,11 @@ BANDS = (GREEN, SWIR)
 WATER_MNDWI = 0.0
 UNSURE_MNDWI = 0.1  # this close to the threshold, a pixel can be shore, mud or plants
 
+# The bounds are at least this share away from the estimate. The shore line alone gave a range that
+# held the reference value for only 3 of 11 development reservoirs, because two satellites on two
+# days never see quite the same lake. See evals/reports/2026-12-27-water-loss.md.
+MIN_MARGIN = 0.20
+
 
 @dataclass(frozen=True)
 class WaterLoss:
@@ -70,14 +75,16 @@ def measure_water_loss(before: Window, after: Window, pixel_area_ha: float) -> W
     # Low: only sure water counts before, and unsure pixels still count as water after.
     low_ha, low_percent = loss(UNSURE_MNDWI, -UNSURE_MNDWI)
     high_ha, high_percent = loss(-UNSURE_MNDWI, UNSURE_MNDWI)
+    loss_ha = best_ha / visible_share
+    less, more = 1 - MIN_MARGIN, 1 + MIN_MARGIN
     return WaterLoss(
         before_ha=water_ha(before, first, WATER_MNDWI) / visible_share,
         after_ha=water_ha(after, last, WATER_MNDWI) / visible_share,
-        loss_ha=best_ha / visible_share,
-        low_ha=low_ha,
-        high_ha=high_ha / visible_share,
+        loss_ha=loss_ha,
+        low_ha=min(low_ha, less * loss_ha),
+        high_ha=max(high_ha / visible_share, more * loss_ha),
         loss_percent=best_percent,
-        low_percent=low_percent,
-        high_percent=high_percent,
+        low_percent=min(low_percent, less * best_percent),
+        high_percent=min(100.0, max(high_percent, more * best_percent)),
         visible_share=visible_share,
     )
