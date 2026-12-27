@@ -1,6 +1,6 @@
 # Burnt area: 15 fires compared with the official maps
 
-Date: 27 December 2026. Development fires only. Thresholds unchanged: 0.27 (burnt) and 0.10 (loose).
+Date: 27 December 2026. Development fires only. Thresholds unchanged: 0.27 (burnt) and 0.10 (loose). **Later replaced:** this report is about the plain index dNBR. The one in use is RdNBR, see [ADR 0012](../../docs/adr/0012-relative-burn-index.md).
 
 **Result:** the typical error is 11%, and 13 of 15 fires are within 25% of the Copernicus EMS value. The worst is 40% too small. **The main weakness is not the low bound. It is fires in sparse, dry vegetation, which we measure too small.**
 

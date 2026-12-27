@@ -34,7 +34,7 @@ MEASURED = {
     "low": 1995.6,
     "high": 2313.2,
     "visible_share": 1.0,
-    "method": {"name": "dNBR"},
+    "method": {"name": "RdNBR"},
     "code_version": "test",
     "pictures": {"before": "b.jpg", "after": "a.jpg"},
 }

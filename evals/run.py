@@ -234,7 +234,7 @@ def main() -> None:
         ]
         results["pipeline"] = replay_pipeline("pipeline", kind)
         if kind == "wildfire":
-            results["pipeline_rdnbr"] = replay_pipeline("pipeline_rdnbr", kind)
+            results["pipeline_dnbr"] = replay_pipeline("pipeline_dnbr", kind)
         scores[kind] = report(kind, results)
     if args.accept:
         EXPECTED.write_text(json.dumps(scores, indent=1) + "\n")

@@ -28,9 +28,9 @@ def windows(fall: np.ndarray, start: float = 0.6, clear: np.ndarray | None = Non
 def fire_and_fields() -> np.ndarray:
     """A fire of 1,200 pixels, two fields of 400 far away, and scattered single pixels."""
     fall = np.zeros((200, 200))
-    fall[20:50, 20:60] = 0.5
-    fall[120:140, 20:40] = fall[120:140, 100:120] = 0.5
-    fall[::9, 150::9] = 0.5
+    fall[20:50, 20:60] = 0.7
+    fall[120:140, 20:40] = fall[120:140, 100:120] = 0.7
+    fall[::9, 150::9] = 0.7
     return fall
 
 
@@ -65,7 +65,7 @@ def test_fields_do_not_count_as_fire() -> None:
 
 def test_no_fire_leaves_the_scattered_pixels_as_doubt() -> None:
     fall = np.zeros((100, 100))
-    fall[::10, ::10] = 0.5
+    fall[::10, ::10] = 0.7
     result, patch = measure_largest_fire(*windows(fall), 1)
     assert (result.area_ha, result.low_ha, result.high_ha, patch) == (0, 0, 100, None)
 

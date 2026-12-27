@@ -32,8 +32,8 @@ Json = dict[str, Any]
 TODAY = date(2026, 12, 27)  # fixed, so that a replay does not depend on the day
 ANSWERS = DATA / "answers_pipeline_dev.json"
 MEASURED = DATA / "measured_pipeline_dev.json"
-# The first is the one in use. The second is only proposed, see ADR 0012.
-METHODS = {"pipeline": wildfire.DNBR, "pipeline_rdnbr": wildfire.RDNBR}
+# The one in use, and the plain index that it replaced, see ADR 0012.
+METHODS = {"pipeline": wildfire.METHOD, "pipeline_dnbr": wildfire.DNBR}
 AT_ONCE = 10
 
 
@@ -102,7 +102,7 @@ def _measure(claim: Json, place: Json) -> Json:
         images = pipeline.find_images(claim, place)
     except NoClearPass as error:
         return {"error": str(error)}
-    methods = METHODS if claim["type"] == "wildfire" else {"pipeline": wildfire.DNBR}
+    methods = METHODS if claim["type"] == "wildfire" else {"pipeline": wildfire.METHOD}
     return {name: pipeline.measure_change(claim, images, m)[0] for name, m in methods.items()}
 
 

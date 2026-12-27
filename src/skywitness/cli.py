@@ -59,11 +59,7 @@ def measure(args: argparse.Namespace) -> None:
             "stored_offset": STORED_OFFSET[args.collection],
             "resolution_m": RESOLUTION_M,
             "scenes": {name: asdict(scene) for name, scene in scenes.items()},
-            "thresholds": {
-                "burnt": wildfire.BURNT_DNBR,
-                "low": wildfire.LOW_DNBR,
-                "loose": wildfire.LOOSE_DNBR,
-            },
+            "method": asdict(wildfire.METHOD),
             "burnt": asdict(result),
             "enough_visible": enough,
             "code_version": code_version(),

@@ -11,7 +11,7 @@ NIR = "nir08"  # B8A: healthy plants reflect it strongly
 SWIR = "swir22"  # B12: charred, dry ground reflects it strongly
 BANDS = (NIR, SWIR)
 
-# Starting values from SPEC section 5. Only LOW_DNBR was set on development fires, see
+# The plain index, kept to compare with. Only LOW_DNBR was set on development fires, see
 # evals/reports/2026-12-27-burnt-area.md.
 BURNT_DNBR = 0.27
 LOW_DNBR = 0.30  # stricter, so that the low bound has room below the estimate
@@ -30,9 +30,10 @@ class Method:
 
 
 DNBR = Method("dNBR", BURNT_DNBR, LOW_DNBR, LOOSE_DNBR)
-# Proposed in docs/adr/0012, not accepted yet. It allows for sparse vegetation.
+# Allows for sparse vegetation. All three values were set on 15 development fires, see
+# docs/adr/0012-relative-burn-index.md.
 RDNBR = Method("RdNBR", 0.63, 0.81, 0.39, relative=True)
-METHOD = DNBR
+METHOD = RDNBR
 
 
 @dataclass(frozen=True)

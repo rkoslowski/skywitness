@@ -1,5 +1,7 @@
 """Compare measured burnt areas with the final Copernicus EMS maps, on development fires.
 
+This is the study of the plain index (dNBR). evals.pipeline has the results of the one in use.
+
 uv run python -m evals.areas              print the tables from the stored measurements, no network
 uv run python -m evals.areas --measure    read the images again first, about 2 minutes
 """
@@ -21,6 +23,7 @@ from skywitness.imagery.window import Window, make_grid
 from skywitness.measure.wildfire import (
     BANDS,
     BURNT_DNBR,
+    DNBR,
     LOOSE_DNBR,
     LOW_DNBR,
     burn_index,
@@ -99,7 +102,7 @@ def measure_fire(fire: Json, rule: str) -> Json:
         after_items, after = nearest_clear_pass(COLLECTION, bbox, grid, BANDS, last, 1)
     except NoClearPass as error:
         return record | {"error": str(error)}
-    result = measure_burnt_area(before, after, PIXEL_HA)
+    result = measure_burnt_area(before, after, PIXEL_HA, DNBR)
     change = burn_index(before) - burn_index(after)
     changed = before.clear & after.clear & ~before.water & (change >= LOOSE_DNBR)
     scenes = {"before": describe(before_items, before), "after": describe(after_items, after)}

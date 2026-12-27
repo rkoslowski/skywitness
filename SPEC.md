@@ -22,7 +22,7 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 
 | Claim type | Main signal | Reference data for evals |
 |---|---|---|
-| Wildfire extent | Burn index change (dNBR) | Copernicus EMS, EFFIS |
+| Wildfire extent | Burn index change (RdNBR) | Copernicus EMS, EFFIS |
 | Reservoir or lake shrinkage | Water index (MNDWI) | JRC Global Surface Water, to 2024 |
 | Forest clearing | Vegetation loss (NDVI) | Hansen Global Forest Change |
 | Flood extent | Radar brightness drop | Copernicus EMS |
@@ -100,6 +100,7 @@ Band names are from Sentinel-2.
 |---|---|---|
 | NBR (burn) | (B8A - B12) / (B8A + B12) | Healthy plants reflect near-infrared light (B8A). Charred, dry ground reflects more shortwave infrared (B12). |
 | dNBR | NBR before - NBR after | A high value means vegetation was lost to fire. |
+| RdNBR | dNBR / square root of NBR before | Sparse, dry plants start with a low NBR that cannot fall far. This compares the fall with the start. |
 | MNDWI (water) | (B03 - B11) / (B03 + B11) | Water reflects some green light (B03) and absorbs nearly all shortwave infrared (B11). |
 | NDVI (vegetation) | (B08 - B04) / (B08 + B04) | Leaves absorb red light (B04) for photosynthesis and reflect near-infrared (B08). |
 
@@ -122,9 +123,9 @@ These are starting points, to be set on development events in the milestone that
 
 | Value | Start |
 |---|---|
-| Burnt: main threshold | dNBR of 0.27 or more |
-| Burnt: strict threshold, for the low bound | dNBR of 0.30 or more. Set on 15 development fires, see the [report](evals/reports/2026-12-27-burnt-area.md). |
-| Burnt: loose threshold, for the high bound | dNBR of 0.10 or more |
+| Burnt: main threshold | RdNBR of 0.63 or more. All three were set on 15 development fires, see [ADR 0012](docs/adr/0012-relative-burn-index.md). |
+| Burnt: strict threshold, for the low bound | RdNBR of 0.81 or more |
+| Burnt: loose threshold, for the high bound | RdNBR of 0.39 or more |
 | Water | MNDWI above 0, or labelled as water in the scene classification. Checked on 11 development reservoirs, see the [report](evals/reports/2026-12-27-water-loss.md). |
 | Minimum visible share | 80% |
 | Smallest measurable change at 20 m | 5 ha |

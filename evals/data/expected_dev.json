@@ -19,16 +19,16 @@
    "unneeded_cannot_tell": 0.0
   },
   "pipeline": {
-   "macro_f1": 0.7798,
-   "right": 0.6935,
-   "wrong_confident": 0.0161,
-   "unneeded_cannot_tell": 0.2903
-  },
-  "pipeline_rdnbr": {
    "macro_f1": 0.799,
    "right": 0.7258,
    "wrong_confident": 0.0,
    "unneeded_cannot_tell": 0.2742
+  },
+  "pipeline_dnbr": {
+   "macro_f1": 0.7798,
+   "right": 0.6935,
+   "wrong_confident": 0.0161,
+   "unneeded_cannot_tell": 0.2903
   }
  },
  "water_loss": {

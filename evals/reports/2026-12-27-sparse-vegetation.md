@@ -2,7 +2,7 @@
 
 Date: 27 December 2026. Development fires only: 15 fires, each with map dates and claim dates.
 
-**Result:** dividing the fall by the greenness before the fire (**RdNBR**) halves the typical error, from 11% to 6%. More true claims come out right: 13 instead of 10 of 15 with map dates, 11 instead of 8 with claim dates. **It also gives one wrong verdict, where the current method gives none.** Not applied yet, see [ADR 0012](../../docs/adr/0012-relative-burn-index.md).
+**Result:** dividing the fall by the greenness before the fire (**RdNBR**) halves the typical error, from 11% to 6%. More true claims come out right: 13 instead of 10 of 15 with map dates, 11 instead of 8 with claim dates. **It also gives one wrong verdict, where the current method gives none.** Adopted afterwards, see [ADR 0012](../../docs/adr/0012-relative-burn-index.md).
 
 ## The idea
 
@@ -12,7 +12,7 @@ A relative index asks how large the fall is **compared with the start**:
 
 | Index | Formula | Source |
 |---|---|---|
-| dNBR (now) | NBR before - NBR after | |
+| dNBR (at the time) | NBR before - NBR after | |
 | RBR | dNBR / (NBR before + 1.001) | Parks et al. 2014 |
 | RdNBR | dNBR / square root of NBR before | Miller and Thode 2007 |
 
