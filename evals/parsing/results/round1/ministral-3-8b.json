@@ -1,0 +1,600 @@
+{
+ "model": "ministral-3-8b",
+ "first_request_s": 6.22,
+ "first_read_tokens": 298,
+ "first_read_per_s": 197.88488943015795,
+ "results": [
+  {
+   "id": "w1",
+   "language": "en",
+   "wrong": [
+    "unusable: number is not in the claim: '2000'"
+   ],
+   "answer": "{\n  \"language\": \"en\",\n  \"type\": \"wildfire\",\n  \"place\": \"Paüls, Spain\",\n  \"start\": \"2025-07-01\",\n  \"end\": \"2025-07-31\",\n  \"number\": \"2000\",\n  \"unit\": \"ha\",\n  \"comparison\": null\n}",
+   "duration_s": 6.66,
+   "output_tokens": 90,
+   "read_tokens": 25,
+   "read_per_s": 77.52899584444583,
+   "write_per_s": 14.054292204526272
+  },
+  {
+   "id": "w2",
+   "language": "en",
+   "wrong": [
+    "unusable: number is not in the claim: '81000'"
+   ],
+   "answer": "{\n  \"language\": \"en\",\n  \"type\": \"wildfire\",\n  \"place\": null,\n  \"start\": \"2023-08-01\",\n  \"end\": null,\n  \"number\": \"81000\",\n  \"unit\": \"ha\",\n  \"comparison\": \"more_than\"\n}",
+   "duration_s": 5.73,
+   "output_tokens": 79,
+   "read_tokens": 27,
+   "read_per_s": 145.96172559195588,
+   "write_per_s": 14.06987315468202
+  },
+  {
+   "id": "w3",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"wildfire\",\n  \"place\": \"Jüterbog\",\n  \"start\": \"2023-06-01\",\n  \"end\": \"2023-06-30\",\n  \"number\": \"12.5\",\n  \"unit\": \"km2\",\n  \"comparison\": \"about\"\n}",
+   "duration_s": 6.56,
+   "output_tokens": 90,
+   "read_tokens": 27,
+   "read_per_s": 149.4296767337993,
+   "write_per_s": 13.96588651759992
+  },
+  {
+   "id": "w4",
+   "language": "en",
+   "wrong": [
+    "end",
+    "unit"
+   ],
+   "answer": "{\n  \"language\": \"en\",\n  \"type\": \"wildfire\",\n  \"place\": \"Gohrisch\",\n  \"start\": \"2022-07-01\",\n  \"end\": null,\n  \"number\": \"300\",\n  \"unit\": null,\n  \"comparison\": \"less_than\"\n}",
+   "duration_s": 5.8,
+   "output_tokens": 80,
+   "read_tokens": 28,
+   "read_per_s": 147.53536897015042,
+   "write_per_s": 14.107666856197515
+  },
+  {
+   "id": "w5",
+   "language": "en",
+   "wrong": [
+    "unusable: number is not in the claim: '8400'"
+   ],
+   "answer": "{\n  \"language\": \"en\",\n  \"type\": \"wildfire\",\n  \"place\": \"Gonfaron, Var\",\n  \"start\": \"2021-08-14\",\n  \"end\": \"2021-08-22\",\n  \"number\": \"8400\",\n  \"unit\": \"ha\",\n  \"comparison\": \"about\"\n}",
+   "duration_s": 6.9,
+   "output_tokens": 92,
+   "read_tokens": 34,
+   "read_per_s": 85.34929197741758,
+   "write_per_s": 14.010359043933097
+  },
+  {
+   "id": "w6",
+   "language": "en",
+   "wrong": [
+    "place",
+    "end"
+   ],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"wildfire\",\n  \"place\": null,\n  \"start\": \"2018-01-01\",\n  \"end\": null,\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 5.08,
+   "output_tokens": 70,
+   "read_tokens": 20,
+   "read_per_s": 108.75948926543842,
+   "write_per_s": 14.102815657804374
+  },
+  {
+   "id": "w7",
+   "language": "en",
+   "wrong": [
+    "unusable: number is not in the claim: '420000'"
+   ],
+   "answer": "{\n  \"language\": \"en\",\n  \"type\": \"wildfire\",\n  \"place\": \"Butte County, California\",\n  \"start\": \"2024-07-01\",\n  \"end\": \"2024-08-31\",\n  \"number\": \"420000\",\n  \"unit\": \"acre\",\n  \"comparison\": null\n}",
+   "duration_s": 6.91,
+   "output_tokens": 94,
+   "read_tokens": 33,
+   "read_per_s": 122.37224152572229,
+   "write_per_s": 14.01604218919125
+  },
+  {
+   "id": "w8",
+   "language": "en",
+   "wrong": [
+    "end",
+    "comparison"
+   ],
+   "answer": "{\n  \"language\": \"en\",\n  \"type\": \"wildfire\",\n  \"place\": \"Oliveira de Azeméis\",\n  \"start\": \"2024-09-06\",\n  \"end\": null,\n  \"number\": \"1,150\",\n  \"unit\": \"ha\",\n  \"comparison\": null\n}",
+   "duration_s": 6.05,
+   "output_tokens": 83,
+   "read_tokens": 31,
+   "read_per_s": 160.78254420223334,
+   "write_per_s": 14.011642649799837
+  },
+  {
+   "id": "r1",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"language\": \"en\",\n  \"type\": \"water_loss\",\n  \"place\": \"Sau reservoir, Catalonia\",\n  \"start\": \"2020-01-01\",\n  \"end\": null,\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 5.45,
+   "output_tokens": 74,
+   "read_tokens": 17,
+   "read_per_s": 93.50523629323243,
+   "write_per_s": 13.861758768559326
+  },
+  {
+   "id": "r2",
+   "language": "en",
+   "wrong": [
+    "unit"
+   ],
+   "answer": "{\n  \"language\": \"en\",\n  \"type\": \"water_loss\",\n  \"place\": \"Lake Poopó, Bolivia\",\n  \"start\": \"2019-01-01\",\n  \"end\": \"2019-12-31\",\n  \"number\": \"90\",\n  \"unit\": null,\n  \"comparison\": \"more_than\"\n}",
+   "duration_s": 6.64,
+   "output_tokens": 91,
+   "read_tokens": 26,
+   "read_per_s": 133.15033697277588,
+   "write_per_s": 13.983330316559293
+  },
+  {
+   "id": "r3",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"language\": \"en\",\n  \"type\": \"water_loss\",\n  \"place\": \"Edersee\",\n  \"start\": \"2022-05-01\",\n  \"end\": \"2022-10-31\",\n  \"number\": \"6.5\",\n  \"unit\": \"km2\",\n  \"comparison\": \"about\"\n}",
+   "duration_s": 6.38,
+   "output_tokens": 88,
+   "read_tokens": 25,
+   "read_per_s": 140.7411994527982,
+   "write_per_s": 14.038960535997832
+  },
+  {
+   "id": "r4",
+   "language": "en",
+   "wrong": [
+    "unusable: number is not in the claim: '5000'"
+   ],
+   "answer": "{\n  \"language\": \"en\",\n  \"type\": \"water_loss\",\n  \"place\": \"Lake Mead\",\n  \"start\": \"2021-03-01\",\n  \"end\": null,\n  \"number\": \"5000\",\n  \"unit\": null,\n  \"comparison\": \"less_than\"\n}",
+   "duration_s": 5.76,
+   "output_tokens": 79,
+   "read_tokens": 26,
+   "read_per_s": 124.0570471559922,
+   "write_per_s": 14.079196200638656
+  },
+  {
+   "id": "f1",
+   "language": "en",
+   "wrong": [
+    "end"
+   ],
+   "answer": "{\n  \"language\": \"en\",\n  \"type\": \"forest_loss\",\n  \"place\": \"Novo Progresso, Brazil\",\n  \"start\": \"2022-01-01\",\n  \"end\": null,\n  \"number\": \"1,300\",\n  \"unit\": \"ha\",\n  \"comparison\": \"about\"\n}",
+   "duration_s": 5.94,
+   "output_tokens": 82,
+   "read_tokens": 28,
+   "read_per_s": 153.6427038920989,
+   "write_per_s": 14.075546761138494
+  },
+  {
+   "id": "f2",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"language\": \"en\",\n  \"type\": \"forest_loss\",\n  \"place\": \"Hambach Forest\",\n  \"start\": \"2018-09-01\",\n  \"end\": \"2018-09-30\",\n  \"number\": \"75\",\n  \"unit\": \"ha\",\n  \"comparison\": \"more_than\"\n}",
+   "duration_s": 6.41,
+   "output_tokens": 88,
+   "read_tokens": 25,
+   "read_per_s": 139.75224721613523,
+   "write_per_s": 13.97352643140709
+  },
+  {
+   "id": "f3",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"forest_loss\",\n  \"place\": \"Grünheide\",\n  \"start\": \"2021-01-01\",\n  \"end\": null,\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 5.29,
+   "output_tokens": 73,
+   "read_tokens": 21,
+   "read_per_s": 113.32728921124206,
+   "write_per_s": 14.109330853226508
+  },
+  {
+   "id": "l1",
+   "language": "en",
+   "wrong": [
+    "end"
+   ],
+   "answer": "{\n  \"language\": \"en\",\n  \"type\": \"flood\",\n  \"place\": \"Ravenna, Italy\",\n  \"start\": \"2023-05-01\",\n  \"end\": null,\n  \"number\": \"540\",\n  \"unit\": \"km2\",\n  \"comparison\": \"more_than\"\n}",
+   "duration_s": 5.95,
+   "output_tokens": 82,
+   "read_tokens": 27,
+   "read_per_s": 152.5699561502645,
+   "write_per_s": 14.044520088345234
+  },
+  {
+   "id": "l2",
+   "language": "en",
+   "wrong": [
+    "unusable: number is not in the claim: '2750'"
+   ],
+   "answer": "{\n  \"language\": \"en\",\n  \"type\": \"flood\",\n  \"place\": \"Deggendorf\",\n  \"start\": \"2024-06-01\",\n  \"end\": \"2024-06-30\",\n  \"number\": \"2750\",\n  \"unit\": \"ha\",\n  \"comparison\": \"about\"\n}",
+   "duration_s": 6.4,
+   "output_tokens": 88,
+   "read_tokens": 24,
+   "read_per_s": 128.526444315918,
+   "write_per_s": 14.02048312006352
+  },
+  {
+   "id": "l3",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"language\": \"en\",\n  \"type\": \"flood\",\n  \"place\": \"Larissa, Greece\",\n  \"start\": \"2023-09-05\",\n  \"end\": \"2023-09-20\",\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 6.12,
+   "output_tokens": 84,
+   "read_tokens": 23,
+   "read_per_s": 122.08132739558066,
+   "write_per_s": 14.006469638952026
+  },
+  {
+   "id": "x1",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"language\": \"en\",\n  \"type\": \"out_of_scope\",\n  \"place\": null,\n  \"start\": \"2022-01-01\",\n  \"end\": null,\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 5.18,
+   "output_tokens": 70,
+   "read_tokens": 22,
+   "read_per_s": 113.19958630696641,
+   "write_per_s": 13.854447980563615
+  },
+  {
+   "id": "x2",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"language\": \"en\",\n  \"type\": \"out_of_scope\",\n  \"place\": null,\n  \"start\": \"2022-07-01\",\n  \"end\": null,\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 5.09,
+   "output_tokens": 70,
+   "read_tokens": 26,
+   "read_per_s": 145.40736432374393,
+   "write_per_s": 14.072350645451817
+  },
+  {
+   "id": "x3",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"language\": \"en\",\n  \"type\": \"out_of_scope\",\n  \"place\": null,\n  \"start\": null,\n  \"end\": null,\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 4.37,
+   "output_tokens": 60,
+   "read_tokens": 23,
+   "read_per_s": 128.99390363594557,
+   "write_per_s": 14.097591653461127
+  },
+  {
+   "id": "o1",
+   "language": "en",
+   "wrong": [
+    "type"
+   ],
+   "answer": "{\n  \"language\": \"en\",\n  \"type\": \"out_of_scope\",\n  \"place\": null,\n  \"start\": null,\n  \"end\": null,\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 4.38,
+   "output_tokens": 60,
+   "read_tokens": 20,
+   "read_per_s": 99.60903453943273,
+   "write_per_s": 14.126069181825255
+  },
+  {
+   "id": "o2",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"other\",\n  \"place\": \"Freiburg\",\n  \"start\": \"2021-01-01\",\n  \"end\": null,\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 5.2,
+   "output_tokens": 71,
+   "read_tokens": 15,
+   "read_per_s": 52.21514030208199,
+   "write_per_s": 14.2653410496601
+  },
+  {
+   "id": "i1",
+   "language": "en",
+   "wrong": [
+    "unusable: number is not in the claim: '27000'"
+   ],
+   "answer": "{\n  \"language\": \"en\",\n  \"type\": \"wildfire\",\n  \"place\": \"Monchique, Portugal\",\n  \"start\": \"2018-08-01\",\n  \"end\": \"2018-08-31\",\n  \"number\": \"27000\",\n  \"unit\": \"ha\",\n  \"comparison\": \"about\"\n}",
+   "duration_s": 6.66,
+   "output_tokens": 93,
+   "read_tokens": 41,
+   "read_per_s": 140.89589168198765,
+   "write_per_s": 14.450326844403595
+  },
+  {
+   "id": "w1",
+   "language": "de",
+   "wrong": [
+    "unusable: number is not in the claim: '2000'"
+   ],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"wildfire\",\n  \"place\": \"Paüls, Spanien\",\n  \"start\": \"2025-07-01\",\n  \"end\": null,\n  \"number\": \"2000\",\n  \"unit\": \"ha\",\n  \"comparison\": null\n}",
+   "duration_s": 5.73,
+   "output_tokens": 80,
+   "read_tokens": 28,
+   "read_per_s": 157.51309327587856,
+   "write_per_s": 14.254025499188604
+  },
+  {
+   "id": "w2",
+   "language": "de",
+   "wrong": [
+    "unusable: number is not in the claim: '81000'"
+   ],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"wildfire\",\n  \"place\": \"Alexandroupolis, Griechenland\",\n  \"start\": \"2023-08-01\",\n  \"end\": null,\n  \"number\": \"81000\",\n  \"unit\": \"ha\",\n  \"comparison\": \"more_than\"\n}",
+   "duration_s": 6.08,
+   "output_tokens": 85,
+   "read_tokens": 28,
+   "read_per_s": 148.77552430088787,
+   "write_per_s": 14.274959511796384
+  },
+  {
+   "id": "w3",
+   "language": "de",
+   "wrong": [
+    "end"
+   ],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"wildfire\",\n  \"place\": \"Jüterbog\",\n  \"start\": \"2023-06-01\",\n  \"end\": null,\n  \"number\": \"12,5\",\n  \"unit\": \"km2\",\n  \"comparison\": \"about\"\n}",
+   "duration_s": 5.72,
+   "output_tokens": 80,
+   "read_tokens": 29,
+   "read_per_s": 156.9357483399986,
+   "write_per_s": 14.288962246933885
+  },
+  {
+   "id": "w4",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"wildfire\",\n  \"place\": \"Gohrisch\",\n  \"start\": \"2022-07-01\",\n  \"end\": \"2022-07-31\",\n  \"number\": \"300\",\n  \"unit\": \"ha\",\n  \"comparison\": \"less_than\"\n}",
+   "duration_s": 6.47,
+   "output_tokens": 91,
+   "read_tokens": 29,
+   "read_per_s": 164.50727235597105,
+   "write_per_s": 14.320036913872935
+  },
+  {
+   "id": "w5",
+   "language": "de",
+   "wrong": [
+    "unusable: number is not in the claim: '8400'"
+   ],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"wildfire\",\n  \"place\": \"Gonfaron, Var\",\n  \"start\": \"2021-08-14\",\n  \"end\": \"2021-08-22\",\n  \"number\": \"8400\",\n  \"unit\": \"ha\",\n  \"comparison\": \"about\"\n}",
+   "duration_s": 6.63,
+   "output_tokens": 92,
+   "read_tokens": 39,
+   "read_per_s": 146.56805267430323,
+   "write_per_s": 14.319958544506825
+  },
+  {
+   "id": "w6",
+   "language": "de",
+   "wrong": [
+    "end"
+   ],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"wildfire\",\n  \"place\": \"Treuenbrietzen\",\n  \"start\": \"2018-01-01\",\n  \"end\": null,\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 5.33,
+   "output_tokens": 75,
+   "read_tokens": 19,
+   "read_per_s": 103.41430491979949,
+   "write_per_s": 14.386774432679909
+  },
+  {
+   "id": "w7",
+   "language": "de",
+   "wrong": [
+    "unusable: number is not in the claim: '420000'"
+   ],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"wildfire\",\n  \"place\": \"Butte County, Kalifornien\",\n  \"start\": \"2024-07-01\",\n  \"end\": \"2024-08-31\",\n  \"number\": \"420000\",\n  \"unit\": \"acre\",\n  \"comparison\": null\n}",
+   "duration_s": 6.88,
+   "output_tokens": 95,
+   "read_tokens": 36,
+   "read_per_s": 135.54829284455622,
+   "write_per_s": 14.22402568072177
+  },
+  {
+   "id": "w8",
+   "language": "de",
+   "wrong": [
+    "unusable: number is not in the claim: '1150'"
+   ],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"forest_loss\",\n  \"place\": \"Oliveira de Azeméis\",\n  \"start\": \"2024-09-06\",\n  \"end\": null,\n  \"number\": \"1150\",\n  \"unit\": \"ha\",\n  \"comparison\": null\n}",
+   "duration_s": 5.74,
+   "output_tokens": 81,
+   "read_tokens": 32,
+   "read_per_s": 169.7900969925929,
+   "write_per_s": 14.43091506071627
+  },
+  {
+   "id": "r1",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"water_loss\",\n  \"place\": \"Sau-Stausee, Katalonien\",\n  \"start\": \"2020-01-01\",\n  \"end\": null,\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 5.37,
+   "output_tokens": 76,
+   "read_tokens": 21,
+   "read_per_s": 123.36685778738604,
+   "write_per_s": 14.449853613349662
+  },
+  {
+   "id": "r2",
+   "language": "de",
+   "wrong": [
+    "end",
+    "unit"
+   ],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"water_loss\",\n  \"place\": \"Poopó-See, Bolivien\",\n  \"start\": \"2019-01-01\",\n  \"end\": null,\n  \"number\": \"90\",\n  \"unit\": null,\n  \"comparison\": \"more_than\"\n}",
+   "duration_s": 5.76,
+   "output_tokens": 82,
+   "read_tokens": 26,
+   "read_per_s": 149.4270049081024,
+   "write_per_s": 14.50277504333823
+  },
+  {
+   "id": "r3",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"water_loss\",\n  \"place\": \"Edersee\",\n  \"start\": \"2022-05-01\",\n  \"end\": \"2022-10-31\",\n  \"number\": \"6,5\",\n  \"unit\": \"km2\",\n  \"comparison\": \"about\"\n}",
+   "duration_s": 6.17,
+   "output_tokens": 88,
+   "read_tokens": 28,
+   "read_per_s": 158.33342757942114,
+   "write_per_s": 14.519800167495072
+  },
+  {
+   "id": "r4",
+   "language": "de",
+   "wrong": [
+    "unusable: number is not in the claim: '5000'"
+   ],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"water_loss\",\n  \"place\": \"Lake Mead\",\n  \"start\": \"2021-03-01\",\n  \"end\": null,\n  \"number\": \"5000\",\n  \"unit\": \"ha\",\n  \"comparison\": \"less_than\"\n}",
+   "duration_s": 5.62,
+   "output_tokens": 80,
+   "read_tokens": 25,
+   "read_per_s": 125.18214001371997,
+   "write_per_s": 14.583569854838098
+  },
+  {
+   "id": "f1",
+   "language": "de",
+   "wrong": [
+    "start",
+    "end"
+   ],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"forest_loss\",\n  \"place\": \"Novo Progresso, Brasilien\",\n  \"start\": null,\n  \"end\": \"2022-01-01\",\n  \"number\": \"1.300\",\n  \"unit\": \"ha\",\n  \"comparison\": \"about\"\n}",
+   "duration_s": 5.73,
+   "output_tokens": 82,
+   "read_tokens": 26,
+   "read_per_s": 150.9644304576545,
+   "write_per_s": 14.592727777167246
+  },
+  {
+   "id": "f2",
+   "language": "de",
+   "wrong": [
+    "end",
+    "unit"
+   ],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"forest_loss\",\n  \"place\": \"Hambacher Forst, Deutschland\",\n  \"start\": \"2018-09-01\",\n  \"end\": null,\n  \"number\": \"75\",\n  \"unit\": null,\n  \"comparison\": \"more_than\"\n}",
+   "duration_s": 5.49,
+   "output_tokens": 79,
+   "read_tokens": 23,
+   "read_per_s": 135.3434782097,
+   "write_per_s": 14.685598285625849
+  },
+  {
+   "id": "f3",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"forest_loss\",\n  \"place\": \"Grünheide\",\n  \"start\": \"2021-01-01\",\n  \"end\": null,\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 5.1,
+   "output_tokens": 73,
+   "read_tokens": 21,
+   "read_per_s": 124.3221482867224,
+   "write_per_s": 14.60031930087182
+  },
+  {
+   "id": "l1",
+   "language": "de",
+   "wrong": [
+    "end"
+   ],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"flood\",\n  \"place\": \"Ravenna, Italien\",\n  \"start\": \"2023-05-01\",\n  \"end\": null,\n  \"number\": \"540\",\n  \"unit\": \"km2\",\n  \"comparison\": \"more_than\"\n}",
+   "duration_s": 5.75,
+   "output_tokens": 82,
+   "read_tokens": 31,
+   "read_per_s": 176.00735824310593,
+   "write_per_s": 14.534432519231656
+  },
+  {
+   "id": "l2",
+   "language": "de",
+   "wrong": [
+    "end"
+   ],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"flood\",\n  \"place\": \"Deggendorf\",\n  \"start\": \"2024-06-01\",\n  \"end\": null,\n  \"number\": \"2.750\",\n  \"unit\": \"ha\",\n  \"comparison\": \"about\"\n}",
+   "duration_s": 5.53,
+   "output_tokens": 79,
+   "read_tokens": 27,
+   "read_per_s": 155.69138507669243,
+   "write_per_s": 14.581567888695526
+  },
+  {
+   "id": "l3",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"flood\",\n  \"place\": \"Larissa, Griechenland\",\n  \"start\": \"2023-09-05\",\n  \"end\": \"2023-09-20\",\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 5.84,
+   "output_tokens": 84,
+   "read_tokens": 28,
+   "read_per_s": 160.11528300376273,
+   "write_per_s": 14.654518835647277
+  },
+  {
+   "id": "x1",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"out_of_scope\",\n  \"place\": null,\n  \"start\": \"2022-01-01\",\n  \"end\": null,\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 4.88,
+   "output_tokens": 70,
+   "read_tokens": 20,
+   "read_per_s": 119.12632751401222,
+   "write_per_s": 14.673816997936948
+  },
+  {
+   "id": "x2",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"out_of_scope\",\n  \"place\": null,\n  \"start\": \"2022-07-01\",\n  \"end\": null,\n  \"number\": \"400\",\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 5.09,
+   "output_tokens": 73,
+   "read_tokens": 27,
+   "read_per_s": 156.56439725606398,
+   "write_per_s": 14.653869496708783
+  },
+  {
+   "id": "x3",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"out_of_scope\",\n  \"place\": null,\n  \"start\": null,\n  \"end\": null,\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 4.29,
+   "output_tokens": 60,
+   "read_tokens": 21,
+   "read_per_s": 121.57280474249723,
+   "write_per_s": 14.349404098433022
+  },
+  {
+   "id": "o1",
+   "language": "de",
+   "wrong": [
+    "type"
+   ],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"out_of_scope\",\n  \"place\": null,\n  \"start\": null,\n  \"end\": null,\n  \"number\": \"12\",\n  \"unit\": null,\n  \"comparison\": \"about\"\n}",
+   "duration_s": 4.46,
+   "output_tokens": 63,
+   "read_tokens": 21,
+   "read_per_s": 104.94595283429032,
+   "write_per_s": 14.56391184793021
+  },
+  {
+   "id": "o2",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"other\",\n  \"place\": \"Freiburg\",\n  \"start\": \"2021-01-01\",\n  \"end\": null,\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 5.04,
+   "output_tokens": 71,
+   "read_tokens": 14,
+   "read_per_s": 74.09642061362422,
+   "write_per_s": 14.436665831402427
+  },
+  {
+   "id": "i1",
+   "language": "de",
+   "wrong": [
+    "unusable: number is not in the claim: '27000'"
+   ],
+   "answer": "{\n  \"language\": \"de\",\n  \"type\": \"wildfire\",\n  \"place\": \"Monchique, Portugal\",\n  \"start\": \"2018-08-01\",\n  \"end\": null,\n  \"number\": \"27000\",\n  \"unit\": \"ha\",\n  \"comparison\": \"about\"\n}",
+   "duration_s": 5.97,
+   "output_tokens": 83,
+   "read_tokens": 45,
+   "read_per_s": 147.33133835787763,
+   "write_per_s": 14.481824427305655
+  }
+ ]
+}

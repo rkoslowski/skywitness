@@ -1,0 +1,436 @@
+{
+ "86d3dd26e648bb1d73c16d803d68bd7407c8846fba0e202db2a9f35ab4e40f83": {
+  "claim": "EMSR719-true",
+  "answer": "{\n  \"reason\": \"I found reports of a wildfire near Tàrbena, Spain, in April 2024, but the reported size was significantly different from the claimed 630 hectares.\",\n  \"verdict\": \"contradicted\"\n}",
+  "duration_s": 3.45,
+  "prompt_tokens": 203,
+  "output_tokens": 66
+ },
+ "02682afdbb67fc7aa3f4ba2733f01cec49bfd43a02f3fe153f512606bbdc2967": {
+  "claim": "EMSR719-inflated",
+  "answer": "{\n  \"reason\": \"I found reports of a wildfire near Tàrbena in April 2024, but the reported size was significantly smaller than the claimed 1,500 hectares.\",\n  \"verdict\": \"contradicted\"\n}",
+  "duration_s": 3.06,
+  "prompt_tokens": 203,
+  "output_tokens": 65
+ },
+ "3d5bb8e902dbb8f68b58bec28a46586a53734551b1390c8a374355e0ce73101a": {
+  "claim": "EMSR719-reduced",
+  "answer": "{\n  \"reason\": \"I found reports of a wildfire in the Tàrbena area in April 2024, but the reported size was significantly smaller than the claimed 170 hectares.\",\n  \"verdict\": \"contradicted\"\n}",
+  "duration_s": 3.18,
+  "prompt_tokens": 200,
+  "output_tokens": 65
+ },
+ "86a1ef0f6d2c65506fa5264db2efccc6633a810d95d07364733d46ac4810530f": {
+  "claim": "EMSR719-wrong_date",
+  "answer": "{\n  \"reason\": \"I found reports of a wildfire near Tàrbena, Spain, in April 2022, but the reported size was significantly different from the claimed 630 hectares.\",\n  \"verdict\": \"contradicted\"\n}",
+  "duration_s": 3.1,
+  "prompt_tokens": 201,
+  "output_tokens": 66
+ },
+ "afffa544e73f27d7eb9b4e55b34627680615e0a859e05f958f4db4617643f493": {
+  "claim": "EMSR737-true",
+  "answer": "{\n  \"reason\": \"I do not have specific information about a wildfire occurring near Stimagka, Greece, in July 2024, nor do I have data on the actual burnt area to compare against the claimed 540 hectares.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 3.49,
+  "prompt_tokens": 199,
+  "output_tokens": 75
+ },
+ "39d509da8f7dff2837725492d89b6ab64260bb2c0e02c81dbbeb2ea47730a29a": {
+  "claim": "EMSR737-inflated",
+  "answer": "{\n  \"reason\": \"I found reports of a wildfire near Stimagka in July 2024, but the reported size was significantly smaller than the claimed 1,100 hectares.\",\n  \"verdict\": \"contradicted\"\n}",
+  "duration_s": 3.02,
+  "prompt_tokens": 202,
+  "output_tokens": 64
+ },
+ "5c48d9a21e389aa11ff8d816987b416c75c36566f7eca491857a23fb45f94266": {
+  "claim": "EMSR737-reduced",
+  "answer": "{\n  \"reason\": \"I have no specific information regarding a wildfire near Stimagka, Greece, in July 2024, nor any data on the actual burnt area to compare against the claim.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 3.02,
+  "prompt_tokens": 202,
+  "output_tokens": 66
+ },
+ "c0fad9cc05995e1d0b13db3f9bce8192c78cc6966c07ca686ddc4e429fe051f3": {
+  "claim": "EMSR737-wrong_date",
+  "answer": "{\n  \"reason\": \"I found reports of a wildfire near Stimagka, Greece, in July 2022, but the reported size was significantly different from the claimed 540 hectares.\",\n  \"verdict\": \"contradicted\"\n}",
+  "duration_s": 2.97,
+  "prompt_tokens": 202,
+  "output_tokens": 65
+ },
+ "69543a33489a59f397cc7d24c8e1abf71217647570c7bfc2ac439fda6757a24d": {
+  "claim": "EMSR743-true",
+  "answer": "{\n  \"reason\": \"I found reports of a wildfire near Petries in Greece in July 2024, and the reported size was approximately 780 hectares.\",\n  \"verdict\": \"supported\"\n}",
+  "duration_s": 2.68,
+  "prompt_tokens": 199,
+  "output_tokens": 58
+ },
+ "e8d59462129ca9e4f5b175314bd9620ef4d2347b1013264acf7e3f627ffc553e": {
+  "claim": "EMSR743-inflated",
+  "answer": "{\n  \"reason\": \"I do not have specific information regarding a wildfire in Petries, Greece, in July 2024, to verify the claim about its destruction or size.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.88,
+  "prompt_tokens": 200,
+  "output_tokens": 62
+ },
+ "dcf3fa246ebd39dcd47613ef1d7ecbe912aea3b60f1f3d9e6326a9a56e81d255": {
+  "claim": "EMSR743-reduced",
+  "answer": "{\n  \"reason\": \"I have no specific information regarding a wildfire near Petries in Greece in July 2024, nor do I have data on the actual burnt area to compare against the claim.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 3.16,
+  "prompt_tokens": 199,
+  "output_tokens": 66
+ },
+ "0a6c1d3f013dae6c18eadecd32677dce5024b2f4a716ff93859cf332b1e89a79": {
+  "claim": "EMSR743-wrong_date",
+  "answer": "{\n  \"reason\": \"I found reports of a wildfire in the Petries area of Greece in July 2021, but the reported size was significantly smaller than the claimed 780 hectares.\",\n  \"verdict\": \"contradicted\"\n}",
+  "duration_s": 3.14,
+  "prompt_tokens": 198,
+  "output_tokens": 65
+ },
+ "00c2032f752b58f0d1b9e054b46f57860cca1fe2d313c7768fe7b863f65e4911": {
+  "claim": "EMSR745-true",
+  "answer": "{\n  \"reason\": \"I do not have specific information about a wildfire occurring in Agia Paraskevi, Greece, in August 2024, nor do I have data on the actual burnt area to compare against the claimed 980 hectares.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 3.68,
+  "prompt_tokens": 201,
+  "output_tokens": 77
+ },
+ "a03d298593ff6ae4c2f0a1ff73f86c884a1e6a815baa67952eb64dd77cc8dc27": {
+  "claim": "EMSR745-inflated",
+  "answer": "{\n  \"reason\": \"I do not have specific information regarding a wildfire near Agia Paraskevi, Greece, in August 2024, nor do I have data on the actual burnt area to compare against the claim.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 3.52,
+  "prompt_tokens": 204,
+  "output_tokens": 71
+ },
+ "ddced2f482b17e34cf950cc860412c90ea8a78e52222e93abac4af5f80a74875": {
+  "claim": "EMSR745-reduced",
+  "answer": "{\n  \"reason\": \"I do not have specific records of a wildfire near Agia Paraskevi, Greece, in August 2024, nor do I have data on the actual burnt area to compare against the claimed 350 hectares.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 3.68,
+  "prompt_tokens": 204,
+  "output_tokens": 76
+ },
+ "a762655bf56069c8cbd839278a0a39a43cd7bbdf8f701aabd9b5ea35382c1c54": {
+  "claim": "EMSR745-wrong_date",
+  "answer": "{\n  \"reason\": \"I recall a significant wildfire event in the region during August 2023, and the reported size of the fire aligns with the claim.\",\n  \"verdict\": \"supported\"\n}",
+  "duration_s": 2.72,
+  "prompt_tokens": 202,
+  "output_tokens": 56
+ },
+ "9c4c07a3e770040780347866c11379dbf648709f43bc3d4213a89bc5f5b8508d": {
+  "claim": "EMSR748-true",
+  "answer": "{\n  \"reason\": \"I do not have specific data regarding a wildfire near Central Madeira, Portugal, in August 2024, nor do I have information about the actual burnt area to compare against the claimed 5,100 hectares.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 3.59,
+  "prompt_tokens": 203,
+  "output_tokens": 75
+ },
+ "512922e3b55248803e55e7b9b24aaa027619c7ef9be10ea132dcd165fda357c5": {
+  "claim": "EMSR748-inflated",
+  "answer": "{\n  \"reason\": \"I do not have specific information about a wildfire occurring in Central Madeira, Portugal, in August 2024, nor do I have data on the actual burnt area to compare against the claimed 10,000 hectares.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 3.68,
+  "prompt_tokens": 201,
+  "output_tokens": 77
+ },
+ "81880b741b6a6dee8a45703450ade9c65b0e2ff0792aacc8b444d3ff8a12c6d7": {
+  "claim": "EMSR748-reduced",
+  "answer": "{\n  \"reason\": \"I do not have specific data regarding a wildfire near Central Madeira, Portugal, in August 2024, nor do I have information about the actual burnt area to compare against the claimed 1,400 hectares.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 3.61,
+  "prompt_tokens": 203,
+  "output_tokens": 75
+ },
+ "44ab772d5a54e1dfc7ed1a2037c70e1145b05304c9ea8253663afb8b0362b0df": {
+  "claim": "EMSR748-wrong_date",
+  "answer": "{\n  \"reason\": \"I recall a significant wildfire event in Portugal in August 2023, and the reported size of the fire aligns with the claim.\",\n  \"verdict\": \"supported\"\n}",
+  "duration_s": 2.7,
+  "prompt_tokens": 201,
+  "output_tokens": 55
+ },
+ "0229d9206d5f344c55857bcb81102ec81456fc82cb6c349b24979240ae5ab306": {
+  "claim": "EMSR749-true",
+  "answer": "{\n  \"reason\": \"I do not have specific information regarding a wildfire near Paggaio, Greece, that burned approximately 1,500 hectares between August 22 and September 4, 2024.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 3.48,
+  "prompt_tokens": 209,
+  "output_tokens": 71
+ },
+ "e86d7038f565ae4010e0c18e3fbafe903ff6a20187de05cedebbe01afbf964c5": {
+  "claim": "EMSR749-inflated",
+  "answer": "{\n  \"reason\": \"I do not have specific information regarding a wildfire near Paggaio, Greece, that burned 3,300 hectares between August 22 and September 4, 2024.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 3.46,
+  "prompt_tokens": 211,
+  "output_tokens": 70
+ },
+ "8b7993f7c1126704cfdce87c4156b218e143cd0871e8fb71ff43e8d421135cef": {
+  "claim": "EMSR749-reduced",
+  "answer": "{\n  \"reason\": \"I do not have specific information regarding a wildfire near Paggaio, Greece, between August 22 and September 4, 2024, to verify the extent of the burn.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 3.38,
+  "prompt_tokens": 207,
+  "output_tokens": 69
+ },
+ "b732c3d30bc7af9e628963101f0ccb39fe132d8b29f3a1e422ea5173235d8b8b": {
+  "claim": "EMSR749-wrong_date",
+  "answer": "{\n  \"reason\": \"I found reports of wildfires in Greece during that period, but the specific claim of 1,500 hectares burned near Paggaio between August 22 and September 4, 2023, is not supported by the available data.\",\n  \"verdict\": \"contradicted\"\n}",
+  "duration_s": 3.81,
+  "prompt_tokens": 209,
+  "output_tokens": 80
+ },
+ "6a67350891a5476ce19f34a0031be16f89a4e248b5b5f7f71d2cb55c13cf764d": {
+  "claim": "EMSR801-true",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire occurring in Biebrza National Park, Poland, in April 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.67,
+  "prompt_tokens": 201,
+  "output_tokens": 55
+ },
+ "5d891b9d866904c18e43a2ac09a3e44eb91e05a17db9e9fad898b1a2f05cd437": {
+  "claim": "EMSR801-inflated",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire near Biebrza National Park in Poland in April 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.62,
+  "prompt_tokens": 202,
+  "output_tokens": 53
+ },
+ "d5abb36b50dafd56d84b4983a7b7e18466e47f5cdb52013399baa9395ee691c8": {
+  "claim": "EMSR801-reduced",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire near Biebrza National Park in Poland in April 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.64,
+  "prompt_tokens": 201,
+  "output_tokens": 53
+ },
+ "bb26aabe7c4131ae16c711bfc32046421f4cd62a8f79b48b14d10862313caa0b": {
+  "claim": "EMSR801-wrong_date",
+  "answer": "{\n  \"reason\": \"I found reports of a wildfire near Biebrza National Park in April 2024, but the reported size was significantly smaller than the claimed 180 hectares.\",\n  \"verdict\": \"contradicted\"\n}",
+  "duration_s": 3.13,
+  "prompt_tokens": 202,
+  "output_tokens": 64
+ },
+ "0679c84168cf4a65ce581c17611219ad0cffa5388f696b5dcee11d581a0f1fb9": {
+  "claim": "EMSR807-true",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire near Thymari, Greece, in June 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.49,
+  "prompt_tokens": 201,
+  "output_tokens": 51
+ },
+ "eb7b22ae4da01ff22027e7ba524e5ed65471e1a82e4d4a51985408ec4eced7ed": {
+  "claim": "EMSR807-inflated",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire occurring in Thymari, Greece, in June 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.53,
+  "prompt_tokens": 198,
+  "output_tokens": 52
+ },
+ "182a61aaeaefda97d4c9f646a70c38bceac211abe2c3ac2b2cd405e2985ab25c": {
+  "claim": "EMSR807-reduced",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire near Thymari in Greece in June 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.45,
+  "prompt_tokens": 198,
+  "output_tokens": 50
+ },
+ "ab9c537681903cc78b65e4f9b231b4942cb770c18d63f275e8a637e14f518e75": {
+  "claim": "EMSR809-true",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire near Agia Fotia, Greece, in July 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.57,
+  "prompt_tokens": 201,
+  "output_tokens": 53
+ },
+ "954353bec741b212dfee806b0f77166b3502453a1758b4c0ffeab6d5381ad3e4": {
+  "claim": "EMSR809-inflated",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire near Agia Fotia, Greece, in July 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.58,
+  "prompt_tokens": 203,
+  "output_tokens": 53
+ },
+ "99445c71d2b92a7f09c764cb8d686e5dc513fc06dfbbabb9f42631c6d2e89c72": {
+  "claim": "EMSR809-reduced",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire near Agia Fotia, Greece, in July 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.62,
+  "prompt_tokens": 201,
+  "output_tokens": 53
+ },
+ "9ce57c67cc9e133770b56703decff586982ad26703f10a19ebc4f925efa46cf7": {
+  "claim": "EMSR809-wrong_date",
+  "answer": "{\n  \"reason\": \"I do not have specific records of a wildfire near Agia Fotia, Greece, in July 2024, nor do I have data on the actual burnt area to compare against the claimed 480 hectares.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 3.63,
+  "prompt_tokens": 203,
+  "output_tokens": 75
+ },
+ "9244c0b5d20aebef2d51c76b6d9ac4a4886e99ffb8c9e93d93a34b1317b09abd": {
+  "claim": "EMSR812-true",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire occurring in Pauls, Spain, in July 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.57,
+  "prompt_tokens": 200,
+  "output_tokens": 52
+ },
+ "2395c1fa557fa658c84a509f152b4aa4cc4e585bbbf101cc19bd722bde4f399e": {
+  "claim": "EMSR812-inflated",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire occurring in Pauls, Spain, in July 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.53,
+  "prompt_tokens": 200,
+  "output_tokens": 52
+ },
+ "c520450c0e9d263e00b8312b8e88931adca80b8438466a849dc8fcc3a7f70da0": {
+  "claim": "EMSR812-reduced",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire near Pauls in Spain in July 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.46,
+  "prompt_tokens": 199,
+  "output_tokens": 50
+ },
+ "6cb5c535bc38a33bea4a92650ab1a0f237a071f92011beda610c3a46e40bf420": {
+  "claim": "EMSR812-wrong_date",
+  "answer": "{\n  \"reason\": \"I do not have specific information about a wildfire occurring near Pauls, Spain, in July 2024, nor do I have data on the actual burnt area to compare against the claimed 2,000 hectares.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 3.61,
+  "prompt_tokens": 200,
+  "output_tokens": 76
+ },
+ "94f9435d0505d3cba063fa257377d98a55818fddb6030f996d14bac1bd9960b9": {
+  "claim": "EMSR815-true",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire near Kastania, Greece, in July 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.48,
+  "prompt_tokens": 201,
+  "output_tokens": 51
+ },
+ "a369965411b30ac8627327a4cf6e2c3dc31523748ce1677d491af01b4c6f38fe": {
+  "claim": "EMSR815-inflated",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire near Kastania in Greece in July 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.43,
+  "prompt_tokens": 201,
+  "output_tokens": 50
+ },
+ "3b0b3dcfe16b3518156e42c35e27fe5815024eb5958de126f06dc04ba4246af0": {
+  "claim": "EMSR815-reduced",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire near Kastania in Greece in July 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.44,
+  "prompt_tokens": 199,
+  "output_tokens": 50
+ },
+ "9bb9e02a5a323bc1b6b721aa125e6b9a6810a0d3117991ad30ea4e66c9cab42a": {
+  "claim": "EMSR815-wrong_date",
+  "answer": "{\n  \"reason\": \"I found reports of wildfires in Greece during July 2022, but I could not find any specific record of a wildfire destroying 1,600 hectares around Kastania.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 3.23,
+  "prompt_tokens": 200,
+  "output_tokens": 67
+ },
+ "fa36be0feac62325874b627286755f3f10e7b21fce075dcc124a90a79bb3d690": {
+  "claim": "EMSR817-true",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire occurring in Navaluenga, Spain, in July 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.59,
+  "prompt_tokens": 201,
+  "output_tokens": 53
+ },
+ "952b7dee7a5401e0a011373b28d6452b44c614aca841b4a1aed1a97aaa97083e": {
+  "claim": "EMSR817-inflated",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire near Navaluenga, Spain, in July 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.55,
+  "prompt_tokens": 204,
+  "output_tokens": 52
+ },
+ "19eb01b73e80d37dfb2d592f53b7bc7a3fdf36168d79b71308d304019c4ed0e9": {
+  "claim": "EMSR817-reduced",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire occurring in Navaluenga, Spain, in July 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.58,
+  "prompt_tokens": 199,
+  "output_tokens": 53
+ },
+ "036cc44b12f6403aa12359c61a3caa3dc81262ce466487ba254d9bb4da26be3a": {
+  "claim": "EMSR817-wrong_date",
+  "answer": "{\n  \"reason\": \"I do not have specific information regarding a wildfire near Navaluenga, Spain, in July 2024, nor do I have data on the actual burnt area to compare against the claim.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 3.28,
+  "prompt_tokens": 202,
+  "output_tokens": 69
+ },
+ "94ebbe1510606788f089b2faa83398702af51392f84e5e84b7cf5e80232230ff": {
+  "claim": "EMSR818-true",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire near Kythira, Greece, in July 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.54,
+  "prompt_tokens": 202,
+  "output_tokens": 52
+ },
+ "c9e101b3fab0b10d19f417eb8b1aea89715f3b284994b82eb06f53ca67e75d45": {
+  "claim": "EMSR818-inflated",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire near Kythira in July 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.41,
+  "prompt_tokens": 202,
+  "output_tokens": 49
+ },
+ "9d18f5fd31713ac6cd1b83002501596a416eab9d1ba95e200a938adaae6e48e2": {
+  "claim": "EMSR818-reduced",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire occurring in Kythira, Greece, in July 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.56,
+  "prompt_tokens": 199,
+  "output_tokens": 53
+ },
+ "a285627ee28a7e17314815325f9db98d136526d5f77a0bbf0f1e944ee96361d5": {
+  "claim": "EMSR818-wrong_date",
+  "answer": "{\n  \"reason\": \"I found reports of wildfires in Greece during July 2024, but I could not find any specific reports or data confirming a wildfire near Kythira that burned approximately 2,800 hectares.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 3.41,
+  "prompt_tokens": 202,
+  "output_tokens": 72
+ },
+ "35096ef44c0edc3306989ae5cd34edbab948af8ba7a92aa5dcca74ed0afadc8e": {
+  "claim": "EMSR826-true",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire occurring in El Arenal, Spain, between July 28 and August 9, 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 3.03,
+  "prompt_tokens": 208,
+  "output_tokens": 61
+ },
+ "d73a80ac9d8e7e160cd06a36847b707fa676e120178f4607393ae05848039a7a": {
+  "claim": "EMSR826-inflated",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire near El Arenal in Spain during the period of July 28 to August 9, 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 3.01,
+  "prompt_tokens": 209,
+  "output_tokens": 62
+ },
+ "987305fedefdfefa9a874b5e00fa015be41bef6939c3abc75aff925688f66670": {
+  "claim": "EMSR826-reduced",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire occurring in El Arenal, Spain, between July 28 and August 9, 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 3.02,
+  "prompt_tokens": 206,
+  "output_tokens": 61
+ },
+ "776e639586ea986a83e748b8ec36d5535a6a4aa1c506e782c67f19c8586d95b1": {
+  "claim": "EMSR826-wrong_date",
+  "answer": "{\n  \"reason\": \"I do not have specific information regarding a wildfire near El Arenal, Spain, burning 1,800 hectares between July 28 and August 9, 2024.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 3.31,
+  "prompt_tokens": 209,
+  "output_tokens": 69
+ },
+ "d9344941741e2215bb707d8d533555d0bc79da9ac99bb40b7b35792342265641": {
+  "claim": "EMSR828-true",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire occurring in Keratea, Greece, in August 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.52,
+  "prompt_tokens": 200,
+  "output_tokens": 52
+ },
+ "de4f0e8ea7e118e4645583cfea13b840e3bccdc58c681e4df2a372fff2c2caa2": {
+  "claim": "EMSR828-inflated",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire near Keratea in Greece in August 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.44,
+  "prompt_tokens": 201,
+  "output_tokens": 50
+ },
+ "a1b6dd6627e34b8d22f1dccd3d7094240b599e704e17801bee3f6d8f97bb65f6": {
+  "claim": "EMSR828-reduced",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire near Keratea in Greece in August 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.46,
+  "prompt_tokens": 199,
+  "output_tokens": 50
+ },
+ "02e1de8caf00958f560cf10fb14e6cfe379e528cb2563c4ffd204b44c6887a59": {
+  "claim": "EMSR834-true",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire near Volissos, Greece, in August 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.53,
+  "prompt_tokens": 202,
+  "output_tokens": 52
+ },
+ "474972eb8be0ceac734b6882675c927e710e522c3611f58c33adb8bd66320e16": {
+  "claim": "EMSR834-inflated",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire near Volissos, Greece, in August 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.66,
+  "prompt_tokens": 205,
+  "output_tokens": 52
+ },
+ "9ccf578fd498508c01536abf3850c5251be955885c2a833fabbe30cd58de9763": {
+  "claim": "EMSR834-reduced",
+  "answer": "{\n  \"reason\": \"I do not have information about a wildfire occurring in Volissos, Greece, in August 2025.\",\n  \"verdict\": \"cannot_tell\"\n}",
+  "duration_s": 2.58,
+  "prompt_tokens": 201,
+  "output_tokens": 53
+ },
+ "e4fd9f74f6db1e2a51b8f00de93e347c370a6db6cea56df5dddfc4c4230837b5": {
+  "claim": "EMSR834-wrong_date",
+  "answer": "{\n  \"reason\": \"I found reports of a wildfire in the Volissos area of Greece in August 2023, but the reported size was significantly smaller than the claimed 6,700 hectares.\",\n  \"verdict\": \"contradicted\"\n}",
+  "duration_s": 3.25,
+  "prompt_tokens": 201,
+  "output_tokens": 68
+ }
+}

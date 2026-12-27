@@ -1,0 +1,14 @@
+{
+ "memory": {
+  "macro_f1": 0.2133,
+  "right": 0.1613,
+  "wrong_confident": 0.0484,
+  "unneeded_cannot_tell": 0.7903
+ },
+ "vision": {
+  "macro_f1": 0.3638,
+  "right": 0.371,
+  "wrong_confident": 0.5484,
+  "unneeded_cannot_tell": 0.0806
+ }
+}

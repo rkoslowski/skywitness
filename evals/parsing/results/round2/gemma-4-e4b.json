@@ -1,0 +1,550 @@
+{
+ "model": "gemma-4-e4b",
+ "first_request_s": 4.48,
+ "first_read_tokens": 344,
+ "first_read_per_s": 209.8085496984002,
+ "results": [
+  {
+   "id": "w1",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"wildfire\",\n  \"place\": \"Tábara, Spain\",\n  \"start\": \"2022-07-01\",\n  \"end\": \"2022-07-31\",\n  \"number\": \"3,450\",\n  \"unit\": \"ha\",\n  \"comparison\": null\n}",
+   "duration_s": 4.56,
+   "output_tokens": 93,
+   "read_tokens": 39,
+   "read_per_s": 130.49326453996107,
+   "write_per_s": 21.634327658006427
+  },
+  {
+   "id": "w2",
+   "language": "en",
+   "wrong": [
+    "unit"
+   ],
+   "answer": "{\n  \"type\": \"wildfire\",\n  \"place\": \"Texas Panhandle\",\n  \"start\": \"2024-02-26\",\n  \"end\": \"2024-03-16\",\n  \"number\": \"1.1\",\n  \"unit\": \"m2\",\n  \"comparison\": \"more_than\"\n}",
+   "duration_s": 4.49,
+   "output_tokens": 94,
+   "read_tokens": 47,
+   "read_per_s": 188.57780238651225,
+   "write_per_s": 21.948285591092112
+  },
+  {
+   "id": "w3",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"wildfire\",\n  \"place\": \"Harz mountains near Schierke\",\n  \"start\": \"2022-09-01\",\n  \"end\": \"2022-09-30\",\n  \"number\": \"160\",\n  \"unit\": \"ha\",\n  \"comparison\": null\n}",
+   "duration_s": 4.5,
+   "output_tokens": 93,
+   "read_tokens": 35,
+   "read_per_s": 126.40398714290873,
+   "write_per_s": 21.823019110322953
+  },
+  {
+   "id": "w4",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"wildfire\",\n  \"place\": \"Rab\",\n  \"start\": \"2020-01-01\",\n  \"end\": \"2020-12-31\",\n  \"number\": \"950\",\n  \"unit\": \"ha\",\n  \"comparison\": \"less_than\"\n}",
+   "duration_s": 4.32,
+   "output_tokens": 91,
+   "read_tokens": 30,
+   "read_per_s": 124.9859390818533,
+   "write_per_s": 22.09132159613235
+  },
+  {
+   "id": "w5",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"wildfire\",\n  \"place\": \"Varnavas, Greece\",\n  \"start\": \"2024-08-11\",\n  \"end\": \"2024-08-11\",\n  \"number\": \"35\",\n  \"unit\": \"km2\",\n  \"comparison\": null\n}",
+   "duration_s": 4.24,
+   "output_tokens": 91,
+   "read_tokens": 35,
+   "read_per_s": 223.86675450771702,
+   "write_per_s": 22.04990088569552
+  },
+  {
+   "id": "w6",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"wildfire\",\n  \"place\": \"Lübtheen\",\n  \"start\": \"2019-06-30\",\n  \"end\": \"2019-07-08\",\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 3.97,
+   "output_tokens": 86,
+   "read_tokens": 35,
+   "read_per_s": 188.11035090642315,
+   "write_per_s": 22.485600618168842
+  },
+  {
+   "id": "w7",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"wildfire\",\n  \"place\": \"Landiras, France\",\n  \"start\": \"2022-07-01\",\n  \"end\": \"2022-07-31\",\n  \"number\": \"13,800\",\n  \"unit\": \"ha\",\n  \"comparison\": \"about\"\n}",
+   "duration_s": 4.52,
+   "output_tokens": 95,
+   "read_tokens": 34,
+   "read_per_s": 124.12972286213935,
+   "write_per_s": 22.158094705582567
+  },
+  {
+   "id": "r1",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"water_loss\",\n  \"place\": \"Lake Urmia, Iran\",\n  \"start\": \"2020-01-01\",\n  \"end\": null,\n  \"number\": \"60\",\n  \"unit\": \"percent\",\n  \"comparison\": \"more_than\"\n}",
+   "duration_s": 4.12,
+   "output_tokens": 86,
+   "read_tokens": 33,
+   "read_per_s": 130.04977359516687,
+   "write_per_s": 21.996904906086154
+  },
+  {
+   "id": "r2",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"water_loss\",\n  \"place\": \"La Viñuela, Andalusia\",\n  \"start\": \"2023-10-01\",\n  \"end\": \"2023-10-31\",\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": \"about\"\n}",
+   "duration_s": 4.22,
+   "output_tokens": 91,
+   "read_tokens": 29,
+   "read_per_s": 123.32658580978787,
+   "write_per_s": 22.603637678757103
+  },
+  {
+   "id": "r3",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"water_loss\",\n  \"place\": \"Theewaterskloof Dam\",\n  \"start\": \"2017-01-01\",\n  \"end\": \"2018-03-31\",\n  \"number\": \"28.4\",\n  \"unit\": \"km2\",\n  \"comparison\": \"about\"\n}",
+   "duration_s": 4.64,
+   "output_tokens": 98,
+   "read_tokens": 43,
+   "read_per_s": 141.61553687108704,
+   "write_per_s": 22.399312779847083
+  },
+  {
+   "id": "r4",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"water_loss\",\n  \"place\": \"Forggensee\",\n  \"start\": \"2021-01-01\",\n  \"end\": \"2021-12-31\",\n  \"number\": \"250\",\n  \"unit\": \"ha\",\n  \"comparison\": \"less_than\"\n}",
+   "duration_s": 4.35,
+   "output_tokens": 94,
+   "read_tokens": 30,
+   "read_per_s": 170.77280386174235,
+   "write_per_s": 22.294400677366223
+  },
+  {
+   "id": "f1",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"forest_loss\",\n  \"place\": \"Apuí, Brazil\",\n  \"start\": \"2020-06-01\",\n  \"end\": null,\n  \"number\": \"1,900\",\n  \"unit\": \"ha\",\n  \"comparison\": \"more_than\"\n}",
+   "duration_s": 4.14,
+   "output_tokens": 88,
+   "read_tokens": 38,
+   "read_per_s": 164.5527413187603,
+   "write_per_s": 22.30298580581585
+  },
+  {
+   "id": "f2",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"forest_loss\",\n  \"place\": \"Boven Digoel, Papua\",\n  \"start\": \"2021-01-01\",\n  \"end\": \"2021-12-31\",\n  \"number\": \"7.5\",\n  \"unit\": \"km2\",\n  \"comparison\": null\n}",
+   "duration_s": 4.39,
+   "output_tokens": 95,
+   "read_tokens": 38,
+   "read_per_s": 207.39980679070632,
+   "write_per_s": 22.36935227398744
+  },
+  {
+   "id": "f3",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"forest_loss\",\n  \"place\": \"Dannenröder Forst\",\n  \"start\": \"2020-10-01\",\n  \"end\": \"2020-12-31\",\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 4.05,
+   "output_tokens": 88,
+   "read_tokens": 31,
+   "read_per_s": 137.20821124753246,
+   "write_per_s": 22.779281850410815
+  },
+  {
+   "id": "l1",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"flood\",\n  \"place\": \"Dadu district, Sindh\",\n  \"start\": \"2022-09-01\",\n  \"end\": \"2022-09-30\",\n  \"number\": \"2,400\",\n  \"unit\": \"km2\",\n  \"comparison\": \"about\"\n}",
+   "duration_s": 4.41,
+   "output_tokens": 95,
+   "read_tokens": 44,
+   "read_per_s": 186.7691066918522,
+   "write_per_s": 22.533417777715982
+  },
+  {
+   "id": "l2",
+   "language": "en",
+   "wrong": [
+    "end"
+   ],
+   "answer": "{\n  \"type\": \"flood\",\n  \"place\": \"Blessem\",\n  \"start\": \"2021-07-15\",\n  \"end\": null,\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 3.44,
+   "output_tokens": 74,
+   "read_tokens": 27,
+   "read_per_s": 118.07666236634378,
+   "write_per_s": 22.75458956954551
+  },
+  {
+   "id": "l3",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"flood\",\n  \"place\": \"Lebus\",\n  \"start\": \"2024-09-01\",\n  \"end\": \"2024-09-30\",\n  \"number\": \"800\",\n  \"unit\": \"ha\",\n  \"comparison\": \"less_than\"\n}",
+   "duration_s": 4.17,
+   "output_tokens": 91,
+   "read_tokens": 31,
+   "read_per_s": 182.8897764614958,
+   "write_per_s": 22.51917507757856
+  },
+  {
+   "id": "x1",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"out_of_scope\",\n  \"place\": \"Feodosia\",\n  \"start\": \"2024-10-01\",\n  \"end\": \"2024-10-31\",\n  \"number\": \"50\",\n  \"unit\": \"ha\",\n  \"comparison\": null\n}",
+   "duration_s": 4.15,
+   "output_tokens": 91,
+   "read_tokens": 33,
+   "read_per_s": 204.6181700935043,
+   "write_per_s": 22.563697317527378
+  },
+  {
+   "id": "x2",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"out_of_scope\",\n  \"place\": \"Narva\",\n  \"start\": \"2023-01-01\",\n  \"end\": \"2023-12-31\",\n  \"number\": \"12\",\n  \"unit\": \"km2\",\n  \"comparison\": null\n}",
+   "duration_s": 4.17,
+   "output_tokens": 91,
+   "read_tokens": 33,
+   "read_per_s": 189.72931950417404,
+   "write_per_s": 22.54455367419864
+  },
+  {
+   "id": "x3",
+   "language": "en",
+   "wrong": [
+    "type"
+   ],
+   "answer": "{\n  \"type\": \"other\",\n  \"place\": \"Lindau\",\n  \"start\": \"2022-01-01\",\n  \"end\": \"2022-12-31\",\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 3.81,
+   "output_tokens": 83,
+   "read_tokens": 29,
+   "read_per_s": 164.00117628429888,
+   "write_per_s": 22.604152768788186
+  },
+  {
+   "id": "o1",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"other\",\n  \"place\": \"Mallorca\",\n  \"start\": \"2023-01-01\",\n  \"end\": \"2023-12-31\",\n  \"number\": \"8\",\n  \"unit\": \"percent\",\n  \"comparison\": \"about\"\n}",
+   "duration_s": 4.01,
+   "output_tokens": 87,
+   "read_tokens": 24,
+   "read_per_s": 101.77512785500437,
+   "write_per_s": 22.793116160875933
+  },
+  {
+   "id": "o2",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"other\",\n  \"place\": \"Weesow\",\n  \"start\": \"2020-01-01\",\n  \"end\": \"2020-12-31\",\n  \"number\": \"90,000\",\n  \"unit\": \"acre\",\n  \"comparison\": null\n}",
+   "duration_s": 4.24,
+   "output_tokens": 92,
+   "read_tokens": 33,
+   "read_per_s": 201.60058647443338,
+   "write_per_s": 22.327984349800506
+  },
+  {
+   "id": "i1",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"wildfire\",\n  \"place\": \"Bejís, Spain\",\n  \"start\": \"2022-08-01\",\n  \"end\": \"2022-08-31\",\n  \"number\": \"17,500\",\n  \"unit\": \"ha\",\n  \"comparison\": null\n}",
+   "duration_s": 4.33,
+   "output_tokens": 94,
+   "read_tokens": 47,
+   "read_per_s": 240.01879296081052,
+   "write_per_s": 22.538438944095947
+  },
+  {
+   "id": "i2",
+   "language": "en",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"flood\",\n  \"place\": \"Passau\",\n  \"start\": \"2024-06-01\",\n  \"end\": \"2024-06-30\",\n  \"number\": \"310\",\n  \"unit\": \"ha\",\n  \"comparison\": \"about\"\n}",
+   "duration_s": 4.12,
+   "output_tokens": 89,
+   "read_tokens": 43,
+   "read_per_s": 229.9588213273437,
+   "write_per_s": 22.39112822788469
+  },
+  {
+   "id": "w1",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"wildfire\",\n  \"place\": \"Tábara, Spanien\",\n  \"start\": \"2022-07-01\",\n  \"end\": \"2022-07-31\",\n  \"number\": \"3.450\",\n  \"unit\": \"ha\",\n  \"comparison\": null\n}",
+   "duration_s": 4.31,
+   "output_tokens": 93,
+   "read_tokens": 39,
+   "read_per_s": 202.48695516731135,
+   "write_per_s": 22.372735611656
+  },
+  {
+   "id": "w2",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"wildfire\",\n  \"place\": \"Smokehouse Creek Fire, Texas Panhandle\",\n  \"start\": \"2024-02-26\",\n  \"end\": \"2024-03-16\",\n  \"number\": \"1,1\",\n  \"unit\": \"acre\",\n  \"comparison\": \"more_than\"\n}",
+   "duration_s": 4.58,
+   "output_tokens": 98,
+   "read_tokens": 48,
+   "read_per_s": 188.040616773223,
+   "write_per_s": 22.44383776668543
+  },
+  {
+   "id": "w3",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"wildfire\",\n  \"place\": \"Harz bei Schierke\",\n  \"start\": \"2022-09-01\",\n  \"end\": \"2022-09-30\",\n  \"number\": \"160\",\n  \"unit\": \"ha\",\n  \"comparison\": null\n}",
+   "duration_s": 4.33,
+   "output_tokens": 92,
+   "read_tokens": 38,
+   "read_per_s": 195.54366284155816,
+   "write_per_s": 22.014442441909694
+  },
+  {
+   "id": "w4",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"wildfire\",\n  \"place\": \"Insel Rab\",\n  \"start\": \"2020-01-01\",\n  \"end\": \"2020-12-31\",\n  \"number\": \"950\",\n  \"unit\": \"ha\",\n  \"comparison\": \"less_than\"\n}",
+   "duration_s": 4.45,
+   "output_tokens": 93,
+   "read_tokens": 31,
+   "read_per_s": 199.67150816398828,
+   "write_per_s": 21.44206761196663
+  },
+  {
+   "id": "w5",
+   "language": "de",
+   "wrong": [
+    "end"
+   ],
+   "answer": "{\n  \"type\": \"wildfire\",\n  \"place\": \"Varnavas, Griechenland\",\n  \"start\": \"2024-08-11\",\n  \"end\": null,\n  \"number\": \"35\",\n  \"unit\": \"km2\",\n  \"comparison\": null\n}",
+   "duration_s": 4.04,
+   "output_tokens": 82,
+   "read_tokens": 37,
+   "read_per_s": 146.80733719264694,
+   "write_per_s": 21.40933134957817
+  },
+  {
+   "id": "w6",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"wildfire\",\n  \"place\": \"Lübtheen\",\n  \"start\": \"2019-06-30\",\n  \"end\": \"2019-07-08\",\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 4.16,
+   "output_tokens": 86,
+   "read_tokens": 36,
+   "read_per_s": 155.70597521679892,
+   "write_per_s": 21.63300698033509
+  },
+  {
+   "id": "w7",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"wildfire\",\n  \"place\": \"Landiras, Frankreich\",\n  \"start\": \"2022-07-01\",\n  \"end\": \"2022-07-31\",\n  \"number\": \"13.800\",\n  \"unit\": \"ha\",\n  \"comparison\": \"about\"\n}",
+   "duration_s": 4.57,
+   "output_tokens": 95,
+   "read_tokens": 38,
+   "read_per_s": 214.2583278829022,
+   "write_per_s": 21.415173926524538
+  },
+  {
+   "id": "r1",
+   "language": "de",
+   "wrong": [
+    "comparison"
+   ],
+   "answer": "{\n  \"type\": \"water_loss\",\n  \"place\": \"Urmiasee, Iran\",\n  \"start\": \"2020-01-01\",\n  \"end\": null,\n  \"number\": \"60\",\n  \"unit\": \"percent\",\n  \"comparison\": \"less_than\"\n}",
+   "duration_s": 4.25,
+   "output_tokens": 86,
+   "read_tokens": 32,
+   "read_per_s": 121.81288018941903,
+   "write_per_s": 21.319063104928418
+  },
+  {
+   "id": "r2",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"water_loss\",\n  \"place\": \"La Viñuela, Andalusien\",\n  \"start\": \"2023-10-01\",\n  \"end\": \"2023-10-31\",\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": \"about\"\n}",
+   "duration_s": 4.45,
+   "output_tokens": 93,
+   "read_tokens": 32,
+   "read_per_s": 200.83471930209933,
+   "write_per_s": 21.469333157844872
+  },
+  {
+   "id": "r3",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"water_loss\",\n  \"place\": \"Theewaterskloof-Stausee bei Kapstadt\",\n  \"start\": \"2017-01-01\",\n  \"end\": \"2018-03-31\",\n  \"number\": \"28,4\",\n  \"unit\": \"km2\",\n  \"comparison\": \"about\"\n}",
+   "duration_s": 5.02,
+   "output_tokens": 104,
+   "read_tokens": 50,
+   "read_per_s": 205.70883149155355,
+   "write_per_s": 21.561775953470107
+  },
+  {
+   "id": "r4",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"water_loss\",\n  \"place\": \"Forggensee\",\n  \"start\": \"2021-01-01\",\n  \"end\": \"2021-12-31\",\n  \"number\": \"250\",\n  \"unit\": \"ha\",\n  \"comparison\": \"less_than\"\n}",
+   "duration_s": 4.47,
+   "output_tokens": 94,
+   "read_tokens": 31,
+   "read_per_s": 189.5711411571178,
+   "write_per_s": 21.61719389762887
+  },
+  {
+   "id": "f1",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"forest_loss\",\n  \"place\": \"Apuí, Brasilien\",\n  \"start\": \"2020-06-01\",\n  \"end\": null,\n  \"number\": \"1.900\",\n  \"unit\": \"ha\",\n  \"comparison\": \"more_than\"\n}",
+   "duration_s": 4.33,
+   "output_tokens": 89,
+   "read_tokens": 40,
+   "read_per_s": 151.90815632868367,
+   "write_per_s": 21.656479507925408
+  },
+  {
+   "id": "f2",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"forest_loss\",\n  \"place\": \"Boven Digoel, Papua\",\n  \"start\": \"2021-01-01\",\n  \"end\": \"2021-12-31\",\n  \"number\": \"7,5\",\n  \"unit\": \"km2\",\n  \"comparison\": null\n}",
+   "duration_s": 4.56,
+   "output_tokens": 95,
+   "read_tokens": 40,
+   "read_per_s": 199.3083998525118,
+   "write_per_s": 21.58953155769389
+  },
+  {
+   "id": "f3",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"forest_loss\",\n  \"place\": \"Dannenröder Forst\",\n  \"start\": \"2020-10-01\",\n  \"end\": \"2020-12-31\",\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 4.19,
+   "output_tokens": 88,
+   "read_tokens": 36,
+   "read_per_s": 201.99073086979453,
+   "write_per_s": 21.6972377421206
+  },
+  {
+   "id": "l1",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"flood\",\n  \"place\": \"Distrikt Dadu in Sindh\",\n  \"start\": \"2022-09-01\",\n  \"end\": \"2022-09-30\",\n  \"number\": \"2.400\",\n  \"unit\": \"km2\",\n  \"comparison\": \"about\"\n}",
+   "duration_s": 4.6,
+   "output_tokens": 96,
+   "read_tokens": 39,
+   "read_per_s": 223.72904691426015,
+   "write_per_s": 21.498173786710964
+  },
+  {
+   "id": "l2",
+   "language": "de",
+   "wrong": [
+    "end"
+   ],
+   "answer": "{\n  \"type\": \"flood\",\n  \"place\": \"Erft Blessem\",\n  \"start\": \"2021-07-15\",\n  \"end\": null,\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 3.63,
+   "output_tokens": 76,
+   "read_tokens": 31,
+   "read_per_s": 182.46778854926336,
+   "write_per_s": 21.699957294484044
+  },
+  {
+   "id": "l3",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"flood\",\n  \"place\": \"Lebus\",\n  \"start\": \"2024-09-01\",\n  \"end\": \"2024-09-30\",\n  \"number\": \"800\",\n  \"unit\": \"ha\",\n  \"comparison\": \"less_than\"\n}",
+   "duration_s": 4.39,
+   "output_tokens": 91,
+   "read_tokens": 36,
+   "read_per_s": 194.78516819158204,
+   "write_per_s": 21.437125862606127
+  },
+  {
+   "id": "x1",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"out_of_scope\",\n  \"place\": \"Feodossija\",\n  \"start\": \"2024-10-01\",\n  \"end\": \"2024-10-31\",\n  \"number\": \"50\",\n  \"unit\": \"ha\",\n  \"comparison\": null\n}",
+   "duration_s": 4.46,
+   "output_tokens": 92,
+   "read_tokens": 42,
+   "read_per_s": 182.22602100805702,
+   "write_per_s": 21.523026090164922
+  },
+  {
+   "id": "x2",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"out_of_scope\",\n  \"place\": \"Narva\",\n  \"start\": \"2023-01-01\",\n  \"end\": \"2023-12-31\",\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 4.18,
+   "output_tokens": 87,
+   "read_tokens": 44,
+   "read_per_s": 230.35804970498464,
+   "write_per_s": 21.592469751711704
+  },
+  {
+   "id": "x3",
+   "language": "de",
+   "wrong": [
+    "type"
+   ],
+   "answer": "{\n  \"type\": \"other\",\n  \"place\": \"Lindau\",\n  \"start\": \"2022-01-01\",\n  \"end\": \"2022-12-31\",\n  \"number\": null,\n  \"unit\": null,\n  \"comparison\": null\n}",
+   "duration_s": 3.98,
+   "output_tokens": 83,
+   "read_tokens": 31,
+   "read_per_s": 174.01261872151244,
+   "write_per_s": 21.56646719437883
+  },
+  {
+   "id": "o1",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"other\",\n  \"place\": \"Mallorca\",\n  \"start\": \"2023-01-01\",\n  \"end\": \"2023-12-31\",\n  \"number\": \"8\",\n  \"unit\": \"percent\",\n  \"comparison\": \"more_than\"\n}",
+   "duration_s": 4.17,
+   "output_tokens": 89,
+   "read_tokens": 27,
+   "read_per_s": 153.40821927148139,
+   "write_per_s": 22.03765132729268
+  },
+  {
+   "id": "o2",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"other\",\n  \"place\": \"Weesow\",\n  \"start\": \"2020-01-01\",\n  \"end\": \"2020-12-31\",\n  \"number\": \"90.000\",\n  \"unit\": \"acre\",\n  \"comparison\": null\n}",
+   "duration_s": 4.42,
+   "output_tokens": 92,
+   "read_tokens": 35,
+   "read_per_s": 198.75522442304197,
+   "write_per_s": 21.448696838462087
+  },
+  {
+   "id": "i1",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"wildfire\",\n  \"place\": \"Bejís, Spanien\",\n  \"start\": \"2022-08-01\",\n  \"end\": \"2022-08-31\",\n  \"number\": \"17.500\",\n  \"unit\": \"ha\",\n  \"comparison\": null\n}",
+   "duration_s": 4.53,
+   "output_tokens": 94,
+   "read_tokens": 54,
+   "read_per_s": 210.80656935731324,
+   "write_per_s": 21.785803386638275
+  },
+  {
+   "id": "i2",
+   "language": "de",
+   "wrong": [],
+   "answer": "{\n  \"type\": \"flood\",\n  \"place\": \"Passau\",\n  \"start\": \"2024-06-01\",\n  \"end\": \"2024-06-30\",\n  \"number\": \"310\",\n  \"unit\": \"ha\",\n  \"comparison\": \"about\"\n}",
+   "duration_s": 4.22,
+   "output_tokens": 89,
+   "read_tokens": 51,
+   "read_per_s": 205.11748003121002,
+   "write_per_s": 22.180214240705734
+  }
+ ]
+}

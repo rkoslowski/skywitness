@@ -1,0 +1,42 @@
+[project]
+name = "skywitness"
+version = "0.1.0"
+description = "Checks claims about physical change at a place against free satellite images"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+dependencies = [
+    "numpy",
+    "odc-stac",
+    "pystac-client",
+    "rasterio",
+    "xarray",
+]
+
+[project.scripts]
+skywitness = "skywitness.cli:main"
+
+[dependency-groups]
+dev = ["pyright[nodejs]", "pytest", "ruff"]
+
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["SIM905"] # splitting a word list is easier to read than quoting each word
+
+[tool.pyright]
+include = ["src", "tests", "evals"]
+typeCheckingMode = "standard"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-m 'not live'"
+markers = ["live: needs the network, run with -m live"]

@@ -1,0 +1,622 @@
+[
+ {
+  "id": "EMSR719-true",
+  "event": "EMSR719",
+  "variant": "true",
+  "text": "A fire near Tàrbena, Spain, scorched roughly 630 hectares of land in April 2024.",
+  "start": "2024-04-01",
+  "end": "2024-04-30",
+  "claimed_ha": 630,
+  "verdict": "supported"
+ },
+ {
+  "id": "EMSR719-inflated",
+  "event": "EMSR719",
+  "variant": "inflated",
+  "text": "About 1,500 hectares burned in a wildfire near Tàrbena in Spain in April 2024.",
+  "start": "2024-04-01",
+  "end": "2024-04-30",
+  "claimed_ha": 1500,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR719-reduced",
+  "event": "EMSR719",
+  "variant": "reduced",
+  "text": "In April 2024, a wildfire destroyed 170 hectares around Tàrbena, Spain.",
+  "start": "2024-04-01",
+  "end": "2024-04-30",
+  "claimed_ha": 170,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR719-wrong_date",
+  "event": "EMSR719",
+  "variant": "wrong_date",
+  "text": "The wildfire near Tàrbena, Spain, burned about 630 hectares in April 2022.",
+  "start": "2022-04-01",
+  "end": "2022-04-30",
+  "claimed_ha": 630,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR737-true",
+  "event": "EMSR737",
+  "variant": "true",
+  "text": "In July 2024, a wildfire destroyed 540 hectares around Stimagka, Greece.",
+  "start": "2024-07-01",
+  "end": "2024-07-31",
+  "claimed_ha": 540,
+  "verdict": "supported"
+ },
+ {
+  "id": "EMSR737-inflated",
+  "event": "EMSR737",
+  "variant": "inflated",
+  "text": "About 1,100 hectares burned in a wildfire near Stimagka in Greece in July 2024.",
+  "start": "2024-07-01",
+  "end": "2024-07-31",
+  "claimed_ha": 1100,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR737-reduced",
+  "event": "EMSR737",
+  "variant": "reduced",
+  "text": "A fire near Stimagka, Greece, scorched roughly 160 hectares of land in July 2024.",
+  "start": "2024-07-01",
+  "end": "2024-07-31",
+  "claimed_ha": 160,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR737-wrong_date",
+  "event": "EMSR737",
+  "variant": "wrong_date",
+  "text": "A fire near Stimagka, Greece, scorched roughly 540 hectares of land in July 2022.",
+  "start": "2022-07-01",
+  "end": "2022-07-31",
+  "claimed_ha": 540,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR743-true",
+  "event": "EMSR743",
+  "variant": "true",
+  "text": "About 780 hectares burned in a wildfire near Petries in Greece in July 2024.",
+  "start": "2024-07-01",
+  "end": "2024-07-31",
+  "claimed_ha": 780,
+  "verdict": "supported"
+ },
+ {
+  "id": "EMSR743-inflated",
+  "event": "EMSR743",
+  "variant": "inflated",
+  "text": "In July 2024, a wildfire destroyed 1,700 hectares around Petries, Greece.",
+  "start": "2024-07-01",
+  "end": "2024-07-31",
+  "claimed_ha": 1700,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR743-reduced",
+  "event": "EMSR743",
+  "variant": "reduced",
+  "text": "About 200 hectares burned in a wildfire near Petries in Greece in July 2024.",
+  "start": "2024-07-01",
+  "end": "2024-07-31",
+  "claimed_ha": 200,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR743-wrong_date",
+  "event": "EMSR743",
+  "variant": "wrong_date",
+  "text": "In July 2021, a wildfire destroyed 780 hectares around Petries, Greece.",
+  "start": "2021-07-01",
+  "end": "2021-07-31",
+  "claimed_ha": 780,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR745-true",
+  "event": "EMSR745",
+  "variant": "true",
+  "text": "In August 2024, a wildfire destroyed 980 hectares around Agia Paraskevi, Greece.",
+  "start": "2024-08-01",
+  "end": "2024-08-31",
+  "claimed_ha": 980,
+  "verdict": "supported"
+ },
+ {
+  "id": "EMSR745-inflated",
+  "event": "EMSR745",
+  "variant": "inflated",
+  "text": "The wildfire near Agia Paraskevi, Greece, burned about 2,700 hectares in August 2024.",
+  "start": "2024-08-01",
+  "end": "2024-08-31",
+  "claimed_ha": 2700,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR745-reduced",
+  "event": "EMSR745",
+  "variant": "reduced",
+  "text": "A fire near Agia Paraskevi, Greece, scorched roughly 350 hectares of land in August 2024.",
+  "start": "2024-08-01",
+  "end": "2024-08-31",
+  "claimed_ha": 350,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR745-wrong_date",
+  "event": "EMSR745",
+  "variant": "wrong_date",
+  "text": "About 980 hectares burned in a wildfire near Agia Paraskevi in Greece in August 2023.",
+  "start": "2023-08-01",
+  "end": "2023-08-31",
+  "claimed_ha": 980,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR748-true",
+  "event": "EMSR748",
+  "variant": "true",
+  "text": "A fire near Central Madeira, Portugal, scorched roughly 5,100 hectares of land in August 2024.",
+  "start": "2024-08-01",
+  "end": "2024-08-31",
+  "claimed_ha": 5100,
+  "verdict": "supported"
+ },
+ {
+  "id": "EMSR748-inflated",
+  "event": "EMSR748",
+  "variant": "inflated",
+  "text": "In August 2024, a wildfire destroyed 10,000 hectares around Central Madeira, Portugal.",
+  "start": "2024-08-01",
+  "end": "2024-08-31",
+  "claimed_ha": 10000,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR748-reduced",
+  "event": "EMSR748",
+  "variant": "reduced",
+  "text": "A fire near Central Madeira, Portugal, scorched roughly 1,400 hectares of land in August 2024.",
+  "start": "2024-08-01",
+  "end": "2024-08-31",
+  "claimed_ha": 1400,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR748-wrong_date",
+  "event": "EMSR748",
+  "variant": "wrong_date",
+  "text": "About 5,100 hectares burned in a wildfire near Central Madeira in Portugal in August 2023.",
+  "start": "2023-08-01",
+  "end": "2023-08-31",
+  "claimed_ha": 5100,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR749-true",
+  "event": "EMSR749",
+  "variant": "true",
+  "text": "The wildfire near Paggaio, Greece, burned about 1,500 hectares between 22 August and 4 September 2024.",
+  "start": "2024-08-22",
+  "end": "2024-09-04",
+  "claimed_ha": 1500,
+  "verdict": "supported"
+ },
+ {
+  "id": "EMSR749-inflated",
+  "event": "EMSR749",
+  "variant": "inflated",
+  "text": "A fire near Paggaio, Greece, scorched roughly 3,300 hectares of land between 22 August and 4 September 2024.",
+  "start": "2024-08-22",
+  "end": "2024-09-04",
+  "claimed_ha": 3300,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR749-reduced",
+  "event": "EMSR749",
+  "variant": "reduced",
+  "text": "About 570 hectares burned in a wildfire near Paggaio in Greece between 22 August and 4 September 2024.",
+  "start": "2024-08-22",
+  "end": "2024-09-04",
+  "claimed_ha": 570,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR749-wrong_date",
+  "event": "EMSR749",
+  "variant": "wrong_date",
+  "text": "About 1,500 hectares burned in a wildfire near Paggaio in Greece between 22 August and 4 September 2023.",
+  "start": "2023-08-22",
+  "end": "2023-09-04",
+  "claimed_ha": 1500,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR801-true",
+  "event": "EMSR801",
+  "variant": "true",
+  "text": "In April 2025, a wildfire destroyed 180 hectares around Biebrza National Park, Poland.",
+  "start": "2025-04-01",
+  "end": "2025-04-30",
+  "claimed_ha": 180,
+  "verdict": "supported"
+ },
+ {
+  "id": "EMSR801-inflated",
+  "event": "EMSR801",
+  "variant": "inflated",
+  "text": "About 400 hectares burned in a wildfire near Biebrza National Park in Poland in April 2025.",
+  "start": "2025-04-01",
+  "end": "2025-04-30",
+  "claimed_ha": 400,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR801-reduced",
+  "event": "EMSR801",
+  "variant": "reduced",
+  "text": "About 50 hectares burned in a wildfire near Biebrza National Park in Poland in April 2025.",
+  "start": "2025-04-01",
+  "end": "2025-04-30",
+  "claimed_ha": 50,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR801-wrong_date",
+  "event": "EMSR801",
+  "variant": "wrong_date",
+  "text": "The wildfire near Biebrza National Park, Poland, burned about 180 hectares in April 2024.",
+  "start": "2024-04-01",
+  "end": "2024-04-30",
+  "claimed_ha": 180,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR807-true",
+  "event": "EMSR807",
+  "variant": "true",
+  "text": "A fire near Thymari, Greece, scorched roughly 250 hectares of land in June 2025.",
+  "start": "2025-06-01",
+  "end": "2025-06-30",
+  "claimed_ha": 250,
+  "verdict": "supported"
+ },
+ {
+  "id": "EMSR807-inflated",
+  "event": "EMSR807",
+  "variant": "inflated",
+  "text": "In June 2025, a wildfire destroyed 540 hectares around Thymari, Greece.",
+  "start": "2025-06-01",
+  "end": "2025-06-30",
+  "claimed_ha": 540,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR807-reduced",
+  "event": "EMSR807",
+  "variant": "reduced",
+  "text": "About 75 hectares burned in a wildfire near Thymari in Greece in June 2025.",
+  "start": "2025-06-01",
+  "end": "2025-06-30",
+  "claimed_ha": 75,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR809-true",
+  "event": "EMSR809",
+  "variant": "true",
+  "text": "The wildfire near Agia Fotia, Greece, burned about 480 hectares in July 2025.",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "claimed_ha": 480,
+  "verdict": "supported"
+ },
+ {
+  "id": "EMSR809-inflated",
+  "event": "EMSR809",
+  "variant": "inflated",
+  "text": "The wildfire near Agia Fotia, Greece, burned about 1,100 hectares in July 2025.",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "claimed_ha": 1100,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR809-reduced",
+  "event": "EMSR809",
+  "variant": "reduced",
+  "text": "The wildfire near Agia Fotia, Greece, burned about 180 hectares in July 2025.",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "claimed_ha": 180,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR809-wrong_date",
+  "event": "EMSR809",
+  "variant": "wrong_date",
+  "text": "A fire near Agia Fotia, Greece, scorched roughly 480 hectares of land in July 2024.",
+  "start": "2024-07-01",
+  "end": "2024-07-31",
+  "claimed_ha": 480,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR812-true",
+  "event": "EMSR812",
+  "variant": "true",
+  "text": "In July 2025, a wildfire destroyed 2,000 hectares around Pauls, Spain.",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "claimed_ha": 2000,
+  "verdict": "supported"
+ },
+ {
+  "id": "EMSR812-inflated",
+  "event": "EMSR812",
+  "variant": "inflated",
+  "text": "In July 2025, a wildfire destroyed 5,500 hectares around Pauls, Spain.",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "claimed_ha": 5500,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR812-reduced",
+  "event": "EMSR812",
+  "variant": "reduced",
+  "text": "About 730 hectares burned in a wildfire near Pauls in Spain in July 2025.",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "claimed_ha": 730,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR812-wrong_date",
+  "event": "EMSR812",
+  "variant": "wrong_date",
+  "text": "In July 2024, a wildfire destroyed 2,000 hectares around Pauls, Spain.",
+  "start": "2024-07-01",
+  "end": "2024-07-31",
+  "claimed_ha": 2000,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR815-true",
+  "event": "EMSR815",
+  "variant": "true",
+  "text": "The wildfire near Kastania, Greece, burned about 1,600 hectares in July 2025.",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "claimed_ha": 1600,
+  "verdict": "supported"
+ },
+ {
+  "id": "EMSR815-inflated",
+  "event": "EMSR815",
+  "variant": "inflated",
+  "text": "About 3,700 hectares burned in a wildfire near Kastania in Greece in July 2025.",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "claimed_ha": 3700,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR815-reduced",
+  "event": "EMSR815",
+  "variant": "reduced",
+  "text": "About 430 hectares burned in a wildfire near Kastania in Greece in July 2025.",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "claimed_ha": 430,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR815-wrong_date",
+  "event": "EMSR815",
+  "variant": "wrong_date",
+  "text": "In July 2022, a wildfire destroyed 1,600 hectares around Kastania, Greece.",
+  "start": "2022-07-01",
+  "end": "2022-07-31",
+  "claimed_ha": 1600,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR817-true",
+  "event": "EMSR817",
+  "variant": "true",
+  "text": "In July 2025, a wildfire destroyed 1,400 hectares around Navaluenga, Spain.",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "claimed_ha": 1400,
+  "verdict": "supported"
+ },
+ {
+  "id": "EMSR817-inflated",
+  "event": "EMSR817",
+  "variant": "inflated",
+  "text": "A fire near Navaluenga, Spain, scorched roughly 2,800 hectares of land in July 2025.",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "claimed_ha": 2800,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR817-reduced",
+  "event": "EMSR817",
+  "variant": "reduced",
+  "text": "In July 2025, a wildfire destroyed 520 hectares around Navaluenga, Spain.",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "claimed_ha": 520,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR817-wrong_date",
+  "event": "EMSR817",
+  "variant": "wrong_date",
+  "text": "About 1,400 hectares burned in a wildfire near Navaluenga in Spain in July 2024.",
+  "start": "2024-07-01",
+  "end": "2024-07-31",
+  "claimed_ha": 1400,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR818-true",
+  "event": "EMSR818",
+  "variant": "true",
+  "text": "The wildfire near Kythira, Greece, burned about 2,800 hectares in July 2025.",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "claimed_ha": 2800,
+  "verdict": "supported"
+ },
+ {
+  "id": "EMSR818-inflated",
+  "event": "EMSR818",
+  "variant": "inflated",
+  "text": "About 7,200 hectares burned in a wildfire near Kythira in Greece in July 2025.",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "claimed_ha": 7200,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR818-reduced",
+  "event": "EMSR818",
+  "variant": "reduced",
+  "text": "In July 2025, a wildfire destroyed 960 hectares around Kythira, Greece.",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "claimed_ha": 960,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR818-wrong_date",
+  "event": "EMSR818",
+  "variant": "wrong_date",
+  "text": "About 2,800 hectares burned in a wildfire near Kythira in Greece in July 2024.",
+  "start": "2024-07-01",
+  "end": "2024-07-31",
+  "claimed_ha": 2800,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR826-true",
+  "event": "EMSR826",
+  "variant": "true",
+  "text": "Between 28 July and 9 August 2025, a wildfire destroyed 1,800 hectares around El Arenal, Spain.",
+  "start": "2025-07-28",
+  "end": "2025-08-09",
+  "claimed_ha": 1800,
+  "verdict": "supported"
+ },
+ {
+  "id": "EMSR826-inflated",
+  "event": "EMSR826",
+  "variant": "inflated",
+  "text": "About 4,700 hectares burned in a wildfire near El Arenal in Spain between 28 July and 9 August 2025.",
+  "start": "2025-07-28",
+  "end": "2025-08-09",
+  "claimed_ha": 4700,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR826-reduced",
+  "event": "EMSR826",
+  "variant": "reduced",
+  "text": "Between 28 July and 9 August 2025, a wildfire destroyed 640 hectares around El Arenal, Spain.",
+  "start": "2025-07-28",
+  "end": "2025-08-09",
+  "claimed_ha": 640,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR826-wrong_date",
+  "event": "EMSR826",
+  "variant": "wrong_date",
+  "text": "The wildfire near El Arenal, Spain, burned about 1,800 hectares between 28 July and 9 August 2024.",
+  "start": "2024-07-28",
+  "end": "2024-08-09",
+  "claimed_ha": 1800,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR828-true",
+  "event": "EMSR828",
+  "variant": "true",
+  "text": "In August 2025, a wildfire destroyed 1,600 hectares around Keratea, Greece.",
+  "start": "2025-08-01",
+  "end": "2025-08-31",
+  "claimed_ha": 1600,
+  "verdict": "supported"
+ },
+ {
+  "id": "EMSR828-inflated",
+  "event": "EMSR828",
+  "variant": "inflated",
+  "text": "About 4,500 hectares burned in a wildfire near Keratea in Greece in August 2025.",
+  "start": "2025-08-01",
+  "end": "2025-08-31",
+  "claimed_ha": 4500,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR828-reduced",
+  "event": "EMSR828",
+  "variant": "reduced",
+  "text": "About 570 hectares burned in a wildfire near Keratea in Greece in August 2025.",
+  "start": "2025-08-01",
+  "end": "2025-08-31",
+  "claimed_ha": 570,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR834-true",
+  "event": "EMSR834",
+  "variant": "true",
+  "text": "The wildfire near Volissos, Greece, burned about 6,700 hectares in August 2025.",
+  "start": "2025-08-01",
+  "end": "2025-08-31",
+  "claimed_ha": 6700,
+  "verdict": "supported"
+ },
+ {
+  "id": "EMSR834-inflated",
+  "event": "EMSR834",
+  "variant": "inflated",
+  "text": "A fire near Volissos, Greece, scorched roughly 18,000 hectares of land in August 2025.",
+  "start": "2025-08-01",
+  "end": "2025-08-31",
+  "claimed_ha": 18000,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR834-reduced",
+  "event": "EMSR834",
+  "variant": "reduced",
+  "text": "In August 2025, a wildfire destroyed 2,100 hectares around Volissos, Greece.",
+  "start": "2025-08-01",
+  "end": "2025-08-31",
+  "claimed_ha": 2100,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "EMSR834-wrong_date",
+  "event": "EMSR834",
+  "variant": "wrong_date",
+  "text": "In August 2023, a wildfire destroyed 6,700 hectares around Volissos, Greece.",
+  "start": "2023-08-01",
+  "end": "2023-08-31",
+  "claimed_ha": 6700,
+  "verdict": "contradicted"
+ }
+]

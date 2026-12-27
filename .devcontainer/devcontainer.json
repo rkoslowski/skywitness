@@ -1,0 +1,13 @@
+{
+  "name": "skywitness",
+  "build": { "dockerfile": "Containerfile" },
+  "remoteUser": "dev",
+  // Rootless Podman: keep file ownership, let SELinux allow the mounted repo, and reach the
+  // model server on port 8089 of this machine.
+  "runArgs": ["--userns=keep-id", "--security-opt=label=disable", "--network=pasta:-T,8089"],
+  "mounts": ["source=skywitness-uv-cache,target=/home/dev/.cache/uv,type=volume"],
+  "postCreateCommand": "git config core.hooksPath .githooks && uv sync",
+  "customizations": {
+    "vscode": { "extensions": ["ms-python.python", "charliermarsh.ruff", "tamasfe.even-better-toml"] }
+  }
+}

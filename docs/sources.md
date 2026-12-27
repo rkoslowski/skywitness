@@ -12,7 +12,8 @@ All entries were checked on **26 December 2026**, unless marked otherwise. "Test
 - **Limits:** none published. Element 84 says the service is not guaranteed.
 - **Watch out:**
   - Pixels are already corrected for the 2022 offset, whatever the metadata says. See [ADR 0001](adr/0001-imagery-source-and-offset.md).
-  - The same pass can appear more than once.
+  - The same pass can appear more than once, processed by different versions. Example: tile 29TNE on 7 August 2021, versions 03.01 and 05.00. Keep the newest.
+  - The number at the end of an item name (`_0`, `_1`) does not mark duplicates. On 29 November 2024, two satellites passed over tile 31SEA 25 seconds apart. These are two passes. Compare `s2:datatake_id` without its version.
   - A version 2 of the API is in beta and changes the collections.
 
 ### Sentinel-2 Collection 1 on Earth Search: for cross-checks
@@ -48,7 +49,8 @@ Not used in version 1, so its licence and limits are **unverified**. Files on Ea
 - **One activation, with products:** https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations/?code=EMSR812
 - **Terms:** [free to reproduce, distribute and adapt](https://mapping.emergency.copernicus.eu/terms-and-conditions/). Some data is restricted. Credit "© European Union, Copernicus Emergency Management Service".
 - **Content:** 363 fire and 272 flood activations since 2017. Some are risk studies (codes starting `EMSN`), not events, so filter them out.
-- **Limits:** none published.
+- **Limits:** none published, but the address for single activations answers "429 Too Many Requests" after about 100 requests in a short time, and stays closed for a while. Keep the answers, and wait 2 seconds between requests.
+- **Watch out:** the burnt area is "NA" in every 2026 map we checked, and the total of the activation looks unreliable: EMSR889 and EMSR890 are different fires, and both say 3,270 ha. Use only maps with their own number.
 - **Watch out:** maps made during an event are partial. One area of EMSR831 had 10 updates. Use the final map, as of its image date. Many maps come from sharper commercial images than ours.
 
 ### EFFIS burnt areas
@@ -105,7 +107,7 @@ Not used in version 1, so its licence and limits are **unverified**. Files on Ea
 | [TerraMind 1.0](https://huggingface.co/ibm-esa-geospatial/TerraMind-1.0-base) | Apache-2.0 | not stated | Only if evals show a need |
 | [OlmoEarth](https://huggingface.co/allenai/OlmoEarth-v1-Base) | Restricted | 89 million | **Not used.** Its licence limits use and passes the limits on. |
 
-Speed and German quality of the candidates are **not tested yet**.
+The first, third and fourth were tested on reading claims on 27 December 2026, see the [report](../evals/reports/2026-12-27-parsing.md). **Gemma 4 E4B was chosen**, see [ADR 0011](adr/0011-gemma-as-local-model.md). The files came from `Qwen/Qwen3-VL-4B-Instruct-GGUF`, `ggml-org/gemma-4-E4B-it-GGUF` and `mistralai/Ministral-3-8B-Instruct-2512-GGUF`.
 
 ## Related research
 
@@ -116,4 +118,7 @@ Speed and German quality of the candidates are **not tested yet**.
 | [GeoMMBench](https://arxiv.org/abs/2604.08896) | 1,053 multiple-choice questions on general tasks. |
 | [GEO-Bench-2](https://arxiv.org/abs/2511.15658) | Compares foundation models. Burn scar results drop most when the invisible bands are removed. |
 
-A short search found no benchmark for checking claims against satellite images. Search properly before saying so in public.
+| [Vaghefi et al., corporate claims](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7084378) | An LLM checks companies' environmental claims against satellite data. **The closest work found.** Known only from a search summary, because the page refused automated access. Read it before writing about novelty. |
+| [Satellite Land Change Evidence](https://apify.com/dar-data/satellite-land-change-evidence) | A paid tool. Takes an area and a date, and reports whether the land changed, with hectares and a record of the scenes. Its page mentions neither free-text claims nor a comparison with a claimed area. |
+
+**Do not say that nobody has checked claims against satellite images.** A few searches on 27 December 2026 found no public benchmark for claims with a place, a date and an area, and no free tool that checks them with fixed rules. Search properly before saying even that in public.
