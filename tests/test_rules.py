@@ -1,5 +1,6 @@
 """One test for every row and boundary of SPEC section 6."""
 
+import numpy as np
 import pytest
 
 from skywitness.verdict.rules import MIN_CHANGE_HA, Measured, Verdict, decide
@@ -112,6 +113,8 @@ def test_confidence_falls_with_doubts() -> None:
     assert decide(1000, "about", cloudy, 5).confidence == "medium"
     assert decide(1000, "about", Measured(1000, 700, 1100, 0.9), 5).confidence == "low"
     assert decide(1300, "about", exact(1000), 5).confidence is None
+    # numpy numbers compare to numpy booleans, which do not add up like Python ones.
+    assert decide(1000, "about", exact(1000, np.float64(0.9)), 5).confidence == "medium"
 
 
 def test_bounds_in_the_wrong_order_are_an_error() -> None:

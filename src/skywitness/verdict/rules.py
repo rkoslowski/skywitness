@@ -66,6 +66,6 @@ def decide(
     reason = compare(claimed, comparison, measured.best, smallest)
     if reason == "unclear" or ("matches" in reasons and len(reasons - {"unclear"}) > 1):
         return Verdict("cannot_tell", "uncertain_measurement")
-    doubts = ("unclear" in reasons) + (measured.visible_share < NEARLY_ALL_VISIBLE)
+    doubts = ("unclear" in reasons) + bool(measured.visible_share < NEARLY_ALL_VISIBLE)
     outcome = "supported" if reason == "matches" else "contradicted"
     return Verdict(outcome, reason, ("high", "medium", "low")[doubts])

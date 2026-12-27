@@ -40,6 +40,8 @@ FIRES_AT_ONCE = 10
 # claim: the period named in the claim, often a whole month. This is all the pipeline will know.
 DATE_RULES = ("map", "claim")
 STEPS = range(10, 51)  # thresholds in hundredths of dNBR
+# The same for the variants that evals.indices compares.
+INDEX_STEPS = {"dnbr": STEPS, "rbr": range(5, 41), "rdnbr": range(20, 121)}
 SPARSE_NBR = 0.12  # only used to group the fires in the report
 LOW_OPTIONS = (27, 28, 30, 32, 35, 40, 44)
 
@@ -59,12 +61,30 @@ def search_days(fire: Json, rule: str) -> tuple[date, date]:
     return start - timedelta(days=1), end
 
 
-def area_by_threshold(before: Window, after: Window) -> dict[str, float]:
+def burn_changes(before: Window, after: Window) -> dict[str, np.ndarray]:
+    """The fall of the burn index, plain and relative to how green the ground was before.
+
+    rbr: Parks et al. 2014. rdnbr: Miller and Thode 2007, with a floor against dividing by zero.
+    """
+    start = burn_index(before)
+    fall = start - burn_index(after)
+    return {
+        "dnbr": fall,
+        "rbr": fall / (start + 1.001),
+        "rdnbr": fall / np.sqrt(np.maximum(np.abs(start), 0.001)),
+    }
+
+
+def area_by_threshold(before: Window, after: Window) -> dict[str, dict[str, float]]:
     """Visible hectares at or above each threshold, counted as in `measure_burnt_area`."""
-    change = burn_index(before) - burn_index(after)
-    land = before.clear & after.clear & ~before.water & np.isfinite(change)
-    values = change[land]
-    return {str(s): round(float((values >= s / 100).sum() * PIXEL_HA), 2) for s in STEPS}
+    land = before.clear & after.clear & ~before.water
+    areas = {}
+    for name, change in burn_changes(before, after).items():
+        values = change[land & np.isfinite(change)]
+        areas[name] = {
+            str(s): round(float((values >= s / 100).sum() * PIXEL_HA), 2) for s in INDEX_STEPS[name]
+        }
+    return areas
 
 
 def measure_fire(fire: Json, rule: str) -> Json:
@@ -92,7 +112,7 @@ def measure_fire(fire: Json, rule: str) -> Json:
         "high_ha": round(result.high_ha, 2),
         "visible_share": round(result.visible_share, 4),
         "nbr_before": round(float(np.median(burn_index(before)[changed])), 3),
-        "visible_ha_by_dnbr": area_by_threshold(before, after),
+        "visible_ha_by": area_by_threshold(before, after),
     }
 
 
@@ -107,7 +127,7 @@ def measure_all() -> None:
 
 
 def low_at(record: Json, step: int) -> float:
-    return record["visible_ha_by_dnbr"][str(step)]
+    return record["visible_ha_by"]["dnbr"][str(step)]
 
 
 def strictest_needed(records: list[Json], ems: dict[str, float]) -> int:
