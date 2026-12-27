@@ -27,6 +27,8 @@ REASONS = {
     "understated": "The claimed size is much smaller than what the images show.",
     "no_change_found": "The images show no such change at this place in this period.",
     "uncertain_measurement": "Our measurement is too uncertain to decide.",
+    "cut_off": "The fire goes on outside the area we searched, so we do not know its full size.",
+    "part_of_region": "The claim is about a larger region, and we checked only one place in it.",
     "cloud_cover": "Clouds hide too much of the place.",
     "too_small_to_see": "The claimed change is too small for these images.",
     "no_scenes": "There are no clear enough images from before and after.",
@@ -45,13 +47,19 @@ def amount(value: float, unit: str) -> str:
     return f"{value:,.{decimals}f}{UNITS[unit]}"
 
 
+def is_cut_off(measurement: Record) -> bool:
+    """False for lakes, and for checks saved before this was looked at."""
+    return measurement.get("cut_off", False)
+
+
 def measured_sentence(claim: Record, measurement: Record) -> str:
     """Written by code, because a model mixes up dates, ranges and shares."""
     best, low, high = (amount(measurement[k], measurement["unit"]) for k in ("best", "low", "high"))
     first, second = measurement["before"]["day"], measurement["after"]["day"]
+    rest = " This is only the part inside the area we searched." if is_cut_off(measurement) else ""
     return (
         f"Between the images of {first} and {second}, we measured a {CHANGES[claim['type']]} of "
-        f"{best}, with a likely range of {low} to {high}."
+        f"{best}, with a likely range of {low} to {high}.{rest}"
     )
 
 

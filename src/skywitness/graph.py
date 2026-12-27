@@ -15,7 +15,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
 from skywitness import pipeline
-from skywitness.claims.places import PlaceUnclear, find_places
+from skywitness.claims.places import PlaceUnclear, find_places, is_region
 
 Record = dict[str, Any]
 DEFAULT_DATABASE = "postgresql://skywitness@127.0.0.1:5433/skywitness"
@@ -28,6 +28,8 @@ class State(TypedDict):
     text: str
     claim: Record
     places: list[Record]
+    region: bool  # the claim names something too large to check as a whole
+    searched: bool  # the places come from a name that the user typed, not from the claim
     problem: str | None  # why the last answer of the user could not be used
     place: Record
     measurement: Record
@@ -42,7 +44,8 @@ def _read(state: State) -> Record:
 
 
 def _locate(state: State) -> Record:
-    return _search(state["claim"]["place"])
+    name = state["claim"]["place"]
+    return _search(name) | {"region": is_region(name)}
 
 
 def _search(name: str) -> Record:
@@ -58,13 +61,16 @@ def _confirm(state: State) -> Command:
         {"claim": state["claim"], "places": state["places"], "problem": state.get("problem")}
     )
     if isinstance(answer, dict) and isinstance(answer.get("search"), str):
-        return Command(goto="confirm", update=_search(answer["search"]))
+        return Command(goto="confirm", update=_search(answer["search"]) | {"searched": True})
     try:
         confirmed = pipeline.read_confirmation(
             answer, state["places"], state["claim"], date.today()
         )
     except ValueError as error:
         return Command(goto="confirm", update={"problem": str(error)})
+    # Whoever picks a match for the name in the claim says that the claim means that place.
+    elsewhere = state.get("searched", False) or confirmed["place"]["source"] == "user"
+    confirmed["claim"]["region"] = state.get("region", False) and elsewhere
     return Command(goto="measure", update=confirmed | {"problem": None})
 
 

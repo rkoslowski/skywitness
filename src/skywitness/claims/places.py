@@ -62,8 +62,8 @@ def widen(bbox: Bbox, margin_km: float) -> Bbox:
     )
 
 
-def read_places(answer: list[dict[str, Any]]) -> list[Place]:
-    """Best match first, as Nominatim sorted them. Leaves out what is too large to search."""
+def _read_all(answer: list[dict[str, Any]]) -> list[Place]:
+    """Best match first, as Nominatim sorted them."""
     places = []
     for found in answer:
         if found["category"] not in PLACE_CATEGORIES:
@@ -75,9 +75,13 @@ def read_places(answer: list[dict[str, Any]]) -> list[Place]:
             kind=found.get("addresstype") or found.get("type") or "",
             source=f"{found['osm_type']}/{found['osm_id']}",
         )
-        if place.size_km <= MAX_PLACE_KM:
-            places.append(place)
+        places.append(place)
     return places
+
+
+def read_places(answer: list[dict[str, Any]]) -> list[Place]:
+    """Leaves out what is too large to search."""
+    return [place for place in _read_all(answer) if place.size_km <= MAX_PLACE_KM]
 
 
 def _ask(query: str, folder: Path) -> list[dict[str, Any]]:
@@ -100,18 +104,31 @@ def _ask(query: str, folder: Path) -> list[dict[str, Any]]:
             last.write(".")
 
 
-def find_places(name: str) -> list[Place]:
-    """Possible places for a name, best match first. Raises PlaceUnclear if there is none."""
+def _look_up(name: str) -> list[dict[str, Any]]:
+    """The saved answer for a name, or a new one."""
     query = " ".join(name.split())
     folder = cache_folder() / "places"
     folder.mkdir(parents=True, exist_ok=True)
     stored = folder / f"{hashlib.sha256(query.lower().encode()).hexdigest()[:32]}.json"
     if stored.exists():
-        answer = json.loads(stored.read_text())
-    else:
-        answer = _ask(query, folder)
-        stored.write_text(json.dumps(answer, ensure_ascii=False))
+        return json.loads(stored.read_text())
+    answer = _ask(query, folder)
+    stored.write_text(json.dumps(answer, ensure_ascii=False))
+    return answer
+
+
+def is_region(name: str) -> bool:
+    """Whether the best match is too large to search, such as a state or a long river."""
+    places = _read_all(_look_up(name))
+    return bool(places) and places[0].size_km > MAX_PLACE_KM
+
+
+def find_places(name: str) -> list[Place]:
+    """Possible places for a name, best match first. Raises PlaceUnclear if there is none."""
+    answer = _look_up(name)
     places = read_places(answer)
-    if not places:
-        raise PlaceUnclear(f"No usable place was found for {query!r}.")
-    return places
+    if places:
+        return places
+    if _read_all(answer):
+        raise PlaceUnclear(f"{name!r} is too large to check as a whole. Search for a place in it.")
+    raise PlaceUnclear(f"No usable place was found for {name!r}.")

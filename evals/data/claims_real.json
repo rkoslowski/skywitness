@@ -8,7 +8,8 @@
   "published": "2026-06-05",
   "publisher_says": "misleading",
   "expected_type": "water_loss",
-  "label": null
+  "label": "contradicted",
+  "label_reason": "It clearly did not dry up."
  },
  {
   "id": "loire-2022",
@@ -19,7 +20,8 @@
   "published": "2022-08-22",
   "publisher_says": "false, a side branch was dry",
   "expected_type": "water_loss",
-  "label": null
+  "label": "contradicted",
+  "label_reason": "It did not actually run dry, it was just a branch."
  },
  {
   "id": "california-reservoirs-2025",
@@ -30,7 +32,8 @@
   "published": "2025-01-17",
   "publisher_says": "no major reservoir has been dry for that long",
   "expected_type": "water_loss",
-  "label": null
+  "label": "contradicted",
+  "label_reason": "From the context, the reservoirs did not dry up."
  },
  {
   "id": "victoria-2026",
@@ -41,6 +44,7 @@
   "published": "2026-01-21",
   "publisher_says": "false about the cause, more than 413,000 hectares burned",
   "expected_type": "wildfire",
-  "label": null
+  "label": "supported",
+  "label_reason": "Reported totals are above 400,000 hectares, added up over several fires. Based on reported figures, not on the images."
  }
 ]

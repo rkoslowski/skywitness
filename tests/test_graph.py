@@ -62,6 +62,7 @@ def outside_world(monkeypatch: pytest.MonkeyPatch) -> dict[str, int]:
 
     monkeypatch.setattr(llm, "ask", ask)
     monkeypatch.setattr(graph, "find_places", find)
+    monkeypatch.setattr(graph, "is_region", lambda name: False)
     monkeypatch.setattr(pipeline, "measure", measure)
     return asked
 
@@ -79,6 +80,36 @@ def test_a_claim_leads_to_a_verdict_and_a_card(outside_world: dict[str, int]) ->
     text = as_text(done)
     for part in ("CONTRADICTED", "5,000", "2,144", "2025-06-28", "20 m", "100%", "Copernicus"):
         assert part in text
+
+
+def test_a_cut_off_fire_never_contradicts_a_larger_claim(monkeypatch: pytest.MonkeyPatch) -> None:
+    cut = {"measurement": MEASURED | {"cut_off": True}}
+    monkeypatch.setattr(pipeline, "measure", lambda *_: cut)
+    checks = Checks(InMemorySaver())
+    done = checks.confirm(checks.start(CLAIM)["id"], {"place": 0})
+    assert (done["result"]["outcome"], done["result"]["reason"]) == ("cannot_tell", "cut_off")
+    assert "only the part inside the area we searched" in done["result"]["text"]
+    assert "so it is larger" in as_text(done)
+
+
+@pytest.mark.parametrize(
+    ("answers", "expected"),
+    [
+        ([{"place": 0}], ("contradicted", "exaggerated")),  # the user says that this one is meant
+        ([{"search": "Paüls"}, {"place": 0}], ("cannot_tell", "part_of_region")),
+        ([{"bbox": [0.3, 40.8, 0.4, 40.9]}], ("cannot_tell", "part_of_region")),
+    ],
+)
+def test_one_place_never_contradicts_a_larger_claim_about_a_region(
+    monkeypatch: pytest.MonkeyPatch, answers: list[dict[str, Any]], expected: tuple[str, str]
+) -> None:
+    monkeypatch.setattr(graph, "is_region", lambda name: True)
+    checks = Checks(InMemorySaver())
+    done = checks.start(CLAIM)
+    for answer in answers:
+        done = checks.confirm(done["id"], answer)
+    assert (done["result"]["outcome"], done["result"]["reason"]) == expected
+    assert ("We checked only this place" in as_text(done)) == (expected[0] == "cannot_tell")
 
 
 def test_wrong_answers_ask_again_and_never_measure(outside_world: dict[str, int]) -> None:

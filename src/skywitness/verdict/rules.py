@@ -17,12 +17,16 @@ NEARLY_ALL_VISIBLE = 0.95
 
 @dataclass(frozen=True)
 class Measured:
-    """The estimate with its bounds, in the unit of the claim."""
+    """The estimate with its bounds, in the unit of the claim.
+
+    `cut_off` means that an unknown part lies outside the images.
+    """
 
     best: float
     low: float
     high: float
     visible_share: float
+    cut_off: bool = False
 
 
 @dataclass(frozen=True)
@@ -58,14 +62,15 @@ def decide(
         return Verdict("cannot_tell", "cloud_cover")
     if claimed is not None and claimed < smallest:
         return Verdict("cannot_tell", "too_small_to_see")
+    high = math.inf if measured.cut_off else measured.high
     # A range that jumps over the matching values contains the claimed one, so these are enough.
-    values = [measured.low, measured.best, measured.high]
-    if claimed is not None and measured.low <= claimed <= measured.high:
+    values = [measured.low, measured.best, high]
+    if claimed is not None and measured.low <= claimed <= high:
         values.append(claimed)
     reasons = {compare(claimed, comparison, value, smallest) for value in values}
     reason = compare(claimed, comparison, measured.best, smallest)
     if reason == "unclear" or ("matches" in reasons and len(reasons - {"unclear"}) > 1):
-        return Verdict("cannot_tell", "uncertain_measurement")
+        return Verdict("cannot_tell", "cut_off" if measured.cut_off else "uncertain_measurement")
     doubts = ("unclear" in reasons) + bool(measured.visible_share < NEARLY_ALL_VISIBLE)
     outcome = "supported" if reason == "matches" else "contradicted"
     return Verdict(outcome, reason, ("high", "medium", "low")[doubts])
