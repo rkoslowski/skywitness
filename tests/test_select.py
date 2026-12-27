@@ -5,7 +5,7 @@ import pytest
 from pystac import Item
 from test_search import item
 
-from skywitness import cli
+from skywitness.imagery import select
 from skywitness.imagery.window import Window, make_grid
 
 PLACE = (0.47, 40.865, 0.50, 40.885)
@@ -22,26 +22,26 @@ def three_passes(monkeypatch: pytest.MonkeyPatch) -> None:
         clear = np.array([[chosen[0].id != "d06"]])
         return Window({}, clear, np.zeros((1, 1), bool))
 
-    monkeypatch.setattr(cli, "search_items", lambda *_: items)
-    monkeypatch.setattr(cli, "read_window", read)
+    monkeypatch.setattr(select, "search_items", lambda *_: items)
+    monkeypatch.setattr(select, "read_window", read)
 
 
 @pytest.mark.usefixtures("three_passes")
 @pytest.mark.parametrize(("step", "expected"), [(-1, "d11"), (1, "d01")])
 def test_takes_the_pass_closest_to_the_event(step: int, expected: str) -> None:
-    items, _ = cli.nearest_clear_pass("c", PLACE, make_grid(PLACE), date(2025, 7, 11), step)
+    items, _ = select.nearest_clear_pass("c", PLACE, make_grid(PLACE), (), date(2025, 7, 11), step)
     assert items[0].id == expected
 
 
 @pytest.mark.usefixtures("three_passes")
 def test_skips_cloudy_passes(monkeypatch: pytest.MonkeyPatch) -> None:
-    early = cli.search_items("c", PLACE, date.min, date.max)[:2]
-    monkeypatch.setattr(cli, "search_items", lambda *_: early)
-    items, _ = cli.nearest_clear_pass("c", PLACE, make_grid(PLACE), date(2025, 7, 7), -1)
+    early = select.search_items("c", PLACE, date.min, date.max)[:2]
+    monkeypatch.setattr(select, "search_items", lambda *_: early)
+    items, _ = select.nearest_clear_pass("c", PLACE, make_grid(PLACE), (), date(2025, 7, 7), -1)
     assert items[0].id == "d01"
 
 
 def test_says_so_when_there_is_no_scene(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(cli, "search_items", lambda *_: [])
-    with pytest.raises(SystemExit, match="No clear enough scene"):
-        cli.nearest_clear_pass("c", PLACE, make_grid(PLACE), date(2025, 7, 7), -1)
+    monkeypatch.setattr(select, "search_items", lambda *_: [])
+    with pytest.raises(select.NoClearPass, match="No clear enough scene"):
+        select.nearest_clear_pass("c", PLACE, make_grid(PLACE), (), date(2025, 7, 7), -1)

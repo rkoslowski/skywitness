@@ -5,19 +5,18 @@ import json
 import subprocess
 import sys
 from dataclasses import asdict, dataclass
-from datetime import date, timedelta
+from datetime import date
 from importlib.metadata import version
 from pathlib import Path
 
-from odc.geo.geobox import GeoBox
 from pystac import Item
 
 from skywitness.imagery.offset import STORED_OFFSET
-from skywitness.imagery.search import Bbox, acquired, group_passes, search_items
-from skywitness.imagery.window import Window, make_grid, read_window
+from skywitness.imagery.search import Bbox, acquired
+from skywitness.imagery.select import NoClearPass, nearest_clear_pass
+from skywitness.imagery.window import MIN_VISIBLE_SHARE, Window, make_grid
 from skywitness.measure import wildfire
 
-SEARCH_DAYS = 30
 RESOLUTION_M = 20
 
 
@@ -26,19 +25,6 @@ class Scene:
     day: str
     ids: list[str]
     visible_share: float
-
-
-def nearest_clear_pass(
-    collection: str, bbox: Bbox, grid: GeoBox, day: date, step: int
-) -> tuple[list[Item], Window]:
-    """The closest usable pass on or before `day` (step -1), or on or after it (step 1)."""
-    other = day + step * timedelta(days=SEARCH_DAYS)
-    passes = group_passes(search_items(collection, bbox, min(day, other), max(day, other)))
-    for items in passes[::step]:
-        window = read_window(items, wildfire.BANDS, grid)
-        if window.visible_share >= wildfire.MIN_VISIBLE_SHARE:
-            return items, window
-    raise SystemExit(f"No clear enough scene between {min(day, other)} and {max(day, other)}.")
 
 
 def describe(items: list[Item], window: Window) -> Scene:
@@ -64,11 +50,18 @@ def code_version() -> str:
 def measure(args: argparse.Namespace) -> None:
     bbox: Bbox = tuple(args.bbox)
     grid = make_grid(bbox, RESOLUTION_M)
-    before_items, before = nearest_clear_pass(args.collection, bbox, grid, args.before, -1)
-    after_items, after = nearest_clear_pass(args.collection, bbox, grid, args.after, 1)
+    try:
+        before_items, before = nearest_clear_pass(
+            args.collection, bbox, grid, wildfire.BANDS, args.before, -1
+        )
+        after_items, after = nearest_clear_pass(
+            args.collection, bbox, grid, wildfire.BANDS, args.after, 1
+        )
+    except NoClearPass as error:
+        sys.exit(str(error))
     result = wildfire.measure_burnt_area(before, after, RESOLUTION_M**2 / 10_000)
     scenes = {"before": describe(before_items, before), "after": describe(after_items, after)}
-    enough = result.visible_share >= wildfire.MIN_VISIBLE_SHARE
+    enough = result.visible_share >= MIN_VISIBLE_SHARE
 
     if args.json:
         record = {
@@ -92,7 +85,7 @@ def measure(args: argparse.Namespace) -> None:
     )
     print(f"Visible {result.visible_share:.1%} in both images, at {RESOLUTION_M} m resolution")
     if not enough:
-        print(f"Too little to judge: at least {wildfire.MIN_VISIBLE_SHARE:.0%} is needed.")
+        print(f"Too little to judge: at least {MIN_VISIBLE_SHARE:.0%} is needed.")
     years = sorted({scene.day[:4] for scene in scenes.values()})
     print(f"Contains modified Copernicus Sentinel data {', '.join(years)}")
 

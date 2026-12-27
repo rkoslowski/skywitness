@@ -17,6 +17,9 @@ from skywitness.imagery.search import Bbox
 CLEAR_CLASSES = (2, 4, 5, 6, 7)
 WATER_CLASS = 6
 
+# Below this, too little of the place can be seen to judge it. Starting value from SPEC section 5.
+MIN_VISIBLE_SHARE = 0.80
+
 _READ_THREADS = 8
 
 

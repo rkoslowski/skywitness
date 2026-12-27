@@ -4,6 +4,7 @@ import json
 import os
 import time
 import urllib.request
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -22,19 +23,31 @@ class Reply:
     timings: dict[str, float]
 
 
-def ask(system: str, user: str, schema: dict[str, Any], max_tokens: int = 400) -> Reply:
-    """Ask for JSON that follows `schema`. The server enforces the shape, not the content."""
-    body = {
-        "model": os.environ.get("SKYWITNESS_LLM_MODEL", "local"),
-        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+def build_request(
+    model: str, system: str, user: str, schema: dict[str, Any], images: Sequence[str] = ()
+) -> dict[str, Any]:
+    """Ask for JSON that follows `schema`. The server enforces the shape, not the content.
+
+    `images` are data URLs. They come before the text, as most vision models expect.
+    """
+    content: Any = user
+    if images:
+        content = [{"type": "image_url", "image_url": {"url": url}} for url in images]
+        content.append({"type": "text", "text": user})
+    return {
+        "model": model,
+        "messages": [{"role": "system", "content": system}, {"role": "user", "content": content}],
         "response_format": {
             "type": "json_schema",
             "json_schema": {"name": "answer", "strict": True, "schema": schema},
         },
         "temperature": 0,
         "seed": 0,
-        "max_tokens": max_tokens,
+        "max_tokens": 400,
     }
+
+
+def send(body: dict[str, Any]) -> Reply:
     headers = {"Content-Type": "application/json"}
     if key := os.environ.get("SKYWITNESS_LLM_KEY"):
         headers["Authorization"] = f"Bearer {key}"
@@ -51,3 +64,8 @@ def ask(system: str, user: str, schema: dict[str, Any], max_tokens: int = 400) -
         output_tokens=answer["usage"]["completion_tokens"],
         timings=answer.get("timings", {}),
     )
+
+
+def ask(system: str, user: str, schema: dict[str, Any]) -> Reply:
+    model = os.environ.get("SKYWITNESS_LLM_MODEL", "local")
+    return send(build_request(model, system, user, schema))

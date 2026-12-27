@@ -31,6 +31,23 @@ def detect_language(text: str) -> str:
     return "de" if german > english else "en"
 
 
+# Tried in this order at the text right after the number.
+_UNITS = {
+    "ha": r"ha\b|hectares?\b|hektar",
+    "km2": r"km2\b|km²|sq\.? ?km\b|square kilomet(?:re|er)s?\b|quadratkilometer",
+    "m2": r"m2\b|m²|square met(?:re|er)s?\b|quadratmeter",
+    "acre": r"acres?\b",
+    "percent": r"%|per ?cent\b|prozent",
+}
+
+
+def _unit_at(text: str) -> str | None:
+    for unit, pattern in _UNITS.items():
+        if re.match(rf"[\s-]*(?:{pattern})", text, re.IGNORECASE):
+            return unit
+    return None
+
+
 def _digits(text: str) -> str:
     return re.sub(r"\D", "", text)
 
@@ -46,18 +63,21 @@ def _value(digits: str, language: str) -> float:
     return float(digits.replace(thousands, "").replace(decimal, "."))
 
 
-def number_in_claim(answer: str, claim: str) -> float:
-    """The value of the number in the claim that `answer` points to.
+def size_in_claim(answer: str, claim: str) -> tuple[float, str | None]:
+    """The value and unit of the number in the claim that `answer` points to.
 
     A model may drop separators or be wrong, so its answer only selects a number. The value
     always comes from the claim's own text. 1,200 is 1200 in English and 1.2 in German.
     """
     wanted = _digits(answer)
-    values = {
-        _value(match[1], detect_language(claim)) * _FACTORS.get((match[2] or "").lower(), 1)
-        for match in _NUMBER.finditer(claim)
-        if _digits(match[1]) == wanted
-    }
-    if not wanted or len(values) != 1:
+    sizes = set()
+    for match in _NUMBER.finditer(claim):
+        if _digits(match[1]) != wanted:
+            continue
+        factor = _FACTORS.get((match[2] or "").lower())
+        after = claim[match.end(2 if factor else 1) :]
+        value = _value(match[1], detect_language(claim)) * (factor or 1)
+        sizes.add((value, _unit_at(after)))
+    if not wanted or len(sizes) != 1:
         raise ValueError(f"not one clear number in the claim: {answer!r}")
-    return values.pop()
+    return sizes.pop()

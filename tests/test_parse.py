@@ -13,7 +13,6 @@ GOOD = {
     "start": "2025-07-01",
     "end": "2025-07-31",
     "number": "2,000",
-    "unit": "ha",
     "comparison": "about",
 }
 
@@ -28,7 +27,7 @@ def test_reads_a_good_answer() -> None:
     [
         {"type": "war"},
         {"type": None},
-        {"unit": "miles"},
+        {"comparison": "exactly"},
         {"start": "2025-02-30"},
         {"start": "2025-08-01"},
         {"number": "9999"},

@@ -13,7 +13,6 @@ BANDS = (NIR, SWIR)
 # Starting values from SPEC section 5, not tuned yet.
 BURNT_DNBR = 0.27
 LOOSE_DNBR = 0.10
-MIN_VISIBLE_SHARE = 0.80
 
 
 @dataclass(frozen=True)

@@ -6,10 +6,9 @@ from datetime import date
 from typing import Any
 
 from skywitness import llm
-from skywitness.claims.numbers import detect_language, number_in_claim
+from skywitness.claims.numbers import detect_language, size_in_claim
 
 TYPES = ("wildfire", "water_loss", "forest_loss", "flood", "out_of_scope", "other")
-UNITS = ("ha", "km2", "m2", "acre", "percent")
 COMPARISONS = ("about", "more_than", "less_than")
 
 SYSTEM = """\
@@ -33,7 +32,7 @@ start, end: the period in which the change happened, as YYYY-MM-DD. A month or a
 first to its last day. For one day, start and end are that \
 day. "Since" a time: start is its first day, end is null. null if not given.
 
-number, unit: the size of the change and its unit. Copy the number exactly as written, with its \
+number: the size of the change. Copy the number exactly as written, with its \
 points and commas, but without the unit. null if the claim gives no size. A year is not a size.
 
 comparison: more_than, less_than, or about. Use about when the number is given plainly or roughly. \
@@ -51,7 +50,6 @@ _FIELDS: dict[str, Any] = {
     "start": _DAY,
     "end": _DAY,
     "number": _nullable({"type": "string"}),
-    "unit": _nullable({"type": "string", "enum": list(UNITS)}),
     "comparison": _nullable({"type": "string", "enum": list(COMPARISONS)}),
 }
 SCHEMA: dict[str, Any] = {
@@ -81,17 +79,15 @@ def read_answer(text: str, claim: str) -> ParsedClaim:
         raise ValueError("the answer does not have the expected fields")
     if raw["type"] not in TYPES:
         raise ValueError(f"unexpected type: {raw['type']!r}")
-    for name, allowed in (("unit", UNITS), ("comparison", COMPARISONS)):
-        if raw[name] is not None and raw[name] not in allowed:
-            raise ValueError(f"unexpected {name}: {raw[name]!r}")
+    if raw["comparison"] is not None and raw["comparison"] not in COMPARISONS:
+        raise ValueError(f"unexpected comparison: {raw['comparison']!r}")
     if raw["place"] is not None and not isinstance(raw["place"], str):
         raise ValueError("place is not text")
     value = unit = comparison = None
     if raw["number"] is not None:
         if not isinstance(raw["number"], str):
             raise ValueError("number is not text")
-        value = number_in_claim(raw["number"], claim)
-        unit = raw["unit"]
+        value, unit = size_in_claim(raw["number"], claim)
         comparison = raw["comparison"] or "about"  # a plain number means about that much
     start, end = (date.fromisoformat(raw[n]) if raw[n] else None for n in ("start", "end"))
     if start and end and start > end:
