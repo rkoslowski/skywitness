@@ -10,6 +10,14 @@ def cache_folder() -> Path:
     return Path(os.environ.get("SKYWITNESS_CACHE", "~/.cache/skywitness")).expanduser()
 
 
+def shown_path(path: str) -> str:
+    """The path outside the dev container, if run.sh said where that is."""
+    outside = os.environ.get("SKYWITNESS_HOST_CACHE")
+    if outside and Path(path).is_relative_to(cache_folder()):
+        return str(Path(outside) / Path(path).relative_to(cache_folder()))
+    return path
+
+
 def code_version() -> str:
     """The commit when run from a checkout, so that a measurement can be repeated."""
     try:

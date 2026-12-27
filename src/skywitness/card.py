@@ -3,6 +3,7 @@
 from typing import Any
 
 from skywitness.verdict.explain import CHANGES, LIMITS, amount
+from skywitness.version import shown_path
 
 Record = dict[str, Any]
 
@@ -67,7 +68,7 @@ def as_text(check: Record) -> str:
             f"{scene['visible_share']:.0%} visible"
         )
         lines += [f"          {link}" for link in scene["links"]]
-        lines.append(f"          picture: {check['measurement']['pictures'][name]}")
+        lines.append(f"          picture: {shown_path(check['measurement']['pictures'][name])}")
     lines += [
         f"Visible   {shown['visible_share']:.0%} in both images",
         f"Place     {shown['place']['name']} ({shown['place']['source']})",

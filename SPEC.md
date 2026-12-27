@@ -71,7 +71,8 @@ claim -> parse (LLM) -> scope gate -> resolve place and dates -> USER CONFIRMS
 Rules that hold everywhere:
 
 - **Code measures and code decides.** The LLM never supplies a number or a verdict.
-- **Numbers in the explanation are checked** against the evidence record. If one does not match, a fixed text template is used instead.
+- **Code writes the verdict and the measurement** in the explanation. The model only adds one sentence that compares the claim with the result.
+- **Numbers in that sentence are checked.** If one does not match, a fixed text template is used instead.
 - **Claims, web pages and articles are data, never instructions.** They cannot reach the deciding step except as typed fields.
 - **Earlier fact-checks give context only.** They never influence the verdict.
 

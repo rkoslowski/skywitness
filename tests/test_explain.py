@@ -16,17 +16,23 @@ MEASUREMENT = {
     "before": {"day": "2025-06-28"},
     "after": {"day": "2025-08-02"},
 }
-FACTS = explain.facts(CLAIM, VERDICT, MEASUREMENT)
-GOOD = (
-    "The claim says about 5,000 hectares. The images from 2025-06-28 and 2025-08-02 show 2,144 "
-    "hectares of burnt ground."
+FACTS = explain.facts(CLAIM, VERDICT)
+GOOD = "The claim says about 5,000 hectares burned, much more than what the images show."
+FIXED = (
+    "The claim is contradicted. Between the images of 2025-06-28 and 2025-08-02, we measured a "
+    "burnt area of 2,144 hectares, with a possible range of 1,996 hectares to 3,313 hectares."
 )
 
 
-def test_facts_are_rounded_words() -> None:
-    assert FACTS["claimed"] == "about 5,000 hectares"
-    assert FACTS["measured"] == "burnt area: 2,144 hectares"
-    assert FACTS["possible range"] == "1,996 hectares to 3,313 hectares"
+def test_the_model_sees_only_the_claim_and_the_result() -> None:
+    assert FACTS == {
+        "claimed": "a burnt area of about 5,000 hectares",
+        "result": "The claimed size is much larger than what the images show.",
+    }
+    lake = {"type": "water_loss", "claimed": None, "comparison": None}
+    assert explain.facts(lake, VERDICT)["claimed"] == "a loss of water surface"
+    dry = explain.facts(lake | {"dried_up": True}, VERDICT)
+    assert dry["claimed"] == "that the water dried up"
 
 
 def test_amounts_are_rounded_to_what_can_be_known() -> None:
@@ -35,18 +41,18 @@ def test_amounts_are_rounded_to_what_can_be_known() -> None:
     assert explain.amount(61.8, "percent") == "62%"
 
 
-def test_an_explanation_from_the_facts_passes() -> None:
+def test_a_sentence_from_the_facts_passes() -> None:
     assert explain.problems(GOOD, FACTS) == []
-    assert explain.problems(GOOD.replace("2,144", "2144"), FACTS) == []
+    assert explain.problems(GOOD.replace("5,000", "5000"), FACTS) == []
 
 
 @pytest.mark.parametrize(
     ("text", "problem"),
     [
-        (GOOD.replace("2,144", "2,444"), "number 2444"),
-        (GOOD.replace("2025-08-02", "2025-08-03"), "number 2025-08-03"),
-        (GOOD.replace("2025-08-02", "2025-08-28"), "number 2025-08-28"),  # parts of both dates
-        ("Burnt: 2,144 hectares before and 2,144 hectares after.", "number 2144 more than once"),
+        (GOOD.replace("5,000", "5,500"), "number 5500"),
+        (GOOD + " We measured 2,144 hectares.", "number 2144"),  # true, but not its job
+        (GOOD + " This was on 2025-08-02.", "number 2025-08-02"),
+        (GOOD + " Not 5,000 hectares.", "number 5000 more than once"),
         (GOOD + " That is 57% less.", "number 57"),
         (GOOD + " It is more than twice the real size.", "word 'twice'"),
         (GOOD + " The fire was caused by arson.", "word 'arson'"),
@@ -60,9 +66,8 @@ def test_an_invented_statement_is_caught(text: str, problem: str) -> None:
 
 def test_the_template_always_passes_its_own_check() -> None:
     for reason in explain.REASONS:
-        for outcome in ("supported", "contradicted", "cannot_tell"):
-            known = explain.facts(CLAIM, {"outcome": outcome, "reason": reason}, MEASUREMENT)
-            assert explain.problems(explain.template(known), known) == []
+        known = explain.facts(CLAIM, VERDICT | {"reason": reason})
+        assert explain.problems(explain.template(known), known) == []
 
 
 def reply(text: str) -> llm.Reply:
@@ -70,28 +75,31 @@ def reply(text: str) -> llm.Reply:
 
 
 def test_an_invented_number_is_replaced_by_the_template(monkeypatch: pytest.MonkeyPatch) -> None:
-    invented = json.dumps({"text": GOOD.replace("2,144", "9,999")})
+    invented = json.dumps({"text": GOOD.replace("5,000", "9,999")})
     monkeypatch.setattr(llm, "ask", lambda *_: reply(invented))
-    result, _ = explain.explain("contradicted", FACTS)
+    result, _ = explain.explain(CLAIM, VERDICT, MEASUREMENT)
     assert result["source"] == "template" and result["rejected"] == ["number 9999"]
-    assert result["text"].startswith("The claim is contradicted.")
-    assert "9,999" not in result["text"] and "2,144" in result["text"]
+    assert result["text"] == f"{FIXED} {explain.template(FACTS)}"
 
 
-def test_good_and_broken_answers(monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.parametrize("answer", ['{"text": "cut o', '{"text": " "}', "[]"])
+def test_a_broken_answer_leads_to_the_template(
+    answer: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(llm, "ask", lambda *_: reply(answer))
+    assert explain.explain(CLAIM, VERDICT, MEASUREMENT)[0]["source"] == "template"
+
+
+def test_the_measurement_is_always_in_fixed_words(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(llm, "ask", lambda *_: reply(json.dumps({"text": GOOD})))
-    assert explain.explain("contradicted", FACTS)[0] == {
-        "text": f"The claim is contradicted. {GOOD}",
+    assert explain.explain(CLAIM, VERDICT, MEASUREMENT)[0] == {
+        "text": f"{FIXED} {GOOD}",
         "source": "model",
         "rejected": [],
     }
-    monkeypatch.setattr(llm, "ask", lambda *_: reply('{"text": "cut o'))
-    assert explain.explain("contradicted", FACTS)[0]["source"] == "template"
 
     def offline(*_: object) -> llm.Reply:
         raise ConnectionRefusedError("no server")
 
     monkeypatch.setattr(llm, "ask", offline)
-    assert explain.explain("cannot_tell", FACTS)[0]["text"] == (
-        f"We cannot tell whether the claim is right. {explain.template(FACTS)}"
-    )
+    assert explain.explain(CLAIM, VERDICT, MEASUREMENT)[0]["text"].startswith(FIXED)

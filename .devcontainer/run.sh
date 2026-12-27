@@ -14,4 +14,4 @@ if [ -t 0 ]; then tty=-it; else tty=; fi
 exec podman run --rm $tty $env_file ${SKYWITNESS_PUBLISH:+-p "127.0.0.1:$SKYWITNESS_PUBLISH:8000"} \
     --network=pasta:-T,8089,-T,5433 --userns=keep-id --security-opt=label=disable \
     -v "$repo:/workspaces/skywitness" -v "$cache:/home/dev/.cache/skywitness" -v skywitness-uv-cache:/home/dev/.cache/uv \
-    -w /workspaces/skywitness skywitness-dev "$@"
+    -e SKYWITNESS_HOST_CACHE="$cache" -w /workspaces/skywitness skywitness-dev "$@"

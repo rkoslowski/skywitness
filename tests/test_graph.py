@@ -12,6 +12,7 @@ from skywitness import api, graph, llm, pipeline
 from skywitness.card import as_text
 from skywitness.claims.places import Place, PlaceUnclear
 from skywitness.graph import Checks, open_checks
+from skywitness.version import shown_path
 
 CLAIM = "The fire near Paüls burned 5,000 hectares in July 2025."
 PAULS = Place("Paüls, Spain", (0.35, 40.85, 0.47, 40.95), "village", "relation/1")
@@ -187,3 +188,12 @@ def test_a_check_goes_on_after_a_restart(outside_world: dict[str, int]) -> None:
     assert outside_world == {"model": 2, "measure": 1}  # the claim was not read again
     with open_checks() as checks:
         assert checks.get(run)["result"] == done["result"]
+
+
+def test_picture_paths_are_shown_as_seen_from_outside(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SKYWITNESS_CACHE", "/inside")
+    monkeypatch.delenv("SKYWITNESS_HOST_CACHE", raising=False)
+    assert shown_path("/inside/pictures/a.jpg") == "/inside/pictures/a.jpg"
+    monkeypatch.setenv("SKYWITNESS_HOST_CACHE", "/outside")
+    assert shown_path("/inside/pictures/a.jpg") == "/outside/pictures/a.jpg"
+    assert shown_path("/elsewhere/a.jpg") == "/elsewhere/a.jpg"

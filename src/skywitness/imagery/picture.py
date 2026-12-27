@@ -1,9 +1,11 @@
 """Save a window as a picture that people can look at."""
 
 import re
+import warnings
 from pathlib import Path
 
 import numpy as np
+from rasterio.errors import NotGeoreferencedWarning
 from rasterio.io import MemoryFile
 
 from skywitness.imagery.window import Window
@@ -12,6 +14,10 @@ from skywitness.version import cache_folder
 BRIGHTEST = 0.4  # reflectance shown as full brightness
 MAX_SIDE_PX = 1600
 OUTLINE = (255, 255, 0)
+
+# A picture for people needs no map coordinates. Set once here, because changing warnings for a
+# single call is not safe when the API works on several checks at once.
+warnings.filterwarnings("ignore", category=NotGeoreferencedWarning, module=r"rasterio\.io")
 
 
 def to_jpeg(window: Window, bands: tuple[str, ...], area: np.ndarray | None = None) -> bytes:

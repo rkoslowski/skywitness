@@ -23,7 +23,7 @@ from skywitness.imagery.search import Bbox, acquired
 from skywitness.imagery.select import NoClearPass, closest_clear_pass, nearest_clear_pass
 from skywitness.imagery.window import Window, make_grid
 from skywitness.measure import water, wildfire
-from skywitness.verdict.explain import explain, facts
+from skywitness.verdict.explain import explain
 from skywitness.verdict.rules import MIN_CHANGE_HA, Measured, Verdict, decide
 from skywitness.version import code_version
 
@@ -249,7 +249,7 @@ def judge(claim: Record, measurement: Record) -> Record:
 
 
 def word(claim: Record, verdict: Record, measurement: Record) -> Record:
-    explanation, reply = explain(verdict["outcome"], facts(claim, verdict, measurement))
+    explanation, reply = explain(claim, verdict, measurement)
     calls = [_model_call("explain", reply)] if reply else []
     return {"explanation": explanation, "model_calls": calls}
 
