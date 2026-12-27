@@ -125,12 +125,15 @@ def add_fire_years(events: list[dict[str, Any]], listed: list[dict[str, Any]]) -
         event["fire_years"] = sorted({y for point, y in fires if place.distance(point) < 0.5})
 
 
+def in_dev(cell_name: str) -> bool:
+    return hashlib.sha256(cell_name.encode()).digest()[0] % 2 == 0
+
+
 def split(events: list[dict[str, Any]]) -> None:
     """Assign whole cells to development or test. Adding events later never moves one."""
     developed = {e["cell"] for e in events if e["code"] == DEVELOPED_ON}
     for event in events:
-        even = hashlib.sha256(event["cell"].encode()).digest()[0] % 2 == 0
-        event["split"] = "dev" if even or event["cell"] in developed else "test"
+        event["split"] = "dev" if in_dev(event["cell"]) or event["cell"] in developed else "test"
 
 
 def main() -> None:

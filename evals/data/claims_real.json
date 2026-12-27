@@ -1,0 +1,46 @@
+[
+ {
+  "id": "attabad-2026",
+  "text": "Attabad Lake in Hunza, Pakistan, has dried up, June 2026.",
+  "claimed_by": "videos on X, Facebook and Instagram",
+  "fact_check": "https://tribune.com.pk/story/2611643/fact-check-has-hunzas-attabad-lake-dried-into-a-desert-its-not-that-simple",
+  "publisher": "The Express Tribune",
+  "published": "2026-06-05",
+  "publisher_says": "misleading",
+  "expected_type": "water_loss",
+  "label": null
+ },
+ {
+  "id": "loire-2022",
+  "text": "The Loire river in France ran dry in August 2022.",
+  "claimed_by": "posts on Facebook and Twitter",
+  "fact_check": "https://leadstories.com/hoax-alert/2022/08/fact-check-loire-river-did-not-run-dry-photo-shows-branch-of-loire-but-not-main-channel.html",
+  "publisher": "Lead Stories",
+  "published": "2022-08-22",
+  "publisher_says": "false, a side branch was dry",
+  "expected_type": "water_loss",
+  "label": null
+ },
+ {
+  "id": "california-reservoirs-2025",
+  "text": "Some reservoirs in California have been dry for 15 to 20 years.",
+  "claimed_by": "a politician in a television interview on 12 January 2025",
+  "fact_check": "https://www.politifact.com/factchecks/2025/jan/17/jd-vance/fact-check-have-some-california-reservoirs-been-cl/",
+  "publisher": "PolitiFact",
+  "published": "2025-01-17",
+  "publisher_says": "no major reservoir has been dry for that long",
+  "expected_type": "water_loss",
+  "label": null
+ },
+ {
+  "id": "victoria-2026",
+  "text": "Over 300,000 hectares of wild bush burned in Victoria, Australia, in January 2026.",
+  "claimed_by": "a caption on Facebook",
+  "fact_check": "https://www.aap.com.au/factcheck/footage-of-green-treetops-after-bushfire-sparks-conspiracy-theories/",
+  "publisher": "AAP FactCheck",
+  "published": "2026-01-21",
+  "publisher_says": "false about the cause, more than 413,000 hectares burned",
+  "expected_type": "wildfire",
+  "label": null
+ }
+]

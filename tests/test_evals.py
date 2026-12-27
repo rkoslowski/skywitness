@@ -5,11 +5,12 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from evals import run
+from evals import images, pipeline, run
 from evals.baselines import vision_question
 from evals.claims import make_claims, period, round_area, years_earlier
 from evals.events import final_map, split
-from evals.images import to_jpeg
+from skywitness import llm
+from skywitness.imagery.picture import to_jpeg
 from skywitness.imagery.window import Window
 
 DATA = Path(run.__file__).parent / "data"
@@ -135,5 +136,30 @@ def test_a_broken_answer_counts_as_cannot_tell(answer: str) -> None:
 
 def test_images_are_jpeg_and_missing_pixels_are_black() -> None:
     band = np.full((64, 64), np.nan, dtype="float32")
-    window = Window(dict.fromkeys(("swir22", "nir08", "red"), band), band > 0, band > 0)
-    assert to_jpeg(window).startswith(b"\xff\xd8")
+    bands = ("swir22", "nir08", "red")
+    window = Window(dict.fromkeys(bands, band), band > 0, band > 0)
+    assert to_jpeg(window, bands).startswith(b"\xff\xd8")
+
+
+def test_the_recordings_hold_only_development_events() -> None:
+    for kind, (file, name) in images.EVENTS.items():
+        test = {e[name] for e in json.loads((DATA / file).read_text()) if e["split"] != "dev"}
+        claims, pairs = run.load(kind)
+        assert test and not test & {c["event"] for c in claims}
+        assert not any(key.startswith(f"{event}_") for key in pairs for event in test)
+        assert not test & set(pipeline.confirmed_places(kind))
+
+
+def test_water_claims_get_their_own_prompt() -> None:
+    fire, lake = run.load("wildfire")[0][0], run.load("water_loss")[0][0]
+    assert "wildfire" in json.dumps(run.request_for("memory", fire, {}, []))
+    assert "wildfire" not in json.dumps(run.request_for("memory", lake, {}, []))
+
+
+def test_a_pipeline_answer_must_be_recorded(monkeypatch: pytest.MonkeyPatch) -> None:
+    before = llm.ask
+    with pipeline.recorded_model() as model:
+        with pytest.raises(SystemExit, match="No recorded pipeline answer"):
+            llm.ask("a prompt that nobody recorded", "", {})
+        assert model.used == {}
+    assert llm.ask is before

@@ -70,6 +70,7 @@ Not used in version 1, so its licence and limits are **unverified**. Files on Ea
 
 - **Version:** [v1.5](https://global-surface-water.appspot.com/download), covering 1984 to 2024
 - **Licence:** free, without restriction of use. Credit "Source: EC JRC/Google" and cite Pekel et al. 2016.
+- **Monthly maps:** on 27 December 2026 the JRC file server redirected to "temporarily unavailable". The [mirror](https://s3.waw4-1.cloudferro.com/swift/v1/global-surface-water/) linked from the download page has 2022 to 2024 under `download2024/monthlyhistory/VER1-5`, in tiles of 10 degrees that can be read in small windows. Tested, no account. Values: 0 no data, 1 land, 2 water.
 - **Watch out:** ends in 2024. The v1.5 monthly data covers only 2022 to 2024, so join it with v1.4 for earlier months. Images can be shifted by up to a 30 m pixel in some areas.
 
 ## Places
@@ -80,6 +81,8 @@ Not used in version 1, so its licence and limits are **unverified**. Files on Ea
 - **Limits:** at most 1 request a second for the whole application. No autocomplete, and bulk use is discouraged. Results must be cached. The app must identify itself.
 - **Licence:** ODbL. Credit OpenStreetMap visibly. Do not copy its shapes into the CC BY benchmark, because ODbL has share-alike terms.
 - **In evals:** use saved places, never live lookups.
+- **How well it finds places:** for 11 of 16 development fires, the first result was near the fire (27 December 2026). For 2 it was another result, and for 3 there was none. So the user must be able to pick another result or mark the place by hand.
+- **Saved places:** `evals/data/places_dev.json` holds the outer box of 13 places, "© OpenStreetMap contributors", ODbL. Keep this file out of the CC BY benchmark.
 
 ### GeoNames: alternative
 

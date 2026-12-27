@@ -2,20 +2,24 @@
 
 import argparse
 import json
-import subprocess
 import sys
 from dataclasses import asdict, dataclass
 from datetime import date
-from importlib.metadata import version
-from pathlib import Path
+from typing import Any
 
 from pystac import Item
 
+from skywitness import graph
+from skywitness.card import as_text
 from skywitness.imagery.offset import STORED_OFFSET
 from skywitness.imagery.search import Bbox, acquired
 from skywitness.imagery.select import NoClearPass, nearest_clear_pass
 from skywitness.imagery.window import MIN_VISIBLE_SHARE, Window, make_grid
 from skywitness.measure import wildfire
+from skywitness.verdict import explain
+from skywitness.version import code_version
+
+Record = dict[str, Any]
 
 RESOLUTION_M = 20
 
@@ -30,21 +34,6 @@ class Scene:
 def describe(items: list[Item], window: Window) -> Scene:
     day = acquired(items[0]).date().isoformat()
     return Scene(day, [item.id for item in items], round(window.visible_share, 4))
-
-
-def code_version() -> str:
-    """The commit when run from a checkout, so that a measurement can be repeated."""
-    try:
-        commit = subprocess.run(
-            ["git", "describe", "--always", "--dirty"],
-            cwd=Path(__file__).parent,
-            capture_output=True,
-            text=True,
-            check=True,
-        ).stdout.strip()
-    except (OSError, subprocess.CalledProcessError):
-        return version("skywitness")
-    return f"{version('skywitness')}+{commit}"
 
 
 def measure(args: argparse.Namespace) -> None:
@@ -70,7 +59,7 @@ def measure(args: argparse.Namespace) -> None:
             "stored_offset": STORED_OFFSET[args.collection],
             "resolution_m": RESOLUTION_M,
             "scenes": {name: asdict(scene) for name, scene in scenes.items()},
-            "thresholds": {"burnt": wildfire.BURNT_DNBR, "loose": wildfire.LOOSE_DNBR},
+            "method": asdict(wildfire.METHOD),
             "burnt": asdict(result),
             "enough_visible": enough,
             "code_version": code_version(),
@@ -90,9 +79,77 @@ def measure(args: argparse.Namespace) -> None:
     print(f"Contains modified Copernicus Sentinel data {', '.join(years)}")
 
 
+def show(check: Record) -> None:
+    """Print the question or the result of a check, and how to go on."""
+    if check["status"] == "done":
+        print(as_text(check))
+        return
+    if check["status"] == "stopped":
+        print(f"This check was interrupted. Go on with: skywitness resume {check['id']}")
+        return
+    question = check["question"]
+    claim = question["claim"]
+    size = claim["claimed"] and explain.amount(claim["claimed"], claim["claimed_unit"])
+    print(f"Claim: {claim['type'].replace('_', ' ')}, {size or 'no size'}")
+    print(f"Dates: {claim['start']} to {claim['end']}")
+    if question["problem"]:
+        print(f"Problem: {question['problem']}")
+    print(f"Place in the claim: {claim['place']}. Which one is meant?")
+    for number, place in enumerate(question["places"], 1):
+        west, south, east, north = place["bbox"]
+        center = f"{(south + north) / 2:.3f}, {(west + east) / 2:.3f}"
+        print(f"  {number}  {place['name']} ({place['kind']}, at {center})")
+    print(f"""
+Nothing is measured before you confirm. Choose one:
+  skywitness confirm {check["id"]} --place 1
+  skywitness confirm {check["id"]} --search "another name"
+  skywitness confirm {check["id"]} --bbox WEST SOUTH EAST NORTH
+Add --start and --end to correct the dates.""")
+
+
+def run_check(args: argparse.Namespace) -> None:
+    with graph.open_checks() as checks:
+        try:
+            if args.command == "check":
+                show(checks.start(args.text))
+            elif args.command == "show":
+                show(checks.get(args.id))
+            elif args.command == "resume":
+                show(checks.resume(args.id))
+            else:
+                answer = {k: getattr(args, k) for k in ("search", "bbox", "start", "end")}
+                answer["place"] = args.place and args.place - 1
+                given = {k: v for k, v in answer.items() if v is not None}
+                show(checks.confirm(args.id, given))
+        except KeyError:
+            sys.exit(f"There is no check {args.id}.")
+        except ValueError as error:
+            sys.exit(str(error))
+        except OSError as error:
+            hint = f"Go on with: skywitness resume {args.id}" if "id" in args else "Try again."
+            sys.exit(f"A service did not answer: {error}\n{hint}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="skywitness")
-    commands = parser.add_subparsers(required=True)
+    commands = parser.add_subparsers(required=True, dest="command")
+    check = commands.add_parser("check", help="check a claim, stops to confirm the place")
+    check.add_argument("text", help="the claim, in English")
+    confirm = commands.add_parser("confirm", help="confirm or correct the place and dates")
+    where = confirm.add_mutually_exclusive_group(required=True)
+    where.add_argument("--place", type=int, help="number in the list, starting at 1")
+    where.add_argument("--search", help="look for another name")
+    where.add_argument(
+        "--bbox", nargs=4, type=float, metavar=("WEST", "SOUTH", "EAST", "NORTH"), help="in degrees"
+    )
+    for name in ("--start", "--end"):
+        confirm.add_argument(name, help="YYYY-MM-DD, if the claim was read wrongly")
+    show_parser = commands.add_parser("show", help="show a saved check")
+    resume = commands.add_parser("resume", help="go on after an interruption")
+    for cmd in (confirm, show_parser, resume):
+        cmd.add_argument("id")
+        cmd.set_defaults(run=run_check)
+    check.set_defaults(run=run_check)
     cmd = commands.add_parser("measure", help="measure the burnt area of one wildfire")
     cmd.add_argument(
         "--bbox", nargs=4, type=float, required=True, metavar=("WEST", "SOUTH", "EAST", "NORTH")
@@ -110,6 +167,6 @@ def main() -> None:
     cmd.add_argument("--json", action="store_true", help="print the full record")
     cmd.set_defaults(run=measure)
     args = parser.parse_args()
-    if args.before >= args.after:
+    if args.command == "measure" and args.before >= args.after:
         sys.exit("--before must be earlier than --after")
     args.run(args)

@@ -1,0 +1,265 @@
+"""The steps of a check, as plain functions. graph.py puts them in order.
+
+Every step takes and returns plain records, so that they can be saved and shown.
+"""
+
+import re
+from collections.abc import Callable
+from dataclasses import asdict, dataclass
+from datetime import date, timedelta
+from typing import Any
+
+import numpy as np
+from pystac import Item
+
+from skywitness import llm
+from skywitness.claims.numbers import detect_language
+from skywitness.claims.parse import ParsedClaim, parse_claim
+from skywitness.claims.places import MAX_PLACE_KM, Place, widen
+from skywitness.claims.scope import ARCHIVE_START, Stop, check_claim, check_text
+from skywitness.imagery.offset import STORED_OFFSET
+from skywitness.imagery.picture import save_picture
+from skywitness.imagery.search import Bbox, acquired
+from skywitness.imagery.select import NoClearPass, closest_clear_pass, nearest_clear_pass
+from skywitness.imagery.window import Window, make_grid
+from skywitness.measure import water, wildfire
+from skywitness.verdict.explain import explain
+from skywitness.verdict.rules import MIN_CHANGE_HA, Measured, Verdict, decide
+from skywitness.version import code_version
+
+Record = dict[str, Any]
+
+COLLECTION = "sentinel-2-l2a"
+RESOLUTION_M = 20
+PIXEL_HA = RESOLUTION_M**2 / 10_000
+
+HA_PER_UNIT = {"ha": 1.0, "km2": 100.0, "m2": 0.0001, "acre": 0.404686}
+# "Dried up" means that at least this much of the water is gone. SPEC section 5.
+DRIED_UP_PERCENT = 80.0
+_DRIED_UP = re.compile(r"\b(?:dried (?:up|out)|completely dry|ran dry|run dry)\b", re.IGNORECASE)
+
+# A fire near a village rarely starts in it. A lake is where its name says.
+FIRE_MARGIN_KM = 10.0
+LAKE_MARGIN_KM = 0.5
+LAKE_KINDS = ("water", "reservoir", "natural", "lake")
+
+# Shown as red, green and blue. The first two are the ones that the measurement needs.
+PICTURE_BANDS = {
+    "wildfire": (wildfire.SWIR, wildfire.NIR, "red"),
+    "water_loss": (water.SWIR, "nir08", water.GREEN),
+}
+
+
+def _stop(stop: Stop) -> Record:
+    return {"stop": asdict(stop)}
+
+
+def _model_call(step: str, reply: llm.Reply) -> Record:
+    return {"step": step, **asdict(reply)}
+
+
+def claimed_size(claim: ParsedClaim, text: str) -> tuple[float | None, str] | Stop:
+    """The claimed value in hectares or percent."""
+    if claim.value is None:
+        dried_up = claim.type == "water_loss" and _DRIED_UP.search(text)
+        return (None, "percent") if dried_up else (None, "ha")
+    if claim.unit in HA_PER_UNIT:
+        return claim.value * HA_PER_UNIT[claim.unit], "ha"
+    if claim.unit == "percent" and claim.type == "water_loss" and claim.value <= 100:
+        return claim.value, "percent"
+    return Stop("cannot_tell", "size_unclear", "The size in the claim has no usable unit.")
+
+
+def read_claim(
+    text: str,
+    today: date,
+    parse: Callable[[str], tuple[ParsedClaim, llm.Reply]] = parse_claim,
+) -> Record:
+    """Everything before the place lookup. The text itself goes no further than this."""
+    if stop := check_text(text, detect_language(text)):
+        return _stop(stop)
+    try:
+        claim, reply = parse(text)
+    except ValueError:
+        return _stop(Stop("cannot_tell", "claim_unclear", "The claim could not be read."))
+    calls = {"model_calls": [_model_call("parse", reply)]}
+    if stop := check_claim(claim, today):
+        return calls | _stop(stop)
+    size = claimed_size(claim, text)
+    if isinstance(size, Stop):
+        return calls | _stop(size)
+    assert claim.start is not None
+    return calls | {
+        "claim": {
+            "type": claim.type,
+            "place": claim.place,
+            "start": claim.start.isoformat(),
+            "end": min(claim.end or today, today).isoformat(),
+            "claimed": size[0],
+            "claimed_unit": size[1],
+            "comparison": claim.comparison,
+            "dried_up": size == (None, "percent"),
+        }
+    }
+
+
+def read_confirmation(answer: Any, places: list[Record], claim: Record, today: date) -> Record:
+    """Check what the user confirmed. Raises ValueError with a message for the user.
+
+    `place` is a position in the list, or `bbox` is a box that the user marked.
+    """
+    if not isinstance(answer, dict):
+        raise ValueError("The answer must name a place.")
+    if (box := answer.get("bbox")) is not None:
+        try:
+            west, south, east, north = (float(v) for v in box)
+        except (TypeError, ValueError):
+            raise ValueError("The box needs west, south, east and north in degrees.") from None
+        if not (-180 <= west <= east <= 180 and -80 <= south <= north <= 80):
+            raise ValueError("The box must be in the order west, south, east, north.")
+        chosen = Place("marked by hand", (west, south, east, north), "marked", "user")
+        if chosen.size_km > MAX_PLACE_KM:
+            raise ValueError(f"The box is wider than {MAX_PLACE_KM} km.")
+        place = asdict(chosen)
+    else:
+        position = answer.get("place")
+        if type(position) is not int or not 0 <= position < len(places):
+            raise ValueError("Choose one of the listed places, search again, or give a box.")
+        place = places[position]
+    try:
+        start, end = (date.fromisoformat(answer.get(n) or claim[n]) for n in ("start", "end"))
+    except (TypeError, ValueError):
+        raise ValueError("Dates must look like 2025-07-31.") from None
+    if start > end:
+        raise ValueError("The start is after the end.")
+    if start < ARCHIVE_START or end > today:
+        raise ValueError(f"The dates must lie between {ARCHIVE_START} and today.")
+    dates = {"start": start.isoformat(), "end": end.isoformat()}
+    return {"place": place | {"bbox": list(place["bbox"])}, "claim": claim | dates}
+
+
+def _scene(items: list[Item], window: Window) -> Record:
+    return {
+        "day": acquired(items[0]).date().isoformat(),
+        "ids": [item.id for item in items],
+        "links": [link for item in items if (link := item.get_self_href())],
+        "visible_share": round(window.visible_share, 4),
+    }
+
+
+@dataclass(frozen=True)
+class Images:
+    bbox: Bbox
+    bands: tuple[str, ...]
+    before_items: list[Item]
+    before: Window
+    after_items: list[Item]
+    after: Window
+
+
+def find_images(claim: Record, place: Record) -> Images:
+    """The last clear images before the change and the first ones after it."""
+    margin_km = LAKE_MARGIN_KM if place["kind"] in LAKE_KINDS else FIRE_MARGIN_KM
+    west, south, east, north = place["bbox"]
+    bbox = widen((west, south, east, north), margin_km)
+    grid = make_grid(bbox, RESOLUTION_M)
+    bands = PICTURE_BANDS[claim["type"]]
+    start, end = date.fromisoformat(claim["start"]), date.fromisoformat(claim["end"])
+    if claim["type"] == "wildfire":
+        before = nearest_clear_pass(COLLECTION, bbox, grid, bands, start - timedelta(days=1), -1)
+        after = nearest_clear_pass(COLLECTION, bbox, grid, bands, end, 1)
+    else:
+        days = water.comparison_days(start, end)
+        before, after = (closest_clear_pass(COLLECTION, bbox, grid, bands, day) for day in days)
+    return Images(bbox, bands, *before, *after)
+
+
+def measure_change(
+    claim: Record, images: Images, method: wildfire.Method = wildfire.METHOD
+) -> tuple[Record, np.ndarray | None]:
+    """The measurement, and the patch that was measured if there is one."""
+    fire = claim["type"] == "wildfire"
+    before, after = images.before, images.after
+    unit, patch = "ha", None
+    if fire:
+        burnt, patch = wildfire.measure_largest_fire(before, after, PIXEL_HA, method)
+        best, low, high = burnt.area_ha, burnt.low_ha, burnt.high_ha
+        visible_share = burnt.visible_share
+        details: Record = {"method": asdict(method)}
+    else:
+        lost = water.measure_water_loss(before, after, PIXEL_HA)
+        best, low, high = lost.loss_ha, lost.low_ha, lost.high_ha
+        if claim["claimed_unit"] == "percent":
+            unit = "percent"
+            best, low, high = lost.loss_percent, lost.low_percent, lost.high_percent
+        visible_share = lost.visible_share
+        details = {
+            "method": {"name": "MNDWI or SCL", "water": water.WATER_MNDWI},
+            "water": {k: round(v, 2) for k, v in asdict(lost).items()},
+        }
+    return (
+        {
+            "bbox": list(images.bbox),
+            "collection": COLLECTION,
+            "stored_offset": STORED_OFFSET[COLLECTION],
+            "resolution_m": RESOLUTION_M,
+            "before": _scene(images.before_items, before),
+            "after": _scene(images.after_items, after),
+            "unit": unit,
+            "best": round(best, 2),
+            "low": round(min(low, best), 2),
+            "high": round(max(high, best), 2),
+            "visible_share": round(visible_share, 4),
+            **details,
+            "code_version": code_version(),
+        },
+        patch,
+    )
+
+
+def measure(claim: Record, place: Record, run: str) -> Record:
+    """Find images from before and after, and measure the change between them."""
+    try:
+        images = find_images(claim, place)
+    except NoClearPass as error:
+        return _stop(Stop("cannot_tell", "no_scenes", str(error)))
+    measurement, patch = measure_change(claim, images)
+    pictures = {
+        "before": save_picture(images.before, images.bands, run, "before"),
+        "after": save_picture(images.after, images.bands, run, "after", patch),
+    }
+    return {"measurement": measurement | {"pictures": pictures}}
+
+
+def judge(claim: Record, measurement: Record) -> Record:
+    """Apply the rules of SPEC section 6."""
+    measured = Measured(
+        measurement["best"], measurement["low"], measurement["high"], measurement["visible_share"]
+    )
+    if claim["dried_up"]:
+        verdict = decide(None, None, measured, DRIED_UP_PERCENT)
+        if verdict.reason == "no_change_found" and measured.best > 0:
+            verdict = Verdict(verdict.outcome, "exaggerated", verdict.confidence)
+        return {"verdict": asdict(verdict)}
+    smallest = MIN_CHANGE_HA
+    if measurement["unit"] == "percent":
+        lake_ha = measurement["water"]["before_ha"]
+        smallest = min(100.0, 100 * MIN_CHANGE_HA / lake_ha) if lake_ha else 100.0
+    return {"verdict": asdict(decide(claim["claimed"], claim["comparison"], measured, smallest))}
+
+
+def word(claim: Record, verdict: Record, measurement: Record) -> Record:
+    explanation, reply = explain(claim, verdict, measurement)
+    calls = [_model_call("explain", reply)] if reply else []
+    return {"explanation": explanation, "model_calls": calls}
+
+
+def outcome(state: Record) -> Record:
+    """The end of a run: a verdict, or the reason why there is none."""
+    if stop := state.get("stop"):
+        return {"outcome": stop["outcome"], "reason": stop["reason"], "text": stop["message"]}
+    return {
+        "outcome": state["verdict"]["outcome"],
+        "reason": state["verdict"]["reason"],
+        "text": state["explanation"]["text"],
+    }

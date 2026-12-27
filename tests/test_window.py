@@ -7,7 +7,7 @@ from make_windows import BBOX
 
 from skywitness.imagery.offset import to_reflectance
 from skywitness.imagery.window import make_grid, read_window
-from skywitness.measure.wildfire import BANDS, BurntArea, measure_burnt_area
+from skywitness.measure.wildfire import BANDS, DNBR, BurntArea, measure_burnt_area
 
 BEFORE, AFTER = "2025-06-28", "2025-07-15"
 
@@ -30,12 +30,13 @@ def test_both_collections_give_matching_reflectance(stored_pass: LoadPass, day: 
 
 
 def test_overlapping_tiles_are_not_counted_twice(stored_pass: LoadPass) -> None:
+    # The plain index, because this is about the tiles and not about where a burn begins.
     grid = make_grid(BBOX)
     before, after = (stored_pass("sentinel-2-l2a", day) for day in (BEFORE, AFTER))
 
     def burnt(tiles: slice) -> BurntArea:
         windows = [read_window(items[tiles], BANDS, grid) for items in (before, after)]
-        return measure_burnt_area(windows[0], windows[1], pixel_area_ha=0.04)
+        return measure_burnt_area(windows[0], windows[1], 0.04, DNBR)
 
     both, first, second = burnt(slice(None)), burnt(slice(0, 1)), burnt(slice(1, 2))
     # Each tile alone covers the whole place, so adding them would double the area.

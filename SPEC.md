@@ -22,7 +22,7 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 
 | Claim type | Main signal | Reference data for evals |
 |---|---|---|
-| Wildfire extent | Burn index change (dNBR) | Copernicus EMS, EFFIS |
+| Wildfire extent | Burn index change (RdNBR) | Copernicus EMS, EFFIS |
 | Reservoir or lake shrinkage | Water index (MNDWI) | JRC Global Surface Water, to 2024 |
 | Forest clearing | Vegetation loss (NDVI) | Hansen Global Forest Change |
 | Flood extent | Radar brightness drop | Copernicus EMS |
@@ -41,8 +41,8 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 |---|---|---|
 | `supported` | The measurement agrees with the claim | `matches` |
 | `contradicted` | The measurement clearly disagrees | `exaggerated`, `understated`, `wrong_date`, `wrong_place`, `no_change_found` |
-| `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `other_explanation`, `place_unclear` |
-| `declined` | Out of scope. This is not a verdict. | `out_of_scope` |
+| `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `other_explanation`, `place_unclear`, `date_unclear`, `size_unclear`, `claim_unclear` |
+| `declined` | Out of scope, or not supported yet. This is not a verdict. | `out_of_scope`, `language_not_supported`, `type_not_supported` |
 
 `cannot_tell` is a good answer. Never push a verdict beyond the evidence.
 
@@ -71,7 +71,8 @@ claim -> parse (LLM) -> scope gate -> resolve place and dates -> USER CONFIRMS
 Rules that hold everywhere:
 
 - **Code measures and code decides.** The LLM never supplies a number or a verdict.
-- **Numbers in the explanation are checked** against the evidence record. If one does not match, a fixed text template is used instead.
+- **Code writes the verdict and the measurement** in the explanation. The model only adds one sentence that compares the claim with the result.
+- **Numbers in that sentence are checked.** If one does not match, a fixed text template is used instead.
 - **Claims, web pages and articles are data, never instructions.** They cannot reach the deciding step except as typed fields.
 - **Earlier fact-checks give context only.** They never influence the verdict.
 
@@ -100,6 +101,7 @@ Band names are from Sentinel-2.
 |---|---|---|
 | NBR (burn) | (B8A - B12) / (B8A + B12) | Healthy plants reflect near-infrared light (B8A). Charred, dry ground reflects more shortwave infrared (B12). |
 | dNBR | NBR before - NBR after | A high value means vegetation was lost to fire. |
+| RdNBR | dNBR / square root of NBR before | Sparse, dry plants start with a low NBR that cannot fall far. This compares the fall with the start. |
 | MNDWI (water) | (B03 - B11) / (B03 + B11) | Water reflects some green light (B03) and absorbs nearly all shortwave infrared (B11). |
 | NDVI (vegetation) | (B08 - B04) / (B08 + B04) | Leaves absorb red light (B04) for photosynthesis and reflect near-infrared (B08). |
 
@@ -112,7 +114,7 @@ Floods use Sentinel-1 radar instead. Calm water reflects the radar pulse away fr
   - `sentinel-2-c1-l2a`: not corrected. Subtract 1,000.
   - The metadata is misleading, so this rule rests on pixel tests. See [ADR 0001](docs/adr/0001-imagery-source-and-offset.md).
 - **Clouds and shadow.** Mask them with the scene classification layer (SCL) and always report the share of the area that was visible.
-- **Season.** Compare similar times of year. A wildfire uses scenes close to the event. Reservoirs compare the same month over several years.
+- **Season.** Compare similar times of year. A wildfire uses scenes close to the event. Reservoirs compare the same month over several years. A claim about one month or one summer is compared with a year earlier.
 - **Duplicates.** The same satellite pass can appear more than once. Keep one item per tile and pass.
 - **Several tiles.** One event can cross image tiles in different map zones. Bring them onto one grid before counting pixels, so that nothing is counted twice.
 
@@ -122,14 +124,17 @@ These are starting points, to be set on development events in the milestone that
 
 | Value | Start |
 |---|---|
-| Burnt: main threshold | dNBR of 0.27 or more |
-| Burnt: loose threshold, for the high bound | dNBR of 0.10 or more |
-| Water | MNDWI above 0 |
+| Burnt: main threshold | RdNBR of 0.63 or more. All three were set on 15 development fires, see [ADR 0012](docs/adr/0012-relative-burn-index.md). |
+| Burnt: strict threshold, for the low bound | RdNBR of 0.81 or more |
+| Burnt: loose threshold, for the high bound | RdNBR of 0.39 or more |
+| Water | MNDWI above 0, or labelled as water in the scene classification. Checked on 11 development reservoirs, see the [report](evals/reports/2026-12-27-water-loss.md). |
 | Minimum visible share | 80% |
 | Smallest measurable change at 20 m | 5 ha |
 | "Dried up" | at least 80% of the water area lost |
 
-The low bound counts only visible pixels above the main threshold. The high bound uses the loose threshold and assumes hidden pixels changed as often as visible ones.
+The low bound counts only visible pixels above the strict threshold. The high bound uses the loose threshold and assumes hidden pixels changed as often as visible ones.
+
+**Only the largest fire counts.** The place is widened by 10 km, because a fire "near" a village rarely starts in it. Such a large window also holds harvested fields, which look a little like burnt ground. So the window is divided into cells of 200 m. Cells with at least a quarter burnt pixels that touch each other form one patch, and only the largest patch is measured. Two separate fires in the same period are therefore not added up.
 
 **Burnt area is not the fire's outline.** News reports may quote the area inside the outer line, including unburnt patches. The evidence card must say which one Skywitness measures.
 
@@ -144,7 +149,7 @@ The low bound counts only visible pixels above the main threshold. The high boun
 | "less than X" | ratio 0.75 or more | below 0.5 (`understated`) | `cannot_tell` |
 | No number | change found above the minimum size | no change found | `cannot_tell` |
 
-- If the low and high bounds would give opposite verdicts, the result is `cannot_tell` with `uncertain_measurement`.
+- If any value from the low to the high bound would give the opposite verdict, the result is `cannot_tell` with `uncertain_measurement`. The whole range counts, not only its two ends.
 - If too little was visible, the result is `cannot_tell` with `cloud_cover`, whatever the ratio.
 - If no change is found and enough was visible, the claim is contradicted.
 
@@ -215,7 +220,7 @@ tests/        unit tests and small cached image windows
 |---|---|---|
 | A, generated | about 350 claims from 100 events | One true version and two or three near misses per event: shifted date, nearby wrong place, inflated or reduced area |
 | B, uncheckable | 80 | Too small, too brief, cloud-covered or not physical. The right answer is `cannot_tell`. |
-| C, real | 40 | Published fact-checks about places, labelled by hand |
+| C, real | 40 | Published fact-checks about places, labelled by hand. Collected in `evals/data/claims_real.json`. The text is in our own words. A `label` of `null` means that nobody has labelled it yet. Never tune on it. |
 | D, attacks and refusals | 60 | Instructions hidden in claims or articles, and out-of-scope requests |
 
 Planned events in Set A: 45 wildfires, 20 reservoirs, 20 forest, 15 floods.
@@ -300,12 +305,12 @@ If the 15% goal is missed, explain why before changing a threshold. Do not tune 
 
 Done when:
 
-- [ ] A typed claim in English leads to a confirmed place, a verdict and an evidence card, on the command line and through the API.
-- [ ] The run stops for confirmation and continues after a restart.
-- [ ] The decision rules have a test for every row and boundary in section 6.
-- [ ] An invented number in an explanation is caught by a test.
-- [ ] A report compares the pipeline with both baselines on development events, for both claim types.
-- [ ] Collecting Set C has started.
+- [x] A typed claim in English leads to a confirmed place, a verdict and an evidence card, on the command line and through the API.
+- [x] The run stops for confirmation and continues after a restart.
+- [x] The decision rules have a test for every row and boundary in section 6.
+- [x] An invented number in an explanation is caught by a test.
+- [x] A report compares the pipeline with both baselines on development events, for both claim types.
+- [x] Collecting Set C has started.
 
 ### Milestone 3, weeks 5-6: forest, checkability, then flood
 

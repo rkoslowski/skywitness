@@ -3,6 +3,7 @@
 uv run python -m evals.run                    replay recorded answers, print scores, and fail if
                                               an answer is missing or a score got worse
 uv run python -m evals.run --record vision    ask the model for missing answers first
+uv run python -m evals.pipeline --record      the same for the pipeline
 uv run python -m evals.run --accept           store the current scores as the ones to keep
 """
 
@@ -14,36 +15,39 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from evals.baselines import (
-    MEMORY_SYSTEM,
-    SCHEMA,
-    VISION_SYSTEM,
-    memory_question,
-    vision_question,
-)
-from evals.images import CACHE, image_key
+from evals import pipeline
+from evals.baselines import PROMPTS, SCHEMA, memory_question, vision_question
+from evals.images import CACHE, SUFFIX, image_key
 from evals.score import METRICS, Scored, interval
 from skywitness import llm
 
 HERE = Path(__file__).parent
 DATA = HERE / "data"
 EXPECTED = DATA / "expected_dev.json"
-SYSTEMS = ("memory", "vision")
+SYSTEMS = ("memory", "vision")  # the baselines that need a recording
+KINDS = tuple(SUFFIX)
+EVENT_NAMES = {"wildfire": "fires", "water_loss": "reservoirs"}
 MODEL = "gemma-4-E4B-it-Q4_0"
 IMAGE_TOKENS = 1120  # set in llm_server.sh, the most detail that this model supports
 MODEL_KNOWS_UNTIL = "2025-01"  # training data cutoff on the model card
 HIGHER_IS_BETTER = {"macro_f1", "right"}
 
 Json = dict[str, Any]
+Row = tuple[Json, Scored, Json]  # the claim, its score and the recorded answer
+
+
+def kind_of(claim: Json) -> str:
+    return "water_loss" if "unit" in claim else "wildfire"
 
 
 def request_for(system: str, claim: Json, pair: Json, images: list[str]) -> Json | None:
     """The full request, or None if there is no clear image to show."""
+    prompt = PROMPTS[kind_of(claim)][system]
     if system == "memory":
-        return llm.build_request(MODEL, MEMORY_SYSTEM, memory_question(claim), SCHEMA)
+        return llm.build_request(MODEL, prompt, memory_question(claim), SCHEMA)
     if not (pair["before"] and pair["after"]):
         return None
-    return llm.build_request(MODEL, VISION_SYSTEM, vision_question(claim, pair), SCHEMA, images)
+    return llm.build_request(MODEL, prompt, vision_question(claim, pair), SCHEMA, images)
 
 
 def fingerprint(system: str, claim: Json, pair: Json) -> str | None:
@@ -67,17 +71,19 @@ def load_images(claim: Json, pair: Json) -> list[str]:
     return urls
 
 
-def recording_path(system: str) -> Path:
-    return DATA / f"answers_{system}_dev.json"
+def recording_path(system: str, kind: str) -> Path:
+    return DATA / f"answers_{system}{SUFFIX[kind]}_dev.json"
 
 
-def read_recording(system: str) -> Json:
-    path = recording_path(system)
+def read_recording(system: str, kind: str) -> Json:
+    path = recording_path(system, kind)
     return json.loads(path.read_text()) if path.exists() else {}
 
 
-def record(system: str, claims: list[Json], pairs: Json, limit: int | None) -> None:
-    known = read_recording(system)
+def record(system: str, kind: str, limit: int | None) -> None:
+    claims, pairs = load(kind)
+    path = recording_path(system, kind)
+    known = read_recording(system, kind)
     kept: Json = {}
     asked = 0
     for claim in claims:
@@ -102,9 +108,9 @@ def record(system: str, claims: list[Json], pairs: Json, limit: int | None) -> N
             }
             # Saved each time, so that a stopped run can continue.
             text = json.dumps(known | kept, indent=1, ensure_ascii=False)
-            recording_path(system).write_text(text + "\n")
+            path.write_text(text + "\n")
     if limit is None:
-        recording_path(system).write_text(json.dumps(kept, indent=1, ensure_ascii=False) + "\n")
+        path.write_text(json.dumps(kept, indent=1, ensure_ascii=False) + "\n")
 
 
 def read_verdict(answer: str) -> str:
@@ -115,8 +121,23 @@ def read_verdict(answer: str) -> str:
         return "cannot_tell"
 
 
-def replay(system: str, claims: list[Json], pairs: Json) -> list[tuple[Json, Scored, Json]]:
-    recording = read_recording(system)
+def load(kind: str) -> tuple[list[Json], Json]:
+    names = (f"{name}{SUFFIX[kind]}_dev.json" for name in ("claims", "images"))
+    claims, pairs = (json.loads((DATA / name).read_text()) for name in names)
+    return claims, pairs
+
+
+def replay_pipeline(name: str, kind: str) -> list[Row]:
+    rows = []
+    for claim, state in pipeline.replay(kind, name):
+        got = (state.get("stop") or state["verdict"])["outcome"]
+        rows.append((claim, Scored(claim["event"], claim["verdict"], got), {}))
+    return rows
+
+
+def replay(system: str, kind: str) -> list[Row]:
+    claims, pairs = load(kind)
+    recording = read_recording(system, kind)
     rows = []
     for claim in claims:
         key = fingerprint(system, claim, pairs[image_key(claim)])
@@ -138,11 +159,13 @@ def share(rows: list[Scored]) -> str:
     return f"{sum(r.want == r.got for r in rows)} of {len(rows)}"
 
 
-def report(results: dict[str, list[tuple[Json, Scored, Json]]]) -> dict[str, dict[str, float]]:
+def report(kind: str, results: dict[str, list[Row]]) -> dict[str, dict[str, float]]:
     scores: dict[str, dict[str, float]] = {}
     claims = len(next(iter(results.values())))
     events = len({s.event for _, s, _ in next(iter(results.values()))})
-    print(f"{claims} claims about {events} fires. Intervals: 95%, resampled by fire.\n")
+    print(
+        f"{claims} claims about {events} {EVENT_NAMES[kind]}. Intervals: 95%, resampled by event.\n"
+    )
     print("| Metric | " + " | ".join(results) + " |\n|---|" + "---|" * len(results))
     for name, metric in METRICS.items():
         cells = []
@@ -159,13 +182,14 @@ def report(results: dict[str, list[tuple[Json, Scored, Json]]]) -> dict[str, dic
         v: {c["id"] for c in first if c["variant"] == v}
         for v in dict.fromkeys(c["variant"] for c in first)
     }
-    # The year of the real fire, not the claimed one.
-    known = {
-        e["code"]: e["start"][:7] <= MODEL_KNOWS_UNTIL
-        for e in json.loads((DATA / "fires.json").read_text())
-    }
-    groups["fire before training cutoff"] = {c["id"] for c in first if known[c["event"]]}
-    groups["fire after training cutoff"] = {c["id"] for c in first if not known[c["event"]]}
+    if kind == "wildfire":
+        # The year of the real fire, not the claimed one. All reservoirs changed before the cutoff.
+        known = {
+            e["code"]: e["start"][:7] <= MODEL_KNOWS_UNTIL
+            for e in json.loads((DATA / "fires.json").read_text())
+        }
+        groups["fire before training cutoff"] = {c["id"] for c in first if known[c["event"]]}
+        groups["fire after training cutoff"] = {c["id"] for c in first if not known[c["event"]]}
     for group, ids in groups.items():
         cells = [share([s for c, s, _ in rows if c["id"] in ids]) for rows in results.values()]
         print(f"| {group} | " + " | ".join(cells) + " |")
@@ -174,7 +198,8 @@ def report(results: dict[str, list[tuple[Json, Scored, Json]]]) -> dict[str, dic
         given = [s.got for _, s, _ in rows]
         times = sorted(e["duration_s"] for _, _, e in rows if e)
         counts = ", ".join(f"{given.count(v)} {v}" for v in dict.fromkeys(given))
-        print(f"- {system}: {counts}. Median {times[len(times) // 2]} s per claim.")
+        seconds = f" Median {times[len(times) // 2]} s per claim." if times else ""
+        print(f"- {system}: {counts}.{seconds}")
     return scores
 
 
@@ -195,15 +220,27 @@ def main() -> None:
     parser.add_argument("--limit", type=int, help="with --record: ask at most this many")
     parser.add_argument("--accept", action="store_true")
     args = parser.parse_args()
-    claims = json.loads((DATA / "claims_dev.json").read_text())
-    pairs = json.loads((DATA / "images_dev.json").read_text())
     if args.record:
-        record(args.record, claims, pairs, args.limit)
+        for kind in KINDS:
+            record(args.record, kind, args.limit)
         return
-    scores = report({system: replay(system, claims, pairs) for system in SYSTEMS})
+    scores = {}
+    for kind in KINDS:
+        print(f"\n## {kind}\n")
+        results = {system: replay(system, kind) for system in SYSTEMS}
+        rows = results["memory"]
+        results["always_contradicted"] = [
+            (c, Scored(s.event, s.want, "contradicted"), {}) for c, s, _ in rows
+        ]
+        results["pipeline"] = replay_pipeline("pipeline", kind)
+        if kind == "wildfire":
+            results["pipeline_dnbr"] = replay_pipeline("pipeline_dnbr", kind)
+        scores[kind] = report(kind, results)
     if args.accept:
         EXPECTED.write_text(json.dumps(scores, indent=1) + "\n")
-    elif got_worse(scores, json.loads(EXPECTED.read_text())):
+        return
+    expected = json.loads(EXPECTED.read_text())
+    if any([got_worse(scores[kind], expected[kind]) for kind in KINDS]):
         sys.exit(1)
 
 

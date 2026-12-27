@@ -7,10 +7,15 @@ license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.13"
 dependencies = [
+    "fastapi>=0.168.5",
+    "langgraph>=1.3.6",
+    "langgraph-checkpoint-postgres>=3.3.0",
     "numpy",
     "odc-stac",
+    "psycopg[binary]>=3.3.11",
     "pystac-client",
     "rasterio",
+    "uvicorn>=0.58.0",
     "xarray",
 ]
 
@@ -38,5 +43,8 @@ typeCheckingMode = "standard"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "-m 'not live'"
-markers = ["live: needs the network, run with -m live"]
+addopts = "-m 'not live and not db'"
+markers = [
+    "live: needs the network, run with -m live",
+    "db: needs Postgres, run with -m db",
+]
