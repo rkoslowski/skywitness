@@ -103,3 +103,48 @@ def test_the_measurement_is_always_in_fixed_words(monkeypatch: pytest.MonkeyPatc
 
     monkeypatch.setattr(llm, "ask", offline)
     assert explain.explain(CLAIM, VERDICT, MEASUREMENT)[0]["text"].startswith(FIXED)
+
+
+SUPPORTED = {"outcome": "supported", "reason": "matches", "confidence": "high"}
+NO_SIZE = {"type": "wildfire", "claimed": None, "claimed_unit": "ha", "comparison": None}
+
+
+def explained(claim: explain.Record, verdict: explain.Record, answer: str = "") -> str:
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(llm, "ask", lambda *_: reply(json.dumps({"text": answer})))
+        return explain.explain(claim, verdict, MEASUREMENT)[0]["text"]
+
+
+@pytest.mark.parametrize(
+    ("topic", "confirmed", "left_out"),
+    [
+        ("wildfire", "that land burned near this place", "how the fire started"),
+        ("water_loss", "that this water surface shrank", "why it shrank"),
+    ],
+)
+def test_without_a_size_only_the_change_is_confirmed(
+    topic: str, confirmed: str, left_out: str
+) -> None:
+    """The claim may be about more, such as blame, and the code cannot see that."""
+    text = explained(NO_SIZE | {"type": topic}, SUPPORTED)
+    assert text.startswith("The claim is supported in one point only: ")
+    assert confirmed in text and left_out in text
+    assert "The claim is supported." not in text and "The claim agrees" not in text
+    # The model is not told that the whole claim agrees either.
+    known = explain.facts(NO_SIZE | {"type": topic}, SUPPORTED)
+    assert known["result"] == "The images show such a change at this place in this period."
+    assert explain.problems(explain.template(known), known) == []
+
+
+@pytest.mark.parametrize("claim", [CLAIM, NO_SIZE | {"type": "water_loss", "dried_up": True}])
+def test_with_a_size_the_answer_says_what_was_compared(claim: explain.Record) -> None:
+    text = explained(claim, SUPPORTED)
+    assert text.startswith(
+        "The claim is supported. This covers the size, the place and the dates, not the cause."
+    )
+
+
+@pytest.mark.parametrize("outcome", ["contradicted", "cannot_tell"])
+def test_other_verdicts_need_no_such_note(outcome: str) -> None:
+    verdict = VERDICT | {"outcome": outcome, "reason": "uncertain_measurement"}
+    assert explained(NO_SIZE, verdict).startswith(f"{explain.OPENINGS[outcome]} Between")

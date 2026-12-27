@@ -21,6 +21,18 @@ OPENINGS = {
     "contradicted": "The claim is contradicted.",
     "cannot_tell": "We cannot tell whether the claim is right.",
 }
+# A claim can say more than what we measure, for example who caused a fire. The code cannot see
+# that, so a supported claim always comes with what the support covers.
+COVERS_SIZE = "This covers the size, the place and the dates, not the cause."
+ONLY_THE_CHANGE = {
+    "wildfire": "The claim is supported in one point only: the images show that land burned near "
+    "this place in this period. They do not show how the fire started, who was to blame or "
+    "anything else in the claim.",
+    "water_loss": "The claim is supported in one point only: the images show that this water "
+    "surface shrank in this period. They do not show why it shrank, who was to blame or anything "
+    "else in the claim.",
+}
+MATCHES_WITHOUT_SIZE = "The images show such a change at this place in this period."
 REASONS = {
     "matches": "The claim agrees with our measurement.",
     "exaggerated": "The claimed size is much larger than what the images show.",
@@ -63,6 +75,19 @@ def measured_sentence(claim: Record, measurement: Record) -> str:
     )
 
 
+def has_size(claim: Record) -> bool:
+    return claim["claimed"] is not None or claim.get("dried_up", False)
+
+
+def opening(claim: Record, verdict: Record) -> str:
+    """The verdict in fixed words, and for a supported claim what exactly is supported."""
+    if verdict["outcome"] != "supported":
+        return OPENINGS[verdict["outcome"]]
+    if not has_size(claim):
+        return ONLY_THE_CHANGE[claim["type"]]
+    return f"{OPENINGS['supported']} {COVERS_SIZE}"
+
+
 def facts(claim: Record, verdict: Record) -> dict[str, str]:
     """All that the model gets to see and may say, already in words."""
     claimed = f"a {CHANGES[claim['type']]}"
@@ -71,7 +96,10 @@ def facts(claim: Record, verdict: Record) -> dict[str, str]:
         claimed += f" of {COMPARED[claim['comparison']]}{size}"
     elif claim.get("dried_up"):
         claimed = "that the water dried up"
-    return {"claimed": claimed, "result": REASONS[verdict["reason"]]}
+    result = REASONS[verdict["reason"]]
+    if verdict["reason"] == "matches" and not has_size(claim):
+        result = MATCHES_WITHOUT_SIZE
+    return {"claimed": claimed, "result": result}
 
 
 def template(known: dict[str, str]) -> str:
@@ -135,7 +163,7 @@ SCHEMA: Record = {
 def explain(claim: Record, verdict: Record, measurement: Record) -> tuple[Record, llm.Reply | None]:
     """The verdict and the measurement in fixed words, then the model's sentence if it passes."""
     known = facts(claim, verdict)
-    fixed = f"{OPENINGS[verdict['outcome']]} {measured_sentence(claim, measurement)}"
+    fixed = f"{opening(claim, verdict)} {measured_sentence(claim, measurement)}"
     fallback = f"{fixed} {template(known)}"
     try:
         reply = llm.ask(SYSTEM, json.dumps(known, ensure_ascii=False, indent=1), SCHEMA)
