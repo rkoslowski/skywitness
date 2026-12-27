@@ -12,6 +12,9 @@ UNDERSTATED_BELOW, EXAGGERATED_ABOVE = 0.5, 1.5
 # Smallest change that 20 m images can show. Starting value from SPEC section 5.
 MIN_CHANGE_HA = 5.0
 
+# In a large forest, haze and small shifts add up. A loss must be more than this share of it.
+MIN_FOREST_SHARE = 0.002
+
 NEARLY_ALL_VISIBLE = 0.95
 
 
@@ -47,6 +50,13 @@ def only_what_was_checked(verdict: Verdict, has_size: bool, names_cause: bool) -
     if not has_size:
         return Verdict("partly_checked", "change_found")
     return Verdict("partly_checked", "cause_not_checked") if names_cause else verdict
+
+
+def maybe_one_of_many(verdict: Verdict) -> Verdict:
+    """For forest, a claim that is too small may mean one clearing of several. ADR 0015."""
+    if verdict.reason != "understated":
+        return verdict
+    return Verdict("cannot_tell", "more_than_claimed")
 
 
 def compare(claimed: float | None, comparison: str | None, value: float, smallest: float) -> str:

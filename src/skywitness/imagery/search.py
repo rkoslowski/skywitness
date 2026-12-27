@@ -12,6 +12,11 @@ EARTH_SEARCH_URL = "https://earth-search.aws.element84.com/v1"
 Bbox = tuple[float, float, float, float]  # west, south, east, north in degrees
 
 
+def middle(bbox: Bbox) -> tuple[float, float]:
+    west, south, east, north = bbox
+    return (west + east) / 2, (south + north) / 2
+
+
 def search_items(collection: str, bbox: Bbox, first: date, last: date) -> list[Item]:
     client = pystac_client.Client.open(EARTH_SEARCH_URL)
     interval = f"{first}T00:00:00Z/{last}T23:59:59Z"

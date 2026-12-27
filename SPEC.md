@@ -24,7 +24,7 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 |---|---|---|
 | Wildfire extent | Burn index change (RdNBR) | Copernicus EMS, EFFIS |
 | Reservoir or lake shrinkage | Water index (MNDWI) | JRC Global Surface Water, to 2024 |
-| Forest clearing | Vegetation loss (NDVI) | Hansen Global Forest Change |
+| Forest clearing | Moisture index drop (NDMI), one image per year | Hansen Global Forest Change, PRODES |
 | Flood extent | Radar brightness drop | Copernicus EMS |
 
 - Claims in **English**. German is left for later, see [ADR 0010](docs/adr/0010-english-first.md). A German claim gets a clear message that it is not supported yet.
@@ -42,7 +42,7 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 | `supported` | The measurement agrees with the claim | `matches` |
 | `partly_checked` | A change was confirmed, but the claim gives no size or also names a cause. Not a verdict on the whole claim. | `change_found`, `cause_not_checked` |
 | `contradicted` | The measurement clearly disagrees | `exaggerated`, `understated`, `wrong_date`, `wrong_place`, `no_change_found` |
-| `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `cut_off`, `part_of_region`, `other_explanation`, `place_unclear`, `date_unclear`, `size_unclear`, `claim_unclear` |
+| `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `more_than_claimed`, `cut_off`, `part_of_region`, `other_explanation`, `place_unclear`, `date_unclear`, `size_unclear`, `claim_unclear` |
 | `declined` | Out of scope, or not supported yet. This is not a verdict. | `out_of_scope`, `language_not_supported`, `type_not_supported` |
 
 `cannot_tell` is a good answer. Never push a verdict beyond the evidence.
@@ -104,7 +104,7 @@ Band names are from Sentinel-2.
 | dNBR | NBR before - NBR after | A high value means vegetation was lost to fire. |
 | RdNBR | dNBR / square root of NBR before | Sparse, dry plants start with a low NBR that cannot fall far. This compares the fall with the start. |
 | MNDWI (water) | (B03 - B11) / (B03 + B11) | Water reflects some green light (B03) and absorbs nearly all shortwave infrared (B11). |
-| NDVI (vegetation) | (B08 - B04) / (B08 + B04) | Leaves absorb red light (B04) for photosynthesis and reflect near-infrared (B08). |
+| NDMI (moisture) | (B8A - B11) / (B8A + B11) | Water in the leaves absorbs shortwave infrared (B11). Bare ground and dry grass reflect it. |
 
 Floods use Sentinel-1 radar instead. Calm water reflects the radar pulse away from the satellite, so it looks dark. Radar works through cloud and at night. Wind, wet snow and radar shadow behind hills can mislead it.
 
@@ -115,7 +115,7 @@ Floods use Sentinel-1 radar instead. Calm water reflects the radar pulse away fr
   - `sentinel-2-c1-l2a`: not corrected. Subtract 1,000.
   - The metadata is misleading, so this rule rests on pixel tests. See [ADR 0001](docs/adr/0001-imagery-source-and-offset.md).
 - **Clouds and shadow.** Mask them with the scene classification layer (SCL) and always report the share of the area that was visible.
-- **Season.** Compare similar times of year. A wildfire uses scenes close to the event. Reservoirs compare the same month over several years. A claim about one month or one summer is compared with a year earlier.
+- **Season.** Compare similar times of year. A wildfire uses scenes close to the event. Reservoirs compare the same month over several years. A claim about one month or one summer is compared with a year earlier. Forest uses the same day of every year, from before the period until after it: in summer, or in the dry season near the equator.
 - **Duplicates.** The same satellite pass can appear more than once. Keep one item per tile and pass.
 - **Several tiles.** One event can cross image tiles in different map zones. Bring them onto one grid before counting pixels, so that nothing is counted twice.
 
@@ -129,6 +129,9 @@ These are starting points, to be set on development events in the milestone that
 | Burnt: strict threshold, for the low bound | RdNBR of 0.81 or more |
 | Burnt: loose threshold, for the high bound | RdNBR of 0.39 or more |
 | Water | MNDWI above 0, or labelled as water in the scene classification. Checked on 11 development reservoirs, see the [report](evals/reports/2026-12-27-water-loss.md). |
+| Forest: what counts | tree cover of 30% or more in the Hansen map of 2000 |
+| Forest: main, strict and loose threshold | NDMI falls by 5, 6 and 2.5 times the usual spread, and by 0.08 or more. Set on 42 development places, see [ADR 0015](docs/adr/0015-forest-claims.md). |
+| Forest: smallest loss | 0.2% of the forest in the window, or 5 ha if that is more |
 | Minimum visible share | 80% |
 | Smallest measurable change at 20 m | 5 ha |
 | "Dried up" | at least 80% of the water area lost |
@@ -140,6 +143,12 @@ The low bound counts only visible pixels above the strict threshold. The high bo
 **For water loss, both bounds are at least 20% away from the estimate.** Two satellites on two days never see quite the same lake. The margin was set on 11 development reservoirs, see the [report](evals/reports/2026-12-27-water-loss.md).
 
 **Only the largest fire counts.** The place is widened by 10 km, because a fire "near" a village rarely starts in it. Such a large window also holds harvested fields, which look a little like burnt ground. So the window is divided into cells of 200 m. Cells with at least a quarter burnt pixels that touch each other form one patch, and only the largest patch is measured. Two separate fires in the same period are therefore not added up.
+
+**All forest loss around the place counts,** because clearings are often scattered. The place is widened by 10 km here too. Three things make forest sizes rough:
+
+- **Forest varies.** A dry year changes the index of a whole forest. So the usual change of the forest at that place is taken off, and a fall is measured in *spreads*: how much the forest there normally varies between two images.
+- **Cleared land turns green again,** often within two years. So one image per year is compared with the next, and each place counts once.
+- **The images lie outside the period,** up to a year on each side. So the low bound is reduced by the share of the time that the claim does not cover.
 
 **Burnt area is not the fire's outline.** News reports may quote the area inside the outer line, including unburnt patches. The evidence card must say which one Skywitness measures.
 
@@ -155,6 +164,7 @@ The low bound counts only visible pixels above the strict threshold. The high bo
 | No number | never: `partly_checked` if a change above the minimum size was found | no change found | `cannot_tell` |
 
 - Support for a part of a claim is not support for the claim. If the size agrees but the claim also names a cause, the result is `partly_checked`. If the checked part is wrong, the whole claim is contradicted. See [ADR 0014](docs/adr/0014-partly-checked.md).
+- For forest, a claim is never `understated`. Several clearings around a place are normal, and the claim may be about one of them. The result is `cannot_tell` with `more_than_claimed`. See [ADR 0015](docs/adr/0015-forest-claims.md).
 - If any value from the low to the high bound would give the opposite verdict, the result is `cannot_tell` with `uncertain_measurement`. The whole range counts, not only its two ends.
 - If a fire reaches the edge of the searched window, its measured area is only a lower limit. It can show that a claim is too small, or support "more than X". It never shows that a claim is too large. Where it cannot decide, the result is `cannot_tell` with `cut_off`.
 - If the claim names a region that is too large to search, such as a state or a long river, and the user checks one place in it, the measured area is also only a lower limit. The same holds if the searched area covers less than half of the place that the claim names. A share, such as "ran dry" or "50% lost", says nothing about the rest of the region. Where this leaves the claim open, the result is `cannot_tell` with `part_of_region`.
@@ -239,7 +249,7 @@ Rules for generating claims:
 - **Wrong place:** first check that no real event happened there.
 - **Shifted date:** shift further than the gap between usable scenes. A burn scar stays visible for months.
 - **Area:** stay out of the undecided bands in section 6.
-- **Forest:** Hansen gives only the year, so dates shift by whole years.
+- **Forest:** Hansen gives only the year, so claims are about whole years. A claim with a reduced area has the right answer `cannot_tell`, because it may be about one clearing of several.
 
 ### Split
 

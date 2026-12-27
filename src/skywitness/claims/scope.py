@@ -8,7 +8,7 @@ from skywitness.claims.parse import ParsedClaim
 
 # Sentinel-2 covers the whole world with both satellites from here on. SPEC section 2.
 ARCHIVE_START = date(2017, 1, 1)
-SUPPORTED_TYPES = ("wildfire", "water_loss")
+SUPPORTED_TYPES = ("wildfire", "water_loss", "forest_loss")
 
 # The model's label can miss these, so words decide too. Either one is enough to decline.
 _OUT_OF_SCOPE = re.compile(

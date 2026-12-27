@@ -66,6 +66,15 @@ Not used in version 1, so its licence and limits are **unverified**. Files on Ea
 - **Licence:** CC BY 4.0. Credit "Source: Hansen/UMD/Google/USGS/NASA" and cite Hansen et al. 2013.
 - **Watch out:** gives the year of loss, not the date. The authors advise against measuring area by counting pixels, so we report agreement with Hansen and not area error. Loss includes fire and harvest, not only clearing.
 
+- **Used for two things:** the tree cover of 2000 decides what counts as forest in every forest check. The year of loss is only used as the reference in evals. Both come from the same map, so agreement with it looks slightly better than it is.
+
+### PRODES, Brazil: second forest reference
+
+- **Address:** https://terrabrasilis.dpi.inpe.br/geoserver/prodes-legal-amz/ows, layer `yearly_deforestation`
+- **Licence:** CC BY-SA 4.0. Credit INPE, Brazil's space agency. Share-alike does not fit our CC BY 4.0 benchmark, so its data is never stored in the repository. Only our results are.
+- **Access:** no account. Tested on 27 December 2026.
+- **Watch out:** its year runs from August to July. It maps clearings in old forest only, not in forest that grew back or was planted, so totals cannot be compared.
+
 ### JRC Global Surface Water
 
 - **Version:** [v1.5](https://global-surface-water.appspot.com/download), covering 1984 to 2024

@@ -5,6 +5,7 @@ from typing import Any
 import pytest
 
 from skywitness.pipeline import judge
+from skywitness.verdict.rules import MIN_FOREST_SHARE
 
 FIRE = {"claimed": 9000.0, "claimed_unit": "ha", "comparison": "about", "dried_up": False}
 DRY = {"claimed": None, "claimed_unit": "percent", "comparison": None, "dried_up": True}
@@ -12,10 +13,14 @@ HALF = {"claimed": 50.0, "claimed_unit": "percent", "comparison": "about", "drie
 
 
 def verdict(
-    claim: dict[str, Any], best: float, visible: float = 1.0, region: bool = True
+    claim: dict[str, Any],
+    best: float,
+    visible: float = 1.0,
+    region: bool = True,
+    forest_ha: float = 100.0,
 ) -> tuple[str, str]:
     found = {"best": best, "low": best, "high": best, "visible_share": visible}
-    found |= {"unit": claim["claimed_unit"], "water": {"before_ha": 1000.0}}
+    found |= {"unit": claim["claimed_unit"], "water": {"before_ha": 1000.0}, "forest_ha": forest_ha}
     result = judge(claim | {"region": region}, found)["verdict"]
     return result["outcome"], result["reason"]
 
@@ -40,6 +45,32 @@ def test_a_share_at_one_place_says_nothing_about_the_region(
 
 def test_clouds_are_named_first() -> None:
     assert verdict(FIRE, 1000, 0.5) == verdict(DRY, 50, 0.5) == ("cannot_tell", "cloud_cover")
+
+
+FOREST = FIRE | {"type": "forest_loss"}
+
+
+@pytest.mark.parametrize(
+    ("best", "comparison", "expected"),
+    [
+        (9000, "about", ("supported", "matches")),
+        (3000, "about", ("contradicted", "exaggerated")),
+        # There is often more than one clearing around a place, and the claim may mean one of them.
+        (20_000, "about", ("cannot_tell", "more_than_claimed")),
+        (20_000, "less_than", ("cannot_tell", "more_than_claimed")),
+        (20_000, "more_than", ("supported", "matches")),
+    ],
+)
+def test_a_forest_claim_may_be_about_a_part_of_all_the_loss(best, comparison, expected) -> None:
+    claim = FOREST | {"comparison": comparison}
+    assert verdict(claim, best, region=False) == expected
+
+
+def test_forest_loss_must_stand_out_from_the_noise_in_a_large_forest() -> None:
+    claim = FOREST | {"claimed": None, "comparison": None}
+    noise = 40_000 * MIN_FOREST_SHARE
+    assert verdict(claim, noise / 2, region=False, forest_ha=40_000)[1] == "no_change_found"
+    assert verdict(claim, noise * 2, region=False, forest_ha=40_000)[1] == "change_found"
 
 
 NO_SIZE = FIRE | {"claimed": None, "comparison": None}

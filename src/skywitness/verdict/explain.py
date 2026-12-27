@@ -11,6 +11,7 @@ Record = dict[str, Any]
 CHANGES = {
     "wildfire": "burnt area",
     "water_loss": "loss of water surface",
+    "forest_loss": "loss of forest",
 }
 UNITS = {"ha": " hectares", "percent": "%"}
 COMPARED = {"about": "about ", "more_than": "more than ", "less_than": "less than "}
@@ -30,6 +31,8 @@ ONLY_THE_CHANGE = {
     "how the fire started, who was to blame or anything else in the claim.",
     "water_loss": "The images show that this water surface shrank in this period. They do not show "
     "why it shrank, who was to blame or anything else in the claim.",
+    "forest_loss": "The images show that forest was lost around this place in this period. They do "
+    "not show why, who was to blame or anything else in the claim.",
 }
 NOT_THE_CAUSE = (
     "The size, the place and the dates agree with the images. The images do not show who or what "
@@ -43,6 +46,8 @@ REASONS = {
     "understated": "The claimed size is much smaller than what the images show.",
     "no_change_found": "The images show no such change at this place in this period.",
     "uncertain_measurement": "Our measurement is too uncertain to decide.",
+    "more_than_claimed": "The images show more lost forest around this place than claimed. "
+    "The claim may be about only one part of it.",
     "cut_off": "The fire goes on outside the area we searched, so we do not know its full size.",
     "part_of_region": "The claim is about a larger region, and we checked only one place in it.",
     "cloud_cover": "Clouds hide too much of the place.",
@@ -52,6 +57,8 @@ REASONS = {
 LIMITS = {
     "wildfire": "The images show burnt ground. They do not show who or what started a fire.",
     "water_loss": "The images show the water surface. They do not show depth, volume or the cause.",
+    "forest_loss": "The images show where trees are gone. They do not show whether they were "
+    "felled, burnt or died, who did it, or whether it was allowed.",
 }
 
 
