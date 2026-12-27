@@ -1,6 +1,6 @@
 # 0004: Local model first, API optional
 
-Date: 26 December 2026. Status: accepted.
+Date: 26 December 2026. Status: accepted. German was dropped from version 1 by [ADR 0010](0010-english-first.md).
 
 ## Context
 

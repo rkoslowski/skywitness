@@ -27,7 +27,7 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 | Forest clearing | Vegetation loss (NDVI) | Hansen Global Forest Change |
 | Flood extent | Radar brightness drop | Copernicus EMS |
 
-- Claims in **English and German**.
+- Claims in **English**. German is left for later, see [ADR 0010](docs/adr/0010-english-first.md). A German claim gets a clear message that it is not supported yet.
 - Events from **2017 onwards**. Earlier claims return `cannot_tell` with `before_archive`.
 - Worldwide, although the wildfire reference data is mostly European.
 
@@ -227,7 +227,6 @@ Rules for generating claims:
 - **Shifted date:** shift further than the gap between usable scenes. A burn scar stays visible for months.
 - **Area:** stay out of the undecided bands in section 6.
 - **Forest:** Hansen gives only the year, so dates shift by whole years.
-- **German:** about a quarter of Set A, reported separately.
 
 ### Split
 
@@ -281,7 +280,7 @@ Build, in this order:
 1. `LICENSE` (Apache-2.0), secret scanning, dev container, `.env.example`
 2. Scene search, duplicate removal, offset rule, masking, window reads
 3. dNBR measurement of the Paüls fire
-4. Speed and parsing test of two or three open models, in both languages
+4. Speed and parsing test of two or three open models
 5. Wildfire claim generator, eval runner, both baselines, CI
 
 The reference is [EMSR812](https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations/?code=EMSR812): Paüls, Spain, July 2025, with 2,033.9 ha burnt on an image from 13 July 2025. Clear scenes exist for 28 June and 15 July 2025, in tiles 31TBF and 30TYL.
@@ -291,7 +290,7 @@ Done when:
 - [ ] One command measures the Paüls fire within 15% of 2,033.9 ha and prints the scene IDs, dates and visible share.
 - [ ] A test proves that both Sentinel-2 collections give matching reflectance for the same scene.
 - [ ] A test proves that the two tiles are not counted twice.
-- [ ] A short report compares the models on speed and parsing, in English and German, and one is chosen in an ADR.
+- [ ] A short report compares the models on speed and parsing, and one is chosen in an ADR.
 - [ ] A committed report scores both baselines on about 60 wildfire claims from development events.
 - [ ] CI runs lint, types, tests, secret scanning and the small eval without any key.
 
@@ -301,7 +300,7 @@ If the 15% goal is missed, explain why before changing a threshold. Do not tune 
 
 Done when:
 
-- [ ] A typed claim in English or German leads to a confirmed place, a verdict and an evidence card, on the command line and through the API.
+- [ ] A typed claim in English leads to a confirmed place, a verdict and an evidence card, on the command line and through the API.
 - [ ] The run stops for confirmation and continues after a restart.
 - [ ] The decision rules have a test for every row and boundary in section 6.
 - [ ] An invented number in an explanation is caught by a test.
@@ -351,7 +350,7 @@ Never cut the evals.
 
 | Risk | Response |
 |---|---|
-| The small model parses poorly, especially in German | Tested in milestone 1, before anything depends on it. Fallback: an API model. |
+| The small model parses poorly | Tested in milestone 1, before anything depends on it. Fallback: an API model. |
 | Local speed misses the 90-second goal | Report it honestly, and show the API time beside it. |
 | Offset metadata is misleading | Rule based on pixel tests, and a test against the second collection. |
 | Free data access changes | Cache what the evals use. Fallbacks are in `docs/sources.md`. |
@@ -362,6 +361,5 @@ Never cut the evals.
 ## 13. Open questions
 
 - How fast is a local model of 4 to 8 billion parameters on this laptop? (milestone 1)
-- How well do these models read German claims? (milestone 1)
 - Will radar data stay readable without an account? (check at the start of milestone 3)
 - Does the benchmark include EMS outlines, or only their IDs? The terms allow redistribution, but some data is restricted. (milestone 5)
