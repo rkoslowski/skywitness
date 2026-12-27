@@ -9,7 +9,7 @@ from evals import run
 from evals.baselines import vision_question
 from evals.claims import make_claims, period, round_area, years_earlier
 from evals.events import final_map, split
-from evals.images import to_jpeg
+from skywitness.imagery.picture import to_jpeg
 from skywitness.imagery.window import Window
 
 DATA = Path(run.__file__).parent / "data"
@@ -135,5 +135,6 @@ def test_a_broken_answer_counts_as_cannot_tell(answer: str) -> None:
 
 def test_images_are_jpeg_and_missing_pixels_are_black() -> None:
     band = np.full((64, 64), np.nan, dtype="float32")
-    window = Window(dict.fromkeys(("swir22", "nir08", "red"), band), band > 0, band > 0)
-    assert to_jpeg(window).startswith(b"\xff\xd8")
+    bands = ("swir22", "nir08", "red")
+    window = Window(dict.fromkeys(bands, band), band > 0, band > 0)
+    assert to_jpeg(window, bands).startswith(b"\xff\xd8")

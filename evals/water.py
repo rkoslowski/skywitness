@@ -14,10 +14,11 @@ from statistics import median
 
 from evals.areas import COLLECTION, DATA, PIXEL_HA, Json
 from evals.reservoirs import OUTPUT
-from skywitness.cli import RESOLUTION_M, code_version, describe
+from skywitness.cli import RESOLUTION_M, describe
 from skywitness.imagery.select import NoClearPass, closest_clear_pass
 from skywitness.imagery.window import make_grid
 from skywitness.measure.water import BANDS, comparison_days, measure_water_loss
+from skywitness.version import code_version
 
 MEASURED = DATA / "water_dev.json"
 

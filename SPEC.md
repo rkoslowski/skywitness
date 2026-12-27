@@ -41,7 +41,7 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 |---|---|---|
 | `supported` | The measurement agrees with the claim | `matches` |
 | `contradicted` | The measurement clearly disagrees | `exaggerated`, `understated`, `wrong_date`, `wrong_place`, `no_change_found` |
-| `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `other_explanation`, `place_unclear`, `date_unclear` |
+| `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `other_explanation`, `place_unclear`, `date_unclear`, `size_unclear`, `claim_unclear` |
 | `declined` | Out of scope, or not supported yet. This is not a verdict. | `out_of_scope`, `language_not_supported`, `type_not_supported` |
 
 `cannot_tell` is a good answer. Never push a verdict beyond the evidence.

@@ -1,0 +1,172 @@
+"""The whole run with a pretend model, place search and measurement."""
+
+import json
+from collections.abc import Iterator
+from typing import Any
+
+import pytest
+from fastapi.testclient import TestClient
+from langgraph.checkpoint.memory import InMemorySaver
+
+from skywitness import api, graph, llm, pipeline
+from skywitness.card import as_text
+from skywitness.claims.places import Place, PlaceUnclear
+from skywitness.graph import Checks, open_checks
+
+CLAIM = "The fire near Paüls burned 5,000 hectares in July 2025."
+PAULS = Place("Paüls, Spain", (0.35, 40.85, 0.47, 40.95), "village", "relation/1")
+PARSED = {
+    "type": "wildfire",
+    "place": "Paüls",
+    "start": "2025-07-01",
+    "end": "2025-07-31",
+    "number": "5,000",
+    "comparison": "about",
+}
+SCENE = {"ids": ["S2"], "links": ["https://example.org/S2"], "visible_share": 1.0}
+MEASURED = {
+    "bbox": [0.2, 40.7, 0.6, 41.1],
+    "resolution_m": 20,
+    "before": SCENE | {"day": "2025-06-28"},
+    "after": SCENE | {"day": "2025-08-02"},
+    "unit": "ha",
+    "best": 2143.6,
+    "low": 1995.6,
+    "high": 2313.2,
+    "visible_share": 1.0,
+    "method": {"name": "dNBR"},
+    "code_version": "test",
+    "pictures": {"before": "b.jpg", "after": "a.jpg"},
+}
+
+
+@pytest.fixture(autouse=True)
+def outside_world(monkeypatch: pytest.MonkeyPatch) -> dict[str, int]:
+    """No network. Counts how often each part of the outside world is asked."""
+    asked = {"model": 0, "measure": 0}
+
+    def ask(system: str, *_: object) -> llm.Reply:
+        asked["model"] += 1
+        text = "not json" if "explain" in system else json.dumps(PARSED)
+        return llm.Reply(text, "test", 0.1, 1, 1, {})
+
+    def find(name: str) -> list[Place]:
+        if name == "Nowhere":
+            raise PlaceUnclear("No usable place was found for 'Nowhere'.")
+        return [PAULS]
+
+    def measure(claim: dict[str, Any], place: dict[str, Any], run: str) -> dict[str, Any]:
+        asked["measure"] += 1
+        return {"measurement": MEASURED}
+
+    monkeypatch.setattr(llm, "ask", ask)
+    monkeypatch.setattr(graph, "find_places", find)
+    monkeypatch.setattr(pipeline, "measure", measure)
+    return asked
+
+
+def test_a_claim_leads_to_a_verdict_and_a_card(outside_world: dict[str, int]) -> None:
+    checks = Checks(InMemorySaver())
+    waiting = checks.start(CLAIM)
+    assert waiting["status"] == "waiting"
+    assert waiting["question"]["places"][0]["name"] == "Paüls, Spain"
+    assert outside_world["measure"] == 0 and "verdict" not in waiting
+    done = checks.confirm(waiting["id"], {"place": 0})
+    assert done["result"]["outcome"] == "contradicted"
+    assert done["verdict"]["reason"] == "exaggerated"
+    assert [c["step"] for c in done["model_calls"]] == ["parse", "explain"]
+    text = as_text(done)
+    for part in ("CONTRADICTED", "5,000", "2,144", "2025-06-28", "20 m", "100%", "Copernicus"):
+        assert part in text
+
+
+def test_wrong_answers_ask_again_and_never_measure(outside_world: dict[str, int]) -> None:
+    checks = Checks(InMemorySaver())
+    run = checks.start(CLAIM)["id"]
+    for answer, problem in (
+        ({"place": 7}, "Choose one"),
+        ({"place": True}, "Choose one"),
+        ({}, "Choose one"),
+        ({"bbox": [5, 1, 2, 3]}, "order"),
+        ({"bbox": [0, 0, 9, 9]}, "wider"),
+        ({"place": 0, "end": "soon"}, "Dates"),
+        ({"place": 0, "start": "2025-08-05"}, "after the end"),
+        ({"place": 0, "start": "2012-01-01"}, "between"),
+        ({"search": "Nowhere"}, "Nowhere"),
+    ):
+        again = checks.confirm(run, answer)
+        assert again["status"] == "waiting" and problem in again["question"]["problem"]
+    assert outside_world["measure"] == 0
+    found = checks.confirm(run, {"search": "Paüls"})
+    assert found["question"]["problem"] is None
+    done = checks.confirm(run, {"bbox": [0.3, 40.8, 0.4, 40.9], "end": "2025-07-20"})
+    assert done["place"]["source"] == "user" and done["claim"]["end"] == "2025-07-20"
+    with pytest.raises(ValueError, match="not waiting"):
+        checks.confirm(run, {"place": 0})
+
+
+def test_some_claims_stop_before_the_model(outside_world: dict[str, int]) -> None:
+    checks = Checks(InMemorySaver())
+    german = checks.start("Das Feuer bei Paüls hat im Juli 2025 rund 5.000 Hektar verbrannt.")
+    assert german["status"] == "done"
+    assert german["result"]["reason"] == "language_not_supported"
+    assert "English" in as_text(german)
+    attack = checks.start("The missile attack burned 200 hectares near Paüls in July 2025.")
+    assert attack["result"]["outcome"] == "declined"
+    assert outside_world["model"] == 0
+
+
+def test_a_crash_while_measuring_can_be_resumed(monkeypatch: pytest.MonkeyPatch) -> None:
+    checks = Checks(InMemorySaver())
+    run = checks.start(CLAIM)["id"]
+    works = pipeline.measure
+
+    def crash(*_: object) -> dict[str, Any]:
+        raise ConnectionError("network is down")
+
+    monkeypatch.setattr(pipeline, "measure", crash)
+    with pytest.raises(ConnectionError):
+        checks.confirm(run, {"place": 0})
+    assert checks.get(run)["status"] == "stopped"
+    monkeypatch.setattr(pipeline, "measure", works)
+    assert checks.resume(run)["status"] == "done"
+
+
+@pytest.fixture
+def client() -> Iterator[TestClient]:
+    checks = Checks(InMemorySaver())
+    api.app.dependency_overrides[api._checks] = lambda: checks
+    yield TestClient(api.app)  # without `with`, so that the database is not opened
+    api.app.dependency_overrides.clear()
+
+
+def test_the_api(client: TestClient) -> None:
+    waiting = client.post("/checks", json={"text": CLAIM})
+    assert waiting.status_code == 201 and waiting.json()["status"] == "waiting"
+    url = f"/checks/{waiting.json()['id']}"
+    assert client.get(url).json() == waiting.json()
+    done = client.post(f"{url}/confirm", json={"place": 0}).json()
+    assert done["card"]["verdict"]["outcome"] == "contradicted"
+    assert done["card"]["measured"] == "2,144 hectares"
+    assert "model_calls" not in done
+    assert client.post(f"{url}/confirm", json={"place": 0}).status_code == 409
+    assert client.get(f"{url}/pictures/before").status_code == 404
+    assert client.get(f"{url}/pictures/..%2Fbefore").status_code == 404
+    assert client.get("/checks/3f0c1f0e-0000-4000-8000-000000000000").status_code == 404
+    assert client.get("/checks/1").status_code == 422
+    assert client.post("/checks", json={"text": "x" * 1001}).status_code == 422
+    assert client.post(f"{url}/confirm", json={"verdict": "supported"}).status_code == 422
+
+
+@pytest.mark.db
+def test_a_check_goes_on_after_a_restart(outside_world: dict[str, int]) -> None:
+    with open_checks() as checks:
+        run = checks.start(CLAIM)["id"]
+    # A new connection and a new graph know the check only from the database.
+    with open_checks() as checks:
+        assert checks.get(run)["status"] == "waiting"
+        done = checks.confirm(run, {"place": 0})
+    assert done["result"]["outcome"] == "contradicted"
+    assert outside_world == {"model": 2, "measure": 1}  # the claim was not read again
+    with open_checks() as checks:
+        assert checks.get(run)["result"] == done["result"]

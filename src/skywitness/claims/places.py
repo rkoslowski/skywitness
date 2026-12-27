@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from skywitness.imagery.search import Bbox
+from skywitness.version import cache_folder
 
 DEFAULT_URL = "https://nominatim.openstreetmap.org/search"
 DEFAULT_CLIENT = "satellite-claim-checker/0.1"
@@ -47,10 +48,6 @@ class Place:
         west, south, east, north = self.bbox
         width = (east - west) * KM_PER_DEGREE * math.cos(math.radians((south + north) / 2))
         return max(width, (north - south) * KM_PER_DEGREE)
-
-
-def cache_folder() -> Path:
-    return Path(os.environ.get("SKYWITNESS_CACHE", "~/.cache/skywitness")).expanduser()
 
 
 def widen(bbox: Bbox, margin_km: float) -> Bbox:

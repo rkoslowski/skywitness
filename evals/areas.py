@@ -15,7 +15,7 @@ from typing import Any
 import numpy as np
 
 from evals.claims import period
-from skywitness.cli import RESOLUTION_M, code_version, describe
+from skywitness.cli import RESOLUTION_M, describe
 from skywitness.imagery.select import NoClearPass, nearest_clear_pass
 from skywitness.imagery.window import Window, make_grid
 from skywitness.measure.wildfire import (
@@ -27,6 +27,7 @@ from skywitness.measure.wildfire import (
     measure_burnt_area,
 )
 from skywitness.verdict.rules import MIN_CHANGE_HA, Measured, decide
+from skywitness.version import code_version
 
 DATA = Path(__file__).parent / "data"
 MEASURED = DATA / "areas_dev.json"

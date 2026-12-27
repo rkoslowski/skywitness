@@ -14,12 +14,10 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
-import numpy as np
-from rasterio.io import MemoryFile
-
+from skywitness.imagery.picture import to_jpeg
 from skywitness.imagery.search import acquired
 from skywitness.imagery.select import NoClearPass, nearest_clear_pass
-from skywitness.imagery.window import Window, make_grid
+from skywitness.imagery.window import make_grid
 
 DATA = Path(__file__).parent / "data"
 CACHE = Path(os.environ.get("SKYWITNESS_CACHE", "~/.cache/skywitness")).expanduser() / "evals"
@@ -28,19 +26,6 @@ MAX_SIDE_PX = 768
 
 # Shown as red, green and blue. Burnt ground is bright in the first and dark in the second.
 BANDS = ("swir22", "nir08", "red")
-BRIGHTEST = 0.4  # reflectance shown as full brightness
-
-
-def to_jpeg(window: Window) -> bytes:
-    layers = np.stack([np.nan_to_num(window.bands[band]) for band in BANDS])
-    pixels = (np.clip(layers / BRIGHTEST, 0, 1) * 255).astype("uint8")
-    _, height, width = pixels.shape
-    with MemoryFile() as memory:
-        with memory.open(
-            driver="JPEG", width=width, height=height, count=3, dtype="uint8", QUALITY=85
-        ) as image:
-            image.write(pixels)
-        return memory.read()
 
 
 def image_key(claim: dict[str, Any]) -> str:
@@ -65,7 +50,7 @@ def make_pair(key: str, bbox: list[float], start: date, end: date) -> dict[str, 
         except NoClearPass:
             pair[name] = None
             continue
-        jpeg = to_jpeg(window)
+        jpeg = to_jpeg(window, BANDS)
         (CACHE / f"{key}_{name}.jpg").write_bytes(jpeg)
         pair[name] = {
             "day": acquired(items[0]).date().isoformat(),
