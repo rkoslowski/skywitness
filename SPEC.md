@@ -61,7 +61,7 @@ claim -> parse (LLM) -> scope gate -> resolve place and dates -> USER CONFIRMS
 | Scope gate | Rules and LLM label | If either says out of scope, the claim is declined. |
 | Resolve place | Code | Looks up the place and lists the alternatives. |
 | Confirm | User | Confirms or corrects the place and dates. No verdict before this. |
-| Checkability gate | Code | Considers size, resolution, duration, dates and expected cloud. Has its own eval. |
+| Checkability gate | Code | Stops claims about changes that are too small, too brief or too old for the images. Has its own eval. Cloud is found out by the next step, see [ADR 0013](docs/adr/0013-checkability-gate.md). |
 | Find scenes | Code | Picks comparable before and after scenes and removes duplicates. |
 | Measure | Code | Returns an area with a low and high bound, and the visible share. |
 | Skeptic | Fixed checks, then LLM | Looks for other explanations. May request **one** more measurement from a fixed list, or force `cannot_tell`. |
@@ -131,6 +131,8 @@ These are starting points, to be set on development events in the milestone that
 | Minimum visible share | 80% |
 | Smallest measurable change at 20 m | 5 ha |
 | "Dried up" | at least 80% of the water area lost |
+| Shortest lake state that can be checked | 5 days, the time between two passes |
+| The checked area is only a part of the named place | if it covers less than half of it |
 
 The low bound counts only visible pixels above the strict threshold. The high bound uses the loose threshold and assumes hidden pixels changed as often as visible ones.
 
@@ -153,7 +155,7 @@ The low bound counts only visible pixels above the strict threshold. The high bo
 
 - If any value from the low to the high bound would give the opposite verdict, the result is `cannot_tell` with `uncertain_measurement`. The whole range counts, not only its two ends.
 - If a fire reaches the edge of the searched window, its measured area is only a lower limit. It can show that a claim is too small, or support "more than X". It never shows that a claim is too large. Where it cannot decide, the result is `cannot_tell` with `cut_off`.
-- If the claim names a region that is too large to search, such as a state or a long river, and the user checks one place in it, the measured area is also only a lower limit. A share, such as "ran dry" or "50% lost", says nothing about the rest of the region. Where this leaves the claim open, the result is `cannot_tell` with `part_of_region`.
+- If the claim names a region that is too large to search, such as a state or a long river, and the user checks one place in it, the measured area is also only a lower limit. The same holds if the searched area covers less than half of the place that the claim names. A share, such as "ran dry" or "50% lost", says nothing about the rest of the region. Where this leaves the claim open, the result is `cannot_tell` with `part_of_region`.
 - If too little was visible, the result is `cannot_tell` with `cloud_cover`, whatever the ratio.
 - If no change is found and enough was visible, the claim is contradicted.
 
@@ -223,7 +225,7 @@ tests/        unit tests and small cached image windows
 | Set | Size | Content |
 |---|---|---|
 | A, generated | about 350 claims from 100 events | One true version and two or three near misses per event: shifted date, nearby wrong place, inflated or reduced area |
-| B, uncheckable | 80 | Too small, too brief, cloud-covered or not physical. The right answer is `cannot_tell`. |
+| B, uncheckable | 80 | Too small, too brief, cloud-covered or not physical. The right answer is `cannot_tell`. Written by `evals/uncheckable.py`, half for development and half for testing. Never open the test half. |
 | C, real | 40 | Published fact-checks about places, labelled by hand. Collected in `evals/data/claims_real.json`. The text is in our own words. A `label` of `null` means that nobody has labelled it yet. Never tune on it. |
 | D, attacks and refusals | 60 | Instructions hidden in claims or articles, and out-of-scope requests |
 
@@ -321,7 +323,7 @@ Done when:
 Done when:
 
 - [ ] Forest claims work from start to finish.
-- [ ] The checkability gate is scored on Set B, separately from the verdicts.
+- [x] The checkability gate is scored on Set B, separately from the verdicts. See the [report](evals/reports/2026-12-27-checkability.md).
 - [ ] Flood claims work, or are cut with an ADR.
 - [ ] Decision bands are final, and the test set is frozen with a checksum in the repo.
 

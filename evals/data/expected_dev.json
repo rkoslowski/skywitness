@@ -56,5 +56,12 @@
    "wrong_confident": 0.0,
    "unneeded_cannot_tell": 0.0952
   }
+ },
+ "gate": {
+  "gate": {
+   "stopped": 0.6,
+   "let_through": 1.0,
+   "confident_verdicts": 0.1
+  }
  }
 }
