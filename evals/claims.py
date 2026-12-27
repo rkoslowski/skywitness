@@ -1,7 +1,8 @@
-"""Write claims about real fires: one true version and three near misses each.
+"""Write claims about real fires and reservoirs: a true version and up to three near misses.
 
 Run by hand: uv run python -m evals.claims
-Writes evals/data/claims_dev.json. Test claims are only written when the test set is frozen.
+Writes evals/data/claims_dev.json and claims_water_dev.json. Test claims are only written when
+the test set is frozen.
 """
 
 import calendar
@@ -89,12 +90,70 @@ def make_claims(event: dict[str, Any]) -> list[dict[str, Any]]:
     return claims
 
 
+WATER_WORDINGS = (
+    "{place} in {country} lost about {size} of its water surface between {when}.",
+    "The water surface of {place}, {country}, shrank by about {size} between {when}.",
+    "Between {when}, {place} in {country} shrank by roughly {size}.",
+)
+MOST_PERCENT = 95  # an inflated share must stay below a full loss
+
+
+def month_end(month: str) -> date:
+    first = date.fromisoformat(f"{month}-01")
+    return first.replace(day=calendar.monthrange(first.year, first.month)[1])
+
+
+def make_water_claims(lake: dict[str, Any]) -> list[dict[str, Any]]:
+    """In percent if the inflated version is still possible, otherwise in hectares."""
+    rng = random.Random(lake["name"])
+    inflate, reduce = rng.uniform(*INFLATED), rng.uniform(*REDUCED)
+    in_percent = lake["loss_percent"] * inflate <= MOST_PERCENT
+    loss = lake["loss_percent"] if in_percent else lake["loss_ha"]
+    real = (lake["before"], lake["after"])
+    variants = [
+        ("true", 1.0, real, "supported"),
+        ("inflated", inflate, real, "contradicted"),
+        ("reduced", reduce, real, "contradicted"),
+    ]
+    if lake["stable"]:
+        variants.append(("wrong_date", 1.0, tuple(lake["stable"]), "contradicted"))
+    claims = []
+    for name, factor, (before, after), verdict in variants:
+        value = round(loss * factor) if in_percent else round_area(loss * factor)
+        first, last = date.fromisoformat(f"{before}-01"), month_end(after)
+        text = rng.choice(WATER_WORDINGS).format(
+            place=lake["name"],
+            country=lake["country"],
+            size=f"{value}%" if in_percent else f"{value:,} hectares",
+            when=f"{first:%B %Y} and {last:%B %Y}",
+        )
+        claims.append(
+            {
+                "id": f"{lake['name'].replace(' ', '-')}-{name}",
+                "event": lake["name"],
+                "variant": name,
+                "text": text,
+                "start": first.isoformat(),
+                "end": last.isoformat(),
+                "claimed": value,
+                "unit": "percent" if in_percent else "ha",
+                "verdict": verdict,
+            }
+        )
+    return claims
+
+
 def main() -> None:
-    events = json.loads((DATA / "fires.json").read_text())
-    claims = [c for e in events if e["split"] == "dev" for c in make_claims(e)]
-    path = DATA / "claims_dev.json"
-    path.write_text(json.dumps(claims, indent=1, ensure_ascii=False) + "\n")
-    print(len(claims), "claims in", path.name)
+    sources = (
+        ("fires.json", "claims_dev.json", make_claims),
+        ("reservoirs.json", "claims_water_dev.json", make_water_claims),
+    )
+    for events_file, claims_file, make in sources:
+        events = json.loads((DATA / events_file).read_text())
+        claims = [c for e in events if e["split"] == "dev" for c in make(e)]
+        text = json.dumps(claims, indent=1, ensure_ascii=False)
+        (DATA / claims_file).write_text(text + "\n")
+        print(len(claims), "claims in", claims_file)
 
 
 if __name__ == "__main__":

@@ -112,7 +112,7 @@ Floods use Sentinel-1 radar instead. Calm water reflects the radar pulse away fr
   - `sentinel-2-c1-l2a`: not corrected. Subtract 1,000.
   - The metadata is misleading, so this rule rests on pixel tests. See [ADR 0001](docs/adr/0001-imagery-source-and-offset.md).
 - **Clouds and shadow.** Mask them with the scene classification layer (SCL) and always report the share of the area that was visible.
-- **Season.** Compare similar times of year. A wildfire uses scenes close to the event. Reservoirs compare the same month over several years.
+- **Season.** Compare similar times of year. A wildfire uses scenes close to the event. Reservoirs compare the same month over several years. A claim about one month or one summer is compared with a year earlier.
 - **Duplicates.** The same satellite pass can appear more than once. Keep one item per tile and pass.
 - **Several tiles.** One event can cross image tiles in different map zones. Bring them onto one grid before counting pixels, so that nothing is counted twice.
 
@@ -125,7 +125,7 @@ These are starting points, to be set on development events in the milestone that
 | Burnt: main threshold | dNBR of 0.27 or more |
 | Burnt: strict threshold, for the low bound | dNBR of 0.30 or more. Set on 15 development fires, see the [report](evals/reports/2026-12-27-burnt-area.md). |
 | Burnt: loose threshold, for the high bound | dNBR of 0.10 or more |
-| Water | MNDWI above 0 |
+| Water | MNDWI above 0, or labelled as water in the scene classification. Checked on 11 development reservoirs, see the [report](evals/reports/2026-12-27-water-loss.md). |
 | Minimum visible share | 80% |
 | Smallest measurable change at 20 m | 5 ha |
 | "Dried up" | at least 80% of the water area lost |

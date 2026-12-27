@@ -70,6 +70,7 @@ Not used in version 1, so its licence and limits are **unverified**. Files on Ea
 
 - **Version:** [v1.5](https://global-surface-water.appspot.com/download), covering 1984 to 2024
 - **Licence:** free, without restriction of use. Credit "Source: EC JRC/Google" and cite Pekel et al. 2016.
+- **Monthly maps:** on 27 December 2026 the JRC file server redirected to "temporarily unavailable". The [mirror](https://s3.waw4-1.cloudferro.com/swift/v1/global-surface-water/) linked from the download page has 2022 to 2024 under `download2024/monthlyhistory/VER1-5`, in tiles of 10 degrees that can be read in small windows. Tested, no account. Values: 0 no data, 1 land, 2 water.
 - **Watch out:** ends in 2024. The v1.5 monthly data covers only 2022 to 2024, so join it with v1.4 for earlier months. Images can be shifted by up to a 30 m pixel in some areas.
 
 ## Places
