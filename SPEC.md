@@ -291,7 +291,7 @@ Done when:
 - [x] A test proves that both Sentinel-2 collections give matching reflectance for the same scene.
 - [x] A test proves that the two tiles are not counted twice.
 - [x] A short report compares the models on speed and parsing, and one is chosen in an ADR.
-- [ ] A committed report scores both baselines on about 60 wildfire claims from development events.
+- [x] A committed report scores both baselines on about 60 wildfire claims from development events.
 - [ ] CI runs lint, types, tests, secret scanning and the small eval without any key.
 
 If the 15% goal is missed, explain why before changing a threshold. Do not tune on this one fire alone.

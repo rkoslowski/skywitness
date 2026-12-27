@@ -49,7 +49,8 @@ Not used in version 1, so its licence and limits are **unverified**. Files on Ea
 - **One activation, with products:** https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations/?code=EMSR812
 - **Terms:** [free to reproduce, distribute and adapt](https://mapping.emergency.copernicus.eu/terms-and-conditions/). Some data is restricted. Credit "© European Union, Copernicus Emergency Management Service".
 - **Content:** 363 fire and 272 flood activations since 2017. Some are risk studies (codes starting `EMSN`), not events, so filter them out.
-- **Limits:** none published.
+- **Limits:** none published, but the address for single activations answers "429 Too Many Requests" after about 100 requests in a short time, and stays closed for a while. Keep the answers, and wait 2 seconds between requests.
+- **Watch out:** the burnt area is "NA" in every 2026 map we checked, and the total of the activation looks unreliable: EMSR889 and EMSR890 are different fires, and both say 3,270 ha. Use only maps with their own number.
 - **Watch out:** maps made during an event are partial. One area of EMSR831 had 10 updates. Use the final map, as of its image date. Many maps come from sharper commercial images than ours.
 
 ### EFFIS burnt areas
@@ -117,4 +118,7 @@ The first, third and fourth were tested on reading claims on 27 December 2026, s
 | [GeoMMBench](https://arxiv.org/abs/2604.08896) | 1,053 multiple-choice questions on general tasks. |
 | [GEO-Bench-2](https://arxiv.org/abs/2511.15658) | Compares foundation models. Burn scar results drop most when the invisible bands are removed. |
 
-A short search found no benchmark for checking claims against satellite images. Search properly before saying so in public.
+| [Vaghefi et al., corporate claims](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7084378) | An LLM checks companies' environmental claims against satellite data. **The closest work found.** Known only from a search summary, because the page refused automated access. Read it before writing about novelty. |
+| [Satellite Land Change Evidence](https://apify.com/dar-data/satellite-land-change-evidence) | A paid tool. Takes an area and a date, and reports whether the land changed, with hectares and a record of the scenes. Its page mentions neither free-text claims nor a comparison with a claimed area. |
+
+**Do not say that nobody has checked claims against satellite images.** A few searches on 27 December 2026 found no public benchmark for claims with a place, a date and an area, and no free tool that checks them with fixed rules. Search properly before saying even that in public.
