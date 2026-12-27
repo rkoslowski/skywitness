@@ -130,6 +130,19 @@ def test_correcting_the_place_does_not_make_it_a_part(
     assert done["result"]["reason"] == "exaggerated"
 
 
+@pytest.mark.parametrize(("number", "status"), [(None, "done"), ("5,000", "waiting")])
+def test_blame_stops_only_if_there_is_nothing_to_measure(
+    monkeypatch: pytest.MonkeyPatch, number: str | None, status: str
+) -> None:
+    fire = PARSED | {"number": number, "comparison": number and "about"}
+    monkeypatch.setattr(llm, "ask", lambda *_: llm.Reply(json.dumps(fire), "test", 0, 1, 1, {}))
+    size = " and burned 5,000 hectares" if number else ""
+    check = Checks(InMemorySaver()).start(f"Tourists are to blame for the fire near Paüls{size}.")
+    assert check["status"] == status
+    if status == "done":
+        assert check["result"]["reason"] == "not_physical"
+
+
 def test_the_gate_stops_after_the_confirmation_and_before_the_images(
     monkeypatch: pytest.MonkeyPatch, outside_world: dict[str, int]
 ) -> None:

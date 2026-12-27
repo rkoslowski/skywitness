@@ -4,6 +4,8 @@ Date: 27 December 2026. Development claims only. Model: Gemma 4 E4B, 4-bit, on a
 
 **Result:** the gate stopped no checkable claim by mistake (0 of 104). Of 30 uncheckable claims that it is meant to stop, 24 ended before any image was searched. **But 4 of 40 uncheckable claims still got a confident verdict,** 2 of them because the model takes a claim about blame for a claim about a fire.
 
+**Later the same day,** a word list for claims about blame was added. It lowers the 4 to 2, but it was written knowing these claims, see [below](#added-afterwards-a-word-list-for-blame). All tables before that section show the first run.
+
 ## What the gate does
 
 It runs after the user confirms the place, and before any image is searched. It stops claims about changes that are too small, too brief or too old for the images. The rules and their reasons are in [ADR 0013](../../docs/adr/0013-checkability-gate.md). Claims that are not about a physical change should already stop when the model reads them.
@@ -43,13 +45,35 @@ The verdict scores did not change. For 5 periods without a clear image, the reas
 | A wildfire between 22 August and 4 September destroyed 4 acres | `cannot_tell`, `claim_unclear` | The 4 appears twice, so the code does not trust the number. Safe, but the reason is wrong. |
 | Presa Vicente Guerrero lost half of its water for three days | `cannot_tell`, `claim_unclear` | "Half" is not a number the code can read. Safe, but the reason is wrong. |
 
-**Nothing was changed because of these results.**
+**Nothing was changed before these results were written down.**
 
 ## Possible next steps
 
-1. **Claims about blame or cause,** the most serious gap: `supported` reads as if we confirmed the blame. A clearer prompt could fix it, but needs all model answers recorded again. A list of words such as "caused by" is simpler and works without a new prompt, but will miss other wordings.
+1. **Claims about blame or cause,** the most serious gap: `supported` reads as if we confirmed the blame. Half solved, see the next section. What is left could be handled in the answer itself: if a claim gives no size, say "we confirm that there was a fire, not how it started".
 2. **Short periods:** treat a lake claim whose dates span 2 to 4 days as too brief.
 3. **Small lakes marked by hand:** if the user marks a pond by hand, the gate cannot know its size, and "dried up" has no minimum size later on. Found by reading the code, not tested here.
+
+## Added afterwards: a word list for blame
+
+Code now stops a claim with `not_physical` if it uses words such as "caused by", "to blame", "on purpose" or "too slowly", and gives no size. With a size there is something to measure, so the check goes on, and the evidence card says that images do not show the cause.
+
+| Development half of Set B | First run | With the word list |
+|---|---|---|
+| Not physical, stopped before the image search | 6 of 10 | 10 of 10 |
+| All uncheckable claims stopped before the image search | 24 of 40 | 28 of 40 |
+| Confident verdicts on uncheckable claims | 4 of 40 | 2 of 40 |
+| Checkable claims let through | 104 of 104 | 104 of 104 |
+
+**These numbers are flattering,** because the list was written after reading the four claims that it now stops. All 104 checkable claims give a size, so they cannot show whether the list stops a good claim without one.
+
+As a fairer test, 8 new wordings were written after the list and read by the model once. **4 of 8 still go on:**
+
+- A dropped cigarette sparked the wildfire near Volissos.
+- Farmers burning stubble set off the wildfire near Navaluenga.
+- Farms drained Medina Lake.
+- Lightning started the wildfire near Kastania.
+
+The list was not extended with these words, because then they would no longer be a fair test.
 
 ## How Set B was made
 

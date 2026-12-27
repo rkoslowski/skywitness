@@ -22,7 +22,7 @@ from skywitness.claims.checkability import (
 from skywitness.claims.numbers import detect_language
 from skywitness.claims.parse import ParsedClaim, parse_claim
 from skywitness.claims.places import MAX_PLACE_KM, Place, widen
-from skywitness.claims.scope import ARCHIVE_START, Stop, check_claim, check_text
+from skywitness.claims.scope import ARCHIVE_START, Stop, check_blame, check_claim, check_text
 from skywitness.imagery.offset import STORED_OFFSET
 from skywitness.imagery.picture import save_picture
 from skywitness.imagery.search import Bbox, acquired
@@ -93,6 +93,8 @@ def read_claim(
     size = claimed_size(claim, text)
     if isinstance(size, Stop):
         return calls | _stop(size)
+    if stop := check_blame(text, has_size=size != (None, "ha")):
+        return calls | _stop(stop)
     assert claim.start is not None
     return calls | {
         "claim": {

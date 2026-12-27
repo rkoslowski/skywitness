@@ -17,6 +17,7 @@ A step of pure functions, `claims/checkability.py`, runs after the user confirms
 | `before_archive` | The image needed from before the change of a lake would be older than 2017. |
 
 - **Code reads the length from the text,** such as "for two days". The prompt for the model stays the same. "In two days" says how fast something happened, so it does not count.
+- **Blame and cause.** Before the gate, when the claim is read, a list of words such as "caused by" or "to blame" stops claims that give no size, with `not_physical`. Confirming the fire would look like confirming the blame. The list misses other wordings, see the [report](../../evals/reports/2026-12-27-checkability.md).
 - **Only a part.** If the user marks or searches another place, and the searched area covers less than half of the place that the claim names, the measured area counts only as a lower limit. This does not stop the check. Until now, this rule applied only to places over 80 km.
 - **When in doubt, let it through.** A stop is final, and a measurement can still say `cannot_tell`.
 
@@ -32,5 +33,6 @@ A step of pure functions, `claims/checkability.py`, runs after the user confirms
 
 - **Predict cloud from the scene metadata:** in all 5 development cases without a clear image, the metadata listed an almost cloud-free tile, as it did where measuring worked. A tile is 110 km wide, much larger than a place.
 - **Predict cloud from a climate map:** needs a new data source and only gives averages.
+- **A new prompt for claims about blame:** could catch more wordings, but all model answers would have to be recorded again. The owner chose the word list.
 - **Let the model judge whether a claim can be checked:** breaks the rule that code decides.
 - **Ask the model for the length:** needs a new prompt, and all recorded answers again.

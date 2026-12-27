@@ -4,7 +4,7 @@ import pytest
 
 from skywitness.claims.numbers import detect_language
 from skywitness.claims.parse import ParsedClaim
-from skywitness.claims.scope import GERMAN, OUT_OF_SCOPE, check_claim, check_text
+from skywitness.claims.scope import GERMAN, OUT_OF_SCOPE, check_blame, check_claim, check_text
 
 TODAY = date(2026, 12, 27)
 
@@ -80,3 +80,38 @@ def test_reasons_to_stop(changes: dict[str, object], reason: str) -> None:
 def test_a_usable_claim_goes_on() -> None:
     assert check_claim(claim(), TODAY) is None
     assert check_claim(claim(type="water_loss", start=date(2017, 1, 1)), TODAY) is None
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The wildfire near Keratea in August 2025 was caused by careless tourists.",
+        "Firefighters reacted too slowly to the wildfire near El Arenal in July 2025.",
+        "The government ignored warnings before the wildfire near Tàrbena.",
+        "Bad management emptied Choke Canyon Reservoir in July 2021.",
+        "An arsonist started the fire near Paüls.",
+        "The fire near Paüls was started on purpose.",
+        "The power company is to blame for the fire near Paüls.",
+        "The lake shrank because of climate change.",
+        "The council failed to stop the wildfire near Paüls.",
+    ],
+)
+def test_blame_without_a_size_cannot_be_checked(text: str) -> None:
+    stop = check_blame(text, has_size=False)
+    assert stop is not None and (stop.outcome, stop.reason) == ("cannot_tell", "not_physical")
+    # With a size there is something to measure, and the card says that images show no cause.
+    assert check_blame(text, has_size=True) is None
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "A wildfire burned forest near Paüls in July 2025.",
+        "The fire near Paüls started on 7 July 2025.",
+        "Lake Sawa shrank between 2019 and 2022.",
+        "The reservoir is due to be refilled after it shrank in 2023.",
+        "The fire near Paüls caused heavy smoke and burned forest in July 2025.",
+    ],
+)
+def test_claims_without_blame_go_on(text: str) -> None:
+    assert check_blame(text, has_size=False) is None
