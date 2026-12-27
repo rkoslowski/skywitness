@@ -23,7 +23,7 @@ from skywitness.imagery.search import Bbox, acquired
 from skywitness.imagery.select import NoClearPass, closest_clear_pass, nearest_clear_pass
 from skywitness.imagery.window import Window, make_grid
 from skywitness.measure import water, wildfire
-from skywitness.verdict.explain import explain
+from skywitness.verdict.explain import explain, is_cut_off
 from skywitness.verdict.rules import MIN_CHANGE_HA, Measured, Verdict, decide
 from skywitness.version import code_version
 
@@ -185,7 +185,7 @@ def measure_change(
         burnt, patch = wildfire.measure_largest_fire(before, after, PIXEL_HA, method)
         best, low, high = burnt.area_ha, burnt.low_ha, burnt.high_ha
         visible_share = burnt.visible_share
-        details: Record = {"method": asdict(method)}
+        details: Record = {"method": asdict(method), "cut_off": burnt.cut_off}
     else:
         lost = water.measure_water_loss(before, after, PIXEL_HA)
         best, low, high = lost.loss_ha, lost.low_ha, lost.high_ha
@@ -233,19 +233,29 @@ def measure(claim: Record, place: Record, run: str) -> Record:
 
 def judge(claim: Record, measurement: Record) -> Record:
     """Apply the rules of SPEC section 6."""
+    region = claim.get("region", False)
     measured = Measured(
-        measurement["best"], measurement["low"], measurement["high"], measurement["visible_share"]
+        measurement["best"],
+        measurement["low"],
+        measurement["high"],
+        measurement["visible_share"],
+        is_cut_off(measurement) or region,
     )
     if claim["dried_up"]:
         verdict = decide(None, None, measured, DRIED_UP_PERCENT)
         if verdict.reason == "no_change_found" and measured.best > 0:
             verdict = Verdict(verdict.outcome, "exaggerated", verdict.confidence)
-        return {"verdict": asdict(verdict)}
-    smallest = MIN_CHANGE_HA
-    if measurement["unit"] == "percent":
-        lake_ha = measurement["water"]["before_ha"]
-        smallest = min(100.0, 100 * MIN_CHANGE_HA / lake_ha) if lake_ha else 100.0
-    return {"verdict": asdict(decide(claim["claimed"], claim["comparison"], measured, smallest))}
+    else:
+        smallest = MIN_CHANGE_HA
+        if measurement["unit"] == "percent":
+            lake_ha = measurement["water"]["before_ha"]
+            smallest = min(100.0, 100 * MIN_CHANGE_HA / lake_ha) if lake_ha else 100.0
+        verdict = decide(claim["claimed"], claim["comparison"], measured, smallest)
+    # An area at one place is a lower limit for the region. A share says nothing about the rest.
+    share = measurement["unit"] == "percent" and verdict.outcome != "cannot_tell"
+    if region and (share or verdict.reason == "cut_off"):
+        verdict = Verdict("cannot_tell", "part_of_region")
+    return {"verdict": asdict(verdict)}
 
 
 def word(claim: Record, verdict: Record, measurement: Record) -> Record:

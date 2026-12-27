@@ -120,3 +120,29 @@ def test_confidence_falls_with_doubts() -> None:
 def test_bounds_in_the_wrong_order_are_an_error() -> None:
     with pytest.raises(ValueError, match="between its bounds"):
         decide(1000, "about", Measured(1000, 1100, 1200, 1), 5)
+
+
+# At least 900 ha burnt, and an unknown part lies outside the images.
+@pytest.mark.parametrize(
+    ("claimed", "comparison", "expected"),
+    [
+        (9000, "about", ("cannot_tell", "cut_off")),
+        (9000, "more_than", ("cannot_tell", "cut_off")),
+        (1000, "about", ("cannot_tell", "cut_off")),  # it may be much larger
+        (9000, "less_than", ("cannot_tell", "cut_off")),
+        (400, "about", TOO_LOW),  # too small, however large the rest is
+        (400, "less_than", TOO_LOW),
+        (400, "more_than", MATCH),
+        (None, None, MATCH),
+    ],
+)
+def test_a_cut_off_change_is_only_a_lower_limit(
+    claimed: float | None, comparison: str | None, expected: tuple[str, str]
+) -> None:
+    measured = Measured(1000, 900, 1100, 1, cut_off=True)
+    assert outcome(claimed, comparison, measured) == expected
+
+
+def test_clouds_come_before_a_cut_off_change() -> None:
+    measured = Measured(1000, 900, 1100, 0.5, cut_off=True)
+    assert outcome(9000, "about", measured) == ("cannot_tell", "cloud_cover")

@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from skywitness.verdict.explain import CHANGES, LIMITS, amount
+from skywitness.verdict.explain import CHANGES, LIMITS, amount, is_cut_off
 from skywitness.version import shown_path
 
 Record = dict[str, Any]
@@ -26,6 +26,7 @@ def card(check: Record) -> Record:
         "claimed": claim["claimed"] and f"{amount(claim['claimed'], claim['claimed_unit'])}",
         "measured": amount(measured["best"], unit),
         "range": [amount(measured["low"], unit), amount(measured["high"], unit)],
+        "cut_off": is_cut_off(measured),
         "what_is_measured": (
             "Burnt ground inside the largest burnt patch, without unburnt islands. News reports "
             "may give the area inside the outer line, which is larger."
@@ -39,6 +40,7 @@ def card(check: Record) -> Record:
         "before": measured["before"],
         "after": measured["after"],
         "place": {"name": place["name"], "source": place["source"], "searched": measured["bbox"]},
+        "region": claim["place"] if claim.get("region") else None,
         "method": measured["method"],
         "code_version": measured["code_version"],
         "credits": credits(measured, place),
@@ -51,7 +53,7 @@ def as_text(check: Record) -> str:
         result = check["result"]
         return f"{result['outcome'].upper()} ({result['reason']})\n{result['text']}"
     shown = card(check)
-    verdict = shown["verdict"]
+    verdict, region = shown["verdict"], shown["region"]
     sure = f", {verdict['confidence']} confidence" if verdict["confidence"] else ""
     lines = [
         f"{verdict['outcome'].upper()} ({verdict['reason']}{sure})",
@@ -62,6 +64,8 @@ def as_text(check: Record) -> str:
         f"likely between {shown['range'][0]} and {shown['range'][1]}",
         f"          {shown['what_is_measured']}",
     ]
+    if shown["cut_off"]:
+        lines.append("          The fire goes on outside the area we searched, so it is larger.")
     for name in ("before", "after"):
         scene = shown[name]
         lines.append(
@@ -70,9 +74,13 @@ def as_text(check: Record) -> str:
         )
         lines += [f"          {link}" for link in scene["links"]]
         lines.append(f"          picture: {shown_path(check['measurement']['pictures'][name])}")
+    about = (
+        [f"          The claim is about {region}. We checked only this place."] if region else []
+    )
     lines += [
         f"Visible   {shown['visible_share']:.0%} in both images",
         f"Place     {shown['place']['name']} ({shown['place']['source']})",
+        *about,
         f"Method    {shown['method']['name']}, version {shown['code_version']}",
         f"Limit     {shown['limit']}",
         *shown["credits"],

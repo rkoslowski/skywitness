@@ -38,12 +38,16 @@ METHOD = RDNBR
 
 @dataclass(frozen=True)
 class BurntArea:
-    """`area_ha` and `high_ha` assume hidden pixels burnt as often as visible ones."""
+    """`area_ha` and `high_ha` assume hidden pixels burnt as often as visible ones.
+
+    `cut_off` means that the fire reaches the edge of the window, so its real area is larger.
+    """
 
     area_ha: float
     low_ha: float
     high_ha: float
     visible_share: float
+    cut_off: bool = False
 
 
 def burn_index(window: Window) -> np.ndarray:
@@ -102,9 +106,13 @@ def measure_largest_fire(
     """
     whole = measure_burnt_area(before, after, pixel_area_ha, method)
     burnt = index_fall(before, after, method) >= method.burnt
-    patch = largest_patch(burnt & before.clear & after.clear & ~before.water)
+    burnt &= before.clear & after.clear & ~before.water
+    patch = largest_patch(burnt)
     if patch is None:
         # Scattered pixels are no fire, but they limit how sure we can be of that.
         return BurntArea(0.0, 0.0, whole.area_ha, whole.visible_share), None
     fire = measure_burnt_area(before, after, pixel_area_ha, method, patch)
-    return replace(fire, visible_share=min(fire.visible_share, whole.visible_share)), patch
+    inside = burnt & patch
+    cut_off = any(side.any() for side in (inside[0], inside[-1], inside[:, 0], inside[:, -1]))
+    visible_share = min(fire.visible_share, whole.visible_share)
+    return replace(fire, visible_share=visible_share, cut_off=cut_off), patch

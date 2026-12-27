@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from skywitness.imagery.window import Window
 from skywitness.measure.patch import largest_patch
@@ -82,3 +83,18 @@ def test_the_relative_method_sees_fire_on_sparse_ground() -> None:
     assert measure_burnt_area(before, after, 1, DNBR).area_ha == 0
     assert measure_burnt_area(before, after, 1, RDNBR).area_ha == 4
     np.testing.assert_allclose(index_fall(before, after, RDNBR), 1.0)
+
+
+@pytest.mark.parametrize("side", [np.s_[:30, 80:120], np.s_[-30:], np.s_[:, :30], np.s_[:, -30:]])
+def test_a_fire_that_reaches_the_edge_is_cut_off(side: tuple[slice, ...]) -> None:
+    fall = np.zeros((195, 203))  # not a multiple of the cell size
+    fall[side] = 0.7
+    fire, _ = measure_largest_fire(*windows(fall), 1)
+    assert fire.cut_off
+
+
+def test_only_the_measured_fire_can_be_cut_off() -> None:
+    fall = fire_and_fields()
+    assert not measure_largest_fire(*windows(fall), 1)[0].cut_off
+    fall[120:140, :20] = 0.7  # a smaller field reaches the edge
+    assert not measure_largest_fire(*windows(fall), 1)[0].cut_off
