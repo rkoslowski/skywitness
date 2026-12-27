@@ -16,11 +16,11 @@ _NUMBER = re.compile(
 # The commonest small words. "am", "an", "in" and "was" exist in both, so they are left out.
 _GERMAN = frozenset(
     "der die das den dem des ein eine einen es im vom von bei bis um und auf aus mit seit nach "
-    "hat ist war wird wurde wurden sind mehr weniger als über unter".split()  # noqa: SIM905
+    "hat ist war wird wurde wurden sind mehr weniger als über unter".split()
 )
 _ENGLISH = frozenset(
     "the a of on at by to from near and has have is were since more less than over under between "
-    "there it for".split()  # noqa: SIM905
+    "there it for".split()
 )
 
 
