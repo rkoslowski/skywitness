@@ -1,0 +1,71 @@
+"""Decide a verdict from the claimed and the measured size. SPEC section 6. Pure functions."""
+
+import math
+from dataclasses import dataclass
+
+from skywitness.imagery.window import MIN_VISIBLE_SHARE
+
+# ratio = claimed / measured. Between these limits the answer is `cannot_tell`.
+SUPPORTED_FROM, SUPPORTED_TO = 0.75, 1.25
+UNDERSTATED_BELOW, EXAGGERATED_ABOVE = 0.5, 1.5
+
+# Smallest change that 20 m images can show. Starting value from SPEC section 5.
+MIN_CHANGE_HA = 5.0
+
+NEARLY_ALL_VISIBLE = 0.95
+
+
+@dataclass(frozen=True)
+class Measured:
+    """The estimate with its bounds, in the unit of the claim."""
+
+    best: float
+    low: float
+    high: float
+    visible_share: float
+
+
+@dataclass(frozen=True)
+class Verdict:
+    outcome: str
+    reason: str
+    confidence: str | None = None  # only for `supported` and `contradicted`
+
+
+def compare(claimed: float | None, comparison: str | None, value: float, smallest: float) -> str:
+    """What the claim would be worth if exactly `value` had changed."""
+    if value < smallest:
+        return "no_change_found"
+    if claimed is None:
+        return "matches"
+    ratio = claimed / value if value else math.inf
+    too_low = comparison != "more_than"  # "more than X" stays true if the change was larger
+    too_high = comparison != "less_than"
+    if too_low and ratio < SUPPORTED_FROM:
+        return "understated" if ratio < UNDERSTATED_BELOW else "unclear"
+    if too_high and ratio > SUPPORTED_TO:
+        return "exaggerated" if ratio > EXAGGERATED_ABOVE else "unclear"
+    return "matches"
+
+
+def decide(
+    claimed: float | None, comparison: str | None, measured: Measured, smallest: float
+) -> Verdict:
+    """The estimate decides, unless a value within the bounds gives the opposite verdict."""
+    if not measured.low <= measured.best <= measured.high:
+        raise ValueError("the estimate must lie between its bounds")
+    if measured.visible_share < MIN_VISIBLE_SHARE:
+        return Verdict("cannot_tell", "cloud_cover")
+    if claimed is not None and claimed < smallest:
+        return Verdict("cannot_tell", "too_small_to_see")
+    # A range that jumps over the matching values contains the claimed one, so these are enough.
+    values = [measured.low, measured.best, measured.high]
+    if claimed is not None and measured.low <= claimed <= measured.high:
+        values.append(claimed)
+    reasons = {compare(claimed, comparison, value, smallest) for value in values}
+    reason = compare(claimed, comparison, measured.best, smallest)
+    if reason == "unclear" or ("matches" in reasons and len(reasons - {"unclear"}) > 1):
+        return Verdict("cannot_tell", "uncertain_measurement")
+    doubts = ("unclear" in reasons) + (measured.visible_share < NEARLY_ALL_VISIBLE)
+    outcome = "supported" if reason == "matches" else "contradicted"
+    return Verdict(outcome, reason, ("high", "medium", "low")[doubts])

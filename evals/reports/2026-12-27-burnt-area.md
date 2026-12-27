@@ -108,7 +108,9 @@ Claim dates:
 
 As a check, we chose the threshold without one fire and tested it on that fire, for each fire in turn. The left-out fire was covered 15 of 15 times with map dates, and 14 of 15 with claim dates.
 
-## Proposals, not applied
+## Proposals
+
+Proposals 1 and 2 were accepted later the same day. The tables above show the values before that change.
 
 1. **Low bound at 0.30 instead of 0.27.** It gives an honest range and costs no right answer here. It also **changes no verdict here**, so expect a better evidence card, not a better score.
 2. **Compare the whole range with the claim, not only its two ends.** SPEC section 6 says `cannot_tell` if the bounds "would give opposite verdicts". If only the ends are checked, a very low bound can jump past the matching band, and a *wider* range then gives a *more confident* answer. This report already uses the whole range.

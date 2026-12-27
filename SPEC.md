@@ -123,13 +123,14 @@ These are starting points, to be set on development events in the milestone that
 | Value | Start |
 |---|---|
 | Burnt: main threshold | dNBR of 0.27 or more |
+| Burnt: strict threshold, for the low bound | dNBR of 0.30 or more. Set on 15 development fires, see the [report](evals/reports/2026-12-27-burnt-area.md). |
 | Burnt: loose threshold, for the high bound | dNBR of 0.10 or more |
 | Water | MNDWI above 0 |
 | Minimum visible share | 80% |
 | Smallest measurable change at 20 m | 5 ha |
 | "Dried up" | at least 80% of the water area lost |
 
-The low bound counts only visible pixels above the main threshold. The high bound uses the loose threshold and assumes hidden pixels changed as often as visible ones.
+The low bound counts only visible pixels above the strict threshold. The high bound uses the loose threshold and assumes hidden pixels changed as often as visible ones.
 
 **Burnt area is not the fire's outline.** News reports may quote the area inside the outer line, including unburnt patches. The evidence card must say which one Skywitness measures.
 
@@ -144,7 +145,7 @@ The low bound counts only visible pixels above the main threshold. The high boun
 | "less than X" | ratio 0.75 or more | below 0.5 (`understated`) | `cannot_tell` |
 | No number | change found above the minimum size | no change found | `cannot_tell` |
 
-- If the low and high bounds would give opposite verdicts, the result is `cannot_tell` with `uncertain_measurement`.
+- If any value from the low to the high bound would give the opposite verdict, the result is `cannot_tell` with `uncertain_measurement`. The whole range counts, not only its two ends.
 - If too little was visible, the result is `cannot_tell` with `cloud_cover`, whatever the ratio.
 - If no change is found and enough was visible, the claim is contradicted.
 

@@ -26,10 +26,11 @@ def test_burn_index_without_light_is_nan() -> None:
     assert np.isnan(burn_index(dark)).all()
 
 
-def test_thresholds_set_the_area_and_the_high_bound() -> None:
-    # Falls of 0.50, 0.28, 0.26, 0.11 and 0.09, around the limits of 0.27 and 0.10.
-    result = measure_burnt_area(window([0.6] * 5), window([0.1, 0.32, 0.34, 0.49, 0.51]), 1.0)
-    assert (result.area_ha, result.low_ha, result.high_ha) == (2, 2, 4)
+def test_thresholds_set_the_area_and_both_bounds() -> None:
+    # Falls of 0.50, 0.31, 0.29, 0.28, 0.26, 0.11 and 0.09, around 0.30, 0.27 and 0.10.
+    after = window([0.1, 0.29, 0.31, 0.32, 0.34, 0.49, 0.51])
+    result = measure_burnt_area(window([0.6] * 7), after, 1.0)
+    assert (result.low_ha, result.area_ha, result.high_ha) == (2, 4, 6)
     assert result.visible_share == 1
 
 

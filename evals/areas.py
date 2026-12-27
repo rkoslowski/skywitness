@@ -6,7 +6,6 @@ uv run python -m evals.areas --measure    read the images again first, about 2 m
 
 import argparse
 import json
-import math
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from pathlib import Path
@@ -18,14 +17,16 @@ import numpy as np
 from evals.claims import period
 from skywitness.cli import RESOLUTION_M, code_version, describe
 from skywitness.imagery.select import NoClearPass, nearest_clear_pass
-from skywitness.imagery.window import MIN_VISIBLE_SHARE, Window, make_grid
+from skywitness.imagery.window import Window, make_grid
 from skywitness.measure.wildfire import (
     BANDS,
     BURNT_DNBR,
     LOOSE_DNBR,
+    LOW_DNBR,
     burn_index,
     measure_burnt_area,
 )
+from skywitness.verdict.rules import MIN_CHANGE_HA, Measured, decide
 
 DATA = Path(__file__).parent / "data"
 MEASURED = DATA / "areas_dev.json"
@@ -105,24 +106,6 @@ def measure_all() -> None:
     MEASURED.write_text(f'{{{head}, "fires": [\n{lines}\n]}}\n')
 
 
-def verdict(claimed_ha: float, area_ha: float, low_ha: float, high_ha: float) -> str:
-    """The "about X" row of SPEC section 6. Only for this report, until verdict/ exists.
-
-    The whole range from low to high counts, not only its two ends. Otherwise a very low bound
-    can jump past the matching band, and a wider range would give a more confident answer.
-    """
-    ratio = claimed_ha / area_ha if area_ha else math.inf
-    least = claimed_ha / high_ha if high_ha else math.inf
-    most = claimed_ha / low_ha if low_ha else math.inf
-    if 0.75 <= ratio <= 1.25:
-        return "supported" if least >= 0.5 and most <= 1.5 else "cannot_tell"
-    if ratio < 0.5:
-        return "contradicted" if most < 0.75 else "cannot_tell"
-    if ratio > 1.5:
-        return "contradicted" if least > 1.25 else "cannot_tell"
-    return "cannot_tell"
-
-
 def low_at(record: Json, step: int) -> float:
     return record["visible_ha_by_dnbr"][str(step)]
 
@@ -192,10 +175,9 @@ def print_low_options(records: list[Json], ems: dict[str, float], claims: list[J
         pairs = []
         for c in group:
             r = by_event[c["event"]]
-            got = verdict(c["claimed_ha"], r["area_ha"], low_at(r, step), r["high_ha"])
-            if r["visible_share"] < MIN_VISIBLE_SHARE:
-                got = "cannot_tell"
-            pairs.append((c["verdict"], got))
+            measured = Measured(r["area_ha"], low_at(r, step), r["high_ha"], r["visible_share"])
+            got = decide(c["claimed_ha"], "about", measured, MIN_CHANGE_HA)
+            pairs.append((c["verdict"], got.outcome))
         return pairs
 
     def right(pairs: list[tuple[str, str]]) -> int:
@@ -228,7 +210,7 @@ def report() -> None:
     ems = {code: f["burnt_ha"] for code, f in fires.items()}
     claims = json.loads((DATA / "claims_dev.json").read_text())
     measured = json.loads(MEASURED.read_text())
-    print(f"Thresholds: burnt {BURNT_DNBR}, loose {LOOSE_DNBR}. Areas in hectares.")
+    print(f"Thresholds: burnt {BURNT_DNBR}, low {LOW_DNBR}, loose {LOOSE_DNBR}. Areas in hectares.")
     for rule in DATE_RULES:
         records = [r for r in measured["fires"] if r["dates"] == rule]
         usable = [r for r in records if "error" not in r]

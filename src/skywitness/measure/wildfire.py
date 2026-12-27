@@ -10,14 +10,16 @@ NIR = "nir08"  # B8A: healthy plants reflect it strongly
 SWIR = "swir22"  # B12: charred, dry ground reflects it strongly
 BANDS = (NIR, SWIR)
 
-# Starting values from SPEC section 5, not tuned yet.
+# Starting values from SPEC section 5. Only LOW_DNBR was set on development fires, see
+# evals/reports/2026-12-27-burnt-area.md.
 BURNT_DNBR = 0.27
+LOW_DNBR = 0.30  # stricter, so that the low bound has room below the estimate
 LOOSE_DNBR = 0.10
 
 
 @dataclass(frozen=True)
 class BurntArea:
-    """`area_ha` assumes hidden pixels burnt as often as visible ones. `low_ha` does not."""
+    """`area_ha` and `high_ha` assume hidden pixels burnt as often as visible ones."""
 
     area_ha: float
     low_ha: float
@@ -40,11 +42,13 @@ def measure_burnt_area(before: Window, after: Window, pixel_area_ha: float) -> B
     if visible_share == 0:
         raise ValueError("nothing is visible in both images")
     land = visible & ~before.water
-    low_ha = float((land & (change >= BURNT_DNBR)).sum() * pixel_area_ha)
-    loose_ha = float((land & (change >= LOOSE_DNBR)).sum() * pixel_area_ha)
+
+    def visible_ha(threshold: float) -> float:
+        return float((land & (change >= threshold)).sum() * pixel_area_ha)
+
     return BurntArea(
-        area_ha=low_ha / visible_share,
-        low_ha=low_ha,
-        high_ha=loose_ha / visible_share,
+        area_ha=visible_ha(BURNT_DNBR) / visible_share,
+        low_ha=visible_ha(LOW_DNBR),
+        high_ha=visible_ha(LOOSE_DNBR) / visible_share,
         visible_share=visible_share,
     )

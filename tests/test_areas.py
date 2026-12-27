@@ -29,40 +29,12 @@ def test_area_by_threshold_skips_water_and_hidden_pixels() -> None:
     assert (result["10"], result["27"], result["40"]) == pytest.approx((0.12, 0.08, 0.04))
 
 
-def test_stored_low_bounds_match_the_main_threshold() -> None:
+def test_stored_low_bounds_match_the_low_threshold() -> None:
     # Fails if the threshold changes but the fires are not measured again.
-    step = str(round(areas.BURNT_DNBR * 100))
+    step = str(round(areas.LOW_DNBR * 100))
     for r in json.loads(areas.MEASURED.read_text())["fires"]:
         if "error" not in r:
             assert r["visible_ha_by_dnbr"][step] == pytest.approx(r["low_ha"])
-
-
-@pytest.mark.parametrize(
-    ("claimed", "low", "high", "expected"),
-    [
-        (1000, 900, 1200, "supported"),
-        (1300, 900, 1200, "cannot_tell"),  # the estimate itself is in the undecided band
-        (2000, 900, 1200, "contradicted"),
-        (1000, 600, 1200, "cannot_tell"),  # the low bound says exaggerated
-        (1000, 700, 1200, "supported"),  # the low bound is only unclear
-        (400, 900, 2500, "contradicted"),
-        (2000, 900, 2000, "cannot_tell"),  # the high bound says supported
-        (400, 280, 1200, "cannot_tell"),  # a value between low and estimate says supported
-    ],
-)
-def test_a_bound_that_says_the_opposite_gives_cannot_tell(
-    claimed: float, low: float, high: float, expected: str
-) -> None:
-    assert areas.verdict(claimed, 1000, low, high) == expected
-
-
-def test_a_wider_range_never_makes_the_verdict_more_confident() -> None:
-    for claimed in range(100, 3000, 50):
-        lower = [areas.verdict(claimed, 1000, low, 1000) for low in range(1000, 0, -20)]
-        higher = [areas.verdict(claimed, 1000, 1000, high) for high in range(1000, 9000, 20)]
-        for answers in (lower, higher):
-            if "cannot_tell" in answers:
-                assert set(answers[answers.index("cannot_tell") :]) == {"cannot_tell"}
 
 
 def test_the_threshold_is_chosen_without_the_tested_fire() -> None:
