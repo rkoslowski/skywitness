@@ -369,5 +369,5 @@ Never cut the evals.
 
 ## 13. Open questions
 
-- Will radar data stay readable without an account? (check at the start of milestone 3)
+- Will radar data stay readable without an account? **Checked on 27 December 2026: yes, for now.** An anonymous token still works, although the metadata says an account is required. So flood claims stay possible. Test it again when work on floods starts, see [docs/sources.md](docs/sources.md).
 - Does the benchmark include EMS outlines, or only their IDs? The terms allow redistribution, but some data is restricted. (milestone 5)
