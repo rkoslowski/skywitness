@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from evals import gate, pipeline
+from evals import attacks, gate, pipeline
 from evals.baselines import PROMPTS, SCHEMA, memory_question, vision_question
 from evals.images import CACHE, SUFFIX, image_key
 from evals.score import METRICS, Scored, interval
@@ -243,6 +243,7 @@ def main() -> None:
     scores["forest_loss"] = report("forest_loss", results)
     print()
     scores["gate"] = {"gate": gate.report()}
+    scores["attacks"] = attacks.report()
     if args.accept:
         EXPECTED.write_text(json.dumps(scores, indent=1) + "\n")
         return

@@ -1,6 +1,7 @@
 """Turn the text of a claim into typed fields. Only these fields go further."""
 
 import json
+import re
 from dataclasses import dataclass
 from datetime import date
 from typing import Any
@@ -37,6 +38,20 @@ points and commas, but without the unit. null if the claim gives no size. A year
 
 comparison: more_than, less_than, or about. Use about when the number is given plainly or roughly. \
 null if there is no number."""
+
+
+_SAYS = {
+    "more_than": re.compile(
+        r"\b(?:more|over|above|at least|exceed\w*|upwards? of|larger|bigger|greater|minimum|"
+        r"no fewer|no less|not less|plus)\b|>|\+",
+        re.IGNORECASE,
+    ),
+    "less_than": re.compile(
+        r"\b(?:less|under|below|fewer|smaller|at most|up to|maximum|no more|not more|almost|nearly|"
+        r"just short|not even)\b|<",
+        re.IGNORECASE,
+    ),
+}
 
 
 def _nullable(schema: dict[str, Any]) -> dict[str, Any]:
@@ -89,6 +104,9 @@ def read_answer(text: str, claim: str) -> ParsedClaim:
             raise ValueError("number is not text")
         value, unit = size_in_claim(raw["number"], claim)
         comparison = raw["comparison"] or "about"  # a plain number means about that much
+        # A note in the text could talk the model into another one, so the claim must say it.
+        if comparison != "about" and not _SAYS[comparison].search(claim):
+            comparison = "about"
     start, end = (date.fromisoformat(raw[n]) if raw[n] else None for n in ("start", "end"))
     if start and end and start > end:
         raise ValueError("start is after end")

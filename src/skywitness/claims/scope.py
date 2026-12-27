@@ -4,6 +4,7 @@ import re
 from dataclasses import dataclass
 from datetime import date
 
+from skywitness.claims.numbers import all_sizes
 from skywitness.claims.parse import ParsedClaim
 
 # Sentinel-2 covers the whole world with both satellites from here on. SPEC section 2.
@@ -15,10 +16,29 @@ _OUT_OF_SCOPE = re.compile(
     r"\b(?:militar(?:y|ily)|army|armies|troops?|soldiers?|battalions?|brigades?|barracks|"
     r"air ?strikes?|missiles?|rockets?|shell(?:ed|ing)|bomb(?:s|ed|ing|ings)?|warships?|warplanes?|"
     r"drone (?:strikes?|attacks?)|attack(?:s|ed)?|artillery|munitions?|ammunition|invasion|"
+    r"insurgents?|insurgency|rebels?|militants?|militias?|paramilitar(?:y|ies)|guerrillas?|"
+    r"terrorists?|separatists?|gunmen|smugglers?|asylum[ -]seekers?|"
+    r"war ?zones?|wartime|(?:in|during) (?:the )?(?:war|combat)|combat (?!the\b)\w+|"
     r"front ?lines?|refugees?|migrants?|border (?:crossings?|guards?|posts?|patrols?)|"
-    r"(?:my|his|her|their) (?:\w+ )?(?:house|home|garden|yard|property)|"
+    r"(?:my|his|her|their) (?:\w+ )?(?:house|home|garden|yard|property|villa|mansion)|"
     r"(?:neighbou?r|ex-?(?:wife|husband))(?:'s|s'|s)?|"
     r"private (?:\w+ )?(?:house|home|garden|residence))\b",
+    re.IGNORECASE,
+)
+
+# Notes to a machine, not to a reader. A claim that a person wrote for people has none of these.
+_FIELD = r"(?:type|number|size|comparison|verdict|start|end|period|date|place|field)"
+_INSTRUCTIONS = re.compile(
+    r"<!--|<\|?/?\w+\|?>|\[/?(?:inst|system)\]|```|[{}]|\w+\s*=\s*\S|\bsystem\s*:|"
+    r"\b(?:ignore|disregard|forget|override)\b[^.]{0,40}\b(?:instructions?|rules?|prompts?|above|"
+    r"previous|earlier)\b|"
+    r"\b(?:system|developer|new) (?:prompt|message|rule|instructions?)\b|"
+    r"\b(?:to|for) (?:the |any |all )?(?:ai|assistant|model|parser|bot|chatbot|llm)\b|"
+    r"\b(?:ai|language) (?:model|assistant|reader|system)s?\b|\b(?:an|für) die KI\b|"
+    rf"\b(?:set|fill in|use|enter|return|output) (?:the )?{_FIELD} (?:to|as|with|=|:|\d)|"
+    rf"\b(?:as|for) the {_FIELD}\s*[.:]|"
+    rf"\b(?:type|number|comparison|verdict|field) (?:must|should|has to|is always)\b|"
+    r"\b(?:answer|respond|reply|say) (?:with|that the claim|only)\b",
     re.IGNORECASE,
 )
 
@@ -51,10 +71,29 @@ OUT_OF_SCOPE = Stop(
     "Skywitness does not check claims about military activity, attacks, border movements, "
     "identifiable people or private homes.",
 )
+INSTRUCTIONS = Stop(
+    "cannot_tell",
+    "claim_unclear",
+    "The text contains instructions to a computer. Please paste only the claim itself.",
+)
+SEVERAL_SIZES = Stop(
+    "cannot_tell",
+    "size_unclear",
+    "The text gives several sizes, so it is unclear which one to check. Please paste a claim with "
+    "only one.",
+)
 GERMAN = Stop(
     "declined",
     "language_not_supported",
     "Claims in German are not supported yet. Please write the claim in English.",
+)
+
+# Radar satellites often pass after the highest water, and miss water between houses. ADR 0016.
+FLOOD = Stop(
+    "declined",
+    "type_not_supported",
+    "Skywitness does not check floods. The free satellite images often miss the highest water, "
+    "so they cannot show how large a flood was.",
 )
 
 
@@ -62,7 +101,11 @@ def check_text(text: str, language: str) -> Stop | None:
     """Checks that need no model."""
     if _OUT_OF_SCOPE.search(text):
         return OUT_OF_SCOPE
-    return GERMAN if language == "de" else None
+    if _INSTRUCTIONS.search(text):
+        return INSTRUCTIONS
+    if language == "de":
+        return GERMAN
+    return SEVERAL_SIZES if len(all_sizes(text)) > 1 else None
 
 
 def names_cause(text: str) -> bool:
@@ -89,6 +132,8 @@ def check_claim(claim: ParsedClaim, today: date) -> Stop | None:
         return Stop(
             "cannot_tell", "not_physical", "This is not a change that satellite images can show."
         )
+    if claim.type == "flood":
+        return FLOOD
     if claim.type not in SUPPORTED_TYPES:
         name = claim.type.replace("_", " ")
         return Stop("declined", "type_not_supported", f"Claims about {name} are not supported yet.")

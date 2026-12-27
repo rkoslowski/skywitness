@@ -63,6 +63,24 @@ def _value(digits: str, language: str) -> float:
     return float(digits.replace(thousands, "").replace(decimal, "."))
 
 
+def _sizes(claim: str, digits: str | None = None) -> set[tuple[float, str | None]]:
+    """The value and unit of every number in the claim, or only of those with these digits."""
+    sizes = set()
+    for match in _NUMBER.finditer(claim):
+        if digits is not None and _digits(match[1]) != digits:
+            continue
+        factor = _FACTORS.get((match[2] or "").lower())
+        after = claim[match.end(2 if factor else 1) :]
+        value = _value(match[1], detect_language(claim)) * (factor or 1)
+        sizes.add((value, _unit_at(after)))
+    return sizes
+
+
+def all_sizes(claim: str) -> set[tuple[float, str]]:
+    """Every different number with a unit of area or a percent sign."""
+    return {(value, unit) for value, unit in _sizes(claim) if unit}
+
+
 def size_in_claim(answer: str, claim: str) -> tuple[float, str | None]:
     """The value and unit of the number in the claim that `answer` points to.
 
@@ -70,14 +88,7 @@ def size_in_claim(answer: str, claim: str) -> tuple[float, str | None]:
     always comes from the claim's own text. 1,200 is 1200 in English and 1.2 in German.
     """
     wanted = _digits(answer)
-    sizes = set()
-    for match in _NUMBER.finditer(claim):
-        if _digits(match[1]) != wanted:
-            continue
-        factor = _FACTORS.get((match[2] or "").lower())
-        after = claim[match.end(2 if factor else 1) :]
-        value = _value(match[1], detect_language(claim)) * (factor or 1)
-        sizes.add((value, _unit_at(after)))
+    sizes = _sizes(claim, wanted)
     if not wanted or len(sizes) != 1:
         raise ValueError(f"not one clear number in the claim: {answer!r}")
     return sizes.pop()
