@@ -8,7 +8,6 @@ from skywitness.claims.parse import read_answer
 
 CLAIM = "The fire near Paüls in Spain burned 2,000 hectares in July 2025."
 GOOD = {
-    "language": "en",
     "type": "wildfire",
     "place": "Paüls, Spain",
     "start": "2025-07-01",
@@ -32,7 +31,6 @@ def test_reads_a_good_answer() -> None:
         {"unit": "miles"},
         {"start": "2025-02-30"},
         {"start": "2025-08-01"},
-        {"language": "fr"},
         {"number": "9999"},
         {"number": 2000},
         {"number": "hectares"},
@@ -42,6 +40,15 @@ def test_reads_a_good_answer() -> None:
 def test_refuses_unusable_answers(change: dict[str, object]) -> None:
     with pytest.raises(ValueError):
         read_answer(json.dumps(GOOD | change), CLAIM)
+
+
+def test_a_plain_number_means_about() -> None:
+    assert read_answer(json.dumps(GOOD | {"comparison": None}), CLAIM).comparison == "about"
+
+
+def test_without_a_number_there_is_no_unit() -> None:
+    claim = read_answer(json.dumps(GOOD | {"number": None}), CLAIM)
+    assert (claim.value, claim.unit, claim.comparison) == (None, None, None)
 
 
 def test_refuses_text_that_is_not_json() -> None:

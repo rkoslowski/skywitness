@@ -1,33 +1,40 @@
+import json
+from pathlib import Path
+
 import pytest
 
-from skywitness.claims.numbers import read_number
+from skywitness.claims.numbers import detect_language, number_in_claim
 
 
 @pytest.mark.parametrize(
-    ("text", "language", "expected"),
+    ("answer", "claim", "expected"),
     [
-        ("2,000", "en", 2000),
-        ("2.000", "de", 2000),
-        ("2.000", "en", 2),
-        ("2,000", "de", 2),
-        ("12.5", "en", 12.5),
-        ("12,5", "de", 12.5),
-        ("12,5", "en", 12.5),
-        ("12.5", "de", 12.5),
-        ("1,234,567.8", "en", 1234567.8),
-        ("1.234.567,8", "de", 1234567.8),
-        ("2 000", "de", 2000),
-        ("300", "en", 300),
-        ("1.2 million", "en", 1_200_000),
-        ("1,2 Millionen", "de", 1_200_000),
-        ("5 tausend", "de", 5000),
+        ("2,000", "The fire burned 2,000 hectares.", 2000),
+        ("2000", "The fire burned 2,000 hectares in July 2025.", 2000),
+        ("2.000", "Das Feuer hat im Juli 2025 2.000 Hektar verbrannt.", 2000),
+        ("2.5", "Der See ist um 2,5 Quadratkilometer geschrumpft.", 2.5),
+        ("2,5", "The lake shrank by 2,5 km2.", 2.5),
+        ("1.200", "The lake shrank by 1.200 km2.", 1.2),
+        ("1,234,567.8", "The fires burned 1,234,567.8 hectares.", 1234567.8),
+        ("12 000", "The fires burned 12 000 hectares.", 12000),
+        ("400", "In 2018 400 hectares were lost in the fire.", 400),
+        ("1.2", "The fires burned 1.2 million acres.", 1_200_000),
+        ("1,2 Millionen", "Die Feuer haben 1,2 Millionen Hektar verbrannt.", 1_200_000),
     ],
 )
-def test_reads_numbers(text: str, language: str, expected: float) -> None:
-    assert read_number(text, language) == pytest.approx(expected)
+def test_uses_the_number_in_the_claim(answer: str, claim: str, expected: float) -> None:
+    assert number_in_claim(answer, claim) == pytest.approx(expected)
 
 
-@pytest.mark.parametrize("text", ["", "many", "two thousand", "5 dozen", "2,000 ha", "1.2.3,4,5"])
-def test_refuses_what_it_cannot_read(text: str) -> None:
+@pytest.mark.parametrize("answer", ["420.0", "0", "9999", "all", ""])
+def test_refuses_fragments_and_inventions(answer: str) -> None:
     with pytest.raises(ValueError):
-        read_number(text, "en")
+        number_in_claim(answer, "Das Feuer hat 2020 420.000 Hektar verbrannt.")
+
+
+@pytest.mark.parametrize("name", ["claims_round1.json", "claims_round2.json"])
+def test_language_of_the_eval_claims(name: str) -> None:
+    folder = Path(__file__).parent.parent / "evals" / "parsing"
+    for claim in json.loads((folder / name).read_text()):
+        assert detect_language(claim["en"]) == "en", claim["en"]
+        assert detect_language(claim["de"]) == "de", claim["de"]

@@ -1,7 +1,7 @@
 """Compare how fast and how well a model reads claims, in English and German.
 
-Start a llama.cpp server first, then: uv run python -m evals.parsing.run NAME
-Writes evals/parsing/results/NAME.json.
+Start a llama.cpp server first, then: uv run python -m evals.parsing.run round2 NAME
+Writes evals/parsing/results/round2/NAME.json.
 """
 
 import argparse
@@ -51,10 +51,11 @@ def run_one(claim: dict[str, Any], language: str) -> dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("round", choices=["round1", "round2"], help="which set of claims")
     parser.add_argument("name", help="name for the result file")
     parser.add_argument("--limit", type=int, help="only the first claims, for a quick look")
     args = parser.parse_args()
-    claims = json.loads((HERE / "claims.json").read_text())[: args.limit]
+    claims = json.loads((HERE / f"claims_{args.round}.json").read_text())[: args.limit]
     # The first request also reads the instructions, so it is reported on its own.
     first = llm.ask(SYSTEM, "Nothing happened.", SCHEMA)
     results = [run_one(claim, language) for language in ("en", "de") for claim in claims]
@@ -65,8 +66,8 @@ def main() -> None:
         "first_read_per_s": first.timings.get("prompt_per_second"),
         "results": results,
     }
-    folder = HERE / "results"
-    folder.mkdir(exist_ok=True)
+    folder = HERE / "results" / args.round
+    folder.mkdir(parents=True, exist_ok=True)
     (folder / f"{args.name}.json").write_text(
         json.dumps(record, indent=1, ensure_ascii=False) + "\n"
     )
