@@ -56,7 +56,7 @@ def as_text(check: Record) -> str:
         shown["explanation"],
         "",
         f"Claimed   {shown['claimed'] or 'no size'}",
-        f"Measured  {shown['measured']} {CHANGES[check['claim']['type']][0]}, "
+        f"Measured  {shown['measured']} {CHANGES[check['claim']['type']]}, "
         f"between {shown['range'][0]} and {shown['range'][1]}",
         f"          {shown['what_is_measured']}",
     ]

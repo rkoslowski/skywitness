@@ -129,6 +129,9 @@ def run_check(args: argparse.Namespace) -> None:
             sys.exit(f"There is no check {args.id}.")
         except ValueError as error:
             sys.exit(str(error))
+        except OSError as error:
+            hint = f"Go on with: skywitness resume {args.id}" if "id" in args else "Try again."
+            sys.exit(f"A service did not answer: {error}\n{hint}")
 
 
 def main() -> None:

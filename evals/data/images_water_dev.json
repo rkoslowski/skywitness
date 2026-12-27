@@ -1,0 +1,434 @@
+{
+ "Barrage Al Massira_2022-06-01_2024-06-30": {
+  "resolution_m": 22.0,
+  "width_km": 16.7,
+  "height_km": 11.7,
+  "before": {
+   "day": "2022-06-30",
+   "scene_ids": [
+    "S2B_29SPR_20220630_0_L2A",
+    "S2B_29SPS_20220630_0_L2A"
+   ],
+   "visible_share": 0.992,
+   "sha256": "df6680829ab3a545c0241dc29f94dd842c8bbc1f62960518ddacb246d772778c"
+  },
+  "after": {
+   "day": "2024-06-29",
+   "scene_ids": [
+    "S2B_29SPR_20240629_0_L2A",
+    "S2B_29SPS_20240629_0_L2A"
+   ],
+   "visible_share": 0.998,
+   "sha256": "340d8d394870bd1399ac35ef21e0cb2ee9770a9e122decd928644772989ceb87"
+  }
+ },
+ "Barrage Al Massira_2022-07-01_2023-07-31": {
+  "resolution_m": 22.0,
+  "width_km": 16.7,
+  "height_km": 11.7,
+  "before": {
+   "day": "2022-07-30",
+   "scene_ids": [
+    "S2B_29SPR_20220730_0_L2A",
+    "S2B_29SPS_20220730_0_L2A"
+   ],
+   "visible_share": 0.996,
+   "sha256": "9b144e62101541195db88345beee25e1e9bbb3e851cae08c65d1e4f3264ca955"
+  },
+  "after": {
+   "day": "2023-07-30",
+   "scene_ids": [
+    "S2A_29SPR_20230730_0_L2A",
+    "S2A_29SPS_20230730_0_L2A"
+   ],
+   "visible_share": 0.999,
+   "sha256": "c382d1d3f771f065086c6622079109a9ea01556c7b1e8caabfbd107bd3a7a2b1"
+  }
+ },
+ "Barrage Bin el Ouidane_2023-05-01_2024-05-31": {
+  "resolution_m": 20.0,
+  "width_km": 10.9,
+  "height_km": 6.2,
+  "before": {
+   "day": "2023-05-31",
+   "scene_ids": [
+    "S2A_29SQR_20230531_0_L2A"
+   ],
+   "visible_share": 0.842,
+   "sha256": "02060b5075ecd578c7d06b82e052db3fafb425c4dbaadeb77d06dadea8bf7b2f"
+  },
+  "after": {
+   "day": "2024-05-27",
+   "scene_ids": [
+    "S2B_29SQR_20240527_0_L2A"
+   ],
+   "visible_share": 1.0,
+   "sha256": "1df9619caaa7ed6a00754f88521c6f1c6ce5a703debdafb02cd8e58ce68a3252"
+  }
+ },
+ "Barrage Bin el Ouidane_2022-11-01_2023-11-30": {
+  "resolution_m": 20.0,
+  "width_km": 10.9,
+  "height_km": 6.2,
+  "before": {
+   "day": "2022-11-29",
+   "scene_ids": [
+    "S2A_29SQR_20221129_0_L2A"
+   ],
+   "visible_share": 0.997,
+   "sha256": "d4d6b65360fabdfe797d7a060d73f1d4dff7deb64f71125e3b621c8d19e8e5ab"
+  },
+  "after": {
+   "day": "2023-11-29",
+   "scene_ids": [
+    "S2B_29SQR_20231129_0_L2A"
+   ],
+   "visible_share": 0.996,
+   "sha256": "fb51439904c680f0a07c7f128967bd96b9e877a5e3c5f5583574efe342591b60"
+  }
+ },
+ "Embalse Paso Severino_2022-04-01_2023-04-30": {
+  "resolution_m": 20.0,
+  "width_km": 10.8,
+  "height_km": 14.7,
+  "before": {
+   "day": "2022-04-20",
+   "scene_ids": [
+    "S2B_21HWC_20220420_0_L2A"
+   ],
+   "visible_share": 1.0,
+   "sha256": "9e104ecb29807ced5656686bed9607ef224470ccfe6c2af0103111874fa44c54"
+  },
+  "after": {
+   "day": "2023-04-20",
+   "scene_ids": [
+    "S2A_21HWC_20230420_0_L2A"
+   ],
+   "visible_share": 1.0,
+   "sha256": "78145210dca6de72c585518dbcb7e6399a8eaeb2010d0637aae27cfa93d7fa20"
+  }
+ },
+ "Embalse Paso Severino_2023-11-01_2024-11-30": {
+  "resolution_m": 20.0,
+  "width_km": 10.8,
+  "height_km": 14.7,
+  "before": {
+   "day": "2023-11-26",
+   "scene_ids": [
+    "S2A_21HWC_20231126_0_L2A"
+   ],
+   "visible_share": 1.0,
+   "sha256": "2357e3f67a6ff1d8316c156f8caf67d0da9264ca9b3687f874058e3d8635330a"
+  },
+  "after": {
+   "day": "2024-11-30",
+   "scene_ids": [
+    "S2C_21HWC_20241130_1_L2A"
+   ],
+   "visible_share": 0.923,
+   "sha256": "0bdbc847a77dc6abd39b1fa113c3d618d94bfd6eeb486306da639b85ff452a80"
+  }
+ },
+ "Canyon Lake_2022-02-01_2024-02-29": {
+  "resolution_m": 21.0,
+  "width_km": 15.8,
+  "height_km": 9.2,
+  "before": {
+   "day": "2022-02-28",
+   "scene_ids": [
+    "S2B_14RNU_20220228_0_L2A"
+   ],
+   "visible_share": 0.982,
+   "sha256": "d8d8496794c4dce2fb5fa662027b2971f26aa79bb517b6a72785244fd7b85c36"
+  },
+  "after": {
+   "day": "2024-02-23",
+   "scene_ids": [
+    "S2A_14RNU_20240223_0_L2A"
+   ],
+   "visible_share": 0.997,
+   "sha256": "33e8713cae7d673df5fed7d62d983cf5f45351898ff176fcffc8a1282395a38c"
+  }
+ },
+ "Medina Lake_2022-02-01_2024-02-29": {
+  "resolution_m": 20.0,
+  "width_km": 10.7,
+  "height_km": 12.3,
+  "before": {
+   "day": "2022-02-28",
+   "scene_ids": [
+    "S2B_14RMT_20220228_0_L2A",
+    "S2B_14RNT_20220228_0_L2A"
+   ],
+   "visible_share": 0.99,
+   "sha256": "d97147d5da5d4060d38b62e5c27331cf9886c7dd5a37275b600ac6086bab5fd7"
+  },
+  "after": {
+   "day": "2024-02-23",
+   "scene_ids": [
+    "S2A_14RMT_20240223_0_L2A",
+    "S2A_14RNT_20240223_0_L2A"
+   ],
+   "visible_share": 1.0,
+   "sha256": "7220c8ca49a449531272935796a9706c28a1ef30bb301923ce57402832499493"
+  }
+ },
+ "Medina Lake_2023-10-01_2024-10-31": {
+  "resolution_m": 20.0,
+  "width_km": 10.7,
+  "height_km": 12.3,
+  "before": {
+   "day": "2023-10-31",
+   "scene_ids": [
+    "S2B_14RMT_20231031_0_L2A",
+    "S2B_14RNT_20231031_0_L2A"
+   ],
+   "visible_share": 0.877,
+   "sha256": "c87f6438228c4fefd493a384f5a09f95fb23116cfefcc4fe3f25493aff6b0334"
+  },
+  "after": {
+   "day": "2024-10-15",
+   "scene_ids": [
+    "S2B_14RMT_20241015_0_L2A",
+    "S2B_14RNT_20241015_0_L2A"
+   ],
+   "visible_share": 1.0,
+   "sha256": "ece4903a4dbd3b1716978c97c661e9157913333007812651d30e99c4b48ca0b0"
+  }
+ },
+ "Presa Vicente Guerrero_2022-01-01_2024-01-31": {
+  "resolution_m": 48.0,
+  "width_km": 22.1,
+  "height_km": 36.5,
+  "before": {
+   "day": "2022-01-31",
+   "scene_ids": [
+    "S2A_14QNM_20220131_0_L2A"
+   ],
+   "visible_share": 0.987,
+   "sha256": "0fea5c4e7237c22e0158e7449249d0b01be8e5ff3fdb6cf614763e28089e0c6a"
+  },
+  "after": {
+   "day": "2024-02-05",
+   "scene_ids": [
+    "S2B_14QNM_20240205_1_L2A"
+   ],
+   "visible_share": 1.0,
+   "sha256": "a65945814526b3a2964114a221a1c08fac08393389638baaf1f422c961f813f1"
+  }
+ },
+ "Presa Vicente Guerrero_2022-06-01_2024-06-30": {
+  "resolution_m": 48.0,
+  "width_km": 22.1,
+  "height_km": 36.5,
+  "before": {
+   "day": "2022-06-30",
+   "scene_ids": [
+    "S2A_14QNM_20220630_0_L2A"
+   ],
+   "visible_share": 0.968,
+   "sha256": "441df85fd1b51a4c87a8bcb545e2cf27652747597bc14c583c394a19ebf131e6"
+  },
+  "after": {
+   "day": "2024-06-09",
+   "scene_ids": [
+    "S2A_14QNM_20240609_0_L2A"
+   ],
+   "visible_share": 1.0,
+   "sha256": "1c059bb7a6c009bd871b47b0b57224ae75b9feff5b3f9d8c45a22472dd1009d4"
+  }
+ },
+ "Lake Itezhi-Tezhi_2023-11-01_2024-11-30": {
+  "resolution_m": 60.0,
+  "width_km": 33.0,
+  "height_km": 46.0,
+  "before": {
+   "day": "2023-11-28",
+   "scene_ids": [
+    "S2B_35LLC_20231128_0_L2A"
+   ],
+   "visible_share": 0.986,
+   "sha256": "f97137a4b2f3f4de83e1f43c194a37f908f7323e6ab9275f1bdbf724669abedb"
+  },
+  "after": {
+   "day": "2024-12-07",
+   "scene_ids": [
+    "S2A_35LLC_20241207_0_L2A"
+   ],
+   "visible_share": 0.823,
+   "sha256": "070cbf392af276982b4e40e27755dd27a34ffdced1e623f65b1a1999b3748697"
+  }
+ },
+ "Lake Itezhi-Tezhi_2022-06-01_2023-06-30": {
+  "resolution_m": 60.0,
+  "width_km": 33.0,
+  "height_km": 46.0,
+  "before": {
+   "day": "2022-06-26",
+   "scene_ids": [
+    "S2B_35LLC_20220626_0_L2A"
+   ],
+   "visible_share": 0.999,
+   "sha256": "02d18ed744f505d209332f7ed0984d146bbc07bc291834e1888610ee046ee4a2"
+  },
+  "after": {
+   "day": "2023-06-26",
+   "scene_ids": [
+    "S2A_35LLC_20230626_0_L2A"
+   ],
+   "visible_share": 1.0,
+   "sha256": "26a76f5cde368198349ce0cf37d9c1d7e4eb9bdb8c9fba2a12c9cc3a42235fee"
+  }
+ },
+ "Clanwilliam Dam_2022-03-01_2023-03-31": {
+  "resolution_m": 23.0,
+  "width_km": 9.1,
+  "height_km": 17.2,
+  "before": {
+   "day": "2022-03-26",
+   "scene_ids": [
+    "S2A_34HBK_20220326_0_L2A",
+    "S2A_34HCK_20220326_0_L2A"
+   ],
+   "visible_share": 1.0,
+   "sha256": "0135e38b97b0c50102793ccb2382cf274d47a5f5b9f67eb98f7a74f9c371ff41"
+  },
+  "after": {
+   "day": "2023-03-31",
+   "scene_ids": [
+    "S2A_34HBK_20230331_0_L2A",
+    "S2A_34HCK_20230331_0_L2A"
+   ],
+   "visible_share": 1.0,
+   "sha256": "2d5f83859424a4ce41d8cede47575f378a22438d5fc1cec9a1e09af8a7500721"
+  }
+ },
+ "Clanwilliam Dam_2023-10-01_2024-10-31": {
+  "resolution_m": 23.0,
+  "width_km": 9.1,
+  "height_km": 17.2,
+  "before": {
+   "day": "2023-10-22",
+   "scene_ids": [
+    "S2B_34HBK_20231022_0_L2A",
+    "S2B_34HCK_20231022_0_L2A"
+   ],
+   "visible_share": 1.0,
+   "sha256": "d5b1a1aba811090cc25824258619c56d956270d7a5b1b5b5d73a0a296cd723da"
+  },
+  "after": {
+   "day": "2024-10-31",
+   "scene_ids": [
+    "S2C_34HBK_20241031_1_L2A",
+    "S2C_34HCK_20241031_1_L2A"
+   ],
+   "visible_share": 1.0,
+   "sha256": "b8ec35a3508132663e111072ac51f56fa1a9be38016098e5ef3afccba232978e"
+  }
+ },
+ "Barrage Mohammed V_2023-07-01_2024-07-31": {
+  "resolution_m": 20.0,
+  "width_km": 8.1,
+  "height_km": 9.2,
+  "before": {
+   "day": "2023-07-29",
+   "scene_ids": [
+    "S2B_30SVD_20230729_0_L2A",
+    "S2B_30SWD_20230729_0_L2A"
+   ],
+   "visible_share": 0.998,
+   "sha256": "482450886253b07c0abf52d71dd82071f62312f6905d7cd8b12982a71be31a57"
+  },
+  "after": {
+   "day": "2024-07-26",
+   "scene_ids": [
+    "S2B_30SVD_20240726_0_L2A",
+    "S2B_30SWD_20240726_0_L2A"
+   ],
+   "visible_share": 1.0,
+   "sha256": "64b33f70cee8713f630cc77218701b589affbdafbf410946cd26e6bc85f585ce"
+  }
+ },
+ "Barrage Mohammed V_2023-09-01_2024-09-30": {
+  "resolution_m": 20.0,
+  "width_km": 8.1,
+  "height_km": 9.2,
+  "before": {
+   "day": "2023-09-30",
+   "scene_ids": [
+    "S2B_30SVD_20230930_0_L2A",
+    "S2B_30SWD_20230930_0_L2A"
+   ],
+   "visible_share": 1.0,
+   "sha256": "003a6c6459a8271e28bba00731c81013f2b6ff9a6aba254afa45f6c15625df7b"
+  },
+  "after": {
+   "day": "2024-09-29",
+   "scene_ids": [
+    "S2A_30SVD_20240929_0_L2A",
+    "S2A_30SWD_20240929_0_L2A"
+   ],
+   "visible_share": 0.964,
+   "sha256": "4f991ad281803f70815783c0beea6917a9e33e02fab5cbac755109f8e1463c67"
+  }
+ },
+ "Choke Canyon Reservoir_2022-03-01_2024-03-31": {
+  "resolution_m": 31.0,
+  "width_km": 23.5,
+  "height_km": 11.5,
+  "before": {
+   "day": "2022-03-30",
+   "scene_ids": [
+    "S2B_14RNS_20220330_0_L2A"
+   ],
+   "visible_share": 1.0,
+   "sha256": "fb8d13fa7ea316f71e5eea23d8d2ad4030760b16e21dea54230cf3e462417459"
+  },
+  "after": {
+   "day": "2024-04-03",
+   "scene_ids": [
+    "S2A_14RNS_20240403_0_L2A"
+   ],
+   "visible_share": 1.0,
+   "sha256": "e962553357cef6fe352073ebe54619e96ac2cd1ad90a56c1e4f0fe132d77fc1b"
+  }
+ },
+ "Lake Corpus Christi_2022-11-01_2024-11-30": {
+  "resolution_m": 39.0,
+  "width_km": 16.0,
+  "height_km": 29.4,
+  "before": {
+   "day": "2022-11-30",
+   "scene_ids": [
+    "S2A_14RNS_20221130_0_L2A",
+    "S2A_14RPS_20221130_0_L2A"
+   ],
+   "visible_share": 0.889,
+   "sha256": "86266f113b55f00d05fc92c0a67c815f08f8a5e9979042215e4edac37c131377"
+  },
+  "after": {
+   "day": "2024-11-24",
+   "scene_ids": [
+    "S2B_14RNS_20241124_0_L2A",
+    "S2B_14RPS_20241124_0_L2A"
+   ],
+   "visible_share": 0.801,
+   "sha256": "2fd57450fdf9c20332009baacac4ef25eb591296c530eff25907c8d6e0253a30"
+  }
+ },
+ "Lake Corpus Christi_2022-04-01_2023-04-30": {
+  "resolution_m": 39.0,
+  "width_km": 16.0,
+  "height_km": 29.4,
+  "before": {
+   "day": "2022-04-06",
+   "scene_ids": [
+    "S2B_14RNS_20220406_0_L2A",
+    "S2B_14RPS_20220406_0_L2A"
+   ],
+   "visible_share": 0.987,
+   "sha256": "35a5253d7daf1b36c162328592c9686d25d5f68bca95d55e1d1a929f3b615882"
+  },
+  "after": null
+ }
+}

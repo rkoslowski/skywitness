@@ -158,6 +158,23 @@ def test_the_api(client: TestClient) -> None:
     assert client.post(f"{url}/confirm", json={"verdict": "supported"}).status_code == 422
 
 
+def test_the_api_after_a_failed_service(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    url = f"/checks/{client.post('/checks', json={'text': CLAIM}).json()['id']}"
+    works = pipeline.measure
+
+    def crash(*_: object) -> dict[str, Any]:
+        raise ConnectionError("https://secret.example.org is down")
+
+    monkeypatch.setattr(pipeline, "measure", crash)
+    failed = client.post(f"{url}/confirm", json={"place": 0})
+    assert failed.status_code == 503 and "secret" not in failed.text
+    assert client.get(url).json()["status"] == "stopped"
+    monkeypatch.setattr(pipeline, "measure", works)
+    assert client.post(f"{url}/resume").json()["card"]["measured"] == "2,144 hectares"
+
+
 @pytest.mark.db
 def test_a_check_goes_on_after_a_restart(outside_world: dict[str, int]) -> None:
     with open_checks() as checks:

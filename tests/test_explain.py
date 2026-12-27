@@ -29,6 +29,12 @@ def test_facts_are_rounded_words() -> None:
     assert FACTS["possible range"] == "1,996 hectares to 3,313 hectares"
 
 
+def test_amounts_are_rounded_to_what_can_be_known() -> None:
+    shown = [explain.amount(v, "ha") for v in (0.0, 4.84, 1996.4)]
+    assert shown == ["0 hectares", "4.8 hectares", "1,996 hectares"]
+    assert explain.amount(61.8, "percent") == "62%"
+
+
 def test_an_explanation_from_the_facts_passes() -> None:
     assert explain.problems(GOOD, FACTS) == []
     assert explain.problems(GOOD.replace("2,144", "2144"), FACTS) == []
@@ -38,7 +44,9 @@ def test_an_explanation_from_the_facts_passes() -> None:
     ("text", "problem"),
     [
         (GOOD.replace("2,144", "2,444"), "number 2444"),
-        (GOOD.replace("2025-08-02", "2025-08-03"), "number 3"),
+        (GOOD.replace("2025-08-02", "2025-08-03"), "number 2025-08-03"),
+        (GOOD.replace("2025-08-02", "2025-08-28"), "number 2025-08-28"),  # parts of both dates
+        ("Burnt: 2,144 hectares before and 2,144 hectares after.", "number 2144 more than once"),
         (GOOD + " That is 57% less.", "number 57"),
         (GOOD + " It is more than twice the real size.", "word 'twice'"),
         (GOOD + " The fire was caused by arson.", "word 'arson'"),

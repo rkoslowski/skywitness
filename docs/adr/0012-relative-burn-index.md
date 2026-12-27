@@ -14,6 +14,7 @@ Divide the fall by the square root of the index before the fire (RdNBR). Thresho
 
 - The typical error on 15 development fires falls from 11% to 6%, each fire judged with thresholds chosen without it. See the [report](../../evals/reports/2026-12-27-sparse-vegetation.md).
 - One true claim gets a wrong verdict, because thin cloud hides part of the scar. This needs a check of the area around the change.
+- In the whole pipeline, with a wide window, it is the other way round: the index in use gives one wrong verdict in 62 claims and RdNBR none. The thresholds were set on the same fires. See the [report](../../evals/reports/2026-12-27-pipeline.md).
 - The index is one step harder to explain than a plain difference.
 - The thresholds rest on 15 fires, mostly in Greece and Spain.
 

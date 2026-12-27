@@ -1,8 +1,9 @@
-"""HTTP API. Start: uv run uvicorn skywitness.api:app --host 127.0.0.1
+"""HTTP API. The README shows how to start it.
 
 It has no accounts and no limits, so do not open it to the internet as it is.
 """
 
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from typing import Annotated, Any
@@ -10,7 +11,7 @@ from uuid import UUID
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from skywitness.card import card
@@ -31,6 +32,14 @@ async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(title="Skywitness", lifespan=_lifespan)
+
+
+@app.exception_handler(OSError)
+def _service_down(_: Request, error: OSError) -> JSONResponse:
+    """The model or an image server did not answer. The details are for the log only."""
+    logging.getLogger("uvicorn.error").warning("a service failed: %s", error)
+    message = "A service that this check needs did not answer. Try again, or resume the check."
+    return JSONResponse({"detail": message}, status_code=503)
 
 
 def _checks(request: Request) -> Checks:
@@ -88,6 +97,15 @@ def confirm(run: UUID, answer: Confirmation, checks: Saved) -> Record:
         raise HTTPException(404, "No such check.") from None
     except ValueError as error:
         raise HTTPException(409, str(error)) from None
+
+
+@app.post("/checks/{run}/resume")
+def resume(run: UUID, checks: Saved) -> Record:
+    """Go on with a check of status `stopped`, from the last step that was saved."""
+    try:
+        return _shown(checks.resume(str(run)))
+    except KeyError:
+        raise HTTPException(404, "No such check.") from None
 
 
 @app.get("/checks/{run}/pictures/{name}")

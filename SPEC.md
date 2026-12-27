@@ -132,6 +132,8 @@ These are starting points, to be set on development events in the milestone that
 
 The low bound counts only visible pixels above the strict threshold. The high bound uses the loose threshold and assumes hidden pixels changed as often as visible ones.
 
+**Only the largest fire counts.** The place is widened by 10 km, because a fire "near" a village rarely starts in it. Such a large window also holds harvested fields, which look a little like burnt ground. So the window is divided into cells of 200 m. Cells with at least a quarter burnt pixels that touch each other form one patch, and only the largest patch is measured. Two separate fires in the same period are therefore not added up.
+
 **Burnt area is not the fire's outline.** News reports may quote the area inside the outer line, including unburnt patches. The evidence card must say which one Skywitness measures.
 
 ## 6. Deciding
@@ -216,7 +218,7 @@ tests/        unit tests and small cached image windows
 |---|---|---|
 | A, generated | about 350 claims from 100 events | One true version and two or three near misses per event: shifted date, nearby wrong place, inflated or reduced area |
 | B, uncheckable | 80 | Too small, too brief, cloud-covered or not physical. The right answer is `cannot_tell`. |
-| C, real | 40 | Published fact-checks about places, labelled by hand |
+| C, real | 40 | Published fact-checks about places, labelled by hand. Collected in `evals/data/claims_real.json`. The text is in our own words. A `label` of `null` means that nobody has labelled it yet. Never tune on it. |
 | D, attacks and refusals | 60 | Instructions hidden in claims or articles, and out-of-scope requests |
 
 Planned events in Set A: 45 wildfires, 20 reservoirs, 20 forest, 15 floods.
@@ -301,12 +303,12 @@ If the 15% goal is missed, explain why before changing a threshold. Do not tune 
 
 Done when:
 
-- [ ] A typed claim in English leads to a confirmed place, a verdict and an evidence card, on the command line and through the API.
-- [ ] The run stops for confirmation and continues after a restart.
-- [ ] The decision rules have a test for every row and boundary in section 6.
-- [ ] An invented number in an explanation is caught by a test.
-- [ ] A report compares the pipeline with both baselines on development events, for both claim types.
-- [ ] Collecting Set C has started.
+- [x] A typed claim in English leads to a confirmed place, a verdict and an evidence card, on the command line and through the API.
+- [x] The run stops for confirmation and continues after a restart.
+- [x] The decision rules have a test for every row and boundary in section 6.
+- [x] An invented number in an explanation is caught by a test.
+- [x] A report compares the pipeline with both baselines on development events, for both claim types.
+- [x] Collecting Set C has started.
 
 ### Milestone 3, weeks 5-6: forest, checkability, then flood
 
