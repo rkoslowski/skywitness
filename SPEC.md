@@ -346,6 +346,72 @@ Done when:
 - [ ] The benchmark is published under CC BY 4.0, with Set C labels finished.
 - [ ] The write-up and a 90-second video are done.
 
+### Milestones 6 to 10: after the release (draft)
+
+Added on 27 December 2026 as a draft. They start only after milestone 5, in the order at the end. An item that adds a dependency, a data source or a new claim type still needs the owner's approval when its turn comes.
+
+**Milestone 6: a polished interface**
+
+- example claims to click on the start page
+- live progress: finding images, measuring, deciding
+- draw the area on the map when the place search fails
+- switch between natural colours and the burn or water view, each explained in one sentence
+- a timeline of all clear images of the place
+- tips for fixing a claim, such as "add a month", taken from the reasons of the checkability gate
+- dark mode, keyboard control and colours that colour-blind people can tell apart
+
+Done when:
+
+- [ ] Someone without satellite knowledge checks a claim without help.
+
+**Milestone 7: better answers**
+
+- search whole regions, and add up several fires
+- Landsat images for claims before 2017, once its licence is checked
+- radar as a backup when cloud hides a lake
+- for short changes, use only images from inside the claimed period
+
+Done when:
+
+- [ ] Fewer claims end in `cannot_tell`, and wrong confident verdicts did not rise.
+
+**Milestone 8: share and reuse**
+
+- a permanent link for each check, with a preview picture
+- the evidence card as PDF and as an image
+- a history of past checks
+- a button to report a wrong result. Reports are read by a person.
+
+Done when:
+
+- [ ] A journalist can use a result in an article, with its sources and credits.
+
+**Milestone 9: more ways in**
+
+- paste a link to an article, then choose which of its claims to check
+- claims in German, see [ADR 0010](docs/adr/0010-english-first.md)
+- check a list of claims from a spreadsheet
+- a browser extension, last
+
+Done when:
+
+- [ ] Instructions hidden in an article cannot change a verdict, and a test proves it.
+
+**Milestone 10: more kinds of change**
+
+- lakes that grew or filled up
+- glacier retreat
+- growth of open-pit mines
+- alerts when a watched place changes
+
+Done when:
+
+- [ ] Each new type has its own reference data and eval report.
+
+**Order:** region search first, because two of the first four real claims fail without it. Then milestones 6 and 8. Milestones 9 and 10 widen the scope, so they wait until people use the tool.
+
+**Left out on purpose:** user accounts, a chat window, confidence as a percentage, and saying who caused a change.
+
 ### What to cut first
 
 1. Flood claims
