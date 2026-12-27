@@ -1,0 +1,1802 @@
+[
+ {
+  "id": "Novo-Progresso-true",
+  "event": "Novo Progresso",
+  "variant": "true",
+  "text": "Between 2020 and 2023, about 1,800 hectares of forest were cleared around Novo Progresso, Brazil.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 1800,
+  "verdict": "supported"
+ },
+ {
+  "id": "Novo-Progresso-inflated",
+  "event": "Novo Progresso",
+  "variant": "inflated",
+  "text": "Between 2020 and 2023, about 4,800 hectares of forest were cleared around Novo Progresso, Brazil.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 4800,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Novo-Progresso-reduced",
+  "event": "Novo Progresso",
+  "variant": "reduced",
+  "text": "Around Novo Progresso in Brazil, roughly 620 hectares of forest were cut down between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 620,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Novo-Progresso-one_year",
+  "event": "Novo Progresso",
+  "variant": "one_year",
+  "text": "In 2021, about 390 hectares of forest were cleared around Novo Progresso, Brazil.",
+  "start": "2021-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 390,
+  "verdict": "supported"
+ },
+ {
+  "id": "Apuí-true",
+  "event": "Apuí",
+  "variant": "true",
+  "text": "Around Apuí in Brazil, roughly 1,800 hectares of forest were cut down between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 1800,
+  "verdict": "supported"
+ },
+ {
+  "id": "Apuí-inflated",
+  "event": "Apuí",
+  "variant": "inflated",
+  "text": "Around Apuí in Brazil, roughly 5,200 hectares of forest were cut down between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 5200,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Apuí-reduced",
+  "event": "Apuí",
+  "variant": "reduced",
+  "text": "Around Apuí in Brazil, roughly 530 hectares of forest were cut down between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 530,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Apuí-one_year",
+  "event": "Apuí",
+  "variant": "one_year",
+  "text": "In 2020, about 390 hectares of forest were cleared around Apuí, Brazil.",
+  "start": "2020-01-01",
+  "end": "2020-12-31",
+  "claimed_ha": 390,
+  "verdict": "supported"
+ },
+ {
+  "id": "Apuí-wrong_date",
+  "event": "Apuí",
+  "variant": "wrong_date",
+  "text": "Around Apuí in Brazil, roughly 1,800 hectares of forest were cut down in 2024.",
+  "start": "2024-01-01",
+  "end": "2024-12-31",
+  "claimed_ha": 1800,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Lábrea-true",
+  "event": "Lábrea",
+  "variant": "true",
+  "text": "Around Lábrea in Brazil, roughly 850 hectares of forest were cut down between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 850,
+  "verdict": "supported"
+ },
+ {
+  "id": "Lábrea-inflated",
+  "event": "Lábrea",
+  "variant": "inflated",
+  "text": "Around Lábrea in Brazil, roughly 2,200 hectares of forest were cut down between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 2200,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Lábrea-reduced",
+  "event": "Lábrea",
+  "variant": "reduced",
+  "text": "About 270 hectares of forest were lost around Lábrea, Brazil, between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 270,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Lábrea-one_year",
+  "event": "Lábrea",
+  "variant": "one_year",
+  "text": "In 2020, about 250 hectares of forest were cleared around Lábrea, Brazil.",
+  "start": "2020-01-01",
+  "end": "2020-12-31",
+  "claimed_ha": 250,
+  "verdict": "supported"
+ },
+ {
+  "id": "Colniza-true",
+  "event": "Colniza",
+  "variant": "true",
+  "text": "About 1,300 hectares of forest were lost around Colniza, Brazil, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 1300,
+  "verdict": "supported"
+ },
+ {
+  "id": "Colniza-inflated",
+  "event": "Colniza",
+  "variant": "inflated",
+  "text": "Around Colniza in Brazil, roughly 3,600 hectares of forest were cut down between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 3600,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Colniza-reduced",
+  "event": "Colniza",
+  "variant": "reduced",
+  "text": "Around Colniza in Brazil, roughly 390 hectares of forest were cut down between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 390,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Colniza-one_year",
+  "event": "Colniza",
+  "variant": "one_year",
+  "text": "Around Colniza in Brazil, roughly 490 hectares of forest were cut down in 2019.",
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "claimed_ha": 490,
+  "verdict": "supported"
+ },
+ {
+  "id": "Colniza-wrong_date",
+  "event": "Colniza",
+  "variant": "wrong_date",
+  "text": "About 1,300 hectares of forest were lost around Colniza, Brazil, in 2024.",
+  "start": "2024-01-01",
+  "end": "2024-12-31",
+  "claimed_ha": 1300,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Altamira-true",
+  "event": "Altamira",
+  "variant": "true",
+  "text": "About 590 hectares of forest were lost around Altamira, Brazil, between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 590,
+  "verdict": "supported"
+ },
+ {
+  "id": "Altamira-inflated",
+  "event": "Altamira",
+  "variant": "inflated",
+  "text": "Around Altamira in Brazil, roughly 1,500 hectares of forest were cut down between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 1500,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Altamira-reduced",
+  "event": "Altamira",
+  "variant": "reduced",
+  "text": "About 150 hectares of forest were lost around Altamira, Brazil, between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 150,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Altamira-one_year",
+  "event": "Altamira",
+  "variant": "one_year",
+  "text": "In 2020, about 120 hectares of forest were cleared around Altamira, Brazil.",
+  "start": "2020-01-01",
+  "end": "2020-12-31",
+  "claimed_ha": 120,
+  "verdict": "supported"
+ },
+ {
+  "id": "Pacajá-true",
+  "event": "Pacajá",
+  "variant": "true",
+  "text": "Between 2018 and 2021, about 2,900 hectares of forest were cleared around Pacajá, Brazil.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 2900,
+  "verdict": "supported"
+ },
+ {
+  "id": "Pacajá-inflated",
+  "event": "Pacajá",
+  "variant": "inflated",
+  "text": "Between 2018 and 2021, about 8,500 hectares of forest were cleared around Pacajá, Brazil.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 8500,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Pacajá-reduced",
+  "event": "Pacajá",
+  "variant": "reduced",
+  "text": "About 820 hectares of forest were lost around Pacajá, Brazil, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 820,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Pacajá-one_year",
+  "event": "Pacajá",
+  "variant": "one_year",
+  "text": "Around Pacajá in Brazil, roughly 920 hectares of forest were cut down in 2019.",
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "claimed_ha": 920,
+  "verdict": "supported"
+ },
+ {
+  "id": "Porto-Velho-true",
+  "event": "Porto Velho",
+  "variant": "true",
+  "text": "Around Porto Velho in Brazil, roughly 700 hectares of forest were cut down between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 700,
+  "verdict": "supported"
+ },
+ {
+  "id": "Porto-Velho-inflated",
+  "event": "Porto Velho",
+  "variant": "inflated",
+  "text": "Between 2019 and 2022, about 2,000 hectares of forest were cleared around Porto Velho, Brazil.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 2000,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Porto-Velho-reduced",
+  "event": "Porto Velho",
+  "variant": "reduced",
+  "text": "Around Porto Velho in Brazil, roughly 180 hectares of forest were cut down between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 180,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Porto-Velho-one_year",
+  "event": "Porto Velho",
+  "variant": "one_year",
+  "text": "About 160 hectares of forest were lost around Porto Velho, Brazil, in 2020.",
+  "start": "2020-01-01",
+  "end": "2020-12-31",
+  "claimed_ha": 160,
+  "verdict": "supported"
+ },
+ {
+  "id": "Porto-Velho-wrong_date",
+  "event": "Porto Velho",
+  "variant": "wrong_date",
+  "text": "About 700 hectares of forest were lost around Porto Velho, Brazil, in 2022.",
+  "start": "2022-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 700,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Itaituba-true",
+  "event": "Itaituba",
+  "variant": "true",
+  "text": "Around Itaituba in Brazil, roughly 1,200 hectares of forest were cut down between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 1200,
+  "verdict": "supported"
+ },
+ {
+  "id": "Itaituba-inflated",
+  "event": "Itaituba",
+  "variant": "inflated",
+  "text": "Between 2019 and 2022, about 2,700 hectares of forest were cleared around Itaituba, Brazil.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 2700,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Itaituba-reduced",
+  "event": "Itaituba",
+  "variant": "reduced",
+  "text": "Between 2019 and 2022, about 420 hectares of forest were cleared around Itaituba, Brazil.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 420,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Itaituba-one_year",
+  "event": "Itaituba",
+  "variant": "one_year",
+  "text": "In 2020, about 350 hectares of forest were cleared around Itaituba, Brazil.",
+  "start": "2020-01-01",
+  "end": "2020-12-31",
+  "claimed_ha": 350,
+  "verdict": "supported"
+ },
+ {
+  "id": "Humaitá-true",
+  "event": "Humaitá",
+  "variant": "true",
+  "text": "Around Humaitá in Brazil, roughly 150 hectares of forest were cut down between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 150,
+  "verdict": "supported"
+ },
+ {
+  "id": "Humaitá-inflated",
+  "event": "Humaitá",
+  "variant": "inflated",
+  "text": "Between 2020 and 2023, about 380 hectares of forest were cleared around Humaitá, Brazil.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 380,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Humaitá-reduced",
+  "event": "Humaitá",
+  "variant": "reduced",
+  "text": "Between 2020 and 2023, about 37 hectares of forest were cleared around Humaitá, Brazil.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 37,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Humaitá-one_year",
+  "event": "Humaitá",
+  "variant": "one_year",
+  "text": "In 2021, about 28 hectares of forest were cleared around Humaitá, Brazil.",
+  "start": "2021-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 28,
+  "verdict": "supported"
+ },
+ {
+  "id": "Humaitá-wrong_date",
+  "event": "Humaitá",
+  "variant": "wrong_date",
+  "text": "About 150 hectares of forest were lost around Humaitá, Brazil, in 2019.",
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "claimed_ha": 150,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Rurópolis-true",
+  "event": "Rurópolis",
+  "variant": "true",
+  "text": "Between 2018 and 2021, about 1,800 hectares of forest were cleared around Rurópolis, Brazil.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 1800,
+  "verdict": "supported"
+ },
+ {
+  "id": "Rurópolis-inflated",
+  "event": "Rurópolis",
+  "variant": "inflated",
+  "text": "Around Rurópolis in Brazil, roughly 5,000 hectares of forest were cut down between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 5000,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Rurópolis-reduced",
+  "event": "Rurópolis",
+  "variant": "reduced",
+  "text": "Around Rurópolis in Brazil, roughly 540 hectares of forest were cut down between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 540,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Rurópolis-one_year",
+  "event": "Rurópolis",
+  "variant": "one_year",
+  "text": "About 290 hectares of forest were lost around Rurópolis, Brazil, in 2019.",
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "claimed_ha": 290,
+  "verdict": "supported"
+ },
+ {
+  "id": "Boca-do-Acre-true",
+  "event": "Boca do Acre",
+  "variant": "true",
+  "text": "Around Boca do Acre in Brazil, roughly 1,500 hectares of forest were cut down between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 1500,
+  "verdict": "supported"
+ },
+ {
+  "id": "Boca-do-Acre-inflated",
+  "event": "Boca do Acre",
+  "variant": "inflated",
+  "text": "Around Boca do Acre in Brazil, roughly 4,500 hectares of forest were cut down between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 4500,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Boca-do-Acre-reduced",
+  "event": "Boca do Acre",
+  "variant": "reduced",
+  "text": "About 580 hectares of forest were lost around Boca do Acre, Brazil, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 580,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Boca-do-Acre-one_year",
+  "event": "Boca do Acre",
+  "variant": "one_year",
+  "text": "In 2019, about 390 hectares of forest were cleared around Boca do Acre, Brazil.",
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "claimed_ha": 390,
+  "verdict": "supported"
+ },
+ {
+  "id": "Riberalta-true",
+  "event": "Riberalta",
+  "variant": "true",
+  "text": "About 910 hectares of forest were lost around Riberalta, Bolivia, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 910,
+  "verdict": "supported"
+ },
+ {
+  "id": "Riberalta-inflated",
+  "event": "Riberalta",
+  "variant": "inflated",
+  "text": "Around Riberalta in Bolivia, roughly 2,300 hectares of forest were cut down between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 2300,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Riberalta-reduced",
+  "event": "Riberalta",
+  "variant": "reduced",
+  "text": "About 350 hectares of forest were lost around Riberalta, Bolivia, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 350,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Riberalta-one_year",
+  "event": "Riberalta",
+  "variant": "one_year",
+  "text": "Around Riberalta in Bolivia, roughly 160 hectares of forest were cut down in 2019.",
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "claimed_ha": 160,
+  "verdict": "supported"
+ },
+ {
+  "id": "Yurimaguas-true",
+  "event": "Yurimaguas",
+  "variant": "true",
+  "text": "Around Yurimaguas in Peru, roughly 2,600 hectares of forest were cut down between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 2600,
+  "verdict": "supported"
+ },
+ {
+  "id": "Yurimaguas-inflated",
+  "event": "Yurimaguas",
+  "variant": "inflated",
+  "text": "Around Yurimaguas in Peru, roughly 6,700 hectares of forest were cut down between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 6700,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Yurimaguas-reduced",
+  "event": "Yurimaguas",
+  "variant": "reduced",
+  "text": "Around Yurimaguas in Peru, roughly 800 hectares of forest were cut down between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 800,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Yurimaguas-one_year",
+  "event": "Yurimaguas",
+  "variant": "one_year",
+  "text": "About 710 hectares of forest were lost around Yurimaguas, Peru, in 2021.",
+  "start": "2021-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 710,
+  "verdict": "supported"
+ },
+ {
+  "id": "Siuna-true",
+  "event": "Siuna",
+  "variant": "true",
+  "text": "Between 2020 and 2023, about 1,200 hectares of forest were cleared around Siuna, Nicaragua.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 1200,
+  "verdict": "supported"
+ },
+ {
+  "id": "Siuna-inflated",
+  "event": "Siuna",
+  "variant": "inflated",
+  "text": "About 3,300 hectares of forest were lost around Siuna, Nicaragua, between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 3300,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Siuna-reduced",
+  "event": "Siuna",
+  "variant": "reduced",
+  "text": "About 300 hectares of forest were lost around Siuna, Nicaragua, between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 300,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Siuna-one_year",
+  "event": "Siuna",
+  "variant": "one_year",
+  "text": "Around Siuna in Nicaragua, roughly 220 hectares of forest were cut down in 2021.",
+  "start": "2021-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 220,
+  "verdict": "supported"
+ },
+ {
+  "id": "Sampit-true",
+  "event": "Sampit",
+  "variant": "true",
+  "text": "Around Sampit in Indonesia, roughly 1,200 hectares of forest were cut down between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 1200,
+  "verdict": "supported"
+ },
+ {
+  "id": "Sampit-inflated",
+  "event": "Sampit",
+  "variant": "inflated",
+  "text": "Around Sampit in Indonesia, roughly 2,400 hectares of forest were cut down between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 2400,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Sampit-reduced",
+  "event": "Sampit",
+  "variant": "reduced",
+  "text": "Around Sampit in Indonesia, roughly 380 hectares of forest were cut down between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 380,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Sampit-one_year",
+  "event": "Sampit",
+  "variant": "one_year",
+  "text": "About 210 hectares of forest were lost around Sampit, Indonesia, in 2020.",
+  "start": "2020-01-01",
+  "end": "2020-12-31",
+  "claimed_ha": 210,
+  "verdict": "supported"
+ },
+ {
+  "id": "Sampit-wrong_date",
+  "event": "Sampit",
+  "variant": "wrong_date",
+  "text": "About 1,200 hectares of forest were lost around Sampit, Indonesia, in 2021.",
+  "start": "2021-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 1200,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Pangkalan-Bun-true",
+  "event": "Pangkalan Bun",
+  "variant": "true",
+  "text": "About 1,000 hectares of forest were lost around Pangkalan Bun, Indonesia, between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 1000,
+  "verdict": "supported"
+ },
+ {
+  "id": "Pangkalan-Bun-inflated",
+  "event": "Pangkalan Bun",
+  "variant": "inflated",
+  "text": "Around Pangkalan Bun in Indonesia, roughly 2,300 hectares of forest were cut down between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 2300,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Pangkalan-Bun-reduced",
+  "event": "Pangkalan Bun",
+  "variant": "reduced",
+  "text": "Between 2019 and 2022, about 320 hectares of forest were cleared around Pangkalan Bun, Indonesia.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 320,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Pangkalan-Bun-one_year",
+  "event": "Pangkalan Bun",
+  "variant": "one_year",
+  "text": "About 180 hectares of forest were lost around Pangkalan Bun, Indonesia, in 2020.",
+  "start": "2020-01-01",
+  "end": "2020-12-31",
+  "claimed_ha": 180,
+  "verdict": "supported"
+ },
+ {
+  "id": "Tanjung-Redeb-true",
+  "event": "Tanjung Redeb",
+  "variant": "true",
+  "text": "Around Tanjung Redeb in Indonesia, roughly 2,300 hectares of forest were cut down between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 2300,
+  "verdict": "supported"
+ },
+ {
+  "id": "Tanjung-Redeb-inflated",
+  "event": "Tanjung Redeb",
+  "variant": "inflated",
+  "text": "Between 2019 and 2022, about 5,600 hectares of forest were cleared around Tanjung Redeb, Indonesia.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 5600,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Tanjung-Redeb-reduced",
+  "event": "Tanjung Redeb",
+  "variant": "reduced",
+  "text": "Between 2019 and 2022, about 930 hectares of forest were cleared around Tanjung Redeb, Indonesia.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 930,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Tanjung-Redeb-one_year",
+  "event": "Tanjung Redeb",
+  "variant": "one_year",
+  "text": "About 520 hectares of forest were lost around Tanjung Redeb, Indonesia, in 2020.",
+  "start": "2020-01-01",
+  "end": "2020-12-31",
+  "claimed_ha": 520,
+  "verdict": "supported"
+ },
+ {
+  "id": "Miri-true",
+  "event": "Miri",
+  "variant": "true",
+  "text": "Around Miri in Malaysia, roughly 380 hectares of forest were cut down between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 380,
+  "verdict": "supported"
+ },
+ {
+  "id": "Miri-inflated",
+  "event": "Miri",
+  "variant": "inflated",
+  "text": "Between 2018 and 2021, about 1,100 hectares of forest were cleared around Miri, Malaysia.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 1100,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Miri-reduced",
+  "event": "Miri",
+  "variant": "reduced",
+  "text": "About 110 hectares of forest were lost around Miri, Malaysia, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 110,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Miri-one_year",
+  "event": "Miri",
+  "variant": "one_year",
+  "text": "Around Miri in Malaysia, roughly 130 hectares of forest were cut down in 2019.",
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "claimed_ha": 130,
+  "verdict": "supported"
+ },
+ {
+  "id": "Bintulu-true",
+  "event": "Bintulu",
+  "variant": "true",
+  "text": "About 1,100 hectares of forest were lost around Bintulu, Malaysia, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 1100,
+  "verdict": "supported"
+ },
+ {
+  "id": "Bintulu-inflated",
+  "event": "Bintulu",
+  "variant": "inflated",
+  "text": "Between 2018 and 2021, about 3,000 hectares of forest were cleared around Bintulu, Malaysia.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 3000,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Bintulu-reduced",
+  "event": "Bintulu",
+  "variant": "reduced",
+  "text": "About 440 hectares of forest were lost around Bintulu, Malaysia, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 440,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Bintulu-one_year",
+  "event": "Bintulu",
+  "variant": "one_year",
+  "text": "In 2019, about 290 hectares of forest were cleared around Bintulu, Malaysia.",
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "claimed_ha": 290,
+  "verdict": "supported"
+ },
+ {
+  "id": "Lahad-Datu-true",
+  "event": "Lahad Datu",
+  "variant": "true",
+  "text": "Around Lahad Datu in Malaysia, roughly 5,800 hectares of forest were cut down between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 5800,
+  "verdict": "supported"
+ },
+ {
+  "id": "Lahad-Datu-inflated",
+  "event": "Lahad Datu",
+  "variant": "inflated",
+  "text": "Around Lahad Datu in Malaysia, roughly 16,000 hectares of forest were cut down between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 16000,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Lahad-Datu-reduced",
+  "event": "Lahad Datu",
+  "variant": "reduced",
+  "text": "About 1,600 hectares of forest were lost around Lahad Datu, Malaysia, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 1600,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Lahad-Datu-one_year",
+  "event": "Lahad Datu",
+  "variant": "one_year",
+  "text": "Around Lahad Datu in Malaysia, roughly 1,800 hectares of forest were cut down in 2019.",
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "claimed_ha": 1800,
+  "verdict": "supported"
+ },
+ {
+  "id": "Kimbe-true",
+  "event": "Kimbe",
+  "variant": "true",
+  "text": "Around Kimbe in Papua New Guinea, roughly 1,100 hectares of forest were cut down between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 1100,
+  "verdict": "supported"
+ },
+ {
+  "id": "Kimbe-inflated",
+  "event": "Kimbe",
+  "variant": "inflated",
+  "text": "Between 2019 and 2022, about 2,600 hectares of forest were cleared around Kimbe, Papua New Guinea.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 2600,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Kimbe-reduced",
+  "event": "Kimbe",
+  "variant": "reduced",
+  "text": "Between 2019 and 2022, about 330 hectares of forest were cleared around Kimbe, Papua New Guinea.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 330,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Kimbe-one_year",
+  "event": "Kimbe",
+  "variant": "one_year",
+  "text": "In 2020, about 180 hectares of forest were cleared around Kimbe, Papua New Guinea.",
+  "start": "2020-01-01",
+  "end": "2020-12-31",
+  "claimed_ha": 180,
+  "verdict": "supported"
+ },
+ {
+  "id": "Maroantsetra-true",
+  "event": "Maroantsetra",
+  "variant": "true",
+  "text": "About 340 hectares of forest were lost around Maroantsetra, Madagascar, between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 340,
+  "verdict": "supported"
+ },
+ {
+  "id": "Maroantsetra-inflated",
+  "event": "Maroantsetra",
+  "variant": "inflated",
+  "text": "About 760 hectares of forest were lost around Maroantsetra, Madagascar, between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 760,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Maroantsetra-reduced",
+  "event": "Maroantsetra",
+  "variant": "reduced",
+  "text": "About 110 hectares of forest were lost around Maroantsetra, Madagascar, between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 110,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Maroantsetra-one_year",
+  "event": "Maroantsetra",
+  "variant": "one_year",
+  "text": "In 2021, about 47 hectares of forest were cleared around Maroantsetra, Madagascar.",
+  "start": "2021-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 47,
+  "verdict": "supported"
+ },
+ {
+  "id": "Kisangani-true",
+  "event": "Kisangani",
+  "variant": "true",
+  "text": "Around Kisangani in Democratic Republic of the Congo, roughly 4,200 hectares of forest were cut down between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 4200,
+  "verdict": "supported"
+ },
+ {
+  "id": "Kisangani-inflated",
+  "event": "Kisangani",
+  "variant": "inflated",
+  "text": "About 8,600 hectares of forest were lost around Kisangani, Democratic Republic of the Congo, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 8600,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Kisangani-reduced",
+  "event": "Kisangani",
+  "variant": "reduced",
+  "text": "Between 2018 and 2021, about 1,500 hectares of forest were cleared around Kisangani, Democratic Republic of the Congo.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 1500,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Kisangani-one_year",
+  "event": "Kisangani",
+  "variant": "one_year",
+  "text": "Around Kisangani in Democratic Republic of the Congo, roughly 1,200 hectares of forest were cut down in 2019.",
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "claimed_ha": 1200,
+  "verdict": "supported"
+ },
+ {
+  "id": "Mbandaka-true",
+  "event": "Mbandaka",
+  "variant": "true",
+  "text": "Between 2020 and 2023, about 1,400 hectares of forest were cleared around Mbandaka, Democratic Republic of the Congo.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 1400,
+  "verdict": "supported"
+ },
+ {
+  "id": "Mbandaka-inflated",
+  "event": "Mbandaka",
+  "variant": "inflated",
+  "text": "About 2,800 hectares of forest were lost around Mbandaka, Democratic Republic of the Congo, between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 2800,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Mbandaka-reduced",
+  "event": "Mbandaka",
+  "variant": "reduced",
+  "text": "Around Mbandaka in Democratic Republic of the Congo, roughly 530 hectares of forest were cut down between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 530,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Mbandaka-one_year",
+  "event": "Mbandaka",
+  "variant": "one_year",
+  "text": "In 2021, about 320 hectares of forest were cleared around Mbandaka, Democratic Republic of the Congo.",
+  "start": "2021-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 320,
+  "verdict": "supported"
+ },
+ {
+  "id": "Tuchola-true",
+  "event": "Tuchola",
+  "variant": "true",
+  "text": "About 750 hectares of forest were lost around Tuchola, Poland, between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 750,
+  "verdict": "supported"
+ },
+ {
+  "id": "Tuchola-inflated",
+  "event": "Tuchola",
+  "variant": "inflated",
+  "text": "Around Tuchola in Poland, roughly 1,600 hectares of forest were cut down between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 1600,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Tuchola-reduced",
+  "event": "Tuchola",
+  "variant": "reduced",
+  "text": "About 240 hectares of forest were lost around Tuchola, Poland, between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 240,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Tuchola-one_year",
+  "event": "Tuchola",
+  "variant": "one_year",
+  "text": "About 160 hectares of forest were lost around Tuchola, Poland, in 2021.",
+  "start": "2021-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 160,
+  "verdict": "supported"
+ },
+ {
+  "id": "Vatra-Dornei-true",
+  "event": "Vatra Dornei",
+  "variant": "true",
+  "text": "Around Vatra Dornei in Romania, roughly 680 hectares of forest were cut down between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 680,
+  "verdict": "supported"
+ },
+ {
+  "id": "Vatra-Dornei-inflated",
+  "event": "Vatra Dornei",
+  "variant": "inflated",
+  "text": "Between 2020 and 2023, about 1,400 hectares of forest were cleared around Vatra Dornei, Romania.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 1400,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Vatra-Dornei-reduced",
+  "event": "Vatra Dornei",
+  "variant": "reduced",
+  "text": "About 180 hectares of forest were lost around Vatra Dornei, Romania, between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 180,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Vatra-Dornei-one_year",
+  "event": "Vatra Dornei",
+  "variant": "one_year",
+  "text": "Around Vatra Dornei in Romania, roughly 87 hectares of forest were cut down in 2021.",
+  "start": "2021-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 87,
+  "verdict": "supported"
+ },
+ {
+  "id": "Pombal-true",
+  "event": "Pombal",
+  "variant": "true",
+  "text": "Between 2019 and 2022, about 1,200 hectares of forest were cleared around Pombal, Portugal.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 1200,
+  "verdict": "supported"
+ },
+ {
+  "id": "Pombal-inflated",
+  "event": "Pombal",
+  "variant": "inflated",
+  "text": "Around Pombal in Portugal, roughly 3,200 hectares of forest were cut down between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 3200,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Pombal-reduced",
+  "event": "Pombal",
+  "variant": "reduced",
+  "text": "Between 2019 and 2022, about 460 hectares of forest were cleared around Pombal, Portugal.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 460,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Pombal-one_year",
+  "event": "Pombal",
+  "variant": "one_year",
+  "text": "In 2020, about 400 hectares of forest were cleared around Pombal, Portugal.",
+  "start": "2020-01-01",
+  "end": "2020-12-31",
+  "claimed_ha": 400,
+  "verdict": "supported"
+ },
+ {
+  "id": "Pombal-wrong_date",
+  "event": "Pombal",
+  "variant": "wrong_date",
+  "text": "About 1,200 hectares of forest were lost around Pombal, Portugal, in 2024.",
+  "start": "2024-01-01",
+  "end": "2024-12-31",
+  "claimed_ha": 1200,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Mimizan-true",
+  "event": "Mimizan",
+  "variant": "true",
+  "text": "Around Mimizan in France, roughly 1,300 hectares of forest were cut down between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 1300,
+  "verdict": "supported"
+ },
+ {
+  "id": "Mimizan-inflated",
+  "event": "Mimizan",
+  "variant": "inflated",
+  "text": "About 3,400 hectares of forest were lost around Mimizan, France, between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 3400,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Mimizan-reduced",
+  "event": "Mimizan",
+  "variant": "reduced",
+  "text": "Between 2020 and 2023, about 480 hectares of forest were cleared around Mimizan, France.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 480,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Mimizan-one_year",
+  "event": "Mimizan",
+  "variant": "one_year",
+  "text": "About 370 hectares of forest were lost around Mimizan, France, in 2021.",
+  "start": "2021-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 370,
+  "verdict": "supported"
+ },
+ {
+  "id": "Lycksele-true",
+  "event": "Lycksele",
+  "variant": "true",
+  "text": "Around Lycksele in Sweden, roughly 1,500 hectares of forest were cut down between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 1500,
+  "verdict": "supported"
+ },
+ {
+  "id": "Lycksele-inflated",
+  "event": "Lycksele",
+  "variant": "inflated",
+  "text": "About 3,000 hectares of forest were lost around Lycksele, Sweden, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 3000,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Lycksele-reduced",
+  "event": "Lycksele",
+  "variant": "reduced",
+  "text": "Between 2018 and 2021, about 470 hectares of forest were cleared around Lycksele, Sweden.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 470,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Lycksele-one_year",
+  "event": "Lycksele",
+  "variant": "one_year",
+  "text": "About 400 hectares of forest were lost around Lycksele, Sweden, in 2019.",
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "claimed_ha": 400,
+  "verdict": "supported"
+ },
+ {
+  "id": "Lycksele-wrong_date",
+  "event": "Lycksele",
+  "variant": "wrong_date",
+  "text": "Around Lycksele in Sweden, roughly 1,500 hectares of forest were cut down in 2024.",
+  "start": "2024-01-01",
+  "end": "2024-12-31",
+  "claimed_ha": 1500,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Hagfors-true",
+  "event": "Hagfors",
+  "variant": "true",
+  "text": "Around Hagfors in Sweden, roughly 2,000 hectares of forest were cut down between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 2000,
+  "verdict": "supported"
+ },
+ {
+  "id": "Hagfors-inflated",
+  "event": "Hagfors",
+  "variant": "inflated",
+  "text": "About 4,000 hectares of forest were lost around Hagfors, Sweden, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 4000,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Hagfors-reduced",
+  "event": "Hagfors",
+  "variant": "reduced",
+  "text": "Between 2018 and 2021, about 720 hectares of forest were cleared around Hagfors, Sweden.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 720,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Hagfors-one_year",
+  "event": "Hagfors",
+  "variant": "one_year",
+  "text": "About 340 hectares of forest were lost around Hagfors, Sweden, in 2019.",
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "claimed_ha": 340,
+  "verdict": "supported"
+ },
+ {
+  "id": "Sollefteå-true",
+  "event": "Sollefteå",
+  "variant": "true",
+  "text": "Between 2018 and 2021, about 2,600 hectares of forest were cleared around Sollefteå, Sweden.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 2600,
+  "verdict": "supported"
+ },
+ {
+  "id": "Sollefteå-inflated",
+  "event": "Sollefteå",
+  "variant": "inflated",
+  "text": "Between 2018 and 2021, about 5,700 hectares of forest were cleared around Sollefteå, Sweden.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 5700,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Sollefteå-reduced",
+  "event": "Sollefteå",
+  "variant": "reduced",
+  "text": "Around Sollefteå in Sweden, roughly 950 hectares of forest were cut down between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 950,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Sollefteå-one_year",
+  "event": "Sollefteå",
+  "variant": "one_year",
+  "text": "About 820 hectares of forest were lost around Sollefteå, Sweden, in 2019.",
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "claimed_ha": 820,
+  "verdict": "supported"
+ },
+ {
+  "id": "Ljusdal-true",
+  "event": "Ljusdal",
+  "variant": "true",
+  "text": "Around Ljusdal in Sweden, roughly 2,200 hectares of forest were cut down between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 2200,
+  "verdict": "supported"
+ },
+ {
+  "id": "Ljusdal-inflated",
+  "event": "Ljusdal",
+  "variant": "inflated",
+  "text": "About 6,100 hectares of forest were lost around Ljusdal, Sweden, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 6100,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Ljusdal-reduced",
+  "event": "Ljusdal",
+  "variant": "reduced",
+  "text": "Around Ljusdal in Sweden, roughly 780 hectares of forest were cut down between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 780,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Ljusdal-one_year",
+  "event": "Ljusdal",
+  "variant": "one_year",
+  "text": "About 540 hectares of forest were lost around Ljusdal, Sweden, in 2019.",
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "claimed_ha": 540,
+  "verdict": "supported"
+ },
+ {
+  "id": "Pudasjärvi-true",
+  "event": "Pudasjärvi",
+  "variant": "true",
+  "text": "Between 2019 and 2022, about 570 hectares of forest were cleared around Pudasjärvi, Finland.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 570,
+  "verdict": "supported"
+ },
+ {
+  "id": "Pudasjärvi-inflated",
+  "event": "Pudasjärvi",
+  "variant": "inflated",
+  "text": "About 1,700 hectares of forest were lost around Pudasjärvi, Finland, between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 1700,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Pudasjärvi-reduced",
+  "event": "Pudasjärvi",
+  "variant": "reduced",
+  "text": "About 170 hectares of forest were lost around Pudasjärvi, Finland, between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 170,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Pudasjärvi-one_year",
+  "event": "Pudasjärvi",
+  "variant": "one_year",
+  "text": "About 150 hectares of forest were lost around Pudasjärvi, Finland, in 2020.",
+  "start": "2020-01-01",
+  "end": "2020-12-31",
+  "claimed_ha": 150,
+  "verdict": "supported"
+ },
+ {
+  "id": "Valga-true",
+  "event": "Valga",
+  "variant": "true",
+  "text": "About 1,700 hectares of forest were lost around Valga, Estonia, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 1700,
+  "verdict": "supported"
+ },
+ {
+  "id": "Valga-inflated",
+  "event": "Valga",
+  "variant": "inflated",
+  "text": "Between 2018 and 2021, about 4,000 hectares of forest were cleared around Valga, Estonia.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 4000,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Valga-reduced",
+  "event": "Valga",
+  "variant": "reduced",
+  "text": "About 640 hectares of forest were lost around Valga, Estonia, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 640,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Valga-one_year",
+  "event": "Valga",
+  "variant": "one_year",
+  "text": "In 2019, about 420 hectares of forest were cleared around Valga, Estonia.",
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "claimed_ha": 420,
+  "verdict": "supported"
+ },
+ {
+  "id": "Madona-true",
+  "event": "Madona",
+  "variant": "true",
+  "text": "Around Madona in Latvia, roughly 840 hectares of forest were cut down between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 840,
+  "verdict": "supported"
+ },
+ {
+  "id": "Madona-inflated",
+  "event": "Madona",
+  "variant": "inflated",
+  "text": "About 1,900 hectares of forest were lost around Madona, Latvia, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 1900,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Madona-reduced",
+  "event": "Madona",
+  "variant": "reduced",
+  "text": "About 290 hectares of forest were lost around Madona, Latvia, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 290,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Madona-one_year",
+  "event": "Madona",
+  "variant": "one_year",
+  "text": "About 190 hectares of forest were lost around Madona, Latvia, in 2019.",
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "claimed_ha": 190,
+  "verdict": "supported"
+ },
+ {
+  "id": "Waycross-true",
+  "event": "Waycross",
+  "variant": "true",
+  "text": "Around Waycross in United States, roughly 1,100 hectares of forest were cut down between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 1100,
+  "verdict": "supported"
+ },
+ {
+  "id": "Waycross-inflated",
+  "event": "Waycross",
+  "variant": "inflated",
+  "text": "About 3,100 hectares of forest were lost around Waycross, United States, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 3100,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Waycross-reduced",
+  "event": "Waycross",
+  "variant": "reduced",
+  "text": "Around Waycross in United States, roughly 360 hectares of forest were cut down between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 360,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Waycross-one_year",
+  "event": "Waycross",
+  "variant": "one_year",
+  "text": "In 2019, about 290 hectares of forest were cleared around Waycross, United States.",
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "claimed_ha": 290,
+  "verdict": "supported"
+ },
+ {
+  "id": "Crossett-true",
+  "event": "Crossett",
+  "variant": "true",
+  "text": "Between 2018 and 2021, about 2,000 hectares of forest were cleared around Crossett, United States.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 2000,
+  "verdict": "supported"
+ },
+ {
+  "id": "Crossett-inflated",
+  "event": "Crossett",
+  "variant": "inflated",
+  "text": "Between 2018 and 2021, about 5,800 hectares of forest were cleared around Crossett, United States.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 5800,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Crossett-reduced",
+  "event": "Crossett",
+  "variant": "reduced",
+  "text": "About 680 hectares of forest were lost around Crossett, United States, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 680,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Crossett-one_year",
+  "event": "Crossett",
+  "variant": "one_year",
+  "text": "About 490 hectares of forest were lost around Crossett, United States, in 2019.",
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "claimed_ha": 490,
+  "verdict": "supported"
+ },
+ {
+  "id": "Crossett-wrong_date",
+  "event": "Crossett",
+  "variant": "wrong_date",
+  "text": "Around Crossett in United States, roughly 2,000 hectares of forest were cut down in 2024.",
+  "start": "2024-01-01",
+  "end": "2024-12-31",
+  "claimed_ha": 2000,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Smithers-true",
+  "event": "Smithers",
+  "variant": "true",
+  "text": "About 720 hectares of forest were lost around Smithers, Canada, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 720,
+  "verdict": "supported"
+ },
+ {
+  "id": "Smithers-inflated",
+  "event": "Smithers",
+  "variant": "inflated",
+  "text": "Between 2018 and 2021, about 2,200 hectares of forest were cleared around Smithers, Canada.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 2200,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Smithers-reduced",
+  "event": "Smithers",
+  "variant": "reduced",
+  "text": "About 250 hectares of forest were lost around Smithers, Canada, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 250,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Smithers-one_year",
+  "event": "Smithers",
+  "variant": "one_year",
+  "text": "About 280 hectares of forest were lost around Smithers, Canada, in 2019.",
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "claimed_ha": 280,
+  "verdict": "supported"
+ },
+ {
+  "id": "Smithers-wrong_date",
+  "event": "Smithers",
+  "variant": "wrong_date",
+  "text": "About 720 hectares of forest were lost around Smithers, Canada, in 2024.",
+  "start": "2024-01-01",
+  "end": "2024-12-31",
+  "claimed_ha": 720,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Arauco-true",
+  "event": "Arauco",
+  "variant": "true",
+  "text": "Around Arauco in Chile, roughly 850 hectares of forest were cut down between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 850,
+  "verdict": "supported"
+ },
+ {
+  "id": "Arauco-inflated",
+  "event": "Arauco",
+  "variant": "inflated",
+  "text": "Around Arauco in Chile, roughly 2,100 hectares of forest were cut down between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 2100,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Arauco-reduced",
+  "event": "Arauco",
+  "variant": "reduced",
+  "text": "Between 2020 and 2023, about 240 hectares of forest were cleared around Arauco, Chile.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 240,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Arauco-one_year",
+  "event": "Arauco",
+  "variant": "one_year",
+  "text": "About 190 hectares of forest were lost around Arauco, Chile, in 2021.",
+  "start": "2021-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 190,
+  "verdict": "supported"
+ },
+ {
+  "id": "Gympie-true",
+  "event": "Gympie",
+  "variant": "true",
+  "text": "About 260 hectares of forest were lost around Gympie, Australia, between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 260,
+  "verdict": "supported"
+ },
+ {
+  "id": "Gympie-inflated",
+  "event": "Gympie",
+  "variant": "inflated",
+  "text": "Around Gympie in Australia, roughly 570 hectares of forest were cut down between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 570,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Gympie-reduced",
+  "event": "Gympie",
+  "variant": "reduced",
+  "text": "Around Gympie in Australia, roughly 92 hectares of forest were cut down between 2020 and 2023.",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed_ha": 92,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Gympie-one_year",
+  "event": "Gympie",
+  "variant": "one_year",
+  "text": "Around Gympie in Australia, roughly 150 hectares of forest were cut down in 2021.",
+  "start": "2021-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 150,
+  "verdict": "supported"
+ },
+ {
+  "id": "Gympie-wrong_date",
+  "event": "Gympie",
+  "variant": "wrong_date",
+  "text": "In 2024, about 260 hectares of forest were cleared around Gympie, Australia.",
+  "start": "2024-01-01",
+  "end": "2024-12-31",
+  "claimed_ha": 260,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Tokoroa-true",
+  "event": "Tokoroa",
+  "variant": "true",
+  "text": "Between 2019 and 2022, about 3,200 hectares of forest were cleared around Tokoroa, New Zealand.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 3200,
+  "verdict": "supported"
+ },
+ {
+  "id": "Tokoroa-inflated",
+  "event": "Tokoroa",
+  "variant": "inflated",
+  "text": "Around Tokoroa in New Zealand, roughly 7,000 hectares of forest were cut down between 2019 and 2022.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 7000,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Tokoroa-reduced",
+  "event": "Tokoroa",
+  "variant": "reduced",
+  "text": "Between 2019 and 2022, about 1,100 hectares of forest were cleared around Tokoroa, New Zealand.",
+  "start": "2019-01-01",
+  "end": "2022-12-31",
+  "claimed_ha": 1100,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Tokoroa-one_year",
+  "event": "Tokoroa",
+  "variant": "one_year",
+  "text": "In 2020, about 780 hectares of forest were cleared around Tokoroa, New Zealand.",
+  "start": "2020-01-01",
+  "end": "2020-12-31",
+  "claimed_ha": 780,
+  "verdict": "supported"
+ },
+ {
+  "id": "Tokoroa-wrong_date",
+  "event": "Tokoroa",
+  "variant": "wrong_date",
+  "text": "About 3,200 hectares of forest were lost around Tokoroa, New Zealand, in 2024.",
+  "start": "2024-01-01",
+  "end": "2024-12-31",
+  "claimed_ha": 3200,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Sabie-true",
+  "event": "Sabie",
+  "variant": "true",
+  "text": "Around Sabie in South Africa, roughly 1,700 hectares of forest were cut down between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 1700,
+  "verdict": "supported"
+ },
+ {
+  "id": "Sabie-inflated",
+  "event": "Sabie",
+  "variant": "inflated",
+  "text": "Between 2018 and 2021, about 4,100 hectares of forest were cleared around Sabie, South Africa.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 4100,
+  "verdict": "contradicted"
+ },
+ {
+  "id": "Sabie-reduced",
+  "event": "Sabie",
+  "variant": "reduced",
+  "text": "About 440 hectares of forest were lost around Sabie, South Africa, between 2018 and 2021.",
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "claimed_ha": 440,
+  "verdict": "cannot_tell"
+ },
+ {
+  "id": "Sabie-one_year",
+  "event": "Sabie",
+  "variant": "one_year",
+  "text": "Around Sabie in South Africa, roughly 390 hectares of forest were cut down in 2019.",
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "claimed_ha": 390,
+  "verdict": "supported"
+ },
+ {
+  "id": "Sabie-wrong_date",
+  "event": "Sabie",
+  "variant": "wrong_date",
+  "text": "Around Sabie in South Africa, roughly 1,700 hectares of forest were cut down in 2024.",
+  "start": "2024-01-01",
+  "end": "2024-12-31",
+  "claimed_ha": 1700,
+  "verdict": "contradicted"
+ }
+]

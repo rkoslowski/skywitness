@@ -57,6 +57,20 @@
    "unneeded_cannot_tell": 0.0952
   }
  },
+ "forest_loss": {
+  "always_contradicted": {
+   "macro_f1": 0.1538,
+   "right": 0.3,
+   "wrong_confident": 0.7,
+   "unneeded_cannot_tell": 0.0
+  },
+  "pipeline": {
+   "macro_f1": 0.1744,
+   "right": 0.2556,
+   "wrong_confident": 0.0,
+   "unneeded_cannot_tell": 0.971
+  }
+ },
  "gate": {
   "gate": {
    "stopped": 0.7,

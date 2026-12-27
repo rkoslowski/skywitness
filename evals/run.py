@@ -26,7 +26,7 @@ DATA = HERE / "data"
 EXPECTED = DATA / "expected_dev.json"
 SYSTEMS = ("memory", "vision")  # the baselines that need a recording
 KINDS = tuple(SUFFIX)
-EVENT_NAMES = {"wildfire": "fires", "water_loss": "reservoirs"}
+EVENT_NAMES = {"wildfire": "fires", "water_loss": "reservoirs", "forest_loss": "forest places"}
 MODEL = "gemma-4-E4B-it-Q4_0"
 IMAGE_TOKENS = 1120  # set in llm_server.sh, the most detail that this model supports
 MODEL_KNOWS_UNTIL = "2025-01"  # training data cutoff on the model card
@@ -236,6 +236,11 @@ def main() -> None:
         if kind == "wildfire":
             results["pipeline_dnbr"] = replay_pipeline("pipeline_dnbr", kind)
         scores[kind] = report(kind, results)
+    print("\n## forest_loss\n")
+    rows = replay_pipeline("pipeline", "forest_loss")
+    always = [(c, Scored(s.event, s.want, "contradicted"), {}) for c, s, _ in rows]
+    results = {"always_contradicted": always, "pipeline": rows}
+    scores["forest_loss"] = report("forest_loss", results)
     print()
     scores["gate"] = {"gate": gate.report()}
     if args.accept:

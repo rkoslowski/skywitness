@@ -23,7 +23,7 @@ Json = dict[str, Any]
 
 ANSWERS = DATA / "answers_uncheckable_dev.json"
 MEASURED = DATA / "measured_uncheckable_dev.json"
-CHECKABLE = ("wildfire", "water_loss")
+CHECKABLE = ("wildfire", "water_loss", "forest_loss")
 
 
 def stage(state: Json) -> str:
