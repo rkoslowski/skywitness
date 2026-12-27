@@ -19,6 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from dataclasses import asdict
 from datetime import date
+from pathlib import Path
 from statistics import median
 from typing import Any
 
@@ -37,11 +38,11 @@ METHODS = {"pipeline": wildfire.METHOD, "pipeline_dnbr": wildfire.DNBR}
 AT_ONCE = 10
 
 
-def _load(path: Any) -> Json:
+def load(path: Path) -> Json:
     return json.loads(path.read_text()) if path.exists() else {}
 
 
-def _save(path: Any, records: Json) -> None:
+def save(path: Path, records: Json) -> None:
     """One line each, so that a change is easy to see."""
     lines = ",\n".join(
         f" {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in records.items()
@@ -52,8 +53,9 @@ def _save(path: Any, records: Json) -> None:
 class Model:
     """Stands in for the model server. Answers from the recording, and asks only if allowed."""
 
-    def __init__(self, record: bool) -> None:
-        self.record, self.known, self.used = record, _load(ANSWERS), {}
+    def __init__(self, record: bool, answers: Path) -> None:
+        self.record, self.known, self.used = record, load(answers), {}
+        self.answers = answers
         self.real = llm.ask
 
     def ask(self, system: str, user: str, schema: Json) -> llm.Reply:
@@ -68,14 +70,14 @@ class Model:
             reply = self.real(system, user, schema)
             short = {"duration_s": round(reply.duration_s, 2), "timings": {}}
             self.known[key] = asdict(reply) | short
-            _save(ANSWERS, self.known)  # each time, so that a stopped run can continue
+            save(self.answers, self.known)  # each time, so that a stopped run can continue
         self.used[key] = self.known[key]
         return llm.Reply(**self.known[key])
 
 
 @contextmanager
-def recorded_model(record: bool = False) -> Iterator[Model]:
-    model = Model(record)
+def recorded_model(record: bool = False, answers: Path = ANSWERS) -> Iterator[Model]:
+    model = Model(record, answers)
     llm.ask = model.ask
     try:
         yield model
@@ -87,21 +89,27 @@ def confirmed_places(kind: str) -> dict[str, Json]:
     """What a user would confirm: the saved search result, or the lake on the map."""
     if kind == "wildfire":
         places = json.loads((DATA / "places_dev.json").read_text())
-        return {event: {"bbox": p["bbox"], "kind": "place"} for event, p in places.items()}
-    return {name: {"bbox": bbox, "kind": "reservoir"} for name, bbox in dev_boxes(kind).items()}
+        return {
+            event: {"bbox": p["bbox"], "kind": "place", "source": p["source"] or "user"}
+            for event, p in places.items()
+        }
+    return {
+        name: {"bbox": bbox, "kind": "reservoir", "source": "map"}
+        for name, bbox in dev_boxes(kind).items()
+    }
 
 
-def _key(claim: Json, place: Json) -> str:
+def key_of(claim: Json, place: Json) -> str:
     """Claims about the same place and period share a measurement."""
     names = ("type", "start", "end", "claimed_unit")
     return " ".join([*(claim[n] for n in names), *map(str, place["bbox"])])
 
 
-def _measure(claim: Json, place: Json) -> Json:
+def measure_place(claim: Json, place: Json) -> Json:
     try:
         images = pipeline.find_images(claim, place)
     except NoClearPass as error:
-        return {"error": str(error)}
+        return {"error": pipeline.no_image(error)["stop"]}
     methods = METHODS if claim["type"] == "wildfire" else {"pipeline": wildfire.METHOD}
     return {name: pipeline.measure_change(claim, images, m)[0] for name, m in methods.items()}
 
@@ -116,13 +124,12 @@ def check(read: Json, place: Json, measured: Json, name: str) -> Json:
     """One claim from the reading to the end, as graph.py does it."""
     state = dict(read)
     if "stop" not in state:
-        found = measured[_key(state["claim"], place)]
+        state |= pipeline.gate(state["claim"], place)
+    if "stop" not in state:
+        state["images_searched"] = True
+        found = measured[key_of(state["claim"], place)]
         if "error" in found:
-            state["stop"] = {
-                "outcome": "cannot_tell",
-                "reason": "no_scenes",
-                "message": found["error"],
-            }
+            state["stop"] = found["error"]
         else:
             state["measurement"] = found[name]
             state |= pipeline.judge(state["claim"], state["measurement"])
@@ -133,7 +140,7 @@ def check(read: Json, place: Json, measured: Json, name: str) -> Json:
 
 def replay(kind: str, name: str = "pipeline") -> list[tuple[Json, Json]]:
     """Every development claim with the final state of its check."""
-    places, measured = confirmed_places(kind), _load(MEASURED)
+    places, measured = confirmed_places(kind), load(MEASURED)
     with recorded_model():
         return [(c, check(r, places[c["event"]], measured, name)) for c, r in read_all(kind)]
 
@@ -147,24 +154,24 @@ def record() -> None:
             for claim, read in rows:
                 if "stop" not in read:
                     place = places[claim["event"]]
-                    wanted[_key(read["claim"], place)] = (read["claim"], place)
-        known = _load(MEASURED)
+                    wanted[key_of(read["claim"], place)] = (read["claim"], place)
+        known = load(MEASURED)
         missing = [key for key in wanted if key not in known]
         print(len(wanted), "measurements,", len(missing), "missing", flush=True)
         with ThreadPoolExecutor(AT_ONCE) as pool:
             for key, found in zip(
-                missing, pool.map(lambda k: _measure(*wanted[k]), missing), strict=True
+                missing, pool.map(lambda k: measure_place(*wanted[k]), missing), strict=True
             ):
                 known[key] = found
-                _save(MEASURED, known)
+                save(MEASURED, known)
         measured = {key: known[key] for key in wanted}
-        _save(MEASURED, measured)
+        save(MEASURED, measured)
         print("measured, now the explanations", flush=True)
         for kind, rows in reads.items():
             places = confirmed_places(kind)
             for claim, read in rows:
                 check(read, places[claim["event"]], measured, "pipeline")
-        _save(ANSWERS, model.used)
+        save(ANSWERS, model.used)
         print(len(model.used), "model answers recorded")
 
 

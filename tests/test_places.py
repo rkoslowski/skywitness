@@ -85,18 +85,19 @@ def test_requests_keep_their_distance(tmp_path: Path, monkeypatch: pytest.Monkey
     assert clients == [places.DEFAULT_CLIENT] * 2
 
 
-def test_a_region_is_a_best_match_that_is_too_large(
+def test_the_named_place_is_the_best_match_whatever_its_size(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     cafe = PAULS | {"category": "amenity"}
     answers = {"Spain": [SPAIN], "Mixed": [cafe, SPAIN, PAULS], "Paüls": [PAULS, SPAIN], "No": []}
     monkeypatch.setenv("SKYWITNESS_CACHE", str(tmp_path))
     monkeypatch.setattr(places, "_ask", lambda query, folder: answers[query])
-    assert {name: places.is_region(name) for name in answers} == {
-        "Spain": True,
-        "Mixed": True,
-        "Paüls": False,
-        "No": False,
+    named = {name: places.named_place(name) for name in answers}
+    assert {name: place and place.name for name, place in named.items()} == {
+        "Spain": "Spain",
+        "Mixed": "Spain",
+        "Paüls": "Paüls, Spain",
+        "No": None,
     }
     with pytest.raises(places.PlaceUnclear, match="too large to check as a whole"):
         places.find_places("Spain")

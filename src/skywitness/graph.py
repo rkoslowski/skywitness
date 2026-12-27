@@ -15,7 +15,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
 from skywitness import pipeline
-from skywitness.claims.places import PlaceUnclear, find_places, is_region
+from skywitness.claims.places import MAX_PLACE_KM, PlaceUnclear, find_places, named_place
 
 Record = dict[str, Any]
 DEFAULT_DATABASE = "postgresql://skywitness@127.0.0.1:5433/skywitness"
@@ -29,6 +29,7 @@ class State(TypedDict):
     claim: Record
     places: list[Record]
     region: bool  # the claim names something too large to check as a whole
+    named: Record | None  # the best match for the name in the claim, whatever its size
     searched: bool  # the places come from a name that the user typed, not from the claim
     problem: str | None  # why the last answer of the user could not be used
     place: Record
@@ -45,7 +46,12 @@ def _read(state: State) -> Record:
 
 def _locate(state: State) -> Record:
     name = state["claim"]["place"]
-    return _search(name) | {"region": is_region(name)}
+    found = _search(name)  # first, because it saves the answer that named_place reads
+    named = named_place(name)
+    return found | {
+        "region": named is not None and named.size_km > MAX_PLACE_KM,
+        "named": named and asdict(named),
+    }
 
 
 def _search(name: str) -> Record:
@@ -70,8 +76,14 @@ def _confirm(state: State) -> Command:
         return Command(goto="confirm", update={"problem": str(error)})
     # Whoever picks a match for the name in the claim says that the claim means that place.
     elsewhere = state.get("searched", False) or confirmed["place"]["source"] == "user"
-    confirmed["claim"]["region"] = state.get("region", False) and elsewhere
-    return Command(goto="measure", update=confirmed | {"problem": None})
+    named = state.get("named")
+    part = named is not None and pipeline.checks_only_a_part(confirmed["place"], named)
+    confirmed["claim"]["region"] = elsewhere and (state.get("region", False) or part)
+    return Command(goto="gate", update=confirmed | {"problem": None})
+
+
+def _gate(state: State) -> Record:
+    return pipeline.gate(state["claim"], state["place"])
 
 
 def _measure(state: State) -> Record:
@@ -97,13 +109,15 @@ class Checks:
         graph = StateGraph(State)
         graph.add_node("read", _read)
         graph.add_node("locate", _locate)
-        graph.add_node("confirm", _confirm, destinations=("confirm", "measure"))
+        graph.add_node("confirm", _confirm, destinations=("confirm", "gate"))
+        graph.add_node("gate", _gate)
         graph.add_node("measure", _measure)
         graph.add_node("decide", _decide)
         graph.add_node("explain", _explain)
         graph.add_edge(START, "read")
         graph.add_conditional_edges("read", _unless_stopped("locate"), ["locate", END])
         graph.add_edge("locate", "confirm")
+        graph.add_conditional_edges("gate", _unless_stopped("measure"), ["measure", END])
         graph.add_conditional_edges("measure", _unless_stopped("decide"), ["decide", END])
         graph.add_edge("decide", "explain")
         graph.add_edge("explain", END)

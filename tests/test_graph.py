@@ -16,6 +16,9 @@ from skywitness.version import shown_path
 
 CLAIM = "The fire near Paüls burned 5,000 hectares in July 2025."
 PAULS = Place("Paüls, Spain", (0.35, 40.85, 0.47, 40.95), "village", "relation/1")
+CATALONIA = Place("Catalonia, Spain", (0.16, 40.5, 3.3, 42.9), "state", "relation/2")
+# 66 by 78 km, so just small enough to be searched as a whole.
+COUNTY = Place("Terres de l'Ebre, Spain", (0.1, 40.5, 0.88, 41.2), "county", "relation/3")
 PARSED = {
     "type": "wildfire",
     "place": "Paüls",
@@ -62,7 +65,7 @@ def outside_world(monkeypatch: pytest.MonkeyPatch) -> dict[str, int]:
 
     monkeypatch.setattr(llm, "ask", ask)
     monkeypatch.setattr(graph, "find_places", find)
-    monkeypatch.setattr(graph, "is_region", lambda name: False)
+    monkeypatch.setattr(graph, "named_place", lambda name: PAULS)
     monkeypatch.setattr(pipeline, "measure", measure)
     return asked
 
@@ -100,16 +103,45 @@ def test_a_cut_off_fire_never_contradicts_a_larger_claim(monkeypatch: pytest.Mon
         ([{"bbox": [0.3, 40.8, 0.4, 40.9]}], ("cannot_tell", "part_of_region")),
     ],
 )
+@pytest.mark.parametrize("named", [CATALONIA, COUNTY])
 def test_one_place_never_contradicts_a_larger_claim_about_a_region(
-    monkeypatch: pytest.MonkeyPatch, answers: list[dict[str, Any]], expected: tuple[str, str]
+    monkeypatch: pytest.MonkeyPatch,
+    named: Place,
+    answers: list[dict[str, Any]],
+    expected: tuple[str, str],
 ) -> None:
-    monkeypatch.setattr(graph, "is_region", lambda name: True)
+    monkeypatch.setattr(graph, "named_place", lambda name: named)
     checks = Checks(InMemorySaver())
     done = checks.start(CLAIM)
     for answer in answers:
         done = checks.confirm(done["id"], answer)
     assert (done["result"]["outcome"], done["result"]["reason"]) == expected
     assert ("We checked only this place" in as_text(done)) == (expected[0] == "cannot_tell")
+
+
+@pytest.mark.parametrize("named", [PAULS, Place("Paüls, Texas", (-99, 30, -98.4, 30.6), "", "")])
+def test_correcting_the_place_does_not_make_it_a_part(
+    monkeypatch: pytest.MonkeyPatch, named: Place
+) -> None:
+    """Marking the fire inside its village, or replacing a wrong first match."""
+    monkeypatch.setattr(graph, "named_place", lambda name: named)
+    checks = Checks(InMemorySaver())
+    done = checks.confirm(checks.start(CLAIM)["id"], {"bbox": [0.38, 40.88, 0.4, 40.9]})
+    assert done["result"]["reason"] == "exaggerated"
+
+
+def test_the_gate_stops_after_the_confirmation_and_before_the_images(
+    monkeypatch: pytest.MonkeyPatch, outside_world: dict[str, int]
+) -> None:
+    lake = PARSED | {"type": "water_loss", "number": None, "comparison": None}
+    monkeypatch.setattr(llm, "ask", lambda *_: llm.Reply(json.dumps(lake), "test", 0, 1, 1, {}))
+    checks = Checks(InMemorySaver())
+    waiting = checks.start("The lake near Paüls was dry for two days in July 2025.")
+    assert waiting["status"] == "waiting"
+    done = checks.confirm(waiting["id"], {"place": 0})
+    assert done["status"] == "done" and done["result"]["reason"] == "too_brief"
+    assert outside_world["measure"] == 0
+    assert "CANNOT_TELL (too_brief)" in as_text(done)
 
 
 def test_wrong_answers_ask_again_and_never_measure(outside_world: dict[str, int]) -> None:

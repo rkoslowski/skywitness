@@ -45,3 +45,25 @@ def test_says_so_when_there_is_no_scene(monkeypatch: pytest.MonkeyPatch) -> None
     monkeypatch.setattr(select, "search_items", lambda *_: [])
     with pytest.raises(select.NoClearPass, match="No clear enough scene"):
         select.nearest_clear_pass("c", PLACE, make_grid(PLACE), (), date(2025, 7, 7), -1)
+
+
+@pytest.mark.parametrize("pick", ["nearest", "closest"])
+@pytest.mark.parametrize(("days", "cloudy"), [([], False), (["06"], True)])
+def test_no_image_at_all_differs_from_only_cloudy_ones(
+    monkeypatch: pytest.MonkeyPatch, pick: str, days: list[str], cloudy: bool
+) -> None:
+    passes = [item(f"d{d}", "31TBF", f"GS2A_202507{d}T104619_0", "05.11") for d in days]
+    hidden = Window({}, np.array([[False]]), np.zeros((1, 1), bool))
+    # Only the search before the day finds something, so `closest` has to remember it.
+    monkeypatch.setattr(
+        select, "search_items", lambda c, b, first, last: passes if last.day == 7 else []
+    )
+    monkeypatch.setattr(select, "read_window", lambda *_: hidden)
+    grid, day = make_grid(PLACE), date(2025, 7, 7)
+    with pytest.raises(select.NoClearPass) as error:
+        if pick == "nearest":
+            select.nearest_clear_pass("c", PLACE, grid, (), day, -1)
+        else:
+            select.closest_clear_pass("c", PLACE, grid, (), day)
+    assert error.value.hidden is cloudy
+    assert ("shows enough" in str(error.value)) is cloudy

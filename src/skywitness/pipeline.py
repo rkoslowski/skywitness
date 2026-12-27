@@ -13,6 +13,12 @@ import numpy as np
 from pystac import Item
 
 from skywitness import llm
+from skywitness.claims.checkability import (
+    LAKE_KINDS,
+    check_claim_and_place,
+    is_only_a_part,
+    lasted_days,
+)
 from skywitness.claims.numbers import detect_language
 from skywitness.claims.parse import ParsedClaim, parse_claim
 from skywitness.claims.places import MAX_PLACE_KM, Place, widen
@@ -41,7 +47,6 @@ _DRIED_UP = re.compile(r"\b(?:dried (?:up|out)|completely dry|ran dry|run dry)\b
 # A fire near a village rarely starts in it. A lake is where its name says.
 FIRE_MARGIN_KM = 10.0
 LAKE_MARGIN_KM = 0.5
-LAKE_KINDS = ("water", "reservoir", "natural", "lake")
 
 # Shown as red, green and blue. The first two are the ones that the measurement needs.
 PICTURE_BANDS = {
@@ -99,6 +104,7 @@ def read_claim(
             "claimed_unit": size[1],
             "comparison": claim.comparison,
             "dried_up": size == (None, "percent"),
+            "lasted_days": lasted_days(text),
         }
     }
 
@@ -138,6 +144,24 @@ def read_confirmation(answer: Any, places: list[Record], claim: Record, today: d
     return {"place": place | {"bbox": list(place["bbox"])}, "claim": claim | dates}
 
 
+def searched_box(place: Record) -> Bbox:
+    margin_km = LAKE_MARGIN_KM if place["kind"] in LAKE_KINDS else FIRE_MARGIN_KM
+    west, south, east, north = place["bbox"]
+    return widen((west, south, east, north), margin_km)
+
+
+def checks_only_a_part(place: Record, named: Record) -> bool:
+    """Whether the confirmed place leaves out most of the one that the claim names."""
+    west, south, east, north = named["bbox"]
+    return is_only_a_part(searched_box(place), (west, south, east, north))
+
+
+def gate(claim: Record, place: Record) -> Record:
+    """The checkability gate: stop here if images can never settle the claim."""
+    stop = check_claim_and_place(claim, place)
+    return _stop(stop) if stop else {}
+
+
 def _scene(items: list[Item], window: Window) -> Record:
     return {
         "day": acquired(items[0]).date().isoformat(),
@@ -159,9 +183,7 @@ class Images:
 
 def find_images(claim: Record, place: Record) -> Images:
     """The last clear images before the change and the first ones after it."""
-    margin_km = LAKE_MARGIN_KM if place["kind"] in LAKE_KINDS else FIRE_MARGIN_KM
-    west, south, east, north = place["bbox"]
-    bbox = widen((west, south, east, north), margin_km)
+    bbox = searched_box(place)
     grid = make_grid(bbox, RESOLUTION_M)
     bands = PICTURE_BANDS[claim["type"]]
     start, end = date.fromisoformat(claim["start"]), date.fromisoformat(claim["end"])
@@ -217,12 +239,17 @@ def measure_change(
     )
 
 
+def no_image(error: NoClearPass) -> Record:
+    reason = "cloud_cover" if error.hidden else "no_scenes"
+    return _stop(Stop("cannot_tell", reason, str(error)))
+
+
 def measure(claim: Record, place: Record, run: str) -> Record:
     """Find images from before and after, and measure the change between them."""
     try:
         images = find_images(claim, place)
     except NoClearPass as error:
-        return _stop(Stop("cannot_tell", "no_scenes", str(error)))
+        return no_image(error)
     measurement, patch = measure_change(claim, images)
     pictures = {
         "before": save_picture(images.before, images.bands, run, "before"),
