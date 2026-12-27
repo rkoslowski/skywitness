@@ -103,3 +103,49 @@ def test_the_measurement_is_always_in_fixed_words(monkeypatch: pytest.MonkeyPatc
 
     monkeypatch.setattr(llm, "ask", offline)
     assert explain.explain(CLAIM, VERDICT, MEASUREMENT)[0]["text"].startswith(FIXED)
+
+
+SUPPORTED = {"outcome": "supported", "reason": "matches", "confidence": "high"}
+PARTLY = {"outcome": "partly_checked", "confidence": None}
+NO_SIZE = {"type": "wildfire", "claimed": None, "claimed_unit": "ha", "comparison": None}
+
+
+def explained(claim: explain.Record, verdict: explain.Record) -> str:
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(llm, "ask", lambda *_: reply("not json"))
+        return explain.explain(claim, verdict, MEASUREMENT)[0]["text"]
+
+
+@pytest.mark.parametrize(
+    ("topic", "confirmed", "left_out"),
+    [
+        ("wildfire", "that land burned near this place", "how the fire started"),
+        ("water_loss", "that this water surface shrank", "why it shrank"),
+    ],
+)
+def test_without_a_size_only_the_change_is_confirmed(
+    topic: str, confirmed: str, left_out: str
+) -> None:
+    """The claim may be about more, such as blame, and the code cannot see that."""
+    claim = NO_SIZE | {"type": topic}
+    text = explained(claim, PARTLY | {"reason": "change_found"})
+    assert text.startswith("We could check only a part of the claim. The images show ")
+    assert confirmed in text and left_out in text and "is supported" not in text
+
+
+def test_a_size_with_a_cause_names_what_was_not_checked() -> None:
+    text = explained(CLAIM, PARTLY | {"reason": "cause_not_checked"})
+    assert text.startswith("We could check only a part of the claim. The size, the place and the ")
+    assert "do not show who or what caused it" in text and "is supported" not in text
+
+
+def test_a_supported_claim_says_what_was_compared() -> None:
+    assert explained(CLAIM, SUPPORTED).startswith(
+        "The claim is supported. This covers the size, the place and the dates, not the cause."
+    )
+
+
+@pytest.mark.parametrize("outcome", ["contradicted", "cannot_tell"])
+def test_other_verdicts_need_no_such_note(outcome: str) -> None:
+    verdict = VERDICT | {"outcome": outcome, "reason": "uncertain_measurement"}
+    assert explained(NO_SIZE, verdict).startswith(f"{explain.OPENINGS[outcome]} Between")

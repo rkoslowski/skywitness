@@ -1,4 +1,4 @@
-"""Run the evals on development claims.
+"""Run the evals on development claims, and score the checkability gate.
 
 uv run python -m evals.run                    replay recorded answers, print scores, and fail if
                                               an answer is missing or a score got worse
@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from evals import pipeline
+from evals import gate, pipeline
 from evals.baselines import PROMPTS, SCHEMA, memory_question, vision_question
 from evals.images import CACHE, SUFFIX, image_key
 from evals.score import METRICS, Scored, interval
@@ -30,7 +30,7 @@ EVENT_NAMES = {"wildfire": "fires", "water_loss": "reservoirs"}
 MODEL = "gemma-4-E4B-it-Q4_0"
 IMAGE_TOKENS = 1120  # set in llm_server.sh, the most detail that this model supports
 MODEL_KNOWS_UNTIL = "2025-01"  # training data cutoff on the model card
-HIGHER_IS_BETTER = {"macro_f1", "right"}
+HIGHER_IS_BETTER = {"macro_f1", "right", "stopped", "let_through"}
 
 Json = dict[str, Any]
 Row = tuple[Json, Scored, Json]  # the claim, its score and the recorded answer
@@ -236,11 +236,13 @@ def main() -> None:
         if kind == "wildfire":
             results["pipeline_dnbr"] = replay_pipeline("pipeline_dnbr", kind)
         scores[kind] = report(kind, results)
+    print()
+    scores["gate"] = {"gate": gate.report()}
     if args.accept:
         EXPECTED.write_text(json.dumps(scores, indent=1) + "\n")
         return
     expected = json.loads(EXPECTED.read_text())
-    if any([got_worse(scores[kind], expected[kind]) for kind in KINDS]):
+    if any([got_worse(scores[kind], expected[kind]) for kind in expected]):
         sys.exit(1)
 
 

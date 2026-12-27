@@ -117,10 +117,10 @@ def _look_up(name: str) -> list[dict[str, Any]]:
     return answer
 
 
-def is_region(name: str) -> bool:
-    """Whether the best match is too large to search, such as a state or a long river."""
+def named_place(name: str) -> Place | None:
+    """The best match, also if it is too large to search, such as a state or a long river."""
     places = _read_all(_look_up(name))
-    return bool(places) and places[0].size_km > MAX_PLACE_KM
+    return places[0] if places else None
 
 
 def find_places(name: str) -> list[Place]:

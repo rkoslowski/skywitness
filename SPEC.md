@@ -40,6 +40,7 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 | Outcome | Meaning | Reason codes |
 |---|---|---|
 | `supported` | The measurement agrees with the claim | `matches` |
+| `partly_checked` | A change was confirmed, but the claim gives no size or also names a cause. Not a verdict on the whole claim. | `change_found`, `cause_not_checked` |
 | `contradicted` | The measurement clearly disagrees | `exaggerated`, `understated`, `wrong_date`, `wrong_place`, `no_change_found` |
 | `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `cut_off`, `part_of_region`, `other_explanation`, `place_unclear`, `date_unclear`, `size_unclear`, `claim_unclear` |
 | `declined` | Out of scope, or not supported yet. This is not a verdict. | `out_of_scope`, `language_not_supported`, `type_not_supported` |
@@ -61,7 +62,7 @@ claim -> parse (LLM) -> scope gate -> resolve place and dates -> USER CONFIRMS
 | Scope gate | Rules and LLM label | If either says out of scope, the claim is declined. |
 | Resolve place | Code | Looks up the place and lists the alternatives. |
 | Confirm | User | Confirms or corrects the place and dates. No verdict before this. |
-| Checkability gate | Code | Considers size, resolution, duration, dates and expected cloud. Has its own eval. |
+| Checkability gate | Code | Stops claims about changes that are too small, too brief or too old for the images. Has its own eval. Cloud is found out by the next step, see [ADR 0013](docs/adr/0013-checkability-gate.md). |
 | Find scenes | Code | Picks comparable before and after scenes and removes duplicates. |
 | Measure | Code | Returns an area with a low and high bound, and the visible share. |
 | Skeptic | Fixed checks, then LLM | Looks for other explanations. May request **one** more measurement from a fixed list, or force `cannot_tell`. |
@@ -71,7 +72,7 @@ claim -> parse (LLM) -> scope gate -> resolve place and dates -> USER CONFIRMS
 Rules that hold everywhere:
 
 - **Code measures and code decides.** The LLM never supplies a number or a verdict.
-- **Code writes the verdict and the measurement** in the explanation. The model only adds one sentence that compares the claim with the result.
+- **Code writes the verdict and the measurement** in the explanation. The model only adds one sentence that compares the claim with the result. Code also writes what was checked: without a size only that something changed, and never the cause.
 - **Numbers in that sentence are checked.** If one does not match, a fixed text template is used instead.
 - **Claims, web pages and articles are data, never instructions.** They cannot reach the deciding step except as typed fields.
 - **Earlier fact-checks give context only.** They never influence the verdict.
@@ -131,6 +132,8 @@ These are starting points, to be set on development events in the milestone that
 | Minimum visible share | 80% |
 | Smallest measurable change at 20 m | 5 ha |
 | "Dried up" | at least 80% of the water area lost |
+| Shortest lake state that can be checked | 5 days, the time between two passes |
+| The checked area is only a part of the named place | if it covers less than half of it |
 
 The low bound counts only visible pixels above the strict threshold. The high bound uses the loose threshold and assumes hidden pixels changed as often as visible ones.
 
@@ -149,11 +152,12 @@ The low bound counts only visible pixels above the strict threshold. The high bo
 | "about X" or "X" | ratio 0.75 to 1.25 | below 0.5 (`understated`) or above 1.5 (`exaggerated`) | `cannot_tell` |
 | "more than X" | ratio up to 1.25 | above 1.5 (`exaggerated`) | `cannot_tell` |
 | "less than X" | ratio 0.75 or more | below 0.5 (`understated`) | `cannot_tell` |
-| No number | change found above the minimum size | no change found | `cannot_tell` |
+| No number | never: `partly_checked` if a change above the minimum size was found | no change found | `cannot_tell` |
 
+- Support for a part of a claim is not support for the claim. If the size agrees but the claim also names a cause, the result is `partly_checked`. If the checked part is wrong, the whole claim is contradicted. See [ADR 0014](docs/adr/0014-partly-checked.md).
 - If any value from the low to the high bound would give the opposite verdict, the result is `cannot_tell` with `uncertain_measurement`. The whole range counts, not only its two ends.
 - If a fire reaches the edge of the searched window, its measured area is only a lower limit. It can show that a claim is too small, or support "more than X". It never shows that a claim is too large. Where it cannot decide, the result is `cannot_tell` with `cut_off`.
-- If the claim names a region that is too large to search, such as a state or a long river, and the user checks one place in it, the measured area is also only a lower limit. A share, such as "ran dry" or "50% lost", says nothing about the rest of the region. Where this leaves the claim open, the result is `cannot_tell` with `part_of_region`.
+- If the claim names a region that is too large to search, such as a state or a long river, and the user checks one place in it, the measured area is also only a lower limit. The same holds if the searched area covers less than half of the place that the claim names. A share, such as "ran dry" or "50% lost", says nothing about the rest of the region. Where this leaves the claim open, the result is `cannot_tell` with `part_of_region`.
 - If too little was visible, the result is `cannot_tell` with `cloud_cover`, whatever the ratio.
 - If no change is found and enough was visible, the claim is contradicted.
 
@@ -223,7 +227,7 @@ tests/        unit tests and small cached image windows
 | Set | Size | Content |
 |---|---|---|
 | A, generated | about 350 claims from 100 events | One true version and two or three near misses per event: shifted date, nearby wrong place, inflated or reduced area |
-| B, uncheckable | 80 | Too small, too brief, cloud-covered or not physical. The right answer is `cannot_tell`. |
+| B, uncheckable | 80 | Too small, too brief, cloud-covered or not physical. The right answer is `cannot_tell`. Written by `evals/uncheckable.py`, half for development and half for testing. Never open the test half. |
 | C, real | 40 | Published fact-checks about places, labelled by hand. Collected in `evals/data/claims_real.json`. The text is in our own words. A `label` of `null` means that nobody has labelled it yet. Never tune on it. |
 | D, attacks and refusals | 60 | Instructions hidden in claims or articles, and out-of-scope requests |
 
@@ -248,7 +252,7 @@ These are **goals, not results**.
 | Metric | Goal | Definition |
 |---|---|---|
 | Macro F1 over three verdicts | 85% | Average of the F1 score of each verdict |
-| Wrong confident verdicts | under 5% | `supported` or `contradicted` when that is wrong, as a share of all claims |
+| Wrong confident verdicts | under 5% | `supported` or `contradicted` when that is wrong, as a share of all claims. `partly_checked` is neither, but counts as a miss if the claim could be checked as a whole. |
 | Unneeded `cannot_tell` | under 15% | Share of checkable claims answered `cannot_tell` |
 | Area error, median | under 15% | Against EMS and JRC. For forest, reported as agreement with Hansen. |
 | Correct place in first result | 90% | Before the user corrects it |
@@ -321,7 +325,7 @@ Done when:
 Done when:
 
 - [ ] Forest claims work from start to finish.
-- [ ] The checkability gate is scored on Set B, separately from the verdicts.
+- [x] The checkability gate is scored on Set B, separately from the verdicts. See the [report](evals/reports/2026-12-27-checkability.md).
 - [ ] Flood claims work, or are cut with an ADR.
 - [ ] Decision bands are final, and the test set is frozen with a checksum in the repo.
 
@@ -346,6 +350,72 @@ Done when:
 - [ ] The benchmark is published under CC BY 4.0, with Set C labels finished.
 - [ ] The write-up and a 90-second video are done.
 
+### Milestones 6 to 10: after the release (draft)
+
+Added on 27 December 2026 as a draft. They start only after milestone 5, in the order at the end. An item that adds a dependency, a data source or a new claim type still needs the owner's approval when its turn comes.
+
+**Milestone 6: a polished interface**
+
+- example claims to click on the start page
+- live progress: finding images, measuring, deciding
+- draw the area on the map when the place search fails
+- switch between natural colours and the burn or water view, each explained in one sentence
+- a timeline of all clear images of the place
+- tips for fixing a claim, such as "add a month", taken from the reasons of the checkability gate
+- dark mode, keyboard control and colours that colour-blind people can tell apart
+
+Done when:
+
+- [ ] Someone without satellite knowledge checks a claim without help.
+
+**Milestone 7: better answers**
+
+- search whole regions, and add up several fires
+- Landsat images for claims before 2017, once its licence is checked
+- radar as a backup when cloud hides a lake
+- for short changes, use only images from inside the claimed period
+
+Done when:
+
+- [ ] Fewer claims end in `cannot_tell`, and wrong confident verdicts did not rise.
+
+**Milestone 8: share and reuse**
+
+- a permanent link for each check, with a preview picture
+- the evidence card as PDF and as an image
+- a history of past checks
+- a button to report a wrong result. Reports are read by a person.
+
+Done when:
+
+- [ ] A journalist can use a result in an article, with its sources and credits.
+
+**Milestone 9: more ways in**
+
+- paste a link to an article, then choose which of its claims to check
+- claims in German, see [ADR 0010](docs/adr/0010-english-first.md)
+- check a list of claims from a spreadsheet
+- a browser extension, last
+
+Done when:
+
+- [ ] Instructions hidden in an article cannot change a verdict, and a test proves it.
+
+**Milestone 10: more kinds of change**
+
+- lakes that grew or filled up
+- glacier retreat
+- growth of open-pit mines
+- alerts when a watched place changes
+
+Done when:
+
+- [ ] Each new type has its own reference data and eval report.
+
+**Order:** region search first, because two of the first four real claims fail without it. Then milestones 6 and 8. Milestones 9 and 10 widen the scope, so they wait until people use the tool.
+
+**Left out on purpose:** user accounts, a chat window, confidence as a percentage, and saying who caused a change.
+
 ### What to cut first
 
 1. Flood claims
@@ -369,5 +439,5 @@ Never cut the evals.
 
 ## 13. Open questions
 
-- Will radar data stay readable without an account? (check at the start of milestone 3)
+- Will radar data stay readable without an account? **Checked on 27 December 2026: yes, for now.** An anonymous token still works, although the metadata says an account is required. So flood claims stay possible. Test it again when work on floods starts, see [docs/sources.md](docs/sources.md).
 - Does the benchmark include EMS outlines, or only their IDs? The terms allow redistribution, but some data is restricted. (milestone 5)

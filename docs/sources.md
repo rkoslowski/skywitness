@@ -26,7 +26,7 @@ All entries were checked on **26 December 2026**, unless marked otherwise. "Test
 
 - **Address:** https://planetarycomputer.microsoft.com/api/stac/v1, collection `sentinel-1-rtc`
 - **Licence:** CC BY 4.0, from the collection metadata
-- **Access:** an anonymous token and read worked. Tested. The metadata says an account is required, so this may stop.
+- **Access:** no account needed. Tested again on 27 December 2026: an anonymous token was given, and small windows of two scenes near Valencia were read, from 1 November 2024 and from 27 December 2026. Without a token the read fails (error 409). The metadata still says an account is required (`msft:requires_account`), so this may stop. Test it again before building on it.
 - **Limits:** tokens last about 45 minutes. The terms page could not be read. **Unverified.**
 - **Alternative:** Earth Search `sentinel-1-grd` is requester-pays, so reading it costs money. Do not use it without asking.
 

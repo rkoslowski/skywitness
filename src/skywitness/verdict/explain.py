@@ -18,11 +18,27 @@ COMPARED = {"about": "about ", "more_than": "more than ", "less_than": "less tha
 # Always written by code, so that the wording cannot blur the verdict.
 OPENINGS = {
     "supported": "The claim is supported.",
+    "partly_checked": "We could check only a part of the claim.",
     "contradicted": "The claim is contradicted.",
     "cannot_tell": "We cannot tell whether the claim is right.",
 }
+# A claim can say more than what we measure, in words that the code does not know. So a supported
+# claim always comes with what the support covers.
+COVERS_SIZE = "This covers the size, the place and the dates, not the cause."
+ONLY_THE_CHANGE = {
+    "wildfire": "The images show that land burned near this place in this period. They do not show "
+    "how the fire started, who was to blame or anything else in the claim.",
+    "water_loss": "The images show that this water surface shrank in this period. They do not show "
+    "why it shrank, who was to blame or anything else in the claim.",
+}
+NOT_THE_CAUSE = (
+    "The size, the place and the dates agree with the images. The images do not show who or what "
+    "caused it."
+)
 REASONS = {
     "matches": "The claim agrees with our measurement.",
+    "change_found": "The images show such a change at this place in this period.",
+    "cause_not_checked": "The claimed size agrees with our measurement.",
     "exaggerated": "The claimed size is much larger than what the images show.",
     "understated": "The claimed size is much smaller than what the images show.",
     "no_change_found": "The images show no such change at this place in this period.",
@@ -61,6 +77,16 @@ def measured_sentence(claim: Record, measurement: Record) -> str:
         f"Between the images of {first} and {second}, we measured a {CHANGES[claim['type']]} of "
         f"{best}, with a likely range of {low} to {high}.{rest}"
     )
+
+
+def opening(claim: Record, verdict: Record) -> str:
+    """The verdict in fixed words, and what exactly it covers."""
+    text = OPENINGS[verdict["outcome"]]
+    if verdict["reason"] == "change_found":
+        return f"{text} {ONLY_THE_CHANGE[claim['type']]}"
+    if verdict["reason"] == "cause_not_checked":
+        return f"{text} {NOT_THE_CAUSE}"
+    return f"{text} {COVERS_SIZE}" if verdict["outcome"] == "supported" else text
 
 
 def facts(claim: Record, verdict: Record) -> dict[str, str]:
@@ -135,7 +161,7 @@ SCHEMA: Record = {
 def explain(claim: Record, verdict: Record, measurement: Record) -> tuple[Record, llm.Reply | None]:
     """The verdict and the measurement in fixed words, then the model's sentence if it passes."""
     known = facts(claim, verdict)
-    fixed = f"{OPENINGS[verdict['outcome']]} {measured_sentence(claim, measurement)}"
+    fixed = f"{opening(claim, verdict)} {measured_sentence(claim, measurement)}"
     fallback = f"{fixed} {template(known)}"
     try:
         reply = llm.ask(SYSTEM, json.dumps(known, ensure_ascii=False, indent=1), SCHEMA)

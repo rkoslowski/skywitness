@@ -1,0 +1,842 @@
+[
+ {
+  "id": "too_small_to_see-01",
+  "event": "EMSR690",
+  "variant": "too_small_to_see",
+  "text": "A fire near Parnitha Mountain, Greece, burned about 2 hectares in August 2023.",
+  "topic": "wildfire",
+  "start": "2023-08-01",
+  "end": "2023-08-31",
+  "place": {
+   "bbox": [
+    23.51293,
+    38.05201,
+    23.82402,
+    38.24727
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_small_to_see"
+ },
+ {
+  "id": "too_small_to_see-02",
+  "event": "EMSR735",
+  "variant": "too_small_to_see",
+  "text": "In July 2024, a wildfire near Kos in Greece destroyed 4 acres.",
+  "topic": "wildfire",
+  "start": "2024-07-01",
+  "end": "2024-07-31",
+  "place": {
+   "bbox": [
+    27.07528,
+    36.76309,
+    27.18977,
+    36.86894
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_small_to_see"
+ },
+ {
+  "id": "too_small_to_see-03",
+  "event": "EMSR825",
+  "variant": "too_small_to_see",
+  "text": "Less than 1 hectare burned in a wildfire near Assiros, Greece, between 29 July and 2 August 2025.",
+  "topic": "wildfire",
+  "start": "2025-07-29",
+  "end": "2025-08-02",
+  "place": {
+   "bbox": [
+    22.95659,
+    40.75876,
+    23.18239,
+    40.89553
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_small_to_see"
+ },
+ {
+  "id": "too_small_to_see-04",
+  "event": "EMSR746",
+  "variant": "too_small_to_see",
+  "text": "A grass fire burned 8,000 square metres near Varnavas, Greece, in August 2024.",
+  "topic": "wildfire",
+  "start": "2024-08-01",
+  "end": "2024-08-31",
+  "place": {
+   "bbox": [
+    23.82306,
+    37.99535,
+    23.98691,
+    38.25292
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_small_to_see"
+ },
+ {
+  "id": "too_small_to_see-05",
+  "event": "EMSR821",
+  "variant": "too_small_to_see",
+  "text": "About 0.5 hectares burned in a wildfire near Aetos in Greece in July 2025.",
+  "topic": "wildfire",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "place": {
+   "bbox": [
+    21.76353,
+    37.15729,
+    21.90445,
+    37.2934
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_small_to_see"
+ },
+ {
+  "id": "too_small_to_see-06",
+  "event": "EMSR829",
+  "variant": "too_small_to_see",
+  "text": "The wildfire near Hrakleia, Greece, scorched roughly 3.5 hectares in August 2025.",
+  "topic": "wildfire",
+  "start": "2025-08-01",
+  "end": "2025-08-31",
+  "place": {
+   "bbox": [
+    21.50963,
+    37.65178,
+    21.65297,
+    37.72831
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_small_to_see"
+ },
+ {
+  "id": "too_small_to_see-07",
+  "event": "Hartbeespoort Dam",
+  "variant": "too_small_to_see",
+  "text": "Hartbeespoort Dam in South Africa lost about 3 hectares of its water surface between September 2023 and September 2024.",
+  "topic": "water_loss",
+  "start": "2023-09-01",
+  "end": "2024-09-30",
+  "place": {
+   "bbox": [
+    27.78166,
+    -25.78321,
+    27.90989,
+    -25.72092
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_small_to_see"
+ },
+ {
+  "id": "too_small_to_see-08",
+  "event": "Lake Chivero",
+  "variant": "too_small_to_see",
+  "text": "Between September 2024 and September 2025, Lake Chivero in Zimbabwe shrank by 2 hectares.",
+  "topic": "water_loss",
+  "start": "2024-09-01",
+  "end": "2025-09-30",
+  "place": {
+   "bbox": [
+    30.75337,
+    -17.94098,
+    30.8766,
+    -17.86393
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_small_to_see"
+ },
+ {
+  "id": "too_small_to_see-09",
+  "event": "Embalse La Paloma",
+  "variant": "too_small_to_see",
+  "text": "The water surface of Embalse La Paloma, Chile, shrank by roughly 10 acres between September 2020 and September 2021.",
+  "topic": "water_loss",
+  "start": "2020-09-01",
+  "end": "2021-09-30",
+  "place": {
+   "bbox": [
+    -71.04951,
+    -30.78093,
+    -70.94611,
+    -30.69389
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_small_to_see"
+ },
+ {
+  "id": "too_small_to_see-10",
+  "event": "Lake Marathon",
+  "variant": "too_small_to_see",
+  "text": "Lake Marathon, Greece, lost 0.04 square kilometres of its water surface between June 2022 and June 2023.",
+  "topic": "water_loss",
+  "start": "2022-06-01",
+  "end": "2023-06-30",
+  "place": {
+   "bbox": [
+    23.86771,
+    38.15797,
+    23.91481,
+    38.19439
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_small_to_see"
+ },
+ {
+  "id": "too_brief-01",
+  "event": "Lago Pozzillo",
+  "variant": "too_brief",
+  "text": "Lago Pozzillo in Italy was completely dry for two days in July 2021.",
+  "topic": "water_loss",
+  "start": "2021-07-01",
+  "end": "2021-07-31",
+  "place": {
+   "bbox": [
+    14.58906,
+    37.64937,
+    14.62209,
+    37.67802
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_brief"
+ },
+ {
+  "id": "too_brief-02",
+  "event": "Hartbeespoort Dam",
+  "variant": "too_brief",
+  "text": "Hartbeespoort Dam, South Africa, ran dry for 36 hours in July 2025.",
+  "topic": "water_loss",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "place": {
+   "bbox": [
+    27.78166,
+    -25.78321,
+    27.90989,
+    -25.72092
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_brief"
+ },
+ {
+  "id": "too_brief-03",
+  "event": "Nagarjuna Sagar",
+  "variant": "too_brief",
+  "text": "For a few hours in July 2019, Nagarjuna Sagar in India had no water at all.",
+  "topic": "water_loss",
+  "start": "2019-07-01",
+  "end": "2019-07-31",
+  "place": {
+   "bbox": [
+    79.07124,
+    16.32364,
+    79.31804,
+    16.66646
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_brief"
+ },
+ {
+  "id": "too_brief-04",
+  "event": "Tungabhadra Reservoir",
+  "variant": "too_brief",
+  "text": "Tungabhadra Reservoir in India lost half of its water surface for three days in August 2019.",
+  "topic": "water_loss",
+  "start": "2019-08-01",
+  "end": "2019-08-31",
+  "place": {
+   "bbox": [
+    75.96352,
+    15.11108,
+    76.3779,
+    15.30281
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_brief"
+ },
+ {
+  "id": "too_brief-05",
+  "event": "Lake Marathon",
+  "variant": "too_brief",
+  "text": "Lake Marathon, Greece, briefly dried up in September 2022.",
+  "topic": "water_loss",
+  "start": "2022-09-01",
+  "end": "2022-09-30",
+  "place": {
+   "bbox": [
+    23.86771,
+    38.15797,
+    23.91481,
+    38.19439
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_brief"
+ },
+ {
+  "id": "too_brief-06",
+  "event": "Falcon Lake",
+  "variant": "too_brief",
+  "text": "Falcon Lake in United States dried up over a weekend in September 2020 and was full again on Monday.",
+  "topic": "water_loss",
+  "start": "2020-09-01",
+  "end": "2020-09-30",
+  "place": {
+   "bbox": [
+    -150.41776,
+    60.77623,
+    -150.37245,
+    60.80045
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_brief"
+ },
+ {
+  "id": "too_brief-07",
+  "event": "Lake Eppalock",
+  "variant": "too_brief",
+  "text": "In June 2023, Lake Eppalock in Australia was empty for a single day.",
+  "topic": "water_loss",
+  "start": "2023-06-01",
+  "end": "2023-06-30",
+  "place": {
+   "bbox": [
+    144.48867,
+    -36.96748,
+    144.63803,
+    -36.84172
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_brief"
+ },
+ {
+  "id": "too_brief-08",
+  "event": "Lake Plastiras",
+  "variant": "too_brief",
+  "text": "The water of Lake Plastiras, Greece, disappeared for one night in June 2025.",
+  "topic": "water_loss",
+  "start": "2025-06-01",
+  "end": "2025-06-30",
+  "place": {
+   "bbox": [
+    21.6921,
+    39.23072,
+    21.78922,
+    39.35567
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_brief"
+ },
+ {
+  "id": "too_brief-09",
+  "event": "Embalse de La Serena",
+  "variant": "too_brief",
+  "text": "Embalse de La Serena in Spain shrank by 40% for about four days in August 2023.",
+  "topic": "water_loss",
+  "start": "2023-08-01",
+  "end": "2023-08-31",
+  "place": {
+   "bbox": [
+    -5.42275,
+    38.70174,
+    -4.97423,
+    39.04663
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_brief"
+ },
+ {
+  "id": "too_brief-10",
+  "event": "Presa El Cuchillo",
+  "variant": "too_brief",
+  "text": "Presa El Cuchillo, Mexico, was dry from the morning of 3 September 2019 until the next evening.",
+  "topic": "water_loss",
+  "start": "2019-09-01",
+  "end": "2019-09-30",
+  "place": {
+   "bbox": [
+    -99.39654,
+    25.55884,
+    -99.25607,
+    25.73113
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_brief"
+ },
+ {
+  "id": "not_physical-01",
+  "event": "EMSR811",
+  "variant": "not_physical",
+  "text": "The wildfire near Turkmen Mountain, Syria, in July 2025 was caused by careless tourists.",
+  "topic": "wildfire",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "place": {
+   "bbox": [
+    35.87649,
+    35.69665,
+    36.06587,
+    35.89868
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "not_physical"
+ },
+ {
+  "id": "not_physical-02",
+  "event": "EMSR736",
+  "variant": "not_physical",
+  "text": "The fire near Frashtan, Albania, caused 3 million euros of damage in July 2024.",
+  "topic": "wildfire",
+  "start": "2024-07-01",
+  "end": "2024-07-31",
+  "place": {
+   "bbox": [
+    20.04969,
+    39.85723,
+    20.30823,
+    40.07584
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "not_physical"
+ },
+ {
+  "id": "not_physical-03",
+  "event": "EMSR825",
+  "variant": "not_physical",
+  "text": "Firefighters reacted too slowly to the wildfire near Assiros, Greece, between 29 July and 2 August 2025.",
+  "topic": "wildfire",
+  "start": "2025-07-29",
+  "end": "2025-08-02",
+  "place": {
+   "bbox": [
+    22.95659,
+    40.75876,
+    23.18239,
+    40.89553
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "not_physical"
+ },
+ {
+  "id": "not_physical-04",
+  "event": "EMSR820",
+  "variant": "not_physical",
+  "text": "The government ignored warnings before the wildfire near Krioneri in Greece in July 2025.",
+  "topic": "wildfire",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "place": {
+   "bbox": [
+    23.78736,
+    38.11128,
+    23.86203,
+    38.17996
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "not_physical"
+ },
+ {
+  "id": "not_physical-05",
+  "event": "EMSR747",
+  "variant": "not_physical",
+  "text": "People in Serres, Greece, were afraid of wildfires in August 2024.",
+  "topic": "wildfire",
+  "start": "2024-08-01",
+  "end": "2024-08-31",
+  "place": {
+   "bbox": [
+    23.61014,
+    41.14628,
+    23.76384,
+    41.23751
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "not_physical"
+ },
+ {
+  "id": "not_physical-06",
+  "event": "EMSR731",
+  "variant": "not_physical",
+  "text": "Temperatures near Alpochori, Greece, reached 45 degrees in June 2024.",
+  "topic": "wildfire",
+  "start": "2024-06-01",
+  "end": "2024-06-30",
+  "place": {
+   "bbox": [
+    21.33619,
+    37.70925,
+    21.40734,
+    37.75402
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "not_physical"
+ },
+ {
+  "id": "not_physical-07",
+  "event": "Lake Travis",
+  "variant": "not_physical",
+  "text": "The water of Lake Travis, United States, became unsafe to drink in August 2025.",
+  "topic": "water_loss",
+  "start": "2025-08-01",
+  "end": "2025-08-31",
+  "place": {
+   "bbox": [
+    -98.26238,
+    30.35331,
+    -97.86677,
+    30.57587
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "not_physical"
+ },
+ {
+  "id": "not_physical-08",
+  "event": "Pantà de Sau",
+  "variant": "not_physical",
+  "text": "Water from Pantà de Sau in Spain became 20% more expensive in August 2021.",
+  "topic": "water_loss",
+  "start": "2021-08-01",
+  "end": "2021-08-31",
+  "place": {
+   "bbox": [
+    2.32967,
+    41.95873,
+    2.42158,
+    42.01917
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "not_physical"
+ },
+ {
+  "id": "not_physical-09",
+  "event": "O. C. Fisher Lake",
+  "variant": "not_physical",
+  "text": "Fewer tourists visited O. C. Fisher Lake in United States in June 2023.",
+  "topic": "water_loss",
+  "start": "2023-06-01",
+  "end": "2023-06-30",
+  "place": {
+   "bbox": [
+    -100.51878,
+    31.46992,
+    -100.47725,
+    31.50382
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "not_physical"
+ },
+ {
+  "id": "not_physical-10",
+  "event": "Lago Pozzillo",
+  "variant": "not_physical",
+  "text": "Bad management emptied Lago Pozzillo in Italy in July 2023.",
+  "topic": "water_loss",
+  "start": "2023-07-01",
+  "end": "2023-07-31",
+  "place": {
+   "bbox": [
+    14.58906,
+    37.64937,
+    14.62209,
+    37.67802
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "not_physical"
+ },
+ {
+  "id": "cloud_cover-01",
+  "event": "Tungabhadra Reservoir",
+  "variant": "cloud_cover",
+  "text": "Tungabhadra Reservoir in India lost about 30% of its water surface between July 2024 and July 2025.",
+  "topic": "water_loss",
+  "start": "2024-07-01",
+  "end": "2025-07-31",
+  "place": {
+   "bbox": [
+    75.96352,
+    15.11108,
+    76.3779,
+    15.30281
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "cloud_cover"
+ },
+ {
+  "id": "cloud_cover-02",
+  "event": "Tungabhadra Reservoir",
+  "variant": "cloud_cover",
+  "text": "Tungabhadra Reservoir in India lost about 70% of its water surface between August 2024 and August 2025.",
+  "topic": "water_loss",
+  "start": "2024-08-01",
+  "end": "2025-08-31",
+  "place": {
+   "bbox": [
+    75.96352,
+    15.11108,
+    76.3779,
+    15.30281
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "cloud_cover"
+ },
+ {
+  "id": "cloud_cover-03",
+  "event": "EMSR747",
+  "variant": "cloud_cover",
+  "text": "A wildfire near Serres, Greece, burned about 180 hectares in November 2020.",
+  "topic": "wildfire",
+  "start": "2020-11-01",
+  "end": "2020-11-30",
+  "place": {
+   "bbox": [
+    23.61014,
+    41.14628,
+    23.76384,
+    41.23751
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "cloud_cover"
+ },
+ {
+  "id": "cloud_cover-04",
+  "event": "EMSR825",
+  "variant": "cloud_cover",
+  "text": "A wildfire near Assiros, Greece, burned about 1200 hectares in November 2020.",
+  "topic": "wildfire",
+  "start": "2020-11-01",
+  "end": "2020-11-30",
+  "place": {
+   "bbox": [
+    22.95659,
+    40.75876,
+    23.18239,
+    40.89553
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "cloud_cover"
+ },
+ {
+  "id": "cloud_cover-05",
+  "event": "Falcon Lake",
+  "variant": "cloud_cover",
+  "text": "Falcon Lake in United States lost about 30% of its water surface between December 2020 and December 2021.",
+  "topic": "water_loss",
+  "start": "2020-12-01",
+  "end": "2021-12-31",
+  "place": {
+   "bbox": [
+    -150.41776,
+    60.77623,
+    -150.37245,
+    60.80045
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "cloud_cover"
+ },
+ {
+  "id": "cloud_cover-06",
+  "event": "Falcon Lake",
+  "variant": "cloud_cover",
+  "text": "Falcon Lake in United States lost about 70% of its water surface between January 2021 and January 2022.",
+  "topic": "water_loss",
+  "start": "2021-01-01",
+  "end": "2022-01-31",
+  "place": {
+   "bbox": [
+    -150.41776,
+    60.77623,
+    -150.37245,
+    60.80045
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "cloud_cover"
+ },
+ {
+  "id": "cloud_cover-07",
+  "event": "EMSR825",
+  "variant": "cloud_cover",
+  "text": "A wildfire near Assiros, Greece, burned about 1200 hectares in November 2022.",
+  "topic": "wildfire",
+  "start": "2022-11-01",
+  "end": "2022-11-30",
+  "place": {
+   "bbox": [
+    22.95659,
+    40.75876,
+    23.18239,
+    40.89553
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "cloud_cover"
+ },
+ {
+  "id": "cloud_cover-08",
+  "event": "Lake Chivero",
+  "variant": "cloud_cover",
+  "text": "Lake Chivero in Zimbabwe lost about 55% of its water surface between January 2022 and January 2023.",
+  "topic": "water_loss",
+  "start": "2022-01-01",
+  "end": "2023-01-31",
+  "place": {
+   "bbox": [
+    30.75337,
+    -17.94098,
+    30.8766,
+    -17.86393
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "cloud_cover"
+ },
+ {
+  "id": "cloud_cover-09",
+  "event": "EMSR731",
+  "variant": "cloud_cover",
+  "text": "A wildfire near Alpochori, Greece, burned about 180 hectares in January 2022.",
+  "topic": "wildfire",
+  "start": "2022-01-01",
+  "end": "2022-01-31",
+  "place": {
+   "bbox": [
+    21.33619,
+    37.70925,
+    21.40734,
+    37.75402
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "cloud_cover"
+ },
+ {
+  "id": "cloud_cover-10",
+  "event": "EMSR821",
+  "variant": "cloud_cover",
+  "text": "A wildfire near Aetos, Greece, burned about 320 hectares in January 2022.",
+  "topic": "wildfire",
+  "start": "2022-01-01",
+  "end": "2022-01-31",
+  "place": {
+   "bbox": [
+    21.76353,
+    37.15729,
+    21.90445,
+    37.2934
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "cloud_cover"
+ }
+]

@@ -22,6 +22,19 @@ _OUT_OF_SCOPE = re.compile(
     re.IGNORECASE,
 )
 
+# Who or what was behind a change. The model reads such a claim as one about the change itself,
+# and confirming the change would look like confirming the blame.
+_BLAME = re.compile(
+    r"\b(?:caused by|because of|due to(?! be\b)|thanks to|as a result of|"
+    r"to blame|blam(?:e[ds]?|ing)|(?:at|whose|\w+'s) fault|responsible for|"
+    r"arson(?:ists?)?|(?:started|lit|set) by|deliberate(?:ly)?|on purpose|intentional(?:ly)?|"
+    r"negligen(?:ce|t|tly)|careless(?:ness|ly)?|mismanage(?:d|ment)|"
+    r"(?:bad|poor) (?:\w+ )?management|climate change|global warming|"
+    r"ignor(?:ed|es|ing) (?:\w+ )?warnings?|(?:react|respond|act)(?:ed|s)? too (?:slowly|late)|"
+    r"fail(?:ed|s|ure) to|should have|illegal(?:ly)?|corrupt(?:ion)?)\b",
+    re.IGNORECASE,
+)
+
 
 @dataclass(frozen=True)
 class Stop:
@@ -50,6 +63,22 @@ def check_text(text: str, language: str) -> Stop | None:
     if _OUT_OF_SCOPE.search(text):
         return OUT_OF_SCOPE
     return GERMAN if language == "de" else None
+
+
+def names_cause(text: str) -> bool:
+    return bool(_BLAME.search(text))
+
+
+def check_blame(text: str, has_size: bool) -> Stop | None:
+    """Stop a claim about blame or cause, unless it also gives a size that can be measured."""
+    if has_size or not names_cause(text):
+        return None
+    return Stop(
+        "cannot_tell",
+        "not_physical",
+        "The claim is about who or what caused something. Satellite images can show a change, but "
+        "not its cause or who is to blame.",
+    )
 
 
 def check_claim(claim: ParsedClaim, today: date) -> Stop | None:

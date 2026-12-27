@@ -1,0 +1,842 @@
+[
+ {
+  "id": "too_small_to_see-01",
+  "event": "EMSR815",
+  "variant": "too_small_to_see",
+  "text": "A fire near Kastania, Greece, burned about 2 hectares in July 2025.",
+  "topic": "wildfire",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "place": {
+   "bbox": [
+    22.3117,
+    37.79612,
+    22.44941,
+    37.90555
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_small_to_see"
+ },
+ {
+  "id": "too_small_to_see-02",
+  "event": "EMSR749",
+  "variant": "too_small_to_see",
+  "text": "Between 22 August and 4 September 2024, a wildfire near Paggaio in Greece destroyed 4 acres.",
+  "topic": "wildfire",
+  "start": "2024-08-22",
+  "end": "2024-09-04",
+  "place": {
+   "bbox": [
+    23.9042,
+    40.79673,
+    24.19984,
+    40.95983
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_small_to_see"
+ },
+ {
+  "id": "too_small_to_see-03",
+  "event": "EMSR818",
+  "variant": "too_small_to_see",
+  "text": "Less than 1 hectare burned in a wildfire near Kythira, Greece, in July 2025.",
+  "topic": "wildfire",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "place": {
+   "bbox": [
+    22.90173,
+    36.16566,
+    23.03047,
+    36.28801
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_small_to_see"
+ },
+ {
+  "id": "too_small_to_see-04",
+  "event": "EMSR807",
+  "variant": "too_small_to_see",
+  "text": "A grass fire burned 8,000 square metres near Thymari, Greece, in June 2025.",
+  "topic": "wildfire",
+  "start": "2025-06-01",
+  "end": "2025-06-30",
+  "place": {
+   "bbox": [
+    23.93293,
+    37.65374,
+    24.02057,
+    37.72186
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_small_to_see"
+ },
+ {
+  "id": "too_small_to_see-05",
+  "event": "EMSR745",
+  "variant": "too_small_to_see",
+  "text": "About 0.5 hectares burned in a wildfire near Agia Paraskevi in Greece in August 2024.",
+  "topic": "wildfire",
+  "start": "2024-08-01",
+  "end": "2024-08-31",
+  "place": {
+   "bbox": [
+    24.66634,
+    35.10694,
+    24.78758,
+    35.19541
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_small_to_see"
+ },
+ {
+  "id": "too_small_to_see-06",
+  "event": "EMSR834",
+  "variant": "too_small_to_see",
+  "text": "The wildfire near Volissos, Greece, scorched roughly 3.5 hectares in August 2025.",
+  "topic": "wildfire",
+  "start": "2025-08-01",
+  "end": "2025-08-31",
+  "place": {
+   "bbox": [
+    25.82503,
+    38.42009,
+    26.17137,
+    38.61296
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_small_to_see"
+ },
+ {
+  "id": "too_small_to_see-07",
+  "event": "Lake Itezhi-Tezhi",
+  "variant": "too_small_to_see",
+  "text": "Lake Itezhi-Tezhi in Zambia lost about 3 hectares of its water surface between August 2022 and August 2023.",
+  "topic": "water_loss",
+  "start": "2022-08-01",
+  "end": "2023-08-31",
+  "place": {
+   "bbox": [
+    25.75038,
+    -15.90575,
+    26.05592,
+    -15.49203
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_small_to_see"
+ },
+ {
+  "id": "too_small_to_see-08",
+  "event": "Barrage Bin el Ouidane",
+  "variant": "too_small_to_see",
+  "text": "Between July 2019 and July 2020, Barrage Bin el Ouidane in Morocco shrank by 2 hectares.",
+  "topic": "water_loss",
+  "start": "2019-07-01",
+  "end": "2020-07-31",
+  "place": {
+   "bbox": [
+    -6.47192,
+    32.07129,
+    -6.35806,
+    32.12436
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_small_to_see"
+ },
+ {
+  "id": "too_small_to_see-09",
+  "event": "Lake Corpus Christi",
+  "variant": "too_small_to_see",
+  "text": "The water surface of Lake Corpus Christi, United States, shrank by roughly 10 acres between August 2018 and August 2019.",
+  "topic": "water_loss",
+  "start": "2018-08-01",
+  "end": "2019-08-31",
+  "place": {
+   "bbox": [
+    -98.00731,
+    28.02261,
+    -97.84803,
+    28.28675
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_small_to_see"
+ },
+ {
+  "id": "too_small_to_see-10",
+  "event": "Barrage Al Massira",
+  "variant": "too_small_to_see",
+  "text": "Barrage Al Massira, Morocco, lost 0.04 square kilometres of its water surface between September 2022 and September 2023.",
+  "topic": "water_loss",
+  "start": "2022-09-01",
+  "end": "2023-09-30",
+  "place": {
+   "bbox": [
+    -7.64892,
+    32.40654,
+    -7.47381,
+    32.51008
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_small_to_see"
+ },
+ {
+  "id": "too_brief-01",
+  "event": "Medina Lake",
+  "variant": "too_brief",
+  "text": "Medina Lake in United States was completely dry for two days in June 2021.",
+  "topic": "water_loss",
+  "start": "2021-06-01",
+  "end": "2021-06-30",
+  "place": {
+   "bbox": [
+    -99.00563,
+    29.53522,
+    -98.89543,
+    29.64581
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_brief"
+ },
+ {
+  "id": "too_brief-02",
+  "event": "Barrage Bin el Ouidane",
+  "variant": "too_brief",
+  "text": "Barrage Bin el Ouidane, Morocco, ran dry for 36 hours in July 2022.",
+  "topic": "water_loss",
+  "start": "2022-07-01",
+  "end": "2022-07-31",
+  "place": {
+   "bbox": [
+    -6.47192,
+    32.07129,
+    -6.35806,
+    32.12436
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_brief"
+ },
+ {
+  "id": "too_brief-03",
+  "event": "Barrage Mohammed V",
+  "variant": "too_brief",
+  "text": "For a few hours in August 2021, Barrage Mohammed V in Morocco had no water at all.",
+  "topic": "water_loss",
+  "start": "2021-08-01",
+  "end": "2021-08-31",
+  "place": {
+   "bbox": [
+    -2.999,
+    34.60884,
+    -2.91138,
+    34.69169
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_brief"
+ },
+ {
+  "id": "too_brief-04",
+  "event": "Presa Vicente Guerrero",
+  "variant": "too_brief",
+  "text": "Presa Vicente Guerrero in Mexico lost half of its water surface for three days in July 2022.",
+  "topic": "water_loss",
+  "start": "2022-07-01",
+  "end": "2022-07-31",
+  "place": {
+   "bbox": [
+    -98.87714,
+    23.76777,
+    -98.66109,
+    24.09622
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_brief"
+ },
+ {
+  "id": "too_brief-05",
+  "event": "Barrage Al Massira",
+  "variant": "too_brief",
+  "text": "Barrage Al Massira, Morocco, briefly dried up in September 2025.",
+  "topic": "water_loss",
+  "start": "2025-09-01",
+  "end": "2025-09-30",
+  "place": {
+   "bbox": [
+    -7.64892,
+    32.40654,
+    -7.47381,
+    32.51008
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_brief"
+ },
+ {
+  "id": "too_brief-06",
+  "event": "Canyon Lake",
+  "variant": "too_brief",
+  "text": "Canyon Lake in United States dried up over a weekend in June 2020 and was full again on Monday.",
+  "topic": "water_loss",
+  "start": "2020-06-01",
+  "end": "2020-06-30",
+  "place": {
+   "bbox": [
+    -98.35384,
+    29.84581,
+    -98.19144,
+    29.92765
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_brief"
+ },
+ {
+  "id": "too_brief-07",
+  "event": "Clanwilliam Dam",
+  "variant": "too_brief",
+  "text": "In August 2021, Clanwilliam Dam in South Africa was empty for a single day.",
+  "topic": "water_loss",
+  "start": "2021-08-01",
+  "end": "2021-08-31",
+  "place": {
+   "bbox": [
+    18.85836,
+    -32.33274,
+    18.95119,
+    -32.17977
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_brief"
+ },
+ {
+  "id": "too_brief-08",
+  "event": "Lake Corpus Christi",
+  "variant": "too_brief",
+  "text": "The water of Lake Corpus Christi, United States, disappeared for one night in September 2023.",
+  "topic": "water_loss",
+  "start": "2023-09-01",
+  "end": "2023-09-30",
+  "place": {
+   "bbox": [
+    -98.00731,
+    28.02261,
+    -97.84803,
+    28.28675
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_brief"
+ },
+ {
+  "id": "too_brief-09",
+  "event": "Embalse Paso Severino",
+  "variant": "too_brief",
+  "text": "Embalse Paso Severino in Uruguay shrank by 40% for about four days in June 2023.",
+  "topic": "water_loss",
+  "start": "2023-06-01",
+  "end": "2023-06-30",
+  "place": {
+   "bbox": [
+    -56.34234,
+    -34.27166,
+    -56.22667,
+    -34.14008
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_brief"
+ },
+ {
+  "id": "too_brief-10",
+  "event": "Lake Itezhi-Tezhi",
+  "variant": "too_brief",
+  "text": "Lake Itezhi-Tezhi, Zambia, was dry from the morning of 3 June 2020 until the next evening.",
+  "topic": "water_loss",
+  "start": "2020-06-01",
+  "end": "2020-06-30",
+  "place": {
+   "bbox": [
+    25.75038,
+    -15.90575,
+    26.05592,
+    -15.49203
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "too_brief"
+ },
+ {
+  "id": "not_physical-01",
+  "event": "EMSR828",
+  "variant": "not_physical",
+  "text": "The wildfire near Keratea, Greece, in August 2025 was caused by careless tourists.",
+  "topic": "wildfire",
+  "start": "2025-08-01",
+  "end": "2025-08-31",
+  "place": {
+   "bbox": [
+    23.93494,
+    37.64799,
+    24.04919,
+    37.791
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "not_physical"
+ },
+ {
+  "id": "not_physical-02",
+  "event": "EMSR818",
+  "variant": "not_physical",
+  "text": "The fire near Kythira, Greece, caused 3 million euros of damage in July 2025.",
+  "topic": "wildfire",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "place": {
+   "bbox": [
+    22.90173,
+    36.16566,
+    23.03047,
+    36.28801
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "not_physical"
+ },
+ {
+  "id": "not_physical-03",
+  "event": "EMSR826",
+  "variant": "not_physical",
+  "text": "Firefighters reacted too slowly to the wildfire near El Arenal, Spain, between 28 July and 9 August 2025.",
+  "topic": "wildfire",
+  "start": "2025-07-28",
+  "end": "2025-08-09",
+  "place": {
+   "bbox": [
+    -5.1026,
+    40.23126,
+    -5.00254,
+    40.32153
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "not_physical"
+ },
+ {
+  "id": "not_physical-04",
+  "event": "EMSR719",
+  "variant": "not_physical",
+  "text": "The government ignored warnings before the wildfire near Tàrbena in Spain in April 2024.",
+  "topic": "wildfire",
+  "start": "2024-04-01",
+  "end": "2024-04-30",
+  "place": {
+   "bbox": [
+    -0.11749,
+    38.66245,
+    -0.01607,
+    38.75412
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "not_physical"
+ },
+ {
+  "id": "not_physical-05",
+  "event": "EMSR737",
+  "variant": "not_physical",
+  "text": "People in Stimagka, Greece, were afraid of wildfires in July 2024.",
+  "topic": "wildfire",
+  "start": "2024-07-01",
+  "end": "2024-07-31",
+  "place": {
+   "bbox": [
+    22.62989,
+    37.84606,
+    22.72828,
+    37.90849
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "not_physical"
+ },
+ {
+  "id": "not_physical-06",
+  "event": "EMSR807",
+  "variant": "not_physical",
+  "text": "Temperatures near Thymari, Greece, reached 45 degrees in June 2025.",
+  "topic": "wildfire",
+  "start": "2025-06-01",
+  "end": "2025-06-30",
+  "place": {
+   "bbox": [
+    23.93293,
+    37.65374,
+    24.02057,
+    37.72186
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "not_physical"
+ },
+ {
+  "id": "not_physical-07",
+  "event": "Clanwilliam Dam",
+  "variant": "not_physical",
+  "text": "The water of Clanwilliam Dam, South Africa, became unsafe to drink in September 2022.",
+  "topic": "water_loss",
+  "start": "2022-09-01",
+  "end": "2022-09-30",
+  "place": {
+   "bbox": [
+    18.85836,
+    -32.33274,
+    18.95119,
+    -32.17977
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "not_physical"
+ },
+ {
+  "id": "not_physical-08",
+  "event": "Lake Corpus Christi",
+  "variant": "not_physical",
+  "text": "Water from Lake Corpus Christi in United States became 20% more expensive in August 2019.",
+  "topic": "water_loss",
+  "start": "2019-08-01",
+  "end": "2019-08-31",
+  "place": {
+   "bbox": [
+    -98.00731,
+    28.02261,
+    -97.84803,
+    28.28675
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "not_physical"
+ },
+ {
+  "id": "not_physical-09",
+  "event": "Barrage Al Massira",
+  "variant": "not_physical",
+  "text": "Fewer tourists visited Barrage Al Massira in Morocco in September 2022.",
+  "topic": "water_loss",
+  "start": "2022-09-01",
+  "end": "2022-09-30",
+  "place": {
+   "bbox": [
+    -7.64892,
+    32.40654,
+    -7.47381,
+    32.51008
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "not_physical"
+ },
+ {
+  "id": "not_physical-10",
+  "event": "Choke Canyon Reservoir",
+  "variant": "not_physical",
+  "text": "Bad management emptied Choke Canyon Reservoir in United States in July 2021.",
+  "topic": "water_loss",
+  "start": "2021-07-01",
+  "end": "2021-07-31",
+  "place": {
+   "bbox": [
+    -98.47745,
+    28.44686,
+    -98.2388,
+    28.5494
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "not_physical"
+ },
+ {
+  "id": "cloud_cover-01",
+  "event": "EMSR801",
+  "variant": "cloud_cover",
+  "text": "A wildfire near Biebrza National Park, Poland, burned about 180 hectares in December 2022.",
+  "topic": "wildfire",
+  "start": "2022-12-01",
+  "end": "2022-12-31",
+  "place": {
+   "bbox": [
+    22.72758,
+    53.50881,
+    23.03752,
+    53.70072
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "cloud_cover"
+ },
+ {
+  "id": "cloud_cover-02",
+  "event": "EMSR749",
+  "variant": "cloud_cover",
+  "text": "A wildfire near Paggaio, Greece, burned about 180 hectares in November 2020.",
+  "topic": "wildfire",
+  "start": "2020-11-01",
+  "end": "2020-11-30",
+  "place": {
+   "bbox": [
+    23.9042,
+    40.79673,
+    24.19984,
+    40.95983
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "cloud_cover"
+ },
+ {
+  "id": "cloud_cover-03",
+  "event": "EMSR817",
+  "variant": "cloud_cover",
+  "text": "A wildfire near Navaluenga, Spain, burned about 320 hectares in March 2020.",
+  "topic": "wildfire",
+  "start": "2020-03-01",
+  "end": "2020-03-31",
+  "place": {
+   "bbox": [
+    -4.78468,
+    40.37217,
+    -4.66935,
+    40.47927
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "cloud_cover"
+ },
+ {
+  "id": "cloud_cover-04",
+  "event": "EMSR826",
+  "variant": "cloud_cover",
+  "text": "A wildfire near El Arenal, Spain, burned about 180 hectares in March 2020.",
+  "topic": "wildfire",
+  "start": "2020-03-01",
+  "end": "2020-03-31",
+  "place": {
+   "bbox": [
+    -5.1026,
+    40.23126,
+    -5.00254,
+    40.32153
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "cloud_cover"
+ },
+ {
+  "id": "cloud_cover-05",
+  "event": "EMSR801",
+  "variant": "cloud_cover",
+  "text": "A wildfire near Biebrza National Park, Poland, burned about 180 hectares in October 2023.",
+  "topic": "wildfire",
+  "start": "2023-10-01",
+  "end": "2023-10-31",
+  "place": {
+   "bbox": [
+    22.72758,
+    53.50881,
+    23.03752,
+    53.70072
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "cloud_cover"
+ },
+ {
+  "id": "cloud_cover-06",
+  "event": "Lake Itezhi-Tezhi",
+  "variant": "cloud_cover",
+  "text": "Lake Itezhi-Tezhi in Zambia lost about 70% of its water surface between January 2020 and January 2021.",
+  "topic": "water_loss",
+  "start": "2020-01-01",
+  "end": "2021-01-31",
+  "place": {
+   "bbox": [
+    25.75038,
+    -15.90575,
+    26.05592,
+    -15.49203
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "cloud_cover"
+ },
+ {
+  "id": "cloud_cover-07",
+  "event": "EMSR743",
+  "variant": "cloud_cover",
+  "text": "A wildfire near Petries, Greece, burned about 700 hectares in November 2024.",
+  "topic": "wildfire",
+  "start": "2024-11-01",
+  "end": "2024-11-30",
+  "place": {
+   "bbox": [
+    24.10178,
+    38.32959,
+    24.22208,
+    38.44554
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "cloud_cover"
+ },
+ {
+  "id": "cloud_cover-08",
+  "event": "EMSR826",
+  "variant": "cloud_cover",
+  "text": "A wildfire near El Arenal, Spain, burned about 180 hectares in February 2020.",
+  "topic": "wildfire",
+  "start": "2020-02-01",
+  "end": "2020-02-29",
+  "place": {
+   "bbox": [
+    -5.1026,
+    40.23126,
+    -5.00254,
+    40.32153
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "cloud_cover"
+ },
+ {
+  "id": "cloud_cover-09",
+  "event": "Lake Itezhi-Tezhi",
+  "variant": "cloud_cover",
+  "text": "Lake Itezhi-Tezhi in Zambia lost about 70% of its water surface between February 2020 and February 2021.",
+  "topic": "water_loss",
+  "start": "2020-02-01",
+  "end": "2021-02-28",
+  "place": {
+   "bbox": [
+    25.75038,
+    -15.90575,
+    26.05592,
+    -15.49203
+   ],
+   "kind": "reservoir",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "cloud_cover"
+ },
+ {
+  "id": "cloud_cover-10",
+  "event": "EMSR817",
+  "variant": "cloud_cover",
+  "text": "A wildfire near Navaluenga, Spain, burned about 1200 hectares in October 2022.",
+  "topic": "wildfire",
+  "start": "2022-10-01",
+  "end": "2022-10-31",
+  "place": {
+   "bbox": [
+    -4.78468,
+    40.37217,
+    -4.66935,
+    40.47927
+   ],
+   "kind": "place",
+   "source": "map"
+  },
+  "verdict": "cannot_tell",
+  "reason": "cloud_cover"
+ }
+]

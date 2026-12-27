@@ -32,6 +32,11 @@ def test_always_the_same_answer_scores_badly() -> None:
     assert macro_f1(rows((YES, NO), (NO, NO), (NO, NO), (NO, NO))) == pytest.approx(3 / 7)
 
 
+def test_partly_checked_is_a_miss_but_neither_confident_nor_cannot_tell() -> None:
+    careful = rows((YES, "partly_checked"), (UNSURE, "partly_checked"))
+    assert right(careful) == wrong_confident(careful) == unneeded_cannot_tell(careful) == 0
+
+
 def test_cannot_tell_is_a_miss_but_not_a_wrong_confident_verdict() -> None:
     careful = rows((YES, UNSURE), (NO, NO))
     assert wrong_confident(careful) == 0
