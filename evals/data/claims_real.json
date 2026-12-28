@@ -56,8 +56,8 @@
   "published": "2026-08-19",
   "publisher_says": "false, a satellite image from 13 August shows the lake full",
   "expected_type": "water_loss",
-  "label": null,
-  "label_reason": null
+  "label": "contradicted",
+  "label_reason": "I can clearly see the water."
  },
  {
   "id": "mosul-2025",
@@ -68,8 +68,8 @@
   "published": "2025-08-13",
   "publisher_says": "a news report, not a fact-check: the water ministry calls the claim inaccurate and says the videos show another place",
   "expected_type": "water_loss",
-  "label": null,
-  "label_reason": null
+  "label": "contradicted",
+  "label_reason": "I can see water clearly."
  },
  {
   "id": "lac-rouge-2025",
@@ -80,8 +80,8 @@
   "published": "2025-07-14",
   "publisher_says": "a report, not a fact-check: Landsat images show the lake full in June 2024 and drained in June 2025",
   "expected_type": "water_loss",
-  "label": null,
-  "label_reason": null
+  "label": "supported",
+  "label_reason": "The SWIR view is super bright, not dark."
  },
  {
   "id": "urmia-2025",
@@ -92,8 +92,8 @@
   "published": "2025-09-08",
   "publisher_says": "a news report, not a fact-check: it repeats the claim. Radio Zamaneh gives 581 square kilometres left in summer 2025",
   "expected_type": "water_loss",
-  "label": null,
-  "label_reason": null
+  "label": "supported",
+  "label_reason": "It looks empty to me."
  },
  {
   "id": "smokehouse-creek-2024",
@@ -104,8 +104,8 @@
   "published": "2024-02-29",
   "publisher_says": "false about the photo, but it gives a million acres for the fire",
   "expected_type": "wildfire",
-  "label": null,
-  "label_reason": null
+  "label": "cannot_tell",
+  "label_reason": "Cannot really see."
  },
  {
   "id": "uiseong-2025",
@@ -116,8 +116,8 @@
   "published": "2026-12-04",
   "publisher_says": "half true about the drop in damage, and it gives 99,300 hectares for these two fires",
   "expected_type": "wildfire",
-  "label": null,
-  "label_reason": null
+  "label": "cannot_tell",
+  "label_reason": "I don't see any fire."
  },
  {
   "id": "tenerife-2023",
@@ -128,8 +128,8 @@
   "published": "2023-08-25",
   "publisher_says": "false about the cause, but it gives about 37,000 acres for the fire",
   "expected_type": "wildfire",
-  "label": null,
-  "label_reason": null
+  "label": "supported",
+  "label_reason": "I see fire about the size, cannot say how much exactly though."
  },
  {
   "id": "belem-road-2025",
@@ -140,8 +140,8 @@
   "published": "2025-11-17",
   "publisher_says": "misleading, the 13 km road is real but not an official summit project",
   "expected_type": "forest_loss",
-  "label": null,
-  "label_reason": null
+  "label": "cannot_tell",
+  "label_reason": "Didn't see, also very cloudy."
  },
  {
   "id": "reinhardswald-2025",
@@ -152,8 +152,8 @@
   "published": "2025-02-05",
   "publisher_says": "missing context, 18 turbines need 0.15% of the forest",
   "expected_type": "forest_loss",
-  "label": null,
-  "label_reason": null
+  "label": "contradicted",
+  "label_reason": "It's still there later, so not much cleared, if at all."
  },
  {
   "id": "gruenheide-2023",
@@ -164,7 +164,7 @@
   "published": "2024-08-22",
   "publisher_says": "a news report, not a fact-check: it repeats the figure",
   "expected_type": "forest_loss",
-  "label": null,
-  "label_reason": null
+  "label": "supported",
+  "label_reason": "I can see it."
  }
 ]
