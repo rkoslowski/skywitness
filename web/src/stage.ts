@@ -126,11 +126,12 @@ export class Stage {
 
   /** Someone turned the phone or changed the window: show the whole change again. */
   private frameAgainWhenTurned() {
-    let width = this.frame.clientWidth;
+    const size = () => `${this.frame.clientWidth} ${this.frame.clientHeight}`;
+    let last = size();
     let timer = 0;
     const observer = new ResizeObserver(() => {
-      if (this.frame.clientWidth === width) return;
-      width = this.frame.clientWidth;
+      if (size() === last) return;
+      last = size();
       clearTimeout(timer);
       timer = window.setTimeout(() => {
         if (!this.shown || !this.frame.isConnected) return;
