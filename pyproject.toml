@@ -37,7 +37,7 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 ignore = ["SIM905"] # splitting a word list is easier to read than quoting each word
 
 [tool.pyright]
-include = ["src", "tests", "evals"]
+include = ["src", "tests", "evals", "web"]
 typeCheckingMode = "standard"
 
 [tool.pytest.ini_options]
