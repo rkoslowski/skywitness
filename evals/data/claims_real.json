@@ -297,7 +297,7 @@
   "publisher_says": "false, the story is made up and river gauges show no such drop. Read only as a search excerpt, because the page blocks automated reading",
   "expected_type": "water_loss",
   "label": "contradicted",
-  "label_reason": "River gauges show no such drop"
+  "label_reason": "Snopes calls it false. The story came from a satirical website, and river gauges show no such drop."
  },
  {
   "id": "tuz-2021",
@@ -308,8 +308,8 @@
   "published": "2021-11-03",
   "publisher_says": "a news report, not a fact-check: it repeats the claim. NASA quotes a researcher who says there was almost no water in July 2021",
   "expected_type": "water_loss",
-  "label": "contradicted",
-  "label_reason": "nasa, depends on how much almost is"
+  "label": "cannot_tell",
+  "label_reason": "A Turkish study found no water-covered area left, but a researcher quoted by NASA says there was almost no water. The claim says completely."
  },
  {
   "id": "san-carlos-2026",
@@ -321,19 +321,19 @@
   "publisher_says": "a report, not a fact-check: less than 1 percent full on 22 May 2026, about 60 percent in June 2023",
   "expected_type": "water_loss",
   "label": "supported",
-  "label_reason": "nasa"
+  "label_reason": "NASA gives less than 1 percent full on 22 May 2026, down from about 60 percent in June 2023."
  },
  {
   "id": "djorf-torba-2026",
   "text": "The Djorf Torba reservoir in Algeria has dried up, December 2026.",
-  "claimed_by": "Algeria's delegation at a United Nations water conference",
+  "claimed_by": "Algeria's delegation at a United Nations water conference. The reports do not say whether it meant the past or the present",
   "fact_check": "https://fr.le360.ma/politique/eau-le-maroc-replique-aux-accusations-algeriennes_6Q2LW3ECHFFYVIPHJQVIF4JTVE/",
   "publisher": "Le360",
   "published": "2026-12-11",
   "publisher_says": "a news report, not a fact-check: Morocco disputes the claim and points to a record level in September 2024. No current level is given",
   "expected_type": "water_loss",
   "label": "contradicted",
-  "label_reason": "i looked it up myself"
+  "label_reason": "On 1 November 2026, Maghreb Emergent reported the reservoir 100 percent full, citing the national dam agency. No source was found that says it was dry in December."
  },
  {
   "id": "evros-2023",
@@ -345,7 +345,7 @@
   "publisher_says": "a news report, not a fact-check: the same article also gives 82,639 hectares from another map",
   "expected_type": "wildfire",
   "label": "contradicted",
-  "label_reason": "copernicus"
+  "label_reason": "Copernicus mapped about 93,900 hectares, and a map in the same article shows 82,639. The headline is about nine times too high."
  },
  {
   "id": "avila-2026",
@@ -357,7 +357,7 @@
   "publisher_says": "a news report, not a fact-check: it repeats the figure. The head of the firefighting operation spoke of more than 40,000 hectares on 30 July",
   "expected_type": "wildfire",
   "label": "supported",
-  "label_reason": "la republica"
+  "label_reason": "The environment minister gave about 50,000 hectares on 26 July, and Infobae later reported more than 50,000. The head of the firefighting operation said more than 40,000, which does not rule it out."
  },
  {
   "id": "arganil-2025",
@@ -369,7 +369,7 @@
   "publisher_says": "a news report, not a fact-check: 64,451 hectares, a provisional figure",
   "expected_type": "wildfire",
   "label": "supported",
-  "label_reason": "looks right"
+  "label_reason": "The forest institute gave 64,451 hectares, and later 65,417. The European fire service gives 57,596, about 10 percent less."
  },
  {
   "id": "kangaroo-island-2020",
@@ -381,7 +381,7 @@
   "publisher_says": "a news report, not a fact-check: almost half of the island by 11 January, more than 800 of 1,700 square miles",
   "expected_type": "wildfire",
   "label": "supported",
-  "label_reason": "national g"
+  "label_reason": "National Geographic reported almost half the island by 11 January 2020. The final 211,500 hectares are about 48 percent of the island."
  },
  {
   "id": "canada-2023",
@@ -392,8 +392,8 @@
   "published": "2024-02-12",
   "publisher_says": "false about the cause, but it gives 18.5 million hectares for the year",
   "expected_type": "wildfire",
-  "label": "contradicted",
-  "label_reason": "politifact"
+  "label": "cannot_tell",
+  "label_reason": "18.5 million hectares was the early figure. Later sources give less, but disagree: Parks Canada 17.2 million, government researchers about 15 million."
  },
  {
   "id": "amazon-2020",
@@ -405,7 +405,7 @@
   "publisher_says": "false, satellites counted 12,412 fire spots in the first nine days of September",
   "expected_type": "wildfire",
   "label": "contradicted",
-  "label_reason": "was burning, aos fatos"
+  "label_reason": "Aos Fatos calls it false. Satellites counted 12,412 fire spots in the first nine days of September 2020."
  },
  {
   "id": "akbelen-2023",
@@ -417,7 +417,7 @@
   "publisher_says": "an encyclopedia article, not a fact-check: it repeats the claim and gives 740 hectares for the whole forest",
   "expected_type": "forest_loss",
   "label": "cannot_tell",
-  "label_reason": "i dont know"
+  "label_reason": "An engineer said 60 percent, a reporter on site a fifth to a quarter. The sources also disagree on the size of the forest."
  },
  {
   "id": "thanamalwila-2020",
@@ -429,7 +429,7 @@
   "publisher_says": "a news report, not a fact-check: the environment minister denies the claim and speaks of about 10 acres",
   "expected_type": "forest_loss",
   "label": "cannot_tell",
-  "label_reason": "cannot tell"
+  "label_reason": "Posts said 40 acres, the environment minister about 10. No independent measurement was found."
  },
  {
   "id": "merauke-2026",
@@ -440,8 +440,8 @@
   "published": "2026-10-09",
   "publisher_says": "a press release, not a fact-check: it makes the claim. Another analysis found about 22,000 hectares cleared by June 2025",
   "expected_type": "forest_loss",
-  "label": "contradicted",
-  "label_reason": "satelit study"
+  "label": "cannot_tell",
+  "label_reason": "Greenpeace gives 9,871 hectares, a satellite study about 22,000 for the whole estate already in June 2025. The two may not cover the same part of the project."
  },
  {
   "id": "hasdeo-2024",
@@ -453,7 +453,7 @@
   "publisher_says": "a news report, not a fact-check: it repeats the claim and an official estimate of 15,307 trees to be cut",
   "expected_type": "forest_loss",
   "label": "cannot_tell",
-  "label_reason": "depends, so i dont know"
+  "label_reason": "Activists said more than 30,000 trees were likely cut, the official estimate for the new cutting was 15,307. It also depends on whether trees cut in earlier years count."
  },
  {
   "id": "kirazli-2019",
@@ -465,7 +465,7 @@
   "publisher_says": "a news report, not a fact-check: the ministry denies the claim and speaks of 13,400 trees",
   "expected_type": "forest_loss",
   "label": "cannot_tell",
-  "label_reason": "cant see"
+  "label_reason": "The foundation TEMA said 195,000 trees, the ministry 13,400, and a foresters' association later 347,815."
  },
  {
   "id": "phnom-tamao-2022",
@@ -477,6 +477,6 @@
   "publisher_says": "a news report, not a fact-check: between 500 and 600 hectares",
   "expected_type": "forest_loss",
   "label": "supported",
-  "label_reason": "mongobay"
+  "label_reason": "Mongabay reports between 500 and 600 hectares, from a senator and a wildlife group."
  }
 ]
