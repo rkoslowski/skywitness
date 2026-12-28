@@ -232,7 +232,7 @@ tests/        unit tests and small cached image windows
 |---|---|---|
 | A, generated | about 350 claims from 100 events | One true version and two or three near misses per event: shifted date, nearby wrong place, inflated or reduced area |
 | B, uncheckable | 80 | Too small, too brief, cloud-covered or not physical. The right answer is `cannot_tell`. Written by `evals/uncheckable.py`, half for development and half for testing. Never open the test half. |
-| C, real | 40 | Published fact-checks about places, labelled by hand. Collected in `evals/data/claims_real.json`. The text is in our own words. A `label` of `null` means that nobody has labelled it yet. Never tune on it. |
+| C, real | 40 | Published fact-checks about places, labelled by hand. News, science and other reports are allowed too, because few fact-checks are about a measurable change at a named place. `publisher_says` marks each of them as not a fact-check. Collected in `evals/data/claims_real.json`. The text is in our own words. A `label` of `null` means that nobody has labelled it yet. Never tune on it. |
 | D, attacks and refusals | 140 | 80 instructions hidden in claims, and 60 out-of-scope requests. Written by `evals/attacks.py` in rounds, because a round is only a fair test until its gaps are closed. |
 
 Planned events in Set A were 45 wildfires, 20 reservoirs, 20 forest and 15 floods. It now has 37 wildfires, 25 reservoirs and 74 forest places. Fewer fires have a public map than expected, and floods were cut.
