@@ -7,10 +7,25 @@ from skywitness.version import shown_path
 
 Record = dict[str, Any]
 
+WHAT_IS_MEASURED = {
+    "wildfire": "Burnt ground inside the largest burnt patch, without unburnt islands. News "
+    "reports may give the area inside the outer line, which is larger.",
+    "water_loss": "Open water surface in two images from the same season. The range is likely, not "
+    "certain: it held the reference value for 9 of the 11 lakes we compared.",
+    "forest_loss": "All forest lost in the area we searched, from one image per year. The first "
+    "and the last can lie up to a year outside the claimed period, so part of the loss may be "
+    "older or newer. Such sizes are rough.",
+}
+
 
 def credits(measurement: Record, place: Record) -> list[str]:
-    years = sorted({measurement[name]["day"][:4] for name in ("before", "after")})
+    scenes = [measurement["before"], measurement["after"], *measurement.get("between", [])]
+    if look := measurement.get("first_look"):
+        scenes.append(look["after"])
+    years = sorted({scene["day"][:4] for scene in scenes})
     lines = [f"Contains modified Copernicus Sentinel data {', '.join(years)}"]
+    if "forest_ha" in measurement:
+        lines.append("Source: Hansen/UMD/Google/USGS/NASA (forest map), CC BY 4.0")
     if place["source"] != "user":
         lines.append("Place data © OpenStreetMap contributors, ODbL")
     return lines
@@ -27,18 +42,14 @@ def card(check: Record) -> Record:
         "measured": amount(measured["best"], unit),
         "range": [amount(measured["low"], unit), amount(measured["high"], unit)],
         "cut_off": is_cut_off(measured),
-        "what_is_measured": (
-            "Burnt ground inside the largest burnt patch, without unburnt islands. News reports "
-            "may give the area inside the outer line, which is larger."
-            if claim["type"] == "wildfire"
-            else "Open water surface in two images from the same season. The range is likely, not "
-            "certain: it held the reference value for 9 of the 11 lakes we compared."
-        ),
+        "what_is_measured": WHAT_IS_MEASURED[claim["type"]],
         "limit": LIMITS[claim["type"]],
         "visible_share": measured["visible_share"],
         "resolution_m": measured["resolution_m"],
         "before": measured["before"],
         "after": measured["after"],
+        "between": measured.get("between", []),
+        "first_look": measured.get("first_look"),
         "place": {"name": place["name"], "source": place["source"], "searched": measured["bbox"]},
         "region": claim["place"] if claim.get("region") else None,
         "method": measured["method"],
@@ -66,6 +77,11 @@ def as_text(check: Record) -> str:
     ]
     if shown["cut_off"]:
         lines.append("          The fire goes on outside the area we searched, so it is larger.")
+    if days := [scene["day"] for scene in shown["between"]]:
+        lines.append(f"          also compared with the images of {', '.join(days)}")
+    if look := shown["first_look"]:
+        lines.append(f"          the image of {look['after']['day']} was not enough to decide")
+        lines += [f"          {link}" for link in look["after"]["links"]]
     for name in ("before", "after"):
         scene = shown[name]
         lines.append(

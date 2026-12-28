@@ -2,7 +2,7 @@
 
 uv run python -m evals.pipeline             print each event and what was wrong, no network
 uv run python -m evals.pipeline --record    ask the model and read the images where an answer is
-                                            missing, about 20 minutes for everything
+                                            missing, about 45 minutes for everything
 
 Only two things differ from a real check. The user is replaced: the place is the one that a user
 would confirm, and the dates stay as the model read them. And model answers and measurements come
@@ -15,27 +15,36 @@ import json
 import sys
 from collections import Counter
 from collections.abc import Iterator
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor
 from contextlib import contextmanager
 from dataclasses import asdict
 from datetime import date
 from pathlib import Path
 from statistics import median
+from threading import Lock
 from typing import Any
 
-from evals.images import DATA, EVENTS, SUFFIX, dev_boxes
+from evals.images import DATA, dev_boxes
+from evals.images import EVENTS as BASELINE_EVENTS
+from evals.images import SUFFIX as BASELINE_SUFFIX
+from evals.score import VERDICTS
 from skywitness import llm, pipeline
 from skywitness.imagery.select import NoClearPass
 from skywitness.measure import wildfire
 
 Json = dict[str, Any]
 
+# Forest claims have no baselines yet, so evals.images does not know them.
+SUFFIX = BASELINE_SUFFIX | {"forest_loss": "_forest"}
+EVENTS = BASELINE_EVENTS | {"forest_loss": ("forests.json", "name")}
+
 TODAY = date(2026, 12, 27)  # fixed, so that a replay does not depend on the day
 ANSWERS = DATA / "answers_pipeline_dev.json"
 MEASURED = DATA / "measured_pipeline_dev.json"
 # The one in use, and the plain index that it replaced, see ADR 0012.
 METHODS = {"pipeline": wildfire.METHOD, "pipeline_dnbr": wildfire.DNBR}
-AT_ONCE = 10
+AT_ONCE = 8
+IMAGES_KEPT = 40  # one takes about 15 MB
 
 
 def load(path: Path) -> Json:
@@ -93,6 +102,13 @@ def confirmed_places(kind: str) -> dict[str, Json]:
             event: {"bbox": p["bbox"], "kind": "place", "source": p["source"] or "user"}
             for event, p in places.items()
         }
+    if kind == "forest_loss":
+        forests = json.loads((DATA / EVENTS[kind][0]).read_text())
+        return {
+            p["name"]: {"bbox": p["bbox"], "kind": "place", "source": p["source"]}
+            for p in forests
+            if p["split"] == "dev"
+        }
     return {
         name: {"bbox": bbox, "kind": "reservoir", "source": "map"}
         for name, bbox in dev_boxes(kind).items()
@@ -111,7 +127,54 @@ def measure_place(claim: Json, place: Json) -> Json:
     except NoClearPass as error:
         return {"error": pipeline.no_image(error)["stop"]}
     methods = METHODS if claim["type"] == "wildfire" else {"pipeline": wildfire.METHOD}
-    return {name: pipeline.measure_change(claim, images, m)[0] for name, m in methods.items()}
+    found = {name: pipeline.measure_change(claim, images, m)[0] for name, m in methods.items()}
+    if claim["type"] in pipeline.LOOK_AGAIN_TYPES:
+        # For every claim, because the same measurement is open for one size and not for another.
+        try:
+            newer = pipeline.newer_image(images)
+            found["newer"] = pipeline.measure_change(claim, newer)[0]
+        except NoClearPass as error:
+            found["newer"] = {"error": pipeline.no_image(error)["stop"]}
+    return found
+
+
+def measurement_for(claim: Json, found: Json, name: str = "pipeline") -> Json:
+    """The one that the product would use, as `skywitness.pipeline.measure` picks it."""
+    first = found[name]
+    if name != "pipeline" or not pipeline.may_look_again(claim, first) or "error" in found["newer"]:
+        return first
+    return pipeline.choose(claim, first, found["newer"])
+
+
+@contextmanager
+def each_image_once() -> Iterator[None]:
+    """Claims about one forest place share most of their images, so read each of them once."""
+    real, lock = pipeline.closest_clear_pass, Lock()
+    known: dict[tuple[Any, ...], Future[Any]] = {}
+
+    def read(collection: str, bbox: Any, grid: Any, bands: Any, day: date) -> Any:
+        key = (collection, bbox, bands, day)
+        with lock:
+            first = key not in known
+            found = known.setdefault(key, Future())
+            for old in list(known)[:-IMAGES_KEPT]:
+                if known[old].done():
+                    del known[old]
+        if first:
+            try:
+                found.set_result(real(collection, bbox, grid, bands, day))
+            except Exception as error:
+                found.set_exception(error)
+                if not isinstance(error, NoClearPass):  # a lost connection may be back next time
+                    with lock:
+                        known.pop(key, None)
+        return found.result()
+
+    pipeline.closest_clear_pass = read
+    try:
+        yield
+    finally:
+        pipeline.closest_clear_pass = real
 
 
 def read_all(kind: str) -> list[tuple[Json, Json]]:
@@ -131,7 +194,7 @@ def check(read: Json, place: Json, measured: Json, name: str) -> Json:
         if "error" in found:
             state["stop"] = found["error"]
         else:
-            state["measurement"] = found[name]
+            state["measurement"] = measurement_for(state["claim"], found, name)
             state |= pipeline.judge(state["claim"], state["measurement"])
             if name == "pipeline":
                 state |= pipeline.word(state["claim"], state["verdict"], state["measurement"])
@@ -158,7 +221,7 @@ def record() -> None:
         known = load(MEASURED)
         missing = [key for key in wanted if key not in known]
         print(len(wanted), "measurements,", len(missing), "missing", flush=True)
-        with ThreadPoolExecutor(AT_ONCE) as pool:
+        with each_image_once(), ThreadPoolExecutor(AT_ONCE) as pool:
             for key, found in zip(
                 missing, pool.map(lambda k: measure_place(*wanted[k]), missing), strict=True
             ):
@@ -176,7 +239,10 @@ def record() -> None:
 
 
 def real_change(kind: str, unit: str) -> dict[str, float]:
-    """The reference value of each development event."""
+    """The reference value of each development event. For forest, the one in the true claim."""
+    if kind == "forest_loss":
+        claims = json.loads((DATA / f"claims{SUFFIX[kind]}_dev.json").read_text())
+        return {c["event"]: c["claimed_ha"] for c in claims if c["variant"] == "true"}
     file, name = EVENTS[kind]
     field = "burnt_ha" if kind == "wildfire" else f"loss_{unit}"
     events = json.loads((DATA / file).read_text())
@@ -217,6 +283,28 @@ def print_events(kind: str, name: str) -> None:
         print("Explanations:", dict(wording))
 
 
+def print_exaggeration(kind: str) -> None:
+    """How large an exaggeration must be to be noticed. Needs no model, only the measurements."""
+    print(f"\n## {kind}: true claims, with the size made larger\n")
+    outcomes = (*VERDICTS, "partly_checked")
+    print("| Claimed size | Claims | " + " | ".join(outcomes) + " |\n|" + "---|" * 6)
+    rows = [
+        (claim, state)
+        for claim, state in replay(kind)
+        if claim["verdict"] == "supported" and "measurement" in state
+    ]
+    for factor in (1, 2, 3, 5, 10):
+        given = Counter(
+            pipeline.judge(
+                state["claim"] | {"claimed": factor * state["claim"]["claimed"]},
+                state["measurement"],
+            )["verdict"]["outcome"]
+            for _, state in rows
+        )
+        cells = " | ".join(f"{given[v] / len(rows):.0%}" for v in outcomes)
+        print(f"| {factor} x | {len(rows)} | {cells} |")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--record", action="store_true")
@@ -226,6 +314,8 @@ def main() -> None:
     for name in METHODS:
         print_events("wildfire", name)
     print_events("water_loss", "pipeline")
+    print_events("forest_loss", "pipeline")
+    print_exaggeration("forest_loss")
 
 
 if __name__ == "__main__":

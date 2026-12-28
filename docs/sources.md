@@ -22,7 +22,9 @@ All entries were checked on **26 December 2026**, unless marked otherwise. "Test
 - **Licence and access:** as above
 - **Watch out:** pixels are **not** corrected, so subtract 1,000. Most of 2022 is missing: 6 scenes against 76 in `sentinel-2-l2a` at a site in Portugal, 14 against 149 in Greece, and 6 against 75 in California.
 
-### Sentinel-1 radar on Planetary Computer: floods
+### Sentinel-1 radar on Planetary Computer: only for the flood study
+
+Not used in the product, see [ADR 0016](adr/0016-no-flood-claims.md).
 
 - **Address:** https://planetarycomputer.microsoft.com/api/stac/v1, collection `sentinel-1-rtc`
 - **Licence:** CC BY 4.0, from the collection metadata
@@ -49,6 +51,7 @@ Not used in version 1, so its licence and limits are **unverified**. Files on Ea
 - **One activation, with products:** https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations/?code=EMSR812
 - **Terms:** [free to reproduce, distribute and adapt](https://mapping.emergency.copernicus.eu/terms-and-conditions/). Some data is restricted. Credit "© European Union, Copernicus Emergency Management Service".
 - **Content:** 363 fire and 272 flood activations since 2017. Some are risk studies (codes starting `EMSN`), not events, so filter them out.
+- **Restricted:** activations older than about May 2023 (before EMSR657) answer "403 Forbidden" and need an account. Leave them out.
 - **Limits:** none published, but the address for single activations answers "429 Too Many Requests" after about 100 requests in a short time, and stays closed for a while. Keep the answers, and wait 2 seconds between requests.
 - **Watch out:** the burnt area is "NA" in every 2026 map we checked, and the total of the activation looks unreliable: EMSR889 and EMSR890 are different fires, and both say 3,270 ha. Use only maps with their own number.
 - **Watch out:** maps made during an event are partial. One area of EMSR831 had 10 updates. Use the final map, as of its image date. Many maps come from sharper commercial images than ours.
@@ -65,6 +68,15 @@ Not used in version 1, so its licence and limits are **unverified**. Files on Ea
 - **Version:** [v1.13](https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html), covering 2000 to 2025
 - **Licence:** CC BY 4.0. Credit "Source: Hansen/UMD/Google/USGS/NASA" and cite Hansen et al. 2013.
 - **Watch out:** gives the year of loss, not the date. The authors advise against measuring area by counting pixels, so we report agreement with Hansen and not area error. Loss includes fire and harvest, not only clearing.
+
+- **Used for two things:** the tree cover of 2000 decides what counts as forest in every forest check. The year of loss is only used as the reference in evals. Both come from the same map, so agreement with it looks slightly better than it is.
+
+### PRODES, Brazil: second forest reference
+
+- **Address:** https://terrabrasilis.dpi.inpe.br/geoserver/prodes-legal-amz/ows, layer `yearly_deforestation`
+- **Licence:** CC BY-SA 4.0. Credit INPE, Brazil's space agency. Share-alike does not fit our CC BY 4.0 benchmark, so its data is never stored in the repository. Only our results are.
+- **Access:** no account. Tested on 27 December 2026.
+- **Watch out:** its year runs from August to July. It maps clearings in old forest only, not in forest that grew back or was planted, so totals cannot be compared.
 
 ### JRC Global Surface Water
 

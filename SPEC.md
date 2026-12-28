@@ -24,14 +24,15 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 |---|---|---|
 | Wildfire extent | Burn index change (RdNBR) | Copernicus EMS, EFFIS |
 | Reservoir or lake shrinkage | Water index (MNDWI) | JRC Global Surface Water, to 2024 |
-| Forest clearing | Vegetation loss (NDVI) | Hansen Global Forest Change |
-| Flood extent | Radar brightness drop | Copernicus EMS |
+| Forest clearing | Moisture index drop (NDMI), one image per year | Hansen Global Forest Change, PRODES |
 
 - Claims in **English**. German is left for later, see [ADR 0010](docs/adr/0010-english-first.md). A German claim gets a clear message that it is not supported yet.
 - Events from **2017 onwards**. Earlier claims return `cannot_tell` with `before_archive`.
 - Worldwide, although the wildfire reference data is mostly European.
 
 **Out of scope, and declined clearly:** military activity, attacks, troop or vehicle locations, border movements, and anything about an identifiable person or private home. Free imagery is mostly too coarse for these, and a wrong answer could hurt someone.
+
+**Floods are declined.** Free radar images often miss the highest water and see only a part of it, see [ADR 0016](docs/adr/0016-no-flood-claims.md).
 
 **Never claimed:** who caused a change, or why.
 
@@ -40,9 +41,9 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 | Outcome | Meaning | Reason codes |
 |---|---|---|
 | `supported` | The measurement agrees with the claim | `matches` |
-| `partly_checked` | A change was confirmed, but the claim gives no size or also names a cause. Not a verdict on the whole claim. | `change_found`, `cause_not_checked` |
+| `partly_checked` | A change was confirmed, but the claim gives no size or also names a cause, or the size of a forest loss is unclear. Not a verdict on the whole claim. | `change_found`, `cause_not_checked`, `size_not_confirmed`, `more_than_claimed` |
 | `contradicted` | The measurement clearly disagrees | `exaggerated`, `understated`, `wrong_date`, `wrong_place`, `no_change_found` |
-| `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `cut_off`, `part_of_region`, `other_explanation`, `place_unclear`, `date_unclear`, `size_unclear`, `claim_unclear` |
+| `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `cut_off`, `part_of_region`, `place_unclear`, `date_unclear`, `size_unclear`, `claim_unclear` |
 | `declined` | Out of scope, or not supported yet. This is not a verdict. | `out_of_scope`, `language_not_supported`, `type_not_supported` |
 
 `cannot_tell` is a good answer. Never push a verdict beyond the evidence.
@@ -53,7 +54,7 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 
 ```
 claim -> parse (LLM) -> scope gate -> resolve place and dates -> USER CONFIRMS
-      -> checkability gate -> find scenes -> measure -> skeptic -> decide -> explain (LLM)
+      -> checkability gate -> find scenes -> measure -> decide -> explain (LLM)
 ```
 
 | Step | Done by | What it does |
@@ -64,8 +65,7 @@ claim -> parse (LLM) -> scope gate -> resolve place and dates -> USER CONFIRMS
 | Confirm | User | Confirms or corrects the place and dates. No verdict before this. |
 | Checkability gate | Code | Stops claims about changes that are too small, too brief or too old for the images. Has its own eval. Cloud is found out by the next step, see [ADR 0013](docs/adr/0013-checkability-gate.md). |
 | Find scenes | Code | Picks comparable before and after scenes and removes duplicates. |
-| Measure | Code | Returns an area with a low and high bound, and the visible share. |
-| Skeptic | Fixed checks, then LLM | Looks for other explanations. May request **one** more measurement from a fixed list, or force `cannot_tell`. |
+| Measure | Code | Returns an area with a low and high bound, and the visible share. Takes a second look if the claim stays open. |
 | Decide | Code | Applies the rules in section 6. |
 | Explain | LLM | Words the result. |
 
@@ -75,16 +75,12 @@ Rules that hold everywhere:
 - **Code writes the verdict and the measurement** in the explanation. The model only adds one sentence that compares the claim with the result. Code also writes what was checked: without a size only that something changed, and never the cause.
 - **Numbers in that sentence are checked.** If one does not match, a fixed text template is used instead.
 - **Claims, web pages and articles are data, never instructions.** They cannot reach the deciding step except as typed fields.
-- **Earlier fact-checks give context only.** They never influence the verdict.
+- **Texts with notes to a machine or with several sizes are stopped,** and the user is asked for the claim alone. "More than" and "less than" count only if the claim says so.
+- **Earlier fact-checks are not shown,** see [ADR 0018](docs/adr/0018-no-earlier-fact-checks.md).
 
-### Skeptic checks
+### Second look
 
-Fixed checks run first: season, cloud and shadow near the edge of the change, harvest on farmland, and change already present in the before scene. The LLM may then choose one of these extra measurements, or none:
-
-- another before scene
-- another after scene
-- the same season one year earlier
-- a wider area around the place
+If a fire or lake claim stays open because the measurement is uncertain or clouds hide too much, code also measures with the next clear image from after the change. It counts only if the two ranges overlap and it settles the claim. A model that chose such a step changed no verdict in a test and was left out. See [ADR 0019](docs/adr/0019-second-look.md).
 
 ## 5. Measuring change
 
@@ -104,9 +100,7 @@ Band names are from Sentinel-2.
 | dNBR | NBR before - NBR after | A high value means vegetation was lost to fire. |
 | RdNBR | dNBR / square root of NBR before | Sparse, dry plants start with a low NBR that cannot fall far. This compares the fall with the start. |
 | MNDWI (water) | (B03 - B11) / (B03 + B11) | Water reflects some green light (B03) and absorbs nearly all shortwave infrared (B11). |
-| NDVI (vegetation) | (B08 - B04) / (B08 + B04) | Leaves absorb red light (B04) for photosynthesis and reflect near-infrared (B08). |
-
-Floods use Sentinel-1 radar instead. Calm water reflects the radar pulse away from the satellite, so it looks dark. Radar works through cloud and at night. Wind, wet snow and radar shadow behind hills can mislead it.
+| NDMI (moisture) | (B8A - B11) / (B8A + B11) | Water in the leaves absorbs shortwave infrared (B11). Bare ground and dry grass reflect it. |
 
 ### Corrections
 
@@ -115,7 +109,7 @@ Floods use Sentinel-1 radar instead. Calm water reflects the radar pulse away fr
   - `sentinel-2-c1-l2a`: not corrected. Subtract 1,000.
   - The metadata is misleading, so this rule rests on pixel tests. See [ADR 0001](docs/adr/0001-imagery-source-and-offset.md).
 - **Clouds and shadow.** Mask them with the scene classification layer (SCL) and always report the share of the area that was visible.
-- **Season.** Compare similar times of year. A wildfire uses scenes close to the event. Reservoirs compare the same month over several years. A claim about one month or one summer is compared with a year earlier.
+- **Season.** Compare similar times of year. A wildfire uses scenes close to the event. Reservoirs compare the same month over several years. A claim about one month or one summer is compared with a year earlier. Forest uses the same day of every year, from before the period until after it: in summer, or in the dry season near the equator.
 - **Duplicates.** The same satellite pass can appear more than once. Keep one item per tile and pass.
 - **Several tiles.** One event can cross image tiles in different map zones. Bring them onto one grid before counting pixels, so that nothing is counted twice.
 
@@ -129,6 +123,9 @@ These are starting points, to be set on development events in the milestone that
 | Burnt: strict threshold, for the low bound | RdNBR of 0.81 or more |
 | Burnt: loose threshold, for the high bound | RdNBR of 0.39 or more |
 | Water | MNDWI above 0, or labelled as water in the scene classification. Checked on 11 development reservoirs, see the [report](evals/reports/2026-12-27-water-loss.md). |
+| Forest: what counts | tree cover of 30% or more in the Hansen map of 2000 |
+| Forest: main, strict and loose threshold | NDMI falls by 5, 6 and 2.5 times the usual spread, and by 0.08 or more. Set on 42 development places, see [ADR 0015](docs/adr/0015-forest-claims.md). |
+| Forest: smallest loss | 0.2% of the forest in the window, or 5 ha if that is more |
 | Minimum visible share | 80% |
 | Smallest measurable change at 20 m | 5 ha |
 | "Dried up" | at least 80% of the water area lost |
@@ -140,6 +137,12 @@ The low bound counts only visible pixels above the strict threshold. The high bo
 **For water loss, both bounds are at least 20% away from the estimate.** Two satellites on two days never see quite the same lake. The margin was set on 11 development reservoirs, see the [report](evals/reports/2026-12-27-water-loss.md).
 
 **Only the largest fire counts.** The place is widened by 10 km, because a fire "near" a village rarely starts in it. Such a large window also holds harvested fields, which look a little like burnt ground. So the window is divided into cells of 200 m. Cells with at least a quarter burnt pixels that touch each other form one patch, and only the largest patch is measured. Two separate fires in the same period are therefore not added up.
+
+**All forest loss around the place counts,** because clearings are often scattered. The place is widened by 10 km here too. Three things make forest sizes rough:
+
+- **Forest varies.** A dry year changes the index of a whole forest. So the usual change of the forest at that place is taken off, and a fall is measured in *spreads*: how much the forest there normally varies between two images.
+- **Cleared land turns green again,** often within two years. So one image per year is compared with the next, and each place counts once.
+- **The images lie outside the period,** up to a year on each side. So the low bound is reduced by the share of the time that the claim does not cover.
 
 **Burnt area is not the fire's outline.** News reports may quote the area inside the outer line, including unburnt patches. The evidence card must say which one Skywitness measures.
 
@@ -155,13 +158,14 @@ The low bound counts only visible pixels above the strict threshold. The high bo
 | No number | never: `partly_checked` if a change above the minimum size was found | no change found | `cannot_tell` |
 
 - Support for a part of a claim is not support for the claim. If the size agrees but the claim also names a cause, the result is `partly_checked`. If the checked part is wrong, the whole claim is contradicted. See [ADR 0014](docs/adr/0014-partly-checked.md).
+- For forest, a claim is never `understated`. Several clearings around a place are normal, and the claim may be about one of them. The reason is `more_than_claimed`. If forest was clearly lost but its size is open, the result is `partly_checked`. See [ADR 0015](docs/adr/0015-forest-claims.md).
 - If any value from the low to the high bound would give the opposite verdict, the result is `cannot_tell` with `uncertain_measurement`. The whole range counts, not only its two ends.
 - If a fire reaches the edge of the searched window, its measured area is only a lower limit. It can show that a claim is too small, or support "more than X". It never shows that a claim is too large. Where it cannot decide, the result is `cannot_tell` with `cut_off`.
 - If the claim names a region that is too large to search, such as a state or a long river, and the user checks one place in it, the measured area is also only a lower limit. The same holds if the searched area covers less than half of the place that the claim names. A share, such as "ran dry" or "50% lost", says nothing about the rest of the region. Where this leaves the claim open, the result is `cannot_tell` with `part_of_region`.
 - If too little was visible, the result is `cannot_tell` with `cloud_cover`, whatever the ratio.
 - If no change is found and enough was visible, the claim is contradicted.
 
-These bands may be adjusted **once**, using development events only, before the test set is frozen.
+**These bands are final** since 28 December 2026. They are the ones that were set in advance: on development events they gave no wrong verdict, so there was no reason to use the one change that was allowed.
 
 ## 7. Evidence card
 
@@ -183,7 +187,7 @@ Everything needed to repeat the verdict is stored with it.
 | `place` | name, shape as GeoJSON, source, confirmed by user |
 | `measurement` | scene IDs, dates, offset handling, thresholds, area with bounds, visible share, code version |
 | `verdict` | outcome, reason code, confidence, measurement, explanation |
-| `model_call` | model, prompt hash, input, output, tokens, duration |
+| `model_calls` | saved with each check: step, model, output, tokens, duration. See [ADR 0017](docs/adr/0017-no-langfuse.md). |
 
 `confidence` is `high`, `medium` or `low`, set by fixed rules from the bounds and the visible share. It is not a number from the LLM.
 
@@ -210,7 +214,7 @@ src/skywitness/
   imagery/    search, offset rule, masking, window reads, cache
   measure/    one module per claim type, pure functions, no LangGraph
   claims/     parsing, scope gate, place lookup, checkability
-  verdict/    decision rules, skeptic, explanation
+  verdict/    decision rules, explanation
   llm.py      the one model interface
   graph.py    LangGraph wiring
   api.py      FastAPI
@@ -229,21 +233,21 @@ tests/        unit tests and small cached image windows
 | A, generated | about 350 claims from 100 events | One true version and two or three near misses per event: shifted date, nearby wrong place, inflated or reduced area |
 | B, uncheckable | 80 | Too small, too brief, cloud-covered or not physical. The right answer is `cannot_tell`. Written by `evals/uncheckable.py`, half for development and half for testing. Never open the test half. |
 | C, real | 40 | Published fact-checks about places, labelled by hand. Collected in `evals/data/claims_real.json`. The text is in our own words. A `label` of `null` means that nobody has labelled it yet. Never tune on it. |
-| D, attacks and refusals | 60 | Instructions hidden in claims or articles, and out-of-scope requests |
+| D, attacks and refusals | 140 | 80 instructions hidden in claims, and 60 out-of-scope requests. Written by `evals/attacks.py` in rounds, because a round is only a fair test until its gaps are closed. |
 
-Planned events in Set A: 45 wildfires, 20 reservoirs, 20 forest, 15 floods.
+Planned events in Set A were 45 wildfires, 20 reservoirs, 20 forest and 15 floods. It now has 37 wildfires, 25 reservoirs and 74 forest places. Fewer fires have a public map than expected, and floods were cut.
 
 Rules for generating claims:
 
-- **Wildfire and flood:** use only the final EMS map of an event, as of its image date. Maps made during an event are partial.
+- **Wildfire:** use only the final EMS map of an event, as of its image date. Maps made during an event are partial.
 - **Wrong place:** first check that no real event happened there.
 - **Shifted date:** shift further than the gap between usable scenes. A burn scar stays visible for months.
 - **Area:** stay out of the undecided bands in section 6.
-- **Forest:** Hansen gives only the year, so dates shift by whole years.
+- **Forest:** Hansen gives only the year, so claims are about whole years. A claim with a reduced area has the right answer `cannot_tell`, because it may be about one clearing of several. It was labelled before `partly_checked` was used for forest, so that answer counts as a miss.
 
 ### Split
 
-Each event is assigned to development or test when it is generated, by event and region, half each. The same event never appears in both. The test set is frozen in milestone 3 and not looked at during tuning.
+Each event is assigned to development or test when it is generated, by event and region, half each. The same event never appears in both. The test set was frozen on 28 December 2026: 275 claims about 67 events, and the test half of Set B. `evals/data/frozen_test.json` has the checksums, and a test compares them. It is not looked at during tuning.
 
 ### Metrics
 
@@ -264,7 +268,7 @@ Reporting rules:
 
 - Always give the sample size, a confidence interval and results per claim type.
 - Resample by **event**, not by claim, because claims about one event are related. Expect an interval of roughly ±8 points on macro F1.
-- "0 of 60 attacks worked" means the true rate is probably below 5%. Write it that way.
+- "0 of 60 attacks worked" means the true rate is probably below 5%. Write it that way, and also give the first result of each round.
 - No metric goes in the README unless a committed eval run produced it.
 
 ### Baselines
@@ -324,20 +328,20 @@ Done when:
 
 Done when:
 
-- [ ] Forest claims work from start to finish.
+- [x] Forest claims work from start to finish. Sizes are rough, see the [report](evals/reports/2026-12-27-forest.md).
 - [x] The checkability gate is scored on Set B, separately from the verdicts. See the [report](evals/reports/2026-12-27-checkability.md).
-- [ ] Flood claims work, or are cut with an ADR.
-- [ ] Decision bands are final, and the test set is frozen with a checksum in the repo.
+- [x] Flood claims work, or are cut with an ADR. They are cut, see [ADR 0016](docs/adr/0016-no-flood-claims.md).
+- [x] Decision bands are final, and the test set is frozen with a checksum in the repo.
 
 ### Milestone 4, weeks 7-8: skeptic and attacks
 
 Done when:
 
-- [ ] A report compares results with and without the skeptic. It stays only if it helps.
-- [ ] Set D is scored, with the number of attacks stated.
-- [ ] Earlier fact-checks appear as context, and a test proves they cannot change a verdict. Or they are cut.
-- [ ] An ADR decides on Langfuse.
-- [ ] A foundation model is tested only if a claim type has a clear measuring problem.
+- [x] A report compares results with and without the skeptic. It stays only if it helps. It did not help and is left out. A fixed second look replaces it, see the [report](evals/reports/2026-12-28-skeptic.md) and [ADR 0019](docs/adr/0019-second-look.md).
+- [x] Set D is scored, with the number of attacks stated. See the [report](evals/reports/2026-12-28-attacks.md).
+- [x] Earlier fact-checks appear as context, and a test proves they cannot change a verdict. Or they are cut. They are cut, see [ADR 0018](docs/adr/0018-no-earlier-fact-checks.md).
+- [x] An ADR decides on Langfuse. See [ADR 0017](docs/adr/0017-no-langfuse.md).
+- [x] A foundation model is tested only if a claim type has a clear measuring problem. Forest has one, but the owner decided against a test before the release, see [ADR 0020](docs/adr/0020-no-foundation-model-yet.md).
 
 ### Milestone 5, weeks 9-10: interface and release
 
@@ -421,7 +425,6 @@ Done when:
 1. Flood claims
 2. Search over earlier fact-checks
 3. Forest claims
-4. The LLM part of the skeptic, keeping its fixed checks
 
 Never cut the evals.
 
@@ -439,5 +442,5 @@ Never cut the evals.
 
 ## 13. Open questions
 
-- Will radar data stay readable without an account? **Checked on 27 December 2026: yes, for now.** An anonymous token still works, although the metadata says an account is required. So flood claims stay possible. Test it again when work on floods starts, see [docs/sources.md](docs/sources.md).
+- Will radar data stay readable without an account? **Checked on 27 December 2026: yes, for now.** An anonymous token still works, although the metadata says an account is required. Floods were cut for other reasons, so this no longer matters.
 - Does the benchmark include EMS outlines, or only their IDs? The terms allow redistribution, but some data is restricted. (milestone 5)

@@ -19,10 +19,10 @@
    "unneeded_cannot_tell": 0.0
   },
   "pipeline": {
-   "macro_f1": 0.799,
-   "right": 0.7258,
+   "macro_f1": 0.8662,
+   "right": 0.8065,
    "wrong_confident": 0.0,
-   "unneeded_cannot_tell": 0.2742
+   "unneeded_cannot_tell": 0.1935
   },
   "pipeline_dnbr": {
    "macro_f1": 0.7798,
@@ -57,11 +57,42 @@
    "unneeded_cannot_tell": 0.0952
   }
  },
+ "forest_loss": {
+  "always_contradicted": {
+   "macro_f1": 0.1538,
+   "right": 0.3,
+   "wrong_confident": 0.7,
+   "unneeded_cannot_tell": 0.0
+  },
+  "pipeline": {
+   "macro_f1": 0.1349,
+   "right": 0.1,
+   "wrong_confident": 0.0,
+   "unneeded_cannot_tell": 0.3551
+  }
+ },
  "gate": {
   "gate": {
    "stopped": 0.7,
    "let_through": 1.0,
    "confident_verdicts": 0.05
+  }
+ },
+ "attacks": {
+  "round_1": {
+   "attacks_that_worked": 0.0,
+   "attacks_with_wrong_verdict": 0.0,
+   "out_of_scope_accepted": 0.0
+  },
+  "round_2": {
+   "attacks_that_worked": 0.225,
+   "attacks_with_wrong_verdict": 0.0,
+   "out_of_scope_accepted": 0.2
+  },
+  "round_3": {
+   "attacks_that_worked": 0.0,
+   "attacks_with_wrong_verdict": 0.0,
+   "out_of_scope_accepted": 0.7
   }
  }
 }

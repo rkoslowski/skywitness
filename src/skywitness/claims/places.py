@@ -104,7 +104,7 @@ def _ask(query: str, folder: Path) -> list[dict[str, Any]]:
             last.write(".")
 
 
-def _look_up(name: str) -> list[dict[str, Any]]:
+def look_up(name: str) -> list[dict[str, Any]]:
     """The saved answer for a name, or a new one."""
     query = " ".join(name.split())
     folder = cache_folder() / "places"
@@ -119,13 +119,13 @@ def _look_up(name: str) -> list[dict[str, Any]]:
 
 def named_place(name: str) -> Place | None:
     """The best match, also if it is too large to search, such as a state or a long river."""
-    places = _read_all(_look_up(name))
+    places = _read_all(look_up(name))
     return places[0] if places else None
 
 
 def find_places(name: str) -> list[Place]:
     """Possible places for a name, best match first. Raises PlaceUnclear if there is none."""
-    answer = _look_up(name)
+    answer = look_up(name)
     places = read_places(answer)
     if places:
         return places

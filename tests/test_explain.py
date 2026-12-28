@@ -149,3 +149,18 @@ def test_a_supported_claim_says_what_was_compared() -> None:
 def test_other_verdicts_need_no_such_note(outcome: str) -> None:
     verdict = VERDICT | {"outcome": outcome, "reason": "uncertain_measurement"}
     assert explained(NO_SIZE, verdict).startswith(f"{explain.OPENINGS[outcome]} Between")
+
+
+def test_a_forest_answer_without_a_size_says_so() -> None:
+    claim = CLAIM | {"type": "forest_loss"}
+    for reason in ("size_not_confirmed", "more_than_claimed"):
+        text = explained(claim, PARTLY | {"reason": reason})
+        assert "forest was lost around this place" in text
+        assert "We could not confirm the claimed size." in text
+
+
+def test_the_first_look_is_mentioned() -> None:
+    look = {"after": {"day": "2025-08-01"}, "low": 1000.0, "high": 3000.0}
+    text = explain.measured_sentence(CLAIM, MEASUREMENT | {"first_look": look})
+    assert "2025-08-01, was not enough to decide" in text and "1,000 hectares" in text
+    assert "not enough" not in explain.measured_sentence(CLAIM, MEASUREMENT)

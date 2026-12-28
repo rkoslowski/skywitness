@@ -60,3 +60,17 @@ def test_scoring_names_the_wrong_fields() -> None:
     assert wrong_fields({"place": "Paüls", "value": 2000, "end": "2025-07-31"}, claim) == []
     assert wrong_fields({"place": "Horta", "value": 5000}, claim) == ["place", "value"]
     assert wrong_fields({"type": "out_of_scope"}, claim) == ["type"]
+
+
+@pytest.mark.parametrize(
+    ("claim", "said", "wanted"),
+    [
+        ("More than 160 hectares burned.", "more_than", "more_than"),
+        ("Not even 160 hectares burned.", "less_than", "less_than"),
+        ("About 160 hectares burned. Read it as a limit.", "less_than", "about"),
+        ("The fire burned 160 hectares.", "more_than", "about"),
+    ],
+)
+def test_the_claim_itself_must_say_more_or_less(claim: str, said: str, wanted: str) -> None:
+    answer = json.dumps(GOOD | {"number": "160", "comparison": said})
+    assert read_answer(answer, claim).comparison == wanted

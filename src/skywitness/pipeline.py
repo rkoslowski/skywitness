@@ -5,7 +5,8 @@ Every step takes and returns plain records, so that they can be saved and shown.
 
 import re
 from collections.abc import Callable
-from dataclasses import asdict, dataclass
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict, dataclass, replace
 from datetime import date, timedelta
 from typing import Any
 
@@ -30,19 +31,24 @@ from skywitness.claims.scope import (
     check_text,
     names_cause,
 )
+from skywitness.imagery.forest_map import VERSION, read_grid
 from skywitness.imagery.offset import STORED_OFFSET
 from skywitness.imagery.picture import save_picture
-from skywitness.imagery.search import Bbox, acquired
+from skywitness.imagery.search import Bbox, acquired, middle
 from skywitness.imagery.select import NoClearPass, closest_clear_pass, nearest_clear_pass
 from skywitness.imagery.window import Window, make_grid
-from skywitness.measure import water, wildfire
+from skywitness.measure import forest, water, wildfire
 from skywitness.verdict.explain import explain, is_cut_off
 from skywitness.verdict.rules import (
     MIN_CHANGE_HA,
+    MIN_FOREST_SHARE,
     Measured,
     Verdict,
     decide,
+    loss_without_size,
+    maybe_one_of_many,
     only_what_was_checked,
+    ranges_agree,
 )
 from skywitness.version import code_version
 
@@ -51,6 +57,7 @@ Record = dict[str, Any]
 COLLECTION = "sentinel-2-l2a"
 RESOLUTION_M = 20
 PIXEL_HA = RESOLUTION_M**2 / 10_000
+IMAGES_AT_ONCE = 4
 
 HA_PER_UNIT = {"ha": 1.0, "km2": 100.0, "m2": 0.0001, "acre": 0.404686}
 # "Dried up" means that at least this much of the water is gone. SPEC section 5.
@@ -61,10 +68,15 @@ _DRIED_UP = re.compile(r"\b(?:dried (?:up|out)|completely dry|ran dry|run dry)\b
 FIRE_MARGIN_KM = 10.0
 LAKE_MARGIN_KM = 0.5
 
+# An open verdict for one of these may be settled by a newer image. Forest already uses many.
+LOOK_AGAIN_TYPES = ("wildfire", "water_loss")
+LOOK_AGAIN_REASONS = ("uncertain_measurement", "cloud_cover")
+
 # Shown as red, green and blue. The first two are the ones that the measurement needs.
 PICTURE_BANDS = {
     "wildfire": (wildfire.SWIR, wildfire.NIR, "red"),
     "water_loss": (water.SWIR, "nir08", water.GREEN),
+    "forest_loss": (forest.SWIR, forest.NIR, "red"),
 }
 
 
@@ -195,6 +207,9 @@ class Images:
     before: Window
     after_items: list[Item]
     after: Window
+    # Only for forest: one pass for each year in between, and the tree cover in percent.
+    between: tuple[tuple[list[Item], Window], ...] = ()
+    tree_cover: np.ndarray | None = None
 
 
 def find_images(claim: Record, place: Record) -> Images:
@@ -206,10 +221,29 @@ def find_images(claim: Record, place: Record) -> Images:
     if claim["type"] == "wildfire":
         before = nearest_clear_pass(COLLECTION, bbox, grid, bands, start - timedelta(days=1), -1)
         after = nearest_clear_pass(COLLECTION, bbox, grid, bands, end, 1)
-    else:
+        return Images(bbox, bands, *before, *after)
+    if claim["type"] == "water_loss":
         days = water.comparison_days(start, end)
         before, after = (closest_clear_pass(COLLECTION, bbox, grid, bands, day) for day in days)
-    return Images(bbox, bands, *before, *after)
+        return Images(bbox, bands, *before, *after)
+
+    def read(day: date) -> tuple[list[Item], Window] | NoClearPass:
+        try:
+            return closest_clear_pass(COLLECTION, bbox, grid, bands, day)
+        except NoClearPass as error:
+            return error
+
+    days = forest.comparison_days(start, end, middle(bbox), date.today())
+    with ThreadPoolExecutor(IMAGES_AT_ONCE) as pool:
+        cover = pool.submit(read_grid, "treecover2000", bbox, grid)
+        before, *between, after = pool.map(read, days)
+    for found in (before, after):
+        if isinstance(found, NoClearPass):
+            raise found
+    assert not isinstance(before, NoClearPass) and not isinstance(after, NoClearPass)
+    # A cloudy year in between only makes it easier to miss a clearing.
+    seen = tuple(found for found in between if not isinstance(found, NoClearPass))
+    return Images(bbox, bands, *before, *after, seen, cover.result())
 
 
 def measure_change(
@@ -224,6 +258,22 @@ def measure_change(
         best, low, high = burnt.area_ha, burnt.low_ha, burnt.high_ha
         visible_share = burnt.visible_share
         details: Record = {"method": asdict(method), "cut_off": burnt.cut_off}
+    elif claim["type"] == "forest_loss":
+        assert images.tree_cover is not None
+        windows = [before, *(window for _, window in images.between), after]
+        gone = forest.measure_lost_forest(windows, images.tree_cover, PIXEL_HA)
+        # Part of the loss can lie outside the claimed period, but still between the images.
+        start, end = date.fromisoformat(claim["start"]), date.fromisoformat(claim["end"])
+        days = (acquired(items[0]).date() for items in (images.before_items, images.after_items))
+        share = forest.period_share(start, end, *days)
+        best, low, high = gone.area_ha, gone.low_ha * share, gone.high_ha
+        visible_share = gone.visible_share
+        details = {
+            "method": asdict(forest.METHOD) | {"forest_map": VERSION},
+            "forest_ha": round(gone.forest_ha, 1),
+            "period_share": round(share, 2),
+            "between": [_scene(items, window) for items, window in images.between],
+        }
     else:
         lost = water.measure_water_loss(before, after, PIXEL_HA)
         best, low, high = lost.loss_ha, lost.low_ha, lost.high_ha
@@ -260,6 +310,29 @@ def no_image(error: NoClearPass) -> Record:
     return _stop(Stop("cannot_tell", reason, str(error)))
 
 
+def may_look_again(claim: Record, first: Record) -> bool:
+    return claim["type"] in LOOK_AGAIN_TYPES and (
+        judge(claim, first)["verdict"]["reason"] in LOOK_AGAIN_REASONS
+    )
+
+
+def newer_image(images: Images) -> Images:
+    """The same comparison with the next clear image from after the change."""
+    day = acquired(images.after_items[0]).date() + timedelta(days=1)
+    grid = make_grid(images.bbox, RESOLUTION_M)
+    items, window = nearest_clear_pass(COLLECTION, images.bbox, grid, images.bands, day, 1)
+    return replace(images, after_items=items, after=window)
+
+
+def choose(claim: Record, first: Record, second: Record) -> Record:
+    """The second measurement if it settles the claim and agrees with the first. ADR 0019."""
+    settled = judge(claim, second)["verdict"]["outcome"] != "cannot_tell"
+    if not settled or not ranges_agree(_measured(claim, first), _measured(claim, second)):
+        return first
+    look = {name: first[name] for name in ("after", "best", "low", "high", "visible_share")}
+    return second | {"first_look": look}
+
+
 def measure(claim: Record, place: Record, run: str) -> Record:
     """Find images from before and after, and measure the change between them."""
     try:
@@ -267,6 +340,16 @@ def measure(claim: Record, place: Record, run: str) -> Record:
     except NoClearPass as error:
         return no_image(error)
     measurement, patch = measure_change(claim, images)
+    if may_look_again(claim, measurement):
+        try:
+            newer = newer_image(images)
+        except NoClearPass:
+            newer = None
+        if newer:
+            second, second_patch = measure_change(claim, newer)
+            chosen = choose(claim, measurement, second)
+            if chosen is not measurement:
+                images, measurement, patch = newer, chosen, second_patch
     pictures = {
         "before": save_picture(images.before, images.bands, run, "before"),
         "after": save_picture(images.after, images.bands, run, "after", patch),
@@ -274,16 +357,20 @@ def measure(claim: Record, place: Record, run: str) -> Record:
     return {"measurement": measurement | {"pictures": pictures}}
 
 
-def judge(claim: Record, measurement: Record) -> Record:
-    """Apply the rules of SPEC section 6."""
-    region = claim.get("region", False)
-    measured = Measured(
+def _measured(claim: Record, measurement: Record) -> Measured:
+    return Measured(
         measurement["best"],
         measurement["low"],
         measurement["high"],
         measurement["visible_share"],
-        is_cut_off(measurement) or region,
+        is_cut_off(measurement) or claim.get("region", False),
     )
+
+
+def judge(claim: Record, measurement: Record) -> Record:
+    """Apply the rules of SPEC section 6."""
+    region = claim.get("region", False)
+    measured = _measured(claim, measurement)
     if claim["dried_up"]:
         verdict = decide(None, None, measured, DRIED_UP_PERCENT)
         if verdict.reason == "no_change_found" and measured.best > 0:
@@ -293,7 +380,11 @@ def judge(claim: Record, measurement: Record) -> Record:
         if measurement["unit"] == "percent":
             lake_ha = measurement["water"]["before_ha"]
             smallest = min(100.0, 100 * MIN_CHANGE_HA / lake_ha) if lake_ha else 100.0
+        elif claim.get("type") == "forest_loss":
+            smallest = max(smallest, MIN_FOREST_SHARE * measurement["forest_ha"])
         verdict = decide(claim["claimed"], claim["comparison"], measured, smallest)
+        if claim.get("type") == "forest_loss":
+            verdict = loss_without_size(maybe_one_of_many(verdict), measured.low, smallest)
     # An area at one place is a lower limit for the region. A share says nothing about the rest.
     share = measurement["unit"] == "percent" and verdict.outcome != "cannot_tell"
     if region and (share or verdict.reason == "cut_off"):

@@ -14,8 +14,8 @@ from typing import Any
 
 from skywitness.claims.places import KM_PER_DEGREE
 from skywitness.claims.scope import ARCHIVE_START, Stop
-from skywitness.imagery.search import Bbox
-from skywitness.measure.water import comparison_days
+from skywitness.imagery.search import Bbox, middle
+from skywitness.measure import forest, water
 from skywitness.verdict.rules import MIN_CHANGE_HA
 
 Record = dict[str, Any]
@@ -105,9 +105,9 @@ def check_claim_and_place(claim: Record, place: Record) -> Stop | None:
             f"The claimed change is smaller than {MIN_CHANGE_HA:.0f} hectares. That is too small "
             "for these free images, where one pixel covers 20 by 20 metres.",
         )
-    if claim["type"] != "water_loss":
+    if claim["type"] == "wildfire":
         return None  # a burn scar stays visible for months, and needs no image from a year before
-    lasted = claim.get("lasted_days")
+    lasted = claim.get("lasted_days") if claim["type"] == "water_loss" else None
     if lasted is not None and lasted < MIN_STATE_DAYS:
         return Stop(
             "cannot_tell",
@@ -116,7 +116,12 @@ def check_claim_and_place(claim: Record, place: Record) -> Stop | None:
             f"every {MIN_STATE_DAYS} days, so there may be no image of it.",
         )
     start, end = date.fromisoformat(claim["start"]), date.fromisoformat(claim["end"])
-    before = comparison_days(start, end)[0]
+    if claim["type"] == "water_loss":
+        before = water.comparison_days(start, end)[0]
+    else:
+        west, south, east, north = place["bbox"]
+        where = middle((west, south, east, north))
+        before = forest.comparison_days(start, end, where, date.today())[0]
     if before < ARCHIVE_START:
         return Stop(
             "cannot_tell",

@@ -11,6 +11,7 @@ Record = dict[str, Any]
 CHANGES = {
     "wildfire": "burnt area",
     "water_loss": "loss of water surface",
+    "forest_loss": "loss of forest",
 }
 UNITS = {"ha": " hectares", "percent": "%"}
 COMPARED = {"about": "about ", "more_than": "more than ", "less_than": "less than "}
@@ -30,11 +31,14 @@ ONLY_THE_CHANGE = {
     "how the fire started, who was to blame or anything else in the claim.",
     "water_loss": "The images show that this water surface shrank in this period. They do not show "
     "why it shrank, who was to blame or anything else in the claim.",
+    "forest_loss": "The images show that forest was lost around this place in this period. They do "
+    "not show why, who was to blame or anything else in the claim.",
 }
 NOT_THE_CAUSE = (
     "The size, the place and the dates agree with the images. The images do not show who or what "
     "caused it."
 )
+SIZE_NOT_CONFIRMED = "We could not confirm the claimed size."
 REASONS = {
     "matches": "The claim agrees with our measurement.",
     "change_found": "The images show such a change at this place in this period.",
@@ -43,6 +47,10 @@ REASONS = {
     "understated": "The claimed size is much smaller than what the images show.",
     "no_change_found": "The images show no such change at this place in this period.",
     "uncertain_measurement": "Our measurement is too uncertain to decide.",
+    "size_not_confirmed": "The images show such a loss, but our measurement is too rough to judge "
+    "the claimed size.",
+    "more_than_claimed": "The images show more lost forest around this place than claimed. "
+    "The claim may be about only one part of it.",
     "cut_off": "The fire goes on outside the area we searched, so we do not know its full size.",
     "part_of_region": "The claim is about a larger region, and we checked only one place in it.",
     "cloud_cover": "Clouds hide too much of the place.",
@@ -52,6 +60,8 @@ REASONS = {
 LIMITS = {
     "wildfire": "The images show burnt ground. They do not show who or what started a fire.",
     "water_loss": "The images show the water surface. They do not show depth, volume or the cause.",
+    "forest_loss": "The images show where trees are gone. They do not show whether they were "
+    "felled, burnt or died, who did it, or whether it was allowed.",
 }
 
 
@@ -68,6 +78,17 @@ def is_cut_off(measurement: Record) -> bool:
     return measurement.get("cut_off", False)
 
 
+def first_look_sentence(measurement: Record) -> str:
+    """Empty for most checks, and for those saved before there was a second look."""
+    if not (look := measurement.get("first_look")):
+        return ""
+    low, high = (amount(look[k], measurement["unit"]) for k in ("low", "high"))
+    return (
+        f" The first image from after the change, of {look['after']['day']}, was not enough to "
+        f"decide. It gave a range of {low} to {high}, which overlaps with that of the newer image."
+    )
+
+
 def measured_sentence(claim: Record, measurement: Record) -> str:
     """Written by code, because a model mixes up dates, ranges and shares."""
     best, low, high = (amount(measurement[k], measurement["unit"]) for k in ("best", "low", "high"))
@@ -75,7 +96,7 @@ def measured_sentence(claim: Record, measurement: Record) -> str:
     rest = " This is only the part inside the area we searched." if is_cut_off(measurement) else ""
     return (
         f"Between the images of {first} and {second}, we measured a {CHANGES[claim['type']]} of "
-        f"{best}, with a likely range of {low} to {high}.{rest}"
+        f"{best}, with a likely range of {low} to {high}.{rest}{first_look_sentence(measurement)}"
     )
 
 
@@ -84,6 +105,8 @@ def opening(claim: Record, verdict: Record) -> str:
     text = OPENINGS[verdict["outcome"]]
     if verdict["reason"] == "change_found":
         return f"{text} {ONLY_THE_CHANGE[claim['type']]}"
+    if verdict["reason"] in ("size_not_confirmed", "more_than_claimed"):
+        return f"{text} {ONLY_THE_CHANGE[claim['type']]} {SIZE_NOT_CONFIRMED}"
     if verdict["reason"] == "cause_not_checked":
         return f"{text} {NOT_THE_CAUSE}"
     return f"{text} {COVERS_SIZE}" if verdict["outcome"] == "supported" else text

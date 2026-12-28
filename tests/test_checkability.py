@@ -171,3 +171,12 @@ def test_set_b_is_split_by_place_and_has_the_planned_size() -> None:
         known = {e["name"] for found in read_events(name).values() for e in found}
         assert len(claims) == 40 and places[name] <= known
         assert {c["verdict"] for c in claims} == {"cannot_tell"}
+
+
+def test_forest_claims_need_an_image_from_the_year_before() -> None:
+    claim = FIRE | {"type": "forest_loss", "start": "2017-01-01", "end": "2017-12-31"}
+    town = {"kind": "town", "source": "map", "bbox": [15.0, 60.0, 15.1, 60.1]}
+    assert (stop := check_claim_and_place(claim, town)) and stop.reason == "before_archive"
+    assert check_claim_and_place(claim | {"start": "2018-01-01", "end": "2018-12-31"}, town) is None
+    tiny = claim | {"start": "2018-01-01", "end": "2018-12-31", "claimed": 2.0}
+    assert (stop := check_claim_and_place(tiny, town)) and stop.reason == "too_small_to_see"

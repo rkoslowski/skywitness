@@ -143,10 +143,70 @@ def make_water_claims(lake: dict[str, Any]) -> list[dict[str, Any]]:
     return claims
 
 
+FOREST_WORDINGS = (
+    "About {area} hectares of forest were lost around {place}, {country}, {when}.",
+    "Around {place} in {country}, roughly {area} hectares of forest were cut down {when}.",
+    "{When}, about {area} hectares of forest were cleared around {place}, {country}.",
+)
+FOREST_YEARS = 4
+FOREST_STARTS = (2018, 2019, 2020)
+MIN_FOREST_LOSS_HA = 100
+
+
+def make_forest_claims(place: dict[str, Any]) -> list[dict[str, Any]]:
+    """Claims about the forest within 10 km. The map gives only the year of a loss."""
+    rng = random.Random(place["name"])
+    first = rng.choice(FOREST_STARTS)
+    last = first + FOREST_YEARS - 1
+    loss = {int(year): ha for year, ha in place["loss_ha"].items()}
+    total = sum(loss[year] for year in range(first, last + 1))
+    if total < MIN_FOREST_LOSS_HA:
+        return []
+    variants = [
+        ("true", total, first, last, "supported"),
+        ("inflated", total * rng.uniform(*INFLATED), first, last, "contradicted"),
+        # It may be about one clearing of several, so images cannot settle it. ADR 0015.
+        ("reduced", total * rng.uniform(*REDUCED), first, last, "cannot_tell"),
+        ("one_year", loss[first + 1], first + 1, first + 1, "supported"),
+    ]
+    # The images can lie half a year outside the period, so the years next to it count too.
+    around = {year: sum(loss[year + n] for n in (-1, 0, 1)) for year in range(2018, 2025)}
+    if min(around.values()) <= total / 2:
+        year = min(around, key=lambda y: around[y])
+        variants.append(("wrong_date", total, year, year, "contradicted"))
+    claims = []
+    for name, area, start, end, verdict in variants:
+        area_ha = round_area(area) if area >= 10 else 0
+        if not area_ha:
+            continue
+        when = f"in {start}" if start == end else f"between {start} and {end}"
+        text = rng.choice(FOREST_WORDINGS).format(
+            place=place["name"],
+            country=place["country"],
+            area=f"{area_ha:,}",
+            when=when,
+            When=when[0].upper() + when[1:],
+        )
+        claims.append(
+            {
+                "id": f"{place['name'].replace(' ', '-')}-{name}",
+                "event": place["name"],
+                "variant": name,
+                "text": text,
+                "start": f"{start}-01-01",
+                "end": f"{end}-12-31",
+                "claimed_ha": area_ha,
+                "verdict": verdict,
+            }
+        )
+    return claims
+
+
 def main() -> None:
     sources = (
         ("fires.json", "claims_dev.json", make_claims),
         ("reservoirs.json", "claims_water_dev.json", make_water_claims),
+        ("forests.json", "claims_forest_dev.json", make_forest_claims),
     )
     for events_file, claims_file, make in sources:
         events = json.loads((DATA / events_file).read_text())
