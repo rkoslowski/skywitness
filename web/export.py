@@ -82,9 +82,9 @@ EXAMPLES = {
         box=(22.6299, 37.8461, 22.7283, 37.9085),
     ),
     "arauco": Example(
-        "Between 2020 and 2023, about 850 hectares of forest were cleared around Arauco, Chile.",
+        "Between 2020 and 2023, about 30,000 hectares of forest disappeared around Arauco, Chile.",
         "Forest, Chile",
-        "850 hectares",
+        "30,000 hectares",
         WRITTEN,
     ),
     "keratea": Example(

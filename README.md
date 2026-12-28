@@ -37,8 +37,22 @@ To measure one fire without a claim, a model or a database:
 
 `--before` and `--after` are limits: the closest clear satellite pass outside them is used. No account or key is needed.
 
+## The demo website
+
+`web/` replays finished checks on a map, with a slider between the images from before and after. It is only files: no server and no model. It checks no new claims.
+
+```
+SKYWITNESS_PUBLISH=8000 .devcontainer/run.sh sh -c "cd web && npm ci && npm run dev"
+```
+
+`npm run build` writes the site to `web/dist`, for any web server. To run the example checks again, start the model server first:
+
+```
+.devcontainer/run.sh uv run python web/export.py
+```
+
 ## Credits
 
-Contains modified Copernicus Sentinel data 2025. Places are searched with Nominatim, © OpenStreetMap contributors, ODbL. Images are read from [Earth Search](https://earth-search.aws.element84.com/v1). All sources and licences are in [docs/sources.md](docs/sources.md).
+Contains modified Copernicus Sentinel data 2019 to 2026. Places are searched with Nominatim, © OpenStreetMap contributors, ODbL. Images are read from [Earth Search](https://earth-search.aws.element84.com/v1). The demo map comes from [OpenFreeMap](https://openfreemap.org), © OpenMapTiles, data from OpenStreetMap. All sources and licences are in [docs/sources.md](docs/sources.md).
 
 Code: [Apache-2.0](LICENSE).

@@ -101,6 +101,15 @@ Not used in version 1, so its licence and limits are **unverified**. Files on Ea
 - **Address:** https://www.geonames.org/export/
 - **Licence:** CC BY. 10,000 requests a day, 1,000 an hour, or a full download.
 
+## Background map
+
+### OpenFreeMap: the map of the demo website
+
+- **Address:** https://openfreemap.org. Streets, water and names as vector tiles. Tested.
+- **Access:** no key and no account. Visitors load it straight from there, so it sees their IP addresses.
+- **Terms:** [free, also for commercial use, without any guarantee](https://openfreemap.org/tos/). Credit "OpenFreeMap © OpenMapTiles Data from OpenStreetMap".
+- **If it goes away:** the satellite images and the evidence still show, on an empty background.
+
 ## Claims
 
 ### Google Fact Check Tools API
