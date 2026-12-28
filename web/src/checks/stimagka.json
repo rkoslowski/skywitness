@@ -1,0 +1,163 @@
+{
+ "slug": "stimagka",
+ "label": "Fire, Greece",
+ "text": "A wildfire near Stimagka, Greece, burned about 540 hectares in July 2024.",
+ "marked": "540 hectares",
+ "origin": "We wrote this claim for the demo.",
+ "source": null,
+ "checked_on": "2026-12-28",
+ "result": {
+  "outcome": "supported",
+  "reason": "matches",
+  "text": "The claim is supported. This covers the size, the place and the dates, not the cause. Between the images of 2024-06-28 and 2024-08-02, we measured a burnt area of 481 hectares, with a likely range of 400 hectares to 595 hectares. The first image from after the change, of 2024-07-31, was not enough to decide. It gave a range of 348 hectares to 565 hectares, which overlaps with that of the newer image. The claim of a burnt area of about 540 hectares agrees with our measurement."
+ },
+ "claim": {
+  "type": "wildfire",
+  "place": "Stimagka, Greece",
+  "start": "2024-07-01",
+  "end": "2024-07-31",
+  "claimed": 540.0,
+  "claimed_unit": "ha",
+  "comparison": "about",
+  "dried_up": false,
+  "lasted_days": null,
+  "names_cause": false,
+  "region": false
+ },
+ "place": {
+  "name": "marked by hand",
+  "bbox": [
+   22.6299,
+   37.8461,
+   22.7283,
+   37.9085
+  ],
+  "kind": "marked",
+  "source": "user"
+ },
+ "card": {
+  "verdict": {
+   "outcome": "supported",
+   "reason": "matches",
+   "confidence": "low"
+  },
+  "explanation": "The claim is supported. This covers the size, the place and the dates, not the cause. Between the images of 2024-06-28 and 2024-08-02, we measured a burnt area of 481 hectares, with a likely range of 400 hectares to 595 hectares. The first image from after the change, of 2024-07-31, was not enough to decide. It gave a range of 348 hectares to 565 hectares, which overlaps with that of the newer image. The claim of a burnt area of about 540 hectares agrees with our measurement.",
+  "claimed": "540 hectares",
+  "measured": "481 hectares",
+  "range": [
+   "400 hectares",
+   "595 hectares"
+  ],
+  "cut_off": false,
+  "what_is_measured": "Burnt ground inside the largest burnt patch, without unburnt islands. News reports may give the area inside the outer line, which is larger.",
+  "limit": "The images show burnt ground. They do not show who or what started a fire.",
+  "visible_share": 0.9178,
+  "resolution_m": 20,
+  "before": {
+   "day": "2024-06-28",
+   "ids": [
+    "S2A_34SFG_20240628_0_L2A",
+    "S2A_34SFH_20240628_0_L2A"
+   ],
+   "links": [
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_34SFG_20240628_0_L2A",
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_34SFH_20240628_0_L2A"
+   ],
+   "visible_share": 0.9302
+  },
+  "after": {
+   "day": "2024-08-02",
+   "ids": [
+    "S2B_34SFG_20240802_0_L2A",
+    "S2B_34SFH_20240802_0_L2A"
+   ],
+   "links": [
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_34SFG_20240802_0_L2A",
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_34SFH_20240802_0_L2A"
+   ],
+   "visible_share": 0.9683
+  },
+  "between": [],
+  "first_look": {
+   "after": {
+    "day": "2024-07-31",
+    "ids": [
+     "S2A_34SFG_20240731_0_L2A",
+     "S2A_34SFH_20240731_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_34SFG_20240731_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_34SFH_20240731_0_L2A"
+    ],
+    "visible_share": 0.8062
+   },
+   "best": 451.55,
+   "low": 348.0,
+   "high": 564.96,
+   "visible_share": 0.7699
+  },
+  "place": {
+   "name": "marked by hand",
+   "source": "user",
+   "searched": [
+    22.51609,
+    37.75627,
+    22.84211,
+    37.99833
+   ]
+  },
+  "region": null,
+  "method": {
+   "name": "RdNBR",
+   "burnt": 0.63,
+   "low": 0.81,
+   "high": 0.39,
+   "relative": true
+  },
+  "code_version": "0.1.0+7cbac99",
+  "credits": [
+   "Contains modified Copernicus Sentinel data 2024"
+  ]
+ },
+ "pictures": {
+  "corners": [
+   [
+    22.516069730769406,
+    37.99833845898593
+   ],
+   [
+    22.8422151230771,
+    37.99833845898593
+   ],
+   [
+    22.8422151230771,
+    37.75624455121225
+   ],
+   [
+    22.516069730769406,
+    37.75624455121225
+   ]
+  ],
+  "size_px": [
+   2601,
+   2446
+  ],
+  "drawn_ha": 481.2,
+  "middle": [
+   22.68199,
+   37.88237
+  ],
+  "area": [
+   22.65734,
+   37.87094,
+   22.70383,
+   37.89515
+  ]
+ },
+ "size": {
+  "unit": "ha",
+  "best": 481.24,
+  "low": 400.32,
+  "high": 594.84
+ }
+}

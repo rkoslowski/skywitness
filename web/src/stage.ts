@@ -164,7 +164,10 @@ export class Stage {
     if (stale() || !mask) return;
 
     const canvas = this.addPictures(check, mask);
-    const fade = (map: WebMap) => map.setPaintProperty("photo", "raster-opacity", 1);
+    const fade = (map: WebMap) => {
+      map.setPaintProperty("photo", "raster-opacity-transition", { duration: instantly ? 0 : 900 });
+      map.setPaintProperty("photo", "raster-opacity", 1);
+    };
     fade(this.before);
     onStep("before");
     if (!instantly) await pause(1300);
@@ -263,7 +266,7 @@ export class Stage {
           id: "photo",
           type: "raster",
           source: "photo",
-          paint: { "raster-opacity": 0, "raster-opacity-transition": { duration: 900 } },
+          paint: { "raster-opacity": 0 },
         },
         FIRST_NAME,
       );
