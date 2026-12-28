@@ -296,8 +296,8 @@
   "published": null,
   "publisher_says": "false, the story is made up and river gauges show no such drop. Read only as a search excerpt, because the page blocks automated reading",
   "expected_type": "water_loss",
-  "label": null,
-  "label_reason": null
+  "label": "contradicted",
+  "label_reason": "River gauges show no such drop"
  },
  {
   "id": "tuz-2021",
@@ -308,8 +308,8 @@
   "published": "2021-11-03",
   "publisher_says": "a news report, not a fact-check: it repeats the claim. NASA quotes a researcher who says there was almost no water in July 2021",
   "expected_type": "water_loss",
-  "label": null,
-  "label_reason": null
+  "label": "contradicted",
+  "label_reason": "nasa, depends on how much almost is"
  },
  {
   "id": "san-carlos-2026",
@@ -320,8 +320,8 @@
   "published": "2026-06-17",
   "publisher_says": "a report, not a fact-check: less than 1 percent full on 22 May 2026, about 60 percent in June 2023",
   "expected_type": "water_loss",
-  "label": null,
-  "label_reason": null
+  "label": "supported",
+  "label_reason": "nasa"
  },
  {
   "id": "djorf-torba-2026",
@@ -332,8 +332,8 @@
   "published": "2026-12-11",
   "publisher_says": "a news report, not a fact-check: Morocco disputes the claim and points to a record level in September 2024. No current level is given",
   "expected_type": "water_loss",
-  "label": null,
-  "label_reason": null
+  "label": "contradicted",
+  "label_reason": "i looked it up myself"
  },
  {
   "id": "evros-2023",
@@ -344,8 +344,8 @@
   "published": "2023-08-30",
   "publisher_says": "a news report, not a fact-check: the same article also gives 82,639 hectares from another map",
   "expected_type": "wildfire",
-  "label": null,
-  "label_reason": null
+  "label": "contradicted",
+  "label_reason": "copernicus"
  },
  {
   "id": "avila-2026",
@@ -356,8 +356,8 @@
   "published": "2026-07-26",
   "publisher_says": "a news report, not a fact-check: it repeats the figure. The head of the firefighting operation spoke of more than 40,000 hectares on 30 July",
   "expected_type": "wildfire",
-  "label": null,
-  "label_reason": null
+  "label": "supported",
+  "label_reason": "la republica"
  },
  {
   "id": "arganil-2025",
@@ -368,8 +368,8 @@
   "published": "2025-08-25",
   "publisher_says": "a news report, not a fact-check: 64,451 hectares, a provisional figure",
   "expected_type": "wildfire",
-  "label": null,
-  "label_reason": null
+  "label": "supported",
+  "label_reason": "looks right"
  },
  {
   "id": "kangaroo-island-2020",
@@ -380,8 +380,8 @@
   "published": "2020-01-17",
   "publisher_says": "a news report, not a fact-check: almost half of the island by 11 January, more than 800 of 1,700 square miles",
   "expected_type": "wildfire",
-  "label": null,
-  "label_reason": null
+  "label": "supported",
+  "label_reason": "national g"
  },
  {
   "id": "canada-2023",
@@ -392,8 +392,8 @@
   "published": "2024-02-12",
   "publisher_says": "false about the cause, but it gives 18.5 million hectares for the year",
   "expected_type": "wildfire",
-  "label": null,
-  "label_reason": null
+  "label": "contradicted",
+  "label_reason": "politifact"
  },
  {
   "id": "amazon-2020",
@@ -404,8 +404,8 @@
   "published": "2020-09-11",
   "publisher_says": "false, satellites counted 12,412 fire spots in the first nine days of September",
   "expected_type": "wildfire",
-  "label": null,
-  "label_reason": null
+  "label": "contradicted",
+  "label_reason": "was burning, aos fatos"
  },
  {
   "id": "akbelen-2023",
@@ -416,8 +416,8 @@
   "published": null,
   "publisher_says": "an encyclopedia article, not a fact-check: it repeats the claim and gives 740 hectares for the whole forest",
   "expected_type": "forest_loss",
-  "label": null,
-  "label_reason": null
+  "label": "cannot_tell",
+  "label_reason": "i dont know"
  },
  {
   "id": "thanamalwila-2020",
@@ -428,8 +428,8 @@
   "published": "2020-09-26",
   "publisher_says": "a news report, not a fact-check: the environment minister denies the claim and speaks of about 10 acres",
   "expected_type": "forest_loss",
-  "label": null,
-  "label_reason": null
+  "label": "cannot_tell",
+  "label_reason": "cannot tell"
  },
  {
   "id": "merauke-2026",
@@ -440,8 +440,8 @@
   "published": "2026-10-09",
   "publisher_says": "a press release, not a fact-check: it makes the claim. Another analysis found about 22,000 hectares cleared by June 2025",
   "expected_type": "forest_loss",
-  "label": null,
-  "label_reason": null
+  "label": "contradicted",
+  "label_reason": "satelit study"
  },
  {
   "id": "hasdeo-2024",
@@ -452,8 +452,8 @@
   "published": "2024-01-04",
   "publisher_says": "a news report, not a fact-check: it repeats the claim and an official estimate of 15,307 trees to be cut",
   "expected_type": "forest_loss",
-  "label": null,
-  "label_reason": null
+  "label": "cannot_tell",
+  "label_reason": "depends, so i dont know"
  },
  {
   "id": "kirazli-2019",
@@ -464,8 +464,8 @@
   "published": "2019-07-29",
   "publisher_says": "a news report, not a fact-check: the ministry denies the claim and speaks of 13,400 trees",
   "expected_type": "forest_loss",
-  "label": null,
-  "label_reason": null
+  "label": "cannot_tell",
+  "label_reason": "cant see"
  },
  {
   "id": "phnom-tamao-2022",
@@ -476,7 +476,7 @@
   "published": "2022-08-11",
   "publisher_says": "a news report, not a fact-check: between 500 and 600 hectares",
   "expected_type": "forest_loss",
-  "label": null,
-  "label_reason": null
+  "label": "supported",
+  "label_reason": "mongobay"
  }
 ]
