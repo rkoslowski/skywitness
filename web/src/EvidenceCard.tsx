@@ -69,6 +69,8 @@ export function EvidenceCard({ check }: { check: Check }) {
       <h3>What this does not show</h3>
       <p>
         {card.limit} {card.what_is_measured}
+        {check.claim.type === "water_loss" &&
+          " The coloured area on the map is water that is gone. The measured number also counts new water elsewhere, so it can be smaller."}
       </p>
 
       <details>

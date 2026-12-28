@@ -12,7 +12,7 @@ export type Step = "flying" | "before" | "after" | "measured" | "done";
 
 setWorkerUrl(workerUrl);
 
-const HOME: { center: LonLat; zoom: number } = { center: [12, 30], zoom: 1.4 };
+const HOME: LonLat = [12, 30];
 const FIRST_NAME = "towns"; // pictures go below the names of towns
 const EARTH_M = 6_378_137;
 
@@ -84,7 +84,9 @@ export class Stage {
   ) {
     const options = {
       style: mapStyle,
-      ...HOME,
+      center: HOME,
+      // The globe fits into small windows too.
+      zoom: Math.min(1.4, Math.log2(Math.min(frame.clientWidth, frame.clientHeight) / 165)),
       attributionControl: false as const,
       dragRotate: false,
       pitchWithRotate: false,
@@ -215,8 +217,8 @@ export class Stage {
     const { clientWidth: width, clientHeight: height } = this.frame;
     if (check.claim.type === "water_loss") return Math.round(Math.min(width, height) * 0.02);
     return {
-      top: Math.round(height * 0.16),
-      bottom: Math.round(height * 0.14),
+      top: Math.max(84, Math.round(height * 0.16)), // below the dates
+      bottom: Math.max(56, Math.round(height * 0.14)), // above the credits
       left: Math.round(width * 0.2), // room for the image from before
       right: Math.round(width * 0.08),
     };

@@ -568,7 +568,7 @@ section p + p {
     position: sticky;
     z-index: 1;
     top: 0;
-    height: 50svh;
+    height: 42svh;
   }
 
   .day {
@@ -610,8 +610,13 @@ section p + p {
     padding-top: 1.75rem;
   }
 
-  .scenes td:nth-child(3) {
-    white-space: normal;
+  .scenes {
+    font-size: 0.8125rem;
+  }
+
+  .scenes td {
+    padding-right: 0.4rem;
+    white-space: nowrap;
   }
 }
 
