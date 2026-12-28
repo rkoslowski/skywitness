@@ -55,7 +55,10 @@ class NewCheck(BaseModel):
 
 
 class Confirmation(BaseModel):
-    """Give `place` (a position in the list), `bbox` (marked by hand) or `search` (a new name)."""
+    """Give `place` (a position in the list), `bbox` (marked by hand) or `search` (a new name).
+
+    `start` is needed if the claim in the question has none.
+    """
 
     model_config = ConfigDict(extra="forbid")
     place: int | None = None

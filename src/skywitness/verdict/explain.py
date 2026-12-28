@@ -91,6 +91,16 @@ def first_look_sentence(measurement: Record) -> str:
     )
 
 
+def start_sentence(claim: Record) -> str:
+    """Empty if the claim itself names a start."""
+    if not claim.get("start_given"):
+        return ""
+    return (
+        f" The claim does not say when it began. The user gave {claim['start']}. "
+        "We did not look for earlier changes."
+    )
+
+
 def measured_sentence(claim: Record, measurement: Record) -> str:
     """Written by code, because a model mixes up dates, ranges and shares."""
     best, low, high = (amount(measurement[k], measurement["unit"]) for k in ("best", "low", "high"))
@@ -99,6 +109,7 @@ def measured_sentence(claim: Record, measurement: Record) -> str:
     return (
         f"Between the images of {first} and {second}, we measured a {CHANGES[claim['type']]} of "
         f"{best}, with a likely range of {low} to {high}.{rest}{first_look_sentence(measurement)}"
+        f"{start_sentence(claim)}"
     )
 
 

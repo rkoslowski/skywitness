@@ -85,6 +85,29 @@ def test_a_claim_leads_to_a_verdict_and_a_card(outside_world: dict[str, int]) ->
         assert part in text
 
 
+@pytest.mark.parametrize("start", [None, "2025-07-01"])  # the model may make one up
+def test_the_user_gives_a_start_that_the_claim_does_not_name(
+    monkeypatch: pytest.MonkeyPatch, outside_world: dict[str, int], start: str | None
+) -> None:
+    fire = PARSED | {"start": start}
+    monkeypatch.setattr(llm, "ask", lambda *_: llm.Reply(json.dumps(fire), "test", 0, 1, 1, {}))
+    checks = Checks(InMemorySaver())
+    check = checks.start("The fire near Paüls had burned 5,000 hectares by the end of July 2025.")
+    assert check["status"] == "waiting" and check["question"]["claim"]["start"] is None
+    asked = checks.confirm(check["id"], {"place": 0})
+    assert asked["status"] == "waiting" and "when it began" in asked["question"]["problem"]
+    assert outside_world["measure"] == 0
+    done = checks.confirm(check["id"], {"place": 0, "start": "2025-07-05"})
+    assert done["claim"]["start"] == "2025-07-05" and done["claim"]["start_given"]
+    assert "The claim does not say when it began. The user gave 2025-07-05." in as_text(done)
+
+
+def test_a_start_from_the_claim_is_not_marked_as_given() -> None:
+    checks = Checks(InMemorySaver())
+    done = checks.confirm(checks.start(CLAIM)["id"], {"place": 0, "start": "2025-07-02"})
+    assert not done["claim"]["start_given"] and "does not say when" not in as_text(done)
+
+
 def test_a_cut_off_fire_never_contradicts_a_larger_claim(monkeypatch: pytest.MonkeyPatch) -> None:
     cut = {"measurement": MEASURED | {"cut_off": True}}
     monkeypatch.setattr(pipeline, "measure", lambda *_: cut)
