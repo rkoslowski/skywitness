@@ -1,6 +1,6 @@
 # 0018: Do not show earlier fact-checks
 
-Date: 28 December 2026. Status: proposed, waiting for the owner.
+Date: 28 December 2026. Status: accepted by the owner.
 
 ## Context
 

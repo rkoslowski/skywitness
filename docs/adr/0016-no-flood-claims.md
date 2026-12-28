@@ -1,6 +1,6 @@
 # 0016: Do not check flood claims
 
-Date: 27 December 2026. Status: proposed, waiting for the owner. The code already follows it.
+Date: 27 December 2026. Status: accepted by the owner on 28 December 2026.
 
 ## Context
 

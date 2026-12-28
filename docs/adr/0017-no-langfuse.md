@@ -1,6 +1,6 @@
 # 0017: Do not add Langfuse
 
-Date: 28 December 2026. Status: proposed, waiting for the owner.
+Date: 28 December 2026. Status: accepted by the owner.
 
 ## Context
 
