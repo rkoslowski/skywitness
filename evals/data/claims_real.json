@@ -176,8 +176,8 @@
   "published": "2021-05-14",
   "publisher_says": "true, much of the 17-acre lake disappeared almost overnight",
   "expected_type": "water_loss",
-  "label": "contradicted",
-  "label_reason": "I don't know, it looks always full to me."
+  "label": "cannot_tell",
+  "label_reason": "The fact-check rates it true but says much of the lake went, and a local radio report speaks of half. It depends on what drained means. Based on reports, not on the images."
  },
  {
   "id": "euphrates-2023",
@@ -224,8 +224,8 @@
   "published": "2026-05-08",
   "publisher_says": "the theories about the cause are unconfirmed, and it gives more than 1,000 hectares for the fire",
   "expected_type": "wildfire",
-  "label": "cannot_tell",
-  "label_reason": "Can't really verify."
+  "label": "supported",
+  "label_reason": "The fire service said more than 1,000 hectares during the fire, and the forest district counted 1,150 afterwards. Based on reported figures, not on the images."
  },
  {
   "id": "gohrischheide-2025",
