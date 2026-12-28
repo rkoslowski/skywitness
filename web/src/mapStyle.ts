@@ -1,0 +1,97 @@
+import type { StyleSpecification } from "maplibre-gl";
+
+/** A quiet map in the colours of the page. The streets and names come from OpenFreeMap. */
+export const mapStyle: StyleSpecification = {
+  version: 8,
+  projection: { type: "globe" },
+  sky: { "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 0.9, 5, 0.6, 7, 0] },
+  glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+  sources: { streets: { type: "vector", url: "https://tiles.openfreemap.org/planet" } },
+  layers: [
+    { id: "land", type: "background", paint: { "background-color": "#DFE6DA" } },
+    {
+      id: "wood",
+      type: "fill",
+      source: "streets",
+      "source-layer": "landcover",
+      filter: ["==", ["get", "class"], "wood"],
+      paint: { "fill-color": "#C9D6C3", "fill-opacity": 0.7 },
+    },
+    {
+      id: "ice",
+      type: "fill",
+      source: "streets",
+      "source-layer": "landcover",
+      filter: ["==", ["get", "class"], "ice"],
+      paint: { "fill-color": "#F6F9FA" },
+    },
+    {
+      id: "water",
+      type: "fill",
+      source: "streets",
+      "source-layer": "water",
+      paint: { "fill-color": "#A9C8DB" },
+    },
+    {
+      id: "rivers",
+      type: "line",
+      source: "streets",
+      "source-layer": "waterway",
+      minzoom: 8,
+      paint: { "line-color": "#A9C8DB", "line-width": 1.2 },
+    },
+    {
+      id: "roads",
+      type: "line",
+      source: "streets",
+      "source-layer": "transportation",
+      minzoom: 7,
+      filter: ["in", ["get", "class"], ["literal", ["motorway", "trunk", "primary", "secondary"]]],
+      paint: {
+        "line-color": "#FFFFFF",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.6, 12, 2.4],
+      },
+    },
+    {
+      id: "borders",
+      type: "line",
+      source: "streets",
+      "source-layer": "boundary",
+      filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]],
+      paint: { "line-color": "#7C84A8", "line-width": 0.9 },
+    },
+    {
+      id: "towns",
+      type: "symbol",
+      source: "streets",
+      "source-layer": "place",
+      minzoom: 5,
+      filter: ["in", ["get", "class"], ["literal", ["city", "town", "village"]]],
+      layout: {
+        "text-field": ["coalesce", ["get", "name:en"], ["get", "name:latin"], ["get", "name"]],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": ["match", ["get", "class"], "city", 15, "town", 13, 12],
+        "text-padding": 14,
+      },
+      paint: {
+        "text-color": "#1D2657",
+        "text-halo-color": "rgba(241, 244, 240, 0.85)",
+        "text-halo-width": 1.5,
+      },
+    },
+    {
+      id: "countries",
+      type: "symbol",
+      source: "streets",
+      "source-layer": "place",
+      maxzoom: 7,
+      filter: ["==", ["get", "class"], "country"],
+      layout: {
+        "text-field": ["coalesce", ["get", "name:en"], ["get", "name:latin"], ["get", "name"]],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 13,
+      },
+      paint: { "text-color": "#1D2657", "text-halo-color": "#F1F4F0", "text-halo-width": 1.4 },
+    },
+  ],
+};

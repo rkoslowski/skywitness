@@ -1,0 +1,147 @@
+{
+ "slug": "pauls",
+ "label": "Fire, Spain",
+ "text": "The fire near Paüls burned 5,000 hectares in July 2025.",
+ "marked": "5,000 hectares",
+ "origin": "We wrote this claim for the demo.",
+ "source": null,
+ "checked_on": "2026-12-28",
+ "result": {
+  "outcome": "contradicted",
+  "reason": "exaggerated",
+  "text": "The claim is contradicted. Between the images of 2025-06-28 and 2025-08-02, we measured a burnt area of 1,927 hectares, with a likely range of 1,504 hectares to 2,362 hectares. The claim of a burnt area of about 5,000 hectares is much larger than what the images show."
+ },
+ "claim": {
+  "type": "wildfire",
+  "place": "Paüls",
+  "start": "2025-07-01",
+  "end": "2025-07-31",
+  "claimed": 5000.0,
+  "claimed_unit": "ha",
+  "comparison": "about",
+  "dried_up": false,
+  "lasted_days": null,
+  "names_cause": false,
+  "region": false
+ },
+ "place": {
+  "name": "Paüls, Baix Ebre, Tarragona, Catalonia, 43593, Spain",
+  "bbox": [
+   0.3602632,
+   40.8808156,
+   0.4670309,
+   40.9651315
+  ],
+  "kind": "village",
+  "source": "relation/340533"
+ },
+ "card": {
+  "verdict": {
+   "outcome": "contradicted",
+   "reason": "exaggerated",
+   "confidence": "high"
+  },
+  "explanation": "The claim is contradicted. Between the images of 2025-06-28 and 2025-08-02, we measured a burnt area of 1,927 hectares, with a likely range of 1,504 hectares to 2,362 hectares. The claim of a burnt area of about 5,000 hectares is much larger than what the images show.",
+  "claimed": "5,000 hectares",
+  "measured": "1,927 hectares",
+  "range": [
+   "1,504 hectares",
+   "2,362 hectares"
+  ],
+  "cut_off": false,
+  "what_is_measured": "Burnt ground inside the largest burnt patch, without unburnt islands. News reports may give the area inside the outer line, which is larger.",
+  "limit": "The images show burnt ground. They do not show who or what started a fire.",
+  "visible_share": 1.0,
+  "resolution_m": 20,
+  "before": {
+   "day": "2025-06-28",
+   "ids": [
+    "S2B_30TYL_20250628_0_L2A",
+    "S2B_31TBF_20250628_0_L2A"
+   ],
+   "links": [
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_30TYL_20250628_0_L2A",
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_31TBF_20250628_0_L2A"
+   ],
+   "visible_share": 1.0
+  },
+  "after": {
+   "day": "2025-08-02",
+   "ids": [
+    "S2C_30TYL_20250802_0_L2A",
+    "S2C_31TBF_20250802_0_L2A"
+   ],
+   "links": [
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_30TYL_20250802_0_L2A",
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_31TBF_20250802_0_L2A"
+   ],
+   "visible_share": 1.0
+  },
+  "between": [],
+  "first_look": null,
+  "place": {
+   "name": "Paüls, Baix Ebre, Tarragona, Catalonia, 43593, Spain",
+   "source": "relation/340533",
+   "searched": [
+    0.24137,
+    40.79098,
+    0.58592,
+    41.05496
+   ]
+  },
+  "region": null,
+  "method": {
+   "name": "RdNBR",
+   "burnt": 0.63,
+   "low": 0.81,
+   "high": 0.39,
+   "relative": true
+  },
+  "code_version": "0.1.0+7cbac99",
+  "credits": [
+   "Contains modified Copernicus Sentinel data 2025",
+   "Place data © OpenStreetMap contributors, ODbL"
+  ]
+ },
+ "pictures": {
+  "corners": [
+   [
+    0.24133384888281129,
+    41.055046402437604
+   ],
+   [
+    0.5860005094531959,
+    41.055046402437604
+   ],
+   [
+    0.5860005094531959,
+    40.79096501480145
+   ],
+   [
+    0.24133384888281129,
+    40.79096501480145
+   ]
+  ],
+  "size_px": [
+   2565,
+   2601
+  ],
+  "drawn_ha": 1927.1,
+  "middle": [
+   0.44441,
+   40.91217
+  ],
+  "area": [
+   0.40569,
+   40.88661,
+   0.47982,
+   40.94086
+  ]
+ },
+ "size": {
+  "unit": "ha",
+  "best": 1927.08,
+  "low": 1503.88,
+  "high": 2361.8
+ }
+}

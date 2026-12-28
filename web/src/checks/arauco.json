@@ -1,0 +1,205 @@
+{
+ "slug": "arauco",
+ "label": "Forest, Chile",
+ "text": "Between 2020 and 2023, about 30,000 hectares of forest disappeared around Arauco, Chile.",
+ "marked": "30,000 hectares",
+ "origin": "We wrote this claim for the demo.",
+ "source": null,
+ "checked_on": "2026-12-28",
+ "result": {
+  "outcome": "supported",
+  "reason": "matches",
+  "text": "The claim is supported. This covers the size, the place and the dates, not the cause. Between the images of 2020-01-04 and 2024-01-13, we measured a loss of forest of 32,905 hectares, with a likely range of 25,960 hectares to 55,532 hectares. The claim of a loss of forest of about 30,000 hectares agrees with our measurement."
+ },
+ "claim": {
+  "type": "forest_loss",
+  "place": "Arauco, Chile",
+  "start": "2020-01-01",
+  "end": "2023-12-31",
+  "claimed": 30000.0,
+  "claimed_unit": "ha",
+  "comparison": "about",
+  "dried_up": false,
+  "lasted_days": null,
+  "names_cause": false,
+  "region": false
+ },
+ "place": {
+  "name": "Arauco, Provincia de Arauco, Biobio Region, 0000045, Chile",
+  "bbox": [
+   -73.6850305,
+   -37.4505853,
+   -73.0656903,
+   -37.1449416
+  ],
+  "kind": "town",
+  "source": "relation/1654884"
+ },
+ "card": {
+  "verdict": {
+   "outcome": "supported",
+   "reason": "matches",
+   "confidence": "medium"
+  },
+  "explanation": "The claim is supported. This covers the size, the place and the dates, not the cause. Between the images of 2020-01-04 and 2024-01-13, we measured a loss of forest of 32,905 hectares, with a likely range of 25,960 hectares to 55,532 hectares. The claim of a loss of forest of about 30,000 hectares agrees with our measurement.",
+  "claimed": "30,000 hectares",
+  "measured": "32,905 hectares",
+  "range": [
+   "25,960 hectares",
+   "55,532 hectares"
+  ],
+  "cut_off": false,
+  "what_is_measured": "All forest lost in the area we searched, from one image per year. The first and the last can lie up to a year outside the claimed period, so part of the loss may be older or newer. Such sizes are rough.",
+  "limit": "The images show where trees are gone. They do not show whether they were felled, burnt or died, who did it, or whether it was allowed.",
+  "visible_share": 0.9751,
+  "resolution_m": 20,
+  "before": {
+   "day": "2020-01-04",
+   "ids": [
+    "S2A_18HWD_20200104_1_L2A",
+    "S2A_18HWE_20200104_1_L2A",
+    "S2A_18HXD_20200104_1_L2A",
+    "S2A_18HXE_20200104_1_L2A"
+   ],
+   "links": [
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_18HWD_20200104_1_L2A",
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_18HWE_20200104_1_L2A",
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_18HXD_20200104_1_L2A",
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_18HXE_20200104_1_L2A"
+   ],
+   "visible_share": 0.9915
+  },
+  "after": {
+   "day": "2024-01-13",
+   "ids": [
+    "S2A_18HWD_20240113_0_L2A",
+    "S2A_18HWE_20240113_0_L2A",
+    "S2A_18HXD_20240113_0_L2A",
+    "S2A_18HXE_20240113_0_L2A"
+   ],
+   "links": [
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_18HWD_20240113_0_L2A",
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_18HWE_20240113_0_L2A",
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_18HXD_20240113_0_L2A",
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_18HXE_20240113_0_L2A"
+   ],
+   "visible_share": 0.9826
+  },
+  "between": [
+   {
+    "day": "2021-01-13",
+    "ids": [
+     "S2B_18HWD_20210113_1_L2A",
+     "S2B_18HWE_20210113_1_L2A",
+     "S2B_18HXD_20210113_1_L2A",
+     "S2B_18HXE_20210113_1_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_18HWD_20210113_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_18HWE_20210113_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_18HXD_20210113_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_18HXE_20210113_1_L2A"
+    ],
+    "visible_share": 0.9484
+   },
+   {
+    "day": "2021-12-24",
+    "ids": [
+     "S2A_18HWD_20211224_1_L2A",
+     "S2A_18HWE_20211224_1_L2A",
+     "S2A_18HXD_20211224_1_L2A",
+     "S2A_18HXE_20211224_1_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_18HWD_20211224_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_18HWE_20211224_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_18HXD_20211224_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_18HXE_20211224_1_L2A"
+    ],
+    "visible_share": 0.9998
+   },
+   {
+    "day": "2023-01-13",
+    "ids": [
+     "S2B_18HWD_20230113_0_L2A",
+     "S2B_18HWE_20230113_0_L2A",
+     "S2B_18HXD_20230113_0_L2A",
+     "S2B_18HXE_20230113_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_18HWD_20230113_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_18HWE_20230113_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_18HXD_20230113_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_18HXE_20230113_0_L2A"
+    ],
+    "visible_share": 0.9996
+   }
+  ],
+  "first_look": null,
+  "place": {
+   "name": "Arauco, Provincia de Arauco, Biobio Region, 0000045, Chile",
+   "source": "relation/1654884",
+   "searched": [
+    -73.79796,
+    -37.54042,
+    -72.95277,
+    -37.05511
+   ]
+  },
+  "region": null,
+  "method": {
+   "name": "NDMI, yearly",
+   "lost": 5.0,
+   "low": 6.0,
+   "high": 2.5,
+   "forest_map": "GFC-2025-v1.13"
+  },
+  "code_version": "0.1.0+724f9f5",
+  "credits": [
+   "Contains modified Copernicus Sentinel data 2020, 2021, 2023, 2024",
+   "Source: Hansen/UMD/Google/USGS/NASA (forest map), CC BY 4.0",
+   "Place data © OpenStreetMap contributors, ODbL"
+  ]
+ },
+ "pictures": {
+  "corners": [
+   [
+    -73.79808992307665,
+    -37.054910435153175
+   ],
+   [
+    -72.95257484999973,
+    -37.054910435153175
+   ],
+   [
+    -72.95257484999973,
+    -37.54054836344666
+   ],
+   [
+    -73.79808992307665,
+    -37.54054836344666
+   ]
+  ],
+  "size_px": [
+   2601,
+   1878
+  ],
+  "drawn_ha": 32086.8,
+  "middle": [
+   -73.19226,
+   -37.29905
+  ],
+  "area": [
+   -73.6033,
+   -37.54085,
+   -72.96235,
+   -37.06
+  ]
+ },
+ "size": {
+  "unit": "ha",
+  "best": 32905.37,
+  "low": 25959.74,
+  "high": 55531.87
+ }
+}

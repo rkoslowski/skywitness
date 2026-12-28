@@ -1,0 +1,637 @@
+/* Two colours carry meaning, like the inks of an aviation chart, and are used for nothing else:
+   yellow is what was claimed, magenta is what was measured. web/export.py uses the same magenta. */
+:root {
+  --ink: #1d2657;
+  --soft-ink: #4d5680;
+  --paper: #f1f4f0;
+  --line: #c9d1cf;
+  --claimed: #ffd91a;
+  --measured: #d6006e;
+  --words: "Besley Variable", Georgia, serif;
+  --evidence: "B612", Verdana, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 1rem/1.6 var(--evidence);
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ol,
+blockquote {
+  margin: 0;
+}
+
+h1,
+h2,
+.claim blockquote {
+  font-family: var(--words);
+  text-wrap: balance;
+}
+
+h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.small {
+  color: var(--soft-ink);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.unseen {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+/* The page: evidence on the left, and a map that stays in place on the right. */
+.page {
+  display: grid;
+  grid-template-columns: minmax(25rem, 36%) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+}
+
+.page > header,
+.claim,
+main {
+  padding-inline: clamp(1.25rem, 3vw, 3rem);
+}
+
+.page > header {
+  padding-top: 1.75rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.page > header p {
+  max-width: 28rem;
+  color: var(--soft-ink);
+  font-size: 0.875rem;
+}
+
+main {
+  display: grid;
+  align-content: start;
+  gap: 3.5rem;
+  max-width: 44rem;
+  padding-block: 2rem 3rem;
+}
+
+.map-column {
+  position: sticky;
+  top: 0;
+  display: flex;
+  grid-row: 1 / span 3;
+  grid-column: 2;
+  flex-direction: column;
+  height: 100svh;
+}
+
+/* The claim */
+.claim {
+  max-width: 44rem;
+  padding-top: 2.25rem;
+}
+
+.claim blockquote {
+  margin-bottom: 0.875rem;
+  font-size: clamp(1.625rem, 2.5vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.28;
+}
+
+mark {
+  padding-inline: 0.12em;
+  background: linear-gradient(transparent 14%, var(--claimed) 14% 88%, transparent 88%);
+  color: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* The evidence card */
+.reveal {
+  min-height: 24rem;
+}
+
+.progress {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progress li {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  animation: appear 400ms both;
+}
+
+.progress span {
+  color: var(--soft-ink);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.card {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.verdict {
+  margin: 0;
+  font-size: clamp(2.5rem, 4.4vw, 3.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.confidence {
+  margin-top: -0.75rem;
+}
+
+.ruler {
+  display: grid;
+  gap: 1rem;
+}
+
+.ruler > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.6rem;
+}
+
+.ruler dd {
+  font-weight: 700;
+}
+
+.ruler p {
+  grid-column: 1 / -1;
+  color: var(--soft-ink);
+  font-size: 0.875rem;
+}
+
+.ruler-track {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 1.5rem;
+  margin-block: 0.25rem;
+}
+
+.ruler-claimed,
+.ruler-measured {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  min-width: 3px;
+  transform-origin: left;
+  animation: grow 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.ruler-claimed {
+  background: var(--claimed);
+}
+
+.ruler-measured {
+  background: var(--measured);
+  animation-delay: 150ms;
+}
+
+/* The likely range, drawn as a bracket over the bar. */
+.ruler-range {
+  position: absolute;
+  top: 50%;
+  height: 0.75rem;
+  border: solid var(--ink);
+  border-width: 0 2px;
+  transform: translateY(-50%);
+}
+
+.ruler-range::before {
+  position: absolute;
+  top: calc(50% - 1px);
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--ink);
+  content: "";
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.scenes {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.scenes caption {
+  padding-bottom: 0.4rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.scenes th,
+.scenes td {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-top: 1px solid var(--line);
+  font-weight: 400;
+  text-align: left;
+}
+
+.scenes td:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+
+.card h3 {
+  margin-bottom: -1rem;
+}
+
+summary {
+  width: fit-content;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.facts {
+  display: grid;
+  gap: 0.1rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.facts dt {
+  margin-top: 0.6rem;
+  color: var(--soft-ink);
+}
+
+.facts dd,
+.facts li {
+  overflow-wrap: anywhere;
+}
+
+.facts ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Below the card */
+.steps {
+  display: grid;
+  gap: 0.75rem;
+  padding-left: 1.4rem;
+}
+
+.steps li::marker {
+  font-weight: 700;
+}
+
+section p + p {
+  margin-top: 1.25rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.1rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: #2c3879;
+}
+
+/* The map */
+.stage {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+  background: var(--ink);
+}
+
+.stage-map {
+  position: absolute !important;
+  inset: 0;
+}
+
+.stage-after {
+  clip-path: inset(0 0 0 calc(var(--split) * 100%));
+}
+
+.divider {
+  position: absolute;
+  z-index: 3;
+  inset-block: 0;
+  left: calc(var(--split) * 100%);
+  width: 3rem;
+  margin-left: -1.5rem;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.divider::before {
+  position: absolute;
+  inset-block: 0;
+  left: calc(50% - 1.5px);
+  width: 3px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(29 38 87 / 45%);
+  content: "";
+}
+
+.divider:focus-visible {
+  outline: none;
+}
+
+.divider:focus-visible .divider-grip {
+  outline: 3px solid var(--claimed);
+}
+
+.divider-grip {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  place-items: center;
+  transform: translateY(-50%);
+}
+
+.day {
+  position: absolute;
+  z-index: 4;
+  top: 1rem;
+  padding: 0.3rem 0.6rem;
+  background: #fff;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.day-before {
+  left: 1rem;
+}
+
+.day-after {
+  right: 1rem;
+}
+
+.chip {
+  padding: 0.2rem 0.55rem;
+  font: 700 0.875rem/1.4 var(--evidence);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.chip-claimed {
+  background: var(--claimed);
+  color: var(--ink);
+}
+
+.chip-measured {
+  background: var(--measured);
+  color: #fff;
+}
+
+.status {
+  position: absolute;
+  z-index: 4;
+  bottom: 2.5rem;
+  left: 50%;
+  display: flex;
+  background: #fff;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.status span {
+  padding: 0.55rem 0.9rem;
+}
+
+.status button {
+  padding: 0.55rem 0.9rem;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.map-credit {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  padding: 0.1rem 0.5rem;
+  background: rgb(241 244 240 / 88%);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+
+.stage-problem {
+  position: absolute;
+  z-index: 5;
+  inset: auto 1.5rem 3rem;
+  padding: 1rem;
+  background: var(--paper);
+}
+
+/* The other checks */
+.picker {
+  display: grid;
+  grid-auto-columns: minmax(8.5rem, 1fr);
+  grid-auto-flow: column;
+  overflow-x: auto;
+  background: var(--paper);
+}
+
+.picker button {
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+  padding: 0.6rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 700 0.875rem/1.35 var(--evidence);
+  text-align: left;
+  cursor: pointer;
+}
+
+.picker img {
+  display: block;
+  width: 100%;
+  height: 3.5rem;
+  object-fit: cover;
+}
+
+.picker small {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.picker button:hover {
+  background: #dfe6da;
+}
+
+.picker button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.picker button:focus-visible {
+  outline-offset: -4px;
+}
+
+@media (max-width: 75rem) {
+  .scenes {
+    font-size: 0.8125rem;
+  }
+
+  .scenes td {
+    padding-right: 0.4rem;
+    white-space: nowrap;
+  }
+}
+
+/* A phone: the map stays at the top, and the evidence scrolls below it. */
+@media (max-width: 56rem) {
+  .page {
+    display: block;
+  }
+
+  .map-column {
+    display: contents;
+  }
+
+  .page > header {
+    padding-top: 1rem;
+  }
+
+  .claim {
+    padding-top: 1rem;
+  }
+
+  .stage {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    height: 42svh;
+  }
+
+  .day {
+    top: 0.6rem;
+    font-size: 0.8125rem;
+  }
+
+  .day-before {
+    left: 0.6rem;
+  }
+
+  .day-after {
+    right: 0.6rem;
+  }
+
+  .claim {
+    padding-bottom: 1.25rem;
+  }
+
+  .chip {
+    font-size: 0.75rem;
+  }
+
+  .status {
+    bottom: 3.25rem;
+    font-size: 0.875rem;
+  }
+
+  .picker {
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .picker button {
+    scroll-snap-align: start;
+  }
+
+  main {
+    padding-top: 1.75rem;
+  }
+}
+
+@media (max-width: 23rem) {
+  .scenes td {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ruler-claimed,
+  .ruler-measured,
+  .progress li {
+    animation: none;
+  }
+}

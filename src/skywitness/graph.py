@@ -10,6 +10,7 @@ from datetime import date
 from typing import Annotated, Any, TypedDict
 
 from langgraph.checkpoint.base import BaseCheckpointSaver
+from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.checkpoint.postgres import PostgresSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
@@ -165,3 +166,8 @@ def open_checks() -> Iterator[Checks]:
     with PostgresSaver.from_conn_string(url) as saver:
         saver.setup()
         yield Checks(saver)
+
+
+def unsaved_checks() -> Checks:
+    """Checks that are gone when the program ends. For the demo website, which needs no database."""
+    return Checks(InMemorySaver())

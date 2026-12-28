@@ -1,0 +1,155 @@
+{
+ "slug": "keratea",
+ "label": "Fire near Athens",
+ "text": "In August 2025, a wildfire destroyed 1,600 hectares around Keratea, Greece.",
+ "marked": "1,600 hectares",
+ "origin": "We wrote this claim for the demo.",
+ "source": null,
+ "checked_on": "2026-12-28",
+ "result": {
+  "outcome": "cannot_tell",
+  "reason": "uncertain_measurement",
+  "text": "We cannot tell whether the claim is right. Between the images of 2025-07-28 and 2025-09-01, we measured a burnt area of 1,215 hectares, with a likely range of 1,082 hectares to 1,332 hectares. Claimed: a burnt area of about 1,600 hectares. Our measurement is too uncertain to decide."
+ },
+ "claim": {
+  "type": "wildfire",
+  "place": "Keratea, Greece",
+  "start": "2025-08-01",
+  "end": "2025-08-31",
+  "claimed": 1600.0,
+  "claimed_unit": "ha",
+  "comparison": "about",
+  "dried_up": false,
+  "lasted_days": null,
+  "names_cause": false,
+  "region": false
+ },
+ "place": {
+  "name": "Keratea, Municipal Unit of Keratea, Municipality of Lavreotiki, Regional Unit of East Attica, Attica, 190 01, Greece",
+  "bbox": [
+   23.9376656,
+   37.7683817,
+   24.0176656,
+   37.8483817
+  ],
+  "kind": "town",
+  "source": "node/358783239"
+ },
+ "card": {
+  "verdict": {
+   "outcome": "cannot_tell",
+   "reason": "uncertain_measurement",
+   "confidence": null
+  },
+  "explanation": "We cannot tell whether the claim is right. Between the images of 2025-07-28 and 2025-09-01, we measured a burnt area of 1,215 hectares, with a likely range of 1,082 hectares to 1,332 hectares. Claimed: a burnt area of about 1,600 hectares. Our measurement is too uncertain to decide.",
+  "claimed": "1,600 hectares",
+  "measured": "1,215 hectares",
+  "range": [
+   "1,082 hectares",
+   "1,332 hectares"
+  ],
+  "cut_off": false,
+  "what_is_measured": "Burnt ground inside the largest burnt patch, without unburnt islands. News reports may give the area inside the outer line, which is larger.",
+  "limit": "The images show burnt ground. They do not show who or what started a fire.",
+  "visible_share": 0.9995,
+  "resolution_m": 20,
+  "before": {
+   "day": "2025-07-28",
+   "ids": [
+    "S2B_34SGG_20250728_0_L2A",
+    "S2B_34SGH_20250728_0_L2A",
+    "S2B_35SKB_20250728_0_L2A",
+    "S2B_35SKC_20250728_0_L2A"
+   ],
+   "links": [
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_34SGG_20250728_0_L2A",
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_34SGH_20250728_0_L2A",
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_35SKB_20250728_0_L2A",
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_35SKC_20250728_0_L2A"
+   ],
+   "visible_share": 0.9997
+  },
+  "after": {
+   "day": "2025-09-01",
+   "ids": [
+    "S2C_34SGG_20250901_1_L2A",
+    "S2C_34SGH_20250901_0_L2A",
+    "S2C_35SKB_20250901_1_L2A",
+    "S2C_35SKC_20250901_0_L2A"
+   ],
+   "links": [
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_34SGG_20250901_1_L2A",
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_34SGH_20250901_0_L2A",
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_35SKB_20250901_1_L2A",
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_35SKC_20250901_0_L2A"
+   ],
+   "visible_share": 0.9998
+  },
+  "between": [],
+  "first_look": null,
+  "place": {
+   "name": "Keratea, Municipal Unit of Keratea, Municipality of Lavreotiki, Regional Unit of East Attica, Attica, 190 01, Greece",
+   "source": "node/358783239",
+   "searched": [
+    23.82396,
+    37.67855,
+    24.13137,
+    37.93821
+   ]
+  },
+  "region": null,
+  "method": {
+   "name": "RdNBR",
+   "burnt": 0.63,
+   "low": 0.81,
+   "high": 0.39,
+   "relative": true
+  },
+  "code_version": "0.1.0+724f9f5",
+  "credits": [
+   "Contains modified Copernicus Sentinel data 2025",
+   "Place data © OpenStreetMap contributors, ODbL"
+  ]
+ },
+ "pictures": {
+  "corners": [
+   [
+    23.823838323403905,
+    37.93826208651894
+   ],
+   [
+    24.13138540591487,
+    37.93826208651894
+   ],
+   [
+    24.13138540591487,
+    37.67850222524898
+   ],
+   [
+    23.823838323403905,
+    37.67850222524898
+   ]
+  ],
+  "size_px": [
+   2433,
+   2601
+  ],
+  "drawn_ha": 1214.6,
+  "middle": [
+   23.97135,
+   37.70744
+  ],
+  "area": [
+   23.95022,
+   37.68056,
+   23.99054,
+   37.73595
+  ]
+ },
+ "size": {
+  "unit": "ha",
+  "best": 1214.64,
+  "low": 1082.0,
+  "high": 1332.28
+ }
+}
