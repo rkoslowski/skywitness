@@ -176,8 +176,8 @@
   "published": "2021-05-14",
   "publisher_says": "true, much of the 17-acre lake disappeared almost overnight",
   "expected_type": "water_loss",
-  "label": null,
-  "label_reason": null
+  "label": "contradicted",
+  "label_reason": "I don't know, it looks always full to me."
  },
  {
   "id": "euphrates-2023",
@@ -188,8 +188,8 @@
   "published": "2023-07-15",
   "publisher_says": "misleading, the level is very low but the river has not dried up completely",
   "expected_type": "water_loss",
-  "label": null,
-  "label_reason": null
+  "label": "contradicted",
+  "label_reason": "Didn't see."
  },
  {
   "id": "hartwell-2026",
@@ -200,8 +200,8 @@
   "published": "2026-09-11",
   "publisher_says": "a news report, not a fact-check: the video shows one arm of the lake, about 9 feet below full",
   "expected_type": "water_loss",
-  "label": null,
-  "label_reason": null
+  "label": "contradicted",
+  "label_reason": "Arm does not count as all."
  },
  {
   "id": "wyoming-2024",
@@ -212,8 +212,8 @@
   "published": "2024-10-11",
   "publisher_says": "wrong, the fires cover about 0.2% of the state",
   "expected_type": "wildfire",
-  "label": null,
-  "label_reason": null
+  "label": "contradicted",
+  "label_reason": "Not true, half of the state is too much."
  },
  {
   "id": "solska-2026",
@@ -224,8 +224,8 @@
   "published": "2026-05-08",
   "publisher_says": "the theories about the cause are unconfirmed, and it gives more than 1,000 hectares for the fire",
   "expected_type": "wildfire",
-  "label": null,
-  "label_reason": null
+  "label": "cannot_tell",
+  "label_reason": "Can't really verify."
  },
  {
   "id": "gohrischheide-2025",
@@ -236,8 +236,8 @@
   "published": null,
   "publisher_says": "false about the wind farm, but it gives more than 2,400 hectares for the fire. Read only as a search excerpt, because the page blocks automated reading",
   "expected_type": "wildfire",
-  "label": null,
-  "label_reason": null
+  "label": "cannot_tell",
+  "label_reason": "Cannot see size."
  },
  {
   "id": "huertgenwald-2026",
@@ -248,8 +248,8 @@
   "published": null,
   "publisher_says": "misleading about the map, but it gives about 300 hectares for the fire. Read only as a search excerpt, because the page blocks automated reading",
   "expected_type": "wildfire",
-  "label": null,
-  "label_reason": null
+  "label": "cannot_tell",
+  "label_reason": "Too cloudy."
  },
  {
   "id": "leba-2017",
@@ -260,8 +260,8 @@
   "published": "2017-03-24",
   "publisher_says": "true, although the environment office speaks of about 3 hectares",
   "expected_type": "forest_loss",
-  "label": null,
-  "label_reason": null
+  "label": "supported",
+  "label_reason": "Looks okay."
  },
  {
   "id": "kancha-gachibowli-2025",
@@ -272,8 +272,8 @@
   "published": "2025-04-08",
   "publisher_says": "false about the videos, but it speaks of a 400-acre land clearing",
   "expected_type": "forest_loss",
-  "label": null,
-  "label_reason": null
+  "label": "cannot_tell",
+  "label_reason": "Cannot see too much."
  },
  {
   "id": "gag-2025",
@@ -284,7 +284,7 @@
   "published": "2025-06-09",
   "publisher_says": "a news report, not a fact-check: it gives 187 hectares of cleared land, from the environment ministry",
   "expected_type": "forest_loss",
-  "label": null,
-  "label_reason": null
+  "label": "cannot_tell",
+  "label_reason": "I didn't find too much and I am unsure."
  }
 ]
