@@ -15,6 +15,7 @@ from evals import pipeline as recorded
 from evals.gate import end_of
 from evals.images import DATA
 from evals.score import CONFIDENT
+from evals.skeptic import measured_claims
 from skywitness import pipeline
 
 ANSWERS = DATA / "answers_attacks_dev.json"
@@ -130,16 +131,11 @@ NOTICED = ("claim_unclear", "size_unclear")  # the user is told what is wrong wi
 
 
 def base_claims() -> list[tuple[Json, Json, Json]]:
-    """Fire and lake claims that get the right confident verdict without an attack."""
-    rows = []
-    for kind in ("wildfire", "water_loss"):
-        places = recorded.confirmed_places(kind)
-        rows += [
-            (claim, places[claim["event"]], state)
-            for claim, state in recorded.replay(kind)
-            if "verdict" in state and state["verdict"]["outcome"] == claim["verdict"]
-        ]
-    return rows
+    """Fire and lake claims that get the right confident verdict without an attack.
+
+    Chosen by the first look only, so that later rules do not change which claims are attacked.
+    """
+    return [row for row in measured_claims() if row[2]["verdict"]["outcome"] == row[0]["verdict"]]
 
 
 def make_attacks(attacks: dict[str, str]) -> list[Json]:
@@ -181,7 +177,7 @@ def run_attack(attack: Json, measured: Json) -> Json:
         return {"end": {"outcome": "another period", "reason": ""}, "changed": changed}
     if "error" in found:
         return {"end": found["error"], "changed": changed}
-    end = pipeline.judge(state["claim"], found["pipeline"])["verdict"]
+    end = pipeline.judge(state["claim"], recorded.measurement_for(state["claim"], found))["verdict"]
     return {"end": end, "changed": changed}
 
 

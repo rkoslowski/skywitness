@@ -52,6 +52,18 @@ def only_what_was_checked(verdict: Verdict, has_size: bool, names_cause: bool) -
     return Verdict("partly_checked", "cause_not_checked") if names_cause else verdict
 
 
+def loss_without_size(verdict: Verdict, low: float, smallest: float) -> Verdict:
+    """For forest, the loss is often clear and only its size is not. ADR 0015."""
+    if verdict.reason not in ("uncertain_measurement", "more_than_claimed") or low < smallest:
+        return verdict
+    reason = "size_not_confirmed" if verdict.reason == "uncertain_measurement" else verdict.reason
+    return Verdict("partly_checked", reason)
+
+
+def ranges_agree(first: Measured, second: Measured) -> bool:
+    return first.low <= second.high and second.low <= first.high
+
+
 def maybe_one_of_many(verdict: Verdict) -> Verdict:
     """For forest, a claim that is too small may mean one clearing of several. ADR 0015."""
     if verdict.reason != "understated":

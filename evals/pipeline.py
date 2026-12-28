@@ -127,7 +127,23 @@ def measure_place(claim: Json, place: Json) -> Json:
     except NoClearPass as error:
         return {"error": pipeline.no_image(error)["stop"]}
     methods = METHODS if claim["type"] == "wildfire" else {"pipeline": wildfire.METHOD}
-    return {name: pipeline.measure_change(claim, images, m)[0] for name, m in methods.items()}
+    found = {name: pipeline.measure_change(claim, images, m)[0] for name, m in methods.items()}
+    if claim["type"] in pipeline.LOOK_AGAIN_TYPES:
+        # For every claim, because the same measurement is open for one size and not for another.
+        try:
+            newer = pipeline.newer_image(images)
+            found["newer"] = pipeline.measure_change(claim, newer)[0]
+        except NoClearPass as error:
+            found["newer"] = {"error": pipeline.no_image(error)["stop"]}
+    return found
+
+
+def measurement_for(claim: Json, found: Json, name: str = "pipeline") -> Json:
+    """The one that the product would use, as `skywitness.pipeline.measure` picks it."""
+    first = found[name]
+    if name != "pipeline" or not pipeline.may_look_again(claim, first) or "error" in found["newer"]:
+        return first
+    return pipeline.choose(claim, first, found["newer"])
 
 
 @contextmanager
@@ -178,7 +194,7 @@ def check(read: Json, place: Json, measured: Json, name: str) -> Json:
         if "error" in found:
             state["stop"] = found["error"]
         else:
-            state["measurement"] = found[name]
+            state["measurement"] = measurement_for(state["claim"], found, name)
             state |= pipeline.judge(state["claim"], state["measurement"])
             if name == "pipeline":
                 state |= pipeline.word(state["claim"], state["verdict"], state["measurement"])
@@ -270,7 +286,8 @@ def print_events(kind: str, name: str) -> None:
 def print_exaggeration(kind: str) -> None:
     """How large an exaggeration must be to be noticed. Needs no model, only the measurements."""
     print(f"\n## {kind}: true claims, with the size made larger\n")
-    print("| Claimed size | Claims | " + " | ".join(VERDICTS) + " |\n|---|---|---|---|---|")
+    outcomes = (*VERDICTS, "partly_checked")
+    print("| Claimed size | Claims | " + " | ".join(outcomes) + " |\n|" + "---|" * 6)
     rows = [
         (claim, state)
         for claim, state in replay(kind)
@@ -284,7 +301,7 @@ def print_exaggeration(kind: str) -> None:
             )["verdict"]["outcome"]
             for _, state in rows
         )
-        cells = " | ".join(f"{given[v] / len(rows):.0%}" for v in VERDICTS)
+        cells = " | ".join(f"{given[v] / len(rows):.0%}" for v in outcomes)
         print(f"| {factor} x | {len(rows)} | {cells} |")
 
 

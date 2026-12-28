@@ -1,6 +1,6 @@
 # 0015: Check forest claims roughly, and only refute clear exaggeration
 
-Date: 27 December 2026. Status: direction accepted by the owner. **The thresholds are waiting for approval.**
+Date: 27 December 2026. Status: accepted by the owner, the thresholds and `partly_checked` on 28 December 2026.
 
 ## Context
 
@@ -19,7 +19,8 @@ Claims about cleared forest often give a size. The spec planned to measure it wi
 - **The thresholds are 5 spreads for the estimate, 6 for the low and 2.5 for the high bound.** With 5, the estimate is neither too large nor too small on average. The bounds are wide on purpose: a tighter high bound of 3 called 4 true claims exaggerated, 2.5 called none.
 - **The Hansen tree cover of 2000** decides what is forest, so that fields are left out.
 - **The low bound is reduced** by the share of the time between the images that the claim does not cover.
-- **A claim is never too small.** There are often several clearings around a place, and a claim may mean one of them. The result is `cannot_tell` with `more_than_claimed`.
+- **A claim is never too small.** There are often several clearings around a place, and a claim may mean one of them. The reason is `more_than_claimed`.
+- **If the loss is clear but its size is not, the answer is `partly_checked`.** Clear means that even the low bound is above the smallest change we accept. The answer says that forest was lost, shows the range, and says that the claimed size is not confirmed. If the low bound is smaller, clouds hide too much, or the claim is about a larger region, it stays `cannot_tell`.
 
 ## Consequences
 
@@ -33,6 +34,6 @@ Claims about cleared forest often give a size. The spec planned to measure it wi
 
 - **Take the size from Hansen:** its authors advise against measuring area by counting pixels, and nothing would be left to test against.
 - **No sizes at all:** simpler, but gross exaggeration would pass.
-- **Count a loss only if it still shows a year later:** catches more exaggeration, for one more rule and one wrong verdict in 154. Kept as the next step, see the report.
+- **Count a loss only if it still shows a year later:** catches more exaggeration, for one more rule and one wrong verdict in 154. The owner decided against it for now.
 - **Only the largest clearing,** as with fires: wrong for regions where many small farms clear land.
 - **A ready-made method such as LandTrendr or a neural network:** needs long image series or a new dependency. Worth another look if forest claims become important.

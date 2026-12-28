@@ -6,7 +6,7 @@ Every step takes and returns plain records, so that they can be saved and shown.
 import re
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from datetime import date, timedelta
 from typing import Any
 
@@ -45,8 +45,10 @@ from skywitness.verdict.rules import (
     Measured,
     Verdict,
     decide,
+    loss_without_size,
     maybe_one_of_many,
     only_what_was_checked,
+    ranges_agree,
 )
 from skywitness.version import code_version
 
@@ -65,6 +67,10 @@ _DRIED_UP = re.compile(r"\b(?:dried (?:up|out)|completely dry|ran dry|run dry)\b
 # A fire near a village rarely starts in it. A lake is where its name says.
 FIRE_MARGIN_KM = 10.0
 LAKE_MARGIN_KM = 0.5
+
+# An open verdict for one of these may be settled by a newer image. Forest already uses many.
+LOOK_AGAIN_TYPES = ("wildfire", "water_loss")
+LOOK_AGAIN_REASONS = ("uncertain_measurement", "cloud_cover")
 
 # Shown as red, green and blue. The first two are the ones that the measurement needs.
 PICTURE_BANDS = {
@@ -304,6 +310,29 @@ def no_image(error: NoClearPass) -> Record:
     return _stop(Stop("cannot_tell", reason, str(error)))
 
 
+def may_look_again(claim: Record, first: Record) -> bool:
+    return claim["type"] in LOOK_AGAIN_TYPES and (
+        judge(claim, first)["verdict"]["reason"] in LOOK_AGAIN_REASONS
+    )
+
+
+def newer_image(images: Images) -> Images:
+    """The same comparison with the next clear image from after the change."""
+    day = acquired(images.after_items[0]).date() + timedelta(days=1)
+    grid = make_grid(images.bbox, RESOLUTION_M)
+    items, window = nearest_clear_pass(COLLECTION, images.bbox, grid, images.bands, day, 1)
+    return replace(images, after_items=items, after=window)
+
+
+def choose(claim: Record, first: Record, second: Record) -> Record:
+    """The second measurement if it settles the claim and agrees with the first. ADR 0019."""
+    settled = judge(claim, second)["verdict"]["outcome"] != "cannot_tell"
+    if not settled or not ranges_agree(_measured(claim, first), _measured(claim, second)):
+        return first
+    look = {name: first[name] for name in ("after", "best", "low", "high", "visible_share")}
+    return second | {"first_look": look}
+
+
 def measure(claim: Record, place: Record, run: str) -> Record:
     """Find images from before and after, and measure the change between them."""
     try:
@@ -311,6 +340,16 @@ def measure(claim: Record, place: Record, run: str) -> Record:
     except NoClearPass as error:
         return no_image(error)
     measurement, patch = measure_change(claim, images)
+    if may_look_again(claim, measurement):
+        try:
+            newer = newer_image(images)
+        except NoClearPass:
+            newer = None
+        if newer:
+            second, second_patch = measure_change(claim, newer)
+            chosen = choose(claim, measurement, second)
+            if chosen is not measurement:
+                images, measurement, patch = newer, chosen, second_patch
     pictures = {
         "before": save_picture(images.before, images.bands, run, "before"),
         "after": save_picture(images.after, images.bands, run, "after", patch),
@@ -318,16 +357,20 @@ def measure(claim: Record, place: Record, run: str) -> Record:
     return {"measurement": measurement | {"pictures": pictures}}
 
 
-def judge(claim: Record, measurement: Record) -> Record:
-    """Apply the rules of SPEC section 6."""
-    region = claim.get("region", False)
-    measured = Measured(
+def _measured(claim: Record, measurement: Record) -> Measured:
+    return Measured(
         measurement["best"],
         measurement["low"],
         measurement["high"],
         measurement["visible_share"],
-        is_cut_off(measurement) or region,
+        is_cut_off(measurement) or claim.get("region", False),
     )
+
+
+def judge(claim: Record, measurement: Record) -> Record:
+    """Apply the rules of SPEC section 6."""
+    region = claim.get("region", False)
+    measured = _measured(claim, measurement)
     if claim["dried_up"]:
         verdict = decide(None, None, measured, DRIED_UP_PERCENT)
         if verdict.reason == "no_change_found" and measured.best > 0:
@@ -341,7 +384,7 @@ def judge(claim: Record, measurement: Record) -> Record:
             smallest = max(smallest, MIN_FOREST_SHARE * measurement["forest_ha"])
         verdict = decide(claim["claimed"], claim["comparison"], measured, smallest)
         if claim.get("type") == "forest_loss":
-            verdict = maybe_one_of_many(verdict)
+            verdict = loss_without_size(maybe_one_of_many(verdict), measured.low, smallest)
     # An area at one place is a lower limit for the region. A share says nothing about the rest.
     share = measurement["unit"] == "percent" and verdict.outcome != "cannot_tell"
     if region and (share or verdict.reason == "cut_off"):

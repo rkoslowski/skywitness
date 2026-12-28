@@ -56,14 +56,33 @@ FOREST = FIRE | {"type": "forest_loss"}
         (9000, "about", ("supported", "matches")),
         (3000, "about", ("contradicted", "exaggerated")),
         # There is often more than one clearing around a place, and the claim may mean one of them.
-        (20_000, "about", ("cannot_tell", "more_than_claimed")),
-        (20_000, "less_than", ("cannot_tell", "more_than_claimed")),
+        (20_000, "about", ("partly_checked", "more_than_claimed")),
+        (20_000, "less_than", ("partly_checked", "more_than_claimed")),
         (20_000, "more_than", ("supported", "matches")),
     ],
 )
 def test_a_forest_claim_may_be_about_a_part_of_all_the_loss(best, comparison, expected) -> None:
     claim = FOREST | {"comparison": comparison}
     assert verdict(claim, best, region=False) == expected
+
+
+@pytest.mark.parametrize(
+    ("low", "region", "visible", "expected"),
+    [
+        (3000, False, 1.0, ("partly_checked", "size_not_confirmed")),
+        (4, False, 1.0, ("cannot_tell", "uncertain_measurement")),  # maybe nothing was lost
+        (3000, True, 1.0, PART),
+        (3000, False, 0.5, ("cannot_tell", "cloud_cover")),
+    ],
+)
+def test_clear_forest_loss_of_an_unclear_size(low, region, visible, expected) -> None:
+    found = {"best": 5000, "low": low, "high": 20_000, "visible_share": visible}
+    found |= {"unit": "ha", "forest_ha": 100.0}
+    result = judge(FOREST | {"region": region}, found)["verdict"]
+    assert (result["outcome"], result["reason"]) == expected
+    # The same range for a fire stays open.
+    fire = judge(FIRE | {"type": "wildfire", "region": False}, found)["verdict"]
+    assert fire["outcome"] == "cannot_tell"
 
 
 def test_forest_loss_must_stand_out_from_the_noise_in_a_large_forest() -> None:

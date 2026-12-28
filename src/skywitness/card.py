@@ -20,6 +20,8 @@ WHAT_IS_MEASURED = {
 
 def credits(measurement: Record, place: Record) -> list[str]:
     scenes = [measurement["before"], measurement["after"], *measurement.get("between", [])]
+    if look := measurement.get("first_look"):
+        scenes.append(look["after"])
     years = sorted({scene["day"][:4] for scene in scenes})
     lines = [f"Contains modified Copernicus Sentinel data {', '.join(years)}"]
     if "forest_ha" in measurement:
@@ -47,6 +49,7 @@ def card(check: Record) -> Record:
         "before": measured["before"],
         "after": measured["after"],
         "between": measured.get("between", []),
+        "first_look": measured.get("first_look"),
         "place": {"name": place["name"], "source": place["source"], "searched": measured["bbox"]},
         "region": claim["place"] if claim.get("region") else None,
         "method": measured["method"],
@@ -76,6 +79,9 @@ def as_text(check: Record) -> str:
         lines.append("          The fire goes on outside the area we searched, so it is larger.")
     if days := [scene["day"] for scene in shown["between"]]:
         lines.append(f"          also compared with the images of {', '.join(days)}")
+    if look := shown["first_look"]:
+        lines.append(f"          the image of {look['after']['day']} was not enough to decide")
+        lines += [f"          {link}" for link in look["after"]["links"]]
     for name in ("before", "after"):
         scene = shown[name]
         lines.append(

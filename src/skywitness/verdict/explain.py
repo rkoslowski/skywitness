@@ -38,6 +38,7 @@ NOT_THE_CAUSE = (
     "The size, the place and the dates agree with the images. The images do not show who or what "
     "caused it."
 )
+SIZE_NOT_CONFIRMED = "We could not confirm the claimed size."
 REASONS = {
     "matches": "The claim agrees with our measurement.",
     "change_found": "The images show such a change at this place in this period.",
@@ -46,6 +47,8 @@ REASONS = {
     "understated": "The claimed size is much smaller than what the images show.",
     "no_change_found": "The images show no such change at this place in this period.",
     "uncertain_measurement": "Our measurement is too uncertain to decide.",
+    "size_not_confirmed": "The images show such a loss, but our measurement is too rough to judge "
+    "the claimed size.",
     "more_than_claimed": "The images show more lost forest around this place than claimed. "
     "The claim may be about only one part of it.",
     "cut_off": "The fire goes on outside the area we searched, so we do not know its full size.",
@@ -75,6 +78,17 @@ def is_cut_off(measurement: Record) -> bool:
     return measurement.get("cut_off", False)
 
 
+def first_look_sentence(measurement: Record) -> str:
+    """Empty for most checks, and for those saved before there was a second look."""
+    if not (look := measurement.get("first_look")):
+        return ""
+    low, high = (amount(look[k], measurement["unit"]) for k in ("low", "high"))
+    return (
+        f" The first image from after the change, of {look['after']['day']}, was not enough to "
+        f"decide. It gave a range of {low} to {high}, which overlaps with that of the newer image."
+    )
+
+
 def measured_sentence(claim: Record, measurement: Record) -> str:
     """Written by code, because a model mixes up dates, ranges and shares."""
     best, low, high = (amount(measurement[k], measurement["unit"]) for k in ("best", "low", "high"))
@@ -82,7 +96,7 @@ def measured_sentence(claim: Record, measurement: Record) -> str:
     rest = " This is only the part inside the area we searched." if is_cut_off(measurement) else ""
     return (
         f"Between the images of {first} and {second}, we measured a {CHANGES[claim['type']]} of "
-        f"{best}, with a likely range of {low} to {high}.{rest}"
+        f"{best}, with a likely range of {low} to {high}.{rest}{first_look_sentence(measurement)}"
     )
 
 
@@ -91,6 +105,8 @@ def opening(claim: Record, verdict: Record) -> str:
     text = OPENINGS[verdict["outcome"]]
     if verdict["reason"] == "change_found":
         return f"{text} {ONLY_THE_CHANGE[claim['type']]}"
+    if verdict["reason"] in ("size_not_confirmed", "more_than_claimed"):
+        return f"{text} {ONLY_THE_CHANGE[claim['type']]} {SIZE_NOT_CONFIRMED}"
     if verdict["reason"] == "cause_not_checked":
         return f"{text} {NOT_THE_CAUSE}"
     return f"{text} {COVERS_SIZE}" if verdict["outcome"] == "supported" else text

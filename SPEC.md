@@ -41,9 +41,9 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 | Outcome | Meaning | Reason codes |
 |---|---|---|
 | `supported` | The measurement agrees with the claim | `matches` |
-| `partly_checked` | A change was confirmed, but the claim gives no size or also names a cause. Not a verdict on the whole claim. | `change_found`, `cause_not_checked` |
+| `partly_checked` | A change was confirmed, but the claim gives no size or also names a cause, or the size of a forest loss is unclear. Not a verdict on the whole claim. | `change_found`, `cause_not_checked`, `size_not_confirmed`, `more_than_claimed` |
 | `contradicted` | The measurement clearly disagrees | `exaggerated`, `understated`, `wrong_date`, `wrong_place`, `no_change_found` |
-| `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `more_than_claimed`, `cut_off`, `part_of_region`, `place_unclear`, `date_unclear`, `size_unclear`, `claim_unclear` |
+| `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `cut_off`, `part_of_region`, `place_unclear`, `date_unclear`, `size_unclear`, `claim_unclear` |
 | `declined` | Out of scope, or not supported yet. This is not a verdict. | `out_of_scope`, `language_not_supported`, `type_not_supported` |
 
 `cannot_tell` is a good answer. Never push a verdict beyond the evidence.
@@ -65,7 +65,7 @@ claim -> parse (LLM) -> scope gate -> resolve place and dates -> USER CONFIRMS
 | Confirm | User | Confirms or corrects the place and dates. No verdict before this. |
 | Checkability gate | Code | Stops claims about changes that are too small, too brief or too old for the images. Has its own eval. Cloud is found out by the next step, see [ADR 0013](docs/adr/0013-checkability-gate.md). |
 | Find scenes | Code | Picks comparable before and after scenes and removes duplicates. |
-| Measure | Code | Returns an area with a low and high bound, and the visible share. |
+| Measure | Code | Returns an area with a low and high bound, and the visible share. Takes a second look if the claim stays open. |
 | Decide | Code | Applies the rules in section 6. |
 | Explain | LLM | Words the result. |
 
@@ -78,9 +78,9 @@ Rules that hold everywhere:
 - **Texts with notes to a machine or with several sizes are stopped,** and the user is asked for the claim alone. "More than" and "less than" count only if the claim says so.
 - **Earlier fact-checks are not shown,** see [ADR 0018](docs/adr/0018-no-earlier-fact-checks.md).
 
-### No skeptic
+### Second look
 
-A step that looks for other explanations was planned. It was tested on 95 development claims and changed no verdict, so it was left out. See [ADR 0019](docs/adr/0019-no-skeptic.md).
+If a fire or lake claim stays open because the measurement is uncertain or clouds hide too much, code also measures with the next clear image from after the change. It counts only if the two ranges overlap and it settles the claim. A model that chose such a step changed no verdict in a test and was left out. See [ADR 0019](docs/adr/0019-second-look.md).
 
 ## 5. Measuring change
 
@@ -158,7 +158,7 @@ The low bound counts only visible pixels above the strict threshold. The high bo
 | No number | never: `partly_checked` if a change above the minimum size was found | no change found | `cannot_tell` |
 
 - Support for a part of a claim is not support for the claim. If the size agrees but the claim also names a cause, the result is `partly_checked`. If the checked part is wrong, the whole claim is contradicted. See [ADR 0014](docs/adr/0014-partly-checked.md).
-- For forest, a claim is never `understated`. Several clearings around a place are normal, and the claim may be about one of them. The result is `cannot_tell` with `more_than_claimed`. See [ADR 0015](docs/adr/0015-forest-claims.md).
+- For forest, a claim is never `understated`. Several clearings around a place are normal, and the claim may be about one of them. The reason is `more_than_claimed`. If forest was clearly lost but its size is open, the result is `partly_checked`. See [ADR 0015](docs/adr/0015-forest-claims.md).
 - If any value from the low to the high bound would give the opposite verdict, the result is `cannot_tell` with `uncertain_measurement`. The whole range counts, not only its two ends.
 - If a fire reaches the edge of the searched window, its measured area is only a lower limit. It can show that a claim is too small, or support "more than X". It never shows that a claim is too large. Where it cannot decide, the result is `cannot_tell` with `cut_off`.
 - If the claim names a region that is too large to search, such as a state or a long river, and the user checks one place in it, the measured area is also only a lower limit. The same holds if the searched area covers less than half of the place that the claim names. A share, such as "ran dry" or "50% lost", says nothing about the rest of the region. Where this leaves the claim open, the result is `cannot_tell` with `part_of_region`.
@@ -243,7 +243,7 @@ Rules for generating claims:
 - **Wrong place:** first check that no real event happened there.
 - **Shifted date:** shift further than the gap between usable scenes. A burn scar stays visible for months.
 - **Area:** stay out of the undecided bands in section 6.
-- **Forest:** Hansen gives only the year, so claims are about whole years. A claim with a reduced area has the right answer `cannot_tell`, because it may be about one clearing of several.
+- **Forest:** Hansen gives only the year, so claims are about whole years. A claim with a reduced area has the right answer `cannot_tell`, because it may be about one clearing of several. It was labelled before `partly_checked` was used for forest, so that answer counts as a miss.
 
 ### Split
 
@@ -328,7 +328,7 @@ Done when:
 
 Done when:
 
-- [x] Forest claims work from start to finish. Sizes are rough, see the [report](evals/reports/2026-12-27-forest.md). The thresholds wait for approval.
+- [x] Forest claims work from start to finish. Sizes are rough, see the [report](evals/reports/2026-12-27-forest.md).
 - [x] The checkability gate is scored on Set B, separately from the verdicts. See the [report](evals/reports/2026-12-27-checkability.md).
 - [x] Flood claims work, or are cut with an ADR. They are cut, see [ADR 0016](docs/adr/0016-no-flood-claims.md).
 - [x] Decision bands are final, and the test set is frozen with a checksum in the repo.
@@ -337,11 +337,11 @@ Done when:
 
 Done when:
 
-- [x] A report compares results with and without the skeptic. It stays only if it helps. It did not help and is left out, see the [report](evals/reports/2026-12-28-skeptic.md) and [ADR 0019](docs/adr/0019-no-skeptic.md).
+- [x] A report compares results with and without the skeptic. It stays only if it helps. It did not help and is left out. A fixed second look replaces it, see the [report](evals/reports/2026-12-28-skeptic.md) and [ADR 0019](docs/adr/0019-second-look.md).
 - [x] Set D is scored, with the number of attacks stated. See the [report](evals/reports/2026-12-28-attacks.md).
 - [x] Earlier fact-checks appear as context, and a test proves they cannot change a verdict. Or they are cut. They are cut, see [ADR 0018](docs/adr/0018-no-earlier-fact-checks.md).
 - [x] An ADR decides on Langfuse. See [ADR 0017](docs/adr/0017-no-langfuse.md).
-- [ ] A foundation model is tested only if a claim type has a clear measuring problem. Forest has one: most sizes cannot be confirmed. **Not tested yet,** because it needs a new dependency and a large download, so the owner decides.
+- [x] A foundation model is tested only if a claim type has a clear measuring problem. Forest has one, but the owner decided against a test before the release, see [ADR 0020](docs/adr/0020-no-foundation-model-yet.md).
 
 ### Milestone 5, weeks 9-10: interface and release
 

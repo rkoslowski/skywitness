@@ -4,7 +4,8 @@ uv run python -m evals.skeptic             print the comparison from recorded an
 uv run python -m evals.skeptic --record    read the extra images and ask the model first
 
 The skeptic may ask for one more measurement from a fixed list. Its answer can turn a verdict into
-`cannot_tell`, or settle one that was open. Forest claims already compare several years.
+`cannot_tell`, or settle one that was open. Forest claims already compare several years. The product
+uses only one fixed rule, see ADR 0019.
 """
 
 import argparse
@@ -87,20 +88,25 @@ def measure_extra(claim: Json, place: Json, check: str, first: Json) -> Json:
 
 
 def measured_claims() -> list[tuple[Json, Json, Json]]:
-    """Every fire and lake claim that led to a measurement, with its place and state."""
+    """Every fire and lake claim with a first measurement, its place and its first verdict."""
     rows = []
     for kind in KINDS:
-        places = recorded.confirmed_places(kind)
-        rows += [
-            (claim, places[claim["event"]], state)
-            for claim, state in recorded.replay(kind)
-            if "measurement" in state
-        ]
+        places, measured = recorded.confirmed_places(kind), recorded.load(recorded.MEASURED)
+        with recorded.recorded_model():
+            reads = recorded.read_all(kind)
+        for claim, read in reads:
+            place = places[claim["event"]]
+            if "stop" in read or "stop" in pipeline.gate(read["claim"], place):
+                continue
+            found = measured[key_of(read, place)]
+            if "error" not in found:
+                first = {"claim": read["claim"], "measurement": found["pipeline"]}
+                rows.append((claim, place, first | pipeline.judge(**first)))
     return rows
 
 
-def key_of(state: Json, place: Json, check: str) -> str:
-    return f"{check} {recorded.key_of(state['claim'], place)}"
+def key_of(state: Json, place: Json, check: str = "") -> str:
+    return f"{check} {recorded.key_of(state['claim'], place)}".strip()
 
 
 def question(state: Json) -> str:
@@ -164,6 +170,14 @@ def always(check: str) -> Skeptic:
     return lambda _, state, extras: second_look(state, extras.get(check), check)
 
 
+def newer_if_both_agree(_: Json, state: Json, extras: Json) -> Json:
+    """The rule that the product uses. ADR 0019."""
+    claim, first, second = state["claim"], state["measurement"], extras["later_after"]
+    if "error" in second or not pipeline.may_look_again(claim, first):
+        return state["verdict"]
+    return pipeline.judge(claim, pipeline.choose(claim, first, second))["verdict"]
+
+
 def model_decides(_: Json, state: Json, extras: Json) -> Json:
     check = json.loads(llm.ask(SYSTEM, question(state), SCHEMA).text)["check"]
     return second_look(state, extras.get(check), check)
@@ -181,8 +195,9 @@ def all_of_them(_: Json, state: Json, extras: Json) -> Json:
 
 
 SKEPTICS: dict[str, Skeptic] = {
-    "none (as now)": lambda _, state, __: state["verdict"],
+    "none": lambda _, state, __: state["verdict"],
     **{f"always {check}": always(check) for check in CHECKS},
+    "newer image, if both agree": newer_if_both_agree,
     "all four": all_of_them,
     "the model chooses": model_decides,
 }
