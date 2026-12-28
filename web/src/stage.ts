@@ -75,6 +75,8 @@ export class Stage {
   private run = 0;
   private split = 1;
   private markers: Marker[] = [];
+  private shown: Check | null = null; // once its opening sequence is over
+  private resized: ResizeObserver;
 
   constructor(
     private frame: HTMLElement,
@@ -102,6 +104,7 @@ export class Stage {
     }
     this.ready = Promise.all(this.maps.map((map) => map.once("style.load")));
     this.drawn = this.before.once("idle");
+    this.resized = this.frameAgainWhenTurned();
     this.setSplit(1);
   }
 
@@ -121,6 +124,26 @@ export class Stage {
     this.after.on("move", copy(this.after, this.before));
   }
 
+  /** Someone turned the phone or changed the window: show the whole change again. */
+  private frameAgainWhenTurned() {
+    let width = this.frame.clientWidth;
+    let timer = 0;
+    const observer = new ResizeObserver(() => {
+      if (this.frame.clientWidth === width) return;
+      width = this.frame.clientWidth;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (!this.shown || !this.frame.isConnected) return;
+        for (const map of this.maps) map.resize();
+        const camera = this.before.cameraForBounds(view(this.shown), { padding: this.padding(this.shown) });
+        if (camera) this.before.jumpTo(camera);
+        this.setSplit(this.restingSplit(this.shown));
+      }, 200);
+    });
+    observer.observe(this.frame);
+    return observer;
+  }
+
   /** 0 shows only the image from after, 1 only the one from before. */
   setSplit(split: number) {
     this.split = Math.max(0, Math.min(1, split));
@@ -130,6 +153,8 @@ export class Stage {
 
   destroy() {
     this.run += 1;
+    this.shown = null;
+    this.resized.disconnect();
     for (const map of this.maps) map.remove();
   }
 
@@ -142,6 +167,7 @@ export class Stage {
     const run = ++this.run;
     const stale = () => run !== this.run;
     for (const map of this.maps) map.stop();
+    this.shown = null;
     onStep("flying");
 
     await this.ready;
@@ -204,6 +230,7 @@ export class Stage {
     }
     if (stale()) return;
     source?.pause();
+    this.shown = check;
     onStep("done");
   }
 

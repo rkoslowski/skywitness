@@ -84,7 +84,7 @@ a:hover {
 /* The page: evidence on the left, and a map that stays in place on the right. */
 .page {
   display: grid;
-  grid-template-columns: minmax(25rem, 36%) 1fr;
+  grid-template-columns: minmax(25rem, 36%) minmax(0, 1fr);
   grid-template-rows: auto auto 1fr;
 }
 
@@ -546,6 +546,17 @@ section p + p {
   outline-offset: -4px;
 }
 
+@media (max-width: 75rem) {
+  .scenes {
+    font-size: 0.8125rem;
+  }
+
+  .scenes td {
+    padding-right: 0.4rem;
+    white-space: nowrap;
+  }
+}
+
 /* A phone: the map stays at the top, and the evidence scrolls below it. */
 @media (max-width: 56rem) {
   .page {
@@ -609,14 +620,11 @@ section p + p {
   main {
     padding-top: 1.75rem;
   }
+}
 
-  .scenes {
-    font-size: 0.8125rem;
-  }
-
+@media (max-width: 23rem) {
   .scenes td {
-    padding-right: 0.4rem;
-    white-space: nowrap;
+    white-space: normal;
   }
 }
 
