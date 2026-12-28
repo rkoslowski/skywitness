@@ -92,8 +92,8 @@
   "published": "2025-09-08",
   "publisher_says": "a news report, not a fact-check: it repeats the claim. Radio Zamaneh gives 581 square kilometres left in summer 2025",
   "expected_type": "water_loss",
-  "label": "supported",
-  "label_reason": "It looks empty to me."
+  "label": "cannot_tell",
+  "label_reason": "The claim says completely. Officials still measured 581 square kilometres of water in early August, another report says it was all gone, and no measurement for September was found. Based on reported figures, not on the images."
  },
  {
   "id": "smokehouse-creek-2024",
@@ -104,8 +104,8 @@
   "published": "2024-02-29",
   "publisher_says": "false about the photo, but it gives a million acres for the fire",
   "expected_type": "wildfire",
-  "label": "cannot_tell",
-  "label_reason": "Cannot really see."
+  "label": "supported",
+  "label_reason": "Reports put this fire at about 1.058 million acres around 29 February. Based on reported figures, not on the images."
  },
  {
   "id": "uiseong-2025",
@@ -116,8 +116,8 @@
   "published": "2026-12-04",
   "publisher_says": "half true about the drop in damage, and it gives 99,300 hectares for these two fires",
   "expected_type": "wildfire",
-  "label": "cannot_tell",
-  "label_reason": "I don't see any fire."
+  "label": "supported",
+  "label_reason": "Early estimates were too low. Later reports give about 90,000 hectares for the region's fires and 104,000 for Uiseong. Based on reported figures, not on the images."
  },
  {
   "id": "tenerife-2023",
