@@ -87,17 +87,10 @@ EXAMPLES = {
         "850 hectares",
         WRITTEN,
     ),
-    "novo-progresso": Example(
-        "Between 2020 and 2023, about 1,800 hectares of forest were cleared around "
-        "Novo Progresso, Brazil.",
-        "Forest, Brazil",
-        "1,800 hectares",
-        WRITTEN,
-    ),
-    "tarbena": Example(
-        "A wildfire near Tàrbena, Spain, burned about 630 hectares in April 2024.",
-        "Fire under cloud, Spain",
-        "630 hectares",
+    "keratea": Example(
+        "In August 2025, a wildfire destroyed 1,600 hectares around Keratea, Greece.",
+        "Fire near Athens",
+        "1,600 hectares",
         WRITTEN,
     ),
 }
@@ -283,6 +276,8 @@ def export(slug: str) -> None:
     )
     shown = saved["pictures"] and saved["pictures"]["drawn_ha"]
     print(slug, check["result"]["outcome"], check["result"]["reason"], f"drawn {shown} ha")
+    # Nobody confirms the place here, so look at it: other places can have the same name.
+    print("  at", check["place"]["name"] if "place" in check else "no place")
 
 
 if __name__ == "__main__":
