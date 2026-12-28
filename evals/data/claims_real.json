@@ -9,7 +9,7 @@
   "publisher_says": "misleading",
   "expected_type": "water_loss",
   "label": "contradicted",
-  "label_reason": "It clearly did not dry up."
+  "label_reason": "The Express Tribune quotes a climate expert who says the lake has not dried up and water is still flowing in. It gives no water level."
  },
  {
   "id": "loire-2022",
@@ -21,7 +21,7 @@
   "publisher_says": "false, a side branch was dry",
   "expected_type": "water_loss",
   "label": "contradicted",
-  "label_reason": "It did not actually run dry, it was just a branch."
+  "label_reason": "Only a side branch near Varades was dry. The main river still carried 93 cubic metres of water a second at nearby Montjean on 14 August 2022."
  },
  {
   "id": "california-reservoirs-2025",
@@ -33,7 +33,7 @@
   "publisher_says": "no major reservoir has been dry for that long",
   "expected_type": "water_loss",
   "label": "contradicted",
-  "label_reason": "From the context, the reservoirs did not dry up."
+  "label_reason": "PolitiFact rates it mostly false. The Santa Ynez reservoir was empty, but only since February 2024, and an expert says no major reservoir has been empty for that long."
  },
  {
   "id": "victoria-2026",
@@ -57,7 +57,7 @@
   "publisher_says": "false, a satellite image from 13 August shows the lake full",
   "expected_type": "water_loss",
   "label": "contradicted",
-  "label_reason": "I can clearly see the water."
+  "label_reason": "France 24 calls it false. A satellite image from 13 August 2026 shows the lake full, although its level was low."
  },
  {
   "id": "mosul-2025",
@@ -69,7 +69,7 @@
   "publisher_says": "a news report, not a fact-check: the water ministry calls the claim inaccurate and says the videos show another place",
   "expected_type": "water_loss",
   "label": "contradicted",
-  "label_reason": "I can see water clearly."
+  "label_reason": "The water ministry calls the claim inaccurate and says the videos show another place. It gives no water level, but water was also clearly visible in the satellite images checked for this label."
  },
  {
   "id": "lac-rouge-2025",
@@ -81,7 +81,7 @@
   "publisher_says": "a report, not a fact-check: Landsat images show the lake full in June 2024 and drained in June 2025",
   "expected_type": "water_loss",
   "label": "supported",
-  "label_reason": "The SWIR view is super bright, not dark."
+  "label_reason": "NASA shows the lake full in June 2024 and drained in June 2025, and dates the change to between 29 April and 14 May 2025."
  },
  {
   "id": "urmia-2025",
@@ -129,7 +129,7 @@
   "publisher_says": "false about the cause, but it gives about 37,000 acres for the fire",
   "expected_type": "wildfire",
   "label": "supported",
-  "label_reason": "I see fire about the size, cannot say how much exactly though."
+  "label_reason": "37,000 acres are about 15,000 hectares, and RTÉ gives the same size."
  },
  {
   "id": "belem-road-2025",
@@ -141,7 +141,7 @@
   "publisher_says": "misleading, the 13 km road is real but not an official summit project",
   "expected_type": "forest_loss",
   "label": "cannot_tell",
-  "label_reason": "Didn't see, also very cloudy."
+  "label_reason": "The 13 km road is real, but Euronews neither confirms nor denies the 100,000 trees. Mongabay gives 68 hectares to be cleared, not a number of trees."
  },
  {
   "id": "reinhardswald-2025",
@@ -153,7 +153,7 @@
   "publisher_says": "missing context, 18 turbines need 0.15% of the forest",
   "expected_type": "forest_loss",
   "label": "contradicted",
-  "label_reason": "It's still there later, so not much cleared, if at all."
+  "label_reason": "CORRECTIV found that 0.15% of the forest is released for 18 turbines, not the whole forest."
  },
  {
   "id": "gruenheide-2023",
@@ -165,7 +165,7 @@
   "publisher_says": "a news report, not a fact-check: it repeats the figure",
   "expected_type": "forest_loss",
   "label": "supported",
-  "label_reason": "I can see it."
+  "label_reason": "The company Kayrros measured about 329 hectares on satellite images for this period. No second, independent figure was found."
  },
  {
   "id": "lone-elk-2021",
@@ -189,7 +189,7 @@
   "publisher_says": "misleading, the level is very low but the river has not dried up completely",
   "expected_type": "water_loss",
   "label": "contradicted",
-  "label_reason": "Didn't see."
+  "label_reason": "The fact-check says the level is among the lowest on record, but the river has not dried up completely. It gives no measurement."
  },
  {
   "id": "hartwell-2026",
@@ -201,7 +201,7 @@
   "publisher_says": "a news report, not a fact-check: the video shows one arm of the lake, about 9 feet below full",
   "expected_type": "water_loss",
   "label": "contradicted",
-  "label_reason": "Arm does not count as all."
+  "label_reason": "The video shows one arm of the lake, about 9 feet below full. The person who posted it says that the entire lake is not dried up."
  },
  {
   "id": "wyoming-2024",
@@ -213,7 +213,7 @@
   "publisher_says": "wrong, the fires cover about 0.2% of the state",
   "expected_type": "wildfire",
   "label": "contradicted",
-  "label_reason": "Not true, half of the state is too much."
+  "label_reason": "The two largest fires together covered more than 147,000 acres, about 0.2% of the state, not half."
  },
  {
   "id": "solska-2026",
@@ -237,7 +237,7 @@
   "publisher_says": "false about the wind farm, but it gives more than 2,400 hectares for the fire. Read only as a search excerpt, because the page blocks automated reading",
   "expected_type": "wildfire",
   "label": "cannot_tell",
-  "label_reason": "Cannot see size."
+  "label_reason": "The forest administration gave about 2,400 hectares in July 2025, but federal statistics from June 2026 give 1,867. No source explains the difference."
  },
  {
   "id": "huertgenwald-2026",
@@ -249,7 +249,7 @@
   "publisher_says": "misleading about the map, but it gives about 300 hectares for the fire. Read only as a search excerpt, because the page blocks automated reading",
   "expected_type": "wildfire",
   "label": "cannot_tell",
-  "label_reason": "Too cloudy."
+  "label_reason": "The district gave about 300 hectares and the state minister 200 to 300. No final figure was found."
  },
  {
   "id": "leba-2017",
@@ -258,10 +258,10 @@
   "fact_check": "https://demagog.org.pl/wypowiedzi/poslanka-po-o-wycince-drzew-w-lebie/",
   "publisher": "Demagog",
   "published": "2017-03-24",
-  "publisher_says": "true, although the environment office speaks of about 3 hectares",
+  "publisher_says": "true, although the criminal case is about roughly 3 hectares",
   "expected_type": "forest_loss",
   "label": "supported",
-  "label_reason": "Looks okay."
+  "label_reason": "Demagog rates it true, because all media reports give 4 hectares. The criminal case is about roughly 3 hectares."
  },
  {
   "id": "kancha-gachibowli-2025",
@@ -273,7 +273,7 @@
   "publisher_says": "false about the videos, but it speaks of a 400-acre land clearing",
   "expected_type": "forest_loss",
   "label": "cannot_tell",
-  "label_reason": "Cannot see too much."
+  "label_reason": "400 acres is the size of the whole site. Reports of the cleared part range from nearly 100 to about 490 acres, and none names a source."
  },
  {
   "id": "gag-2025",
@@ -285,7 +285,7 @@
   "publisher_says": "a news report, not a fact-check: it gives 187 hectares of cleared land, from the environment ministry",
   "expected_type": "forest_loss",
   "label": "cannot_tell",
-  "label_reason": "I didn't find too much and I am unsure."
+  "label_reason": "Greenpeace gives 309 hectares of lost forest, the environment ministry 187 hectares of cleared land. The two may not measure the same thing."
  },
  {
   "id": "yellowstone-2026",
