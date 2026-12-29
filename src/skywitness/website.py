@@ -6,6 +6,7 @@ The map and the timeline are made once.
 import json
 import os
 import re
+import time
 from collections.abc import Callable
 from datetime import date, timedelta
 from html import escape
@@ -18,9 +19,12 @@ from skywitness.card import card, title, with_long_days
 from skywitness.claims.numbers import size_text
 from skywitness.imagery.timeline import clear_days
 from skywitness.imagery.webmap import FILES, QUICK_M, load_mask, make_map, map_folder
+from skywitness.version import cache_folder
 
 Record = dict[str, Any]
 AROUND_DAYS = 30  # the timeline starts this long before the first image, and ends after the last
+
+KEEP_PICTURES_DAYS = 90  # decided by the owner on 29 December 2026. Checks are kept for good.
 
 # One map at a time: each one downloads images. Two people who open the same check get one map.
 _drawing = Lock()
@@ -116,6 +120,24 @@ def _once(file: Path, make: Callable[[], Any]) -> Any:
             part.write_text(json.dumps(answer))
             part.replace(file)
         return json.loads(file.read_text())
+
+
+def delete_old_pictures() -> None:
+    """The outline of what was measured stays, so that an old map can be drawn again."""
+    oldest = time.time() - KEEP_PICTURES_DAYS * 86400
+    pictures = (("maps", ("map.json", *FILES)), ("pictures", ("before.jpg", "after.jpg")))
+    for kind, names in pictures:
+        for folder in (cache_folder() / kind).glob("*"):
+            if not re.fullmatch(r"[0-9a-f-]{36}", folder.name):
+                continue
+            with _drawing:
+                files = [folder / name for name in names if (folder / name).exists()]
+                if not files or max(file.stat().st_mtime for file in files) > oldest:
+                    continue
+                for file in files:  # map.json first: without it, the rest is drawn again
+                    file.unlink(missing_ok=True)
+                if not any(folder.iterdir()):
+                    folder.rmdir()
 
 
 def _measurement(check: Record) -> Record:

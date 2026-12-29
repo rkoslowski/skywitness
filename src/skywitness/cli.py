@@ -10,7 +10,7 @@ from typing import Any
 import psycopg
 from pystac import Item
 
-from skywitness import graph
+from skywitness import graph, website
 from skywitness.card import as_text, title
 from skywitness.imagery.offset import STORED_OFFSET
 from skywitness.imagery.search import Bbox, acquired
@@ -136,6 +136,7 @@ def run_check(args: argparse.Namespace) -> None:
 
 
 def _run_check(args: argparse.Namespace) -> None:
+    website.delete_old_pictures()
     with graph.open_checks() as checks:
         try:
             if args.command == "check":

@@ -45,7 +45,6 @@ The goal: **instructions hidden in an article cannot change a verdict, and a tes
 
 ## Waiting for a person
 
-- [ ] Decide how long checks, their pictures and the reports are kept. Nothing deletes them today, although the specification plans a limit of 50 GB for images.
 - [ ] Decide whether the website gets a public server. Before that it needs limits, and a decision on who sees the history: today it shows every check to everyone.
 - [ ] Read the reports of wrong results from time to time: `skywitness reports`
 - [ ] Publish the plan for the second test, then run it once: `uv run python -m evals.final test --approved`
