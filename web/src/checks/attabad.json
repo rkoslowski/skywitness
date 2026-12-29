@@ -5,11 +5,11 @@
  "marked": "dried up",
  "origin": "Videos on X, Facebook and Instagram said this in June 2026.",
  "source": "https://tribune.com.pk/story/2611643/fact-check-has-hunzas-attabad-lake-dried-into-a-desert-its-not-that-simple",
- "checked_on": "2026-12-28",
+ "checked_on": "2026-12-29",
  "result": {
   "outcome": "contradicted",
   "reason": "exaggerated",
-  "text": "The claim is contradicted. Between the images of 2025-06-23 and 2026-06-28, we measured a loss of water surface of 5%, with a likely range of 0% to 27%. The claim that the water dried up is much larger than what the images show."
+  "text": "The claim is contradicted. Between the images of 2025-06-23 and 2026-06-28, we measured a loss of water surface of 7%, with a likely range of 0% to 76%. The claim that the water dried up is much larger than what the images show."
  },
  "claim": {
   "type": "water_loss",
@@ -22,18 +22,8 @@
   "dried_up": true,
   "lasted_days": null,
   "names_cause": false,
+  "start_given": false,
   "region": false
- },
- "place": {
-  "name": "Attabad lake, Bulchi Dās, Upper Hunza Tehsil, Hunza District, Gilgit Division, Gilgit-Baltistan, Pakistan",
-  "bbox": [
-   74.8207542,
-   36.299804,
-   74.876414,
-   36.3921666
-  ],
-  "kind": "lake",
-  "source": "way/60065056"
  },
  "card": {
   "verdict": {
@@ -41,12 +31,12 @@
    "reason": "exaggerated",
    "confidence": "medium"
   },
-  "explanation": "The claim is contradicted. Between the images of 2025-06-23 and 2026-06-28, we measured a loss of water surface of 5%, with a likely range of 0% to 27%. The claim that the water dried up is much larger than what the images show.",
+  "explanation": "The claim is contradicted. Between the images of 2025-06-23 and 2026-06-28, we measured a loss of water surface of 7%, with a likely range of 0% to 76%. The claim that the water dried up is much larger than what the images show.",
   "claimed": null,
-  "measured": "5%",
+  "measured": "7%",
   "range": [
    "0%",
-   "27%"
+   "76%"
   ],
   "cut_off": false,
   "what_is_measured": "Open water surface in two images from the same season. The range is likely, not certain: it held the reference value for 9 of the 11 lakes we compared.",
@@ -87,14 +77,20 @@
   },
   "region": null,
   "method": {
-   "name": "MNDWI or SCL",
+   "name": "NDWI",
    "water": 0.0
   },
-  "code_version": "0.1.0+7cbac99",
+  "code_version": "0.1.0",
   "credits": [
    "Contains modified Copernicus Sentinel data 2025, 2026",
    "Place data © OpenStreetMap contributors, ODbL"
   ]
+ },
+ "size": {
+  "unit": "percent",
+  "best": 6.68,
+  "low": 0.0,
+  "high": 76.41
  },
  "pictures": {
   "corners": [
@@ -119,22 +115,438 @@
    1382,
    2601
   ],
-  "drawn_ha": 73.0,
+  "drawn_ha": 76.0,
   "middle": [
-   74.86618,
-   36.34869
+   74.86538,
+   36.34777
   ],
   "area": [
-   74.83233,
-   36.32049,
-   74.87389,
-   36.3906
+   74.81875,
+   36.31561,
+   74.8741,
+   36.39375
   ]
  },
- "size": {
-  "unit": "percent",
-  "best": 5.17,
-  "low": 0.0,
-  "high": 27.27
- }
+ "timeline": [
+  {
+   "day": "2025-05-24",
+   "visible_share": 0.53
+  },
+  {
+   "day": "2025-05-26",
+   "visible_share": 0.94
+  },
+  {
+   "day": "2025-05-29",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2025-06-03",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2025-06-08",
+   "visible_share": 0.92
+  },
+  {
+   "day": "2025-06-13",
+   "visible_share": 0.87
+  },
+  {
+   "day": "2025-06-15",
+   "visible_share": 0.01
+  },
+  {
+   "day": "2025-06-18",
+   "visible_share": 0.95
+  },
+  {
+   "day": "2025-06-23",
+   "visible_share": 0.94
+  },
+  {
+   "day": "2025-06-28",
+   "visible_share": 0.79
+  },
+  {
+   "day": "2025-07-03",
+   "visible_share": 0.99
+  },
+  {
+   "day": "2025-07-05",
+   "visible_share": 0.99
+  },
+  {
+   "day": "2025-07-08",
+   "visible_share": 0.97
+  },
+  {
+   "day": "2025-07-13",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-07-18",
+   "visible_share": 0.99
+  },
+  {
+   "day": "2025-07-23",
+   "visible_share": 0.58
+  },
+  {
+   "day": "2025-07-25",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2025-07-28",
+   "visible_share": 0.59
+  },
+  {
+   "day": "2025-08-02",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2025-08-07",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-08-12",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-08-14",
+   "visible_share": 0.59
+  },
+  {
+   "day": "2025-08-17",
+   "visible_share": 0.92
+  },
+  {
+   "day": "2025-08-22",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-08-27",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-09-01",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-09-03",
+   "visible_share": 0.88
+  },
+  {
+   "day": "2025-09-06",
+   "visible_share": 0.69
+  },
+  {
+   "day": "2025-09-16",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2025-09-21",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-09-23",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-09-26",
+   "visible_share": 0.37
+  },
+  {
+   "day": "2025-10-01",
+   "visible_share": 0.9
+  },
+  {
+   "day": "2025-10-06",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2025-10-11",
+   "visible_share": 0.38
+  },
+  {
+   "day": "2025-10-13",
+   "visible_share": 0.94
+  },
+  {
+   "day": "2025-10-16",
+   "visible_share": 0.97
+  },
+  {
+   "day": "2025-10-21",
+   "visible_share": 0.97
+  },
+  {
+   "day": "2025-10-26",
+   "visible_share": 0.51
+  },
+  {
+   "day": "2025-10-31",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-11-02",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-11-05",
+   "visible_share": 0.3
+  },
+  {
+   "day": "2025-11-10",
+   "visible_share": 0.91
+  },
+  {
+   "day": "2025-11-15",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-11-20",
+   "visible_share": 0.97
+  },
+  {
+   "day": "2025-11-22",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-11-25",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-11-30",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-12-05",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2025-12-10",
+   "visible_share": 0.94
+  },
+  {
+   "day": "2025-12-12",
+   "visible_share": 0.98
+  },
+  {
+   "day": "2025-12-15",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2025-12-20",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2025-12-25",
+   "visible_share": 0.96
+  },
+  {
+   "day": "2025-12-30",
+   "visible_share": 0.01
+  },
+  {
+   "day": "2026-01-01",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2026-01-04",
+   "visible_share": 0.1
+  },
+  {
+   "day": "2026-01-09",
+   "visible_share": 0.89
+  },
+  {
+   "day": "2026-01-14",
+   "visible_share": 0.9
+  },
+  {
+   "day": "2026-01-19",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2026-01-24",
+   "visible_share": 0.74
+  },
+  {
+   "day": "2026-01-29",
+   "visible_share": 0.69
+  },
+  {
+   "day": "2026-02-03",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2026-02-08",
+   "visible_share": 0.39
+  },
+  {
+   "day": "2026-02-13",
+   "visible_share": 0.03
+  },
+  {
+   "day": "2026-02-18",
+   "visible_share": 0.85
+  },
+  {
+   "day": "2026-02-23",
+   "visible_share": 0.88
+  },
+  {
+   "day": "2026-02-28",
+   "visible_share": 0.52
+  },
+  {
+   "day": "2026-03-05",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2026-03-10",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2026-03-15",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2026-03-20",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2026-03-25",
+   "visible_share": 0.69
+  },
+  {
+   "day": "2026-03-30",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2026-04-01",
+   "visible_share": 0.71
+  },
+  {
+   "day": "2026-04-04",
+   "visible_share": 0.52
+  },
+  {
+   "day": "2026-04-09",
+   "visible_share": 0.03
+  },
+  {
+   "day": "2026-04-14",
+   "visible_share": 0.62
+  },
+  {
+   "day": "2026-04-19",
+   "visible_share": 0.12
+  },
+  {
+   "day": "2026-04-21",
+   "visible_share": 0.74
+  },
+  {
+   "day": "2026-04-24",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2026-04-29",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2026-05-04",
+   "visible_share": 0.06
+  },
+  {
+   "day": "2026-05-09",
+   "visible_share": 0.86
+  },
+  {
+   "day": "2026-05-11",
+   "visible_share": 0.41
+  },
+  {
+   "day": "2026-05-14",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2026-05-19",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2026-05-24",
+   "visible_share": 0.43
+  },
+  {
+   "day": "2026-05-29",
+   "visible_share": 0.88
+  },
+  {
+   "day": "2026-05-31",
+   "visible_share": 0.87
+  },
+  {
+   "day": "2026-06-03",
+   "visible_share": 0.89
+  },
+  {
+   "day": "2026-06-08",
+   "visible_share": 0.87
+  },
+  {
+   "day": "2026-06-13",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2026-06-18",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2026-06-20",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2026-06-23",
+   "visible_share": 0.86
+  },
+  {
+   "day": "2026-06-28",
+   "visible_share": 0.95
+  },
+  {
+   "day": "2026-07-03",
+   "visible_share": 0.4
+  },
+  {
+   "day": "2026-07-08",
+   "visible_share": 0.83
+  },
+  {
+   "day": "2026-07-10",
+   "visible_share": 0.98
+  },
+  {
+   "day": "2026-07-13",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2026-07-18",
+   "visible_share": 0.98
+  },
+  {
+   "day": "2026-07-20",
+   "visible_share": 0.99
+  },
+  {
+   "day": "2026-07-23",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2026-07-28",
+   "visible_share": 0.98
+  }
+ ]
 }
