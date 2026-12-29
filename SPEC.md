@@ -207,7 +207,7 @@ Milestone 1 uses files. Postgres arrives in milestone 2.
 | Imagery | pystac-client, odc-stac, rasterio, xarray. Read only the needed window. |
 | Workflow | LangGraph with typed state, checkpoints and a confirmation interrupt |
 | API | FastAPI |
-| Storage | Postgres. Image cache on disk, up to 50 GB, oldest removed first. |
+| Storage | Postgres. Checks and reports are kept for good. Pictures on disk are deleted after 90 days and drawn again when needed. |
 | Models | A local llama.cpp server by default. An API model by changing one setting. |
 | Web | TypeScript, React, MapLibre |
 | Pictures to share | Pillow, see [ADR 0035](docs/adr/0035-share-a-result.md) |

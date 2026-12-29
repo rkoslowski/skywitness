@@ -23,7 +23,7 @@ A journalist needs to use a result in an article, with its sources and credits. 
 - "Permanent" means as long as this server and its database exist. On one's own computer, nobody else can open the link. The website says so.
 - **The history shows every check to everyone who can open the website.** This is fine on one's own computer. It must be decided again before the website is opened to others, like the missing accounts and limits.
 - Checks from before milestone 6 have no saved map. They open with the full evidence, but without a map, preview picture or card image.
-- Nothing deletes old checks, pictures or reports yet.
+- **Checks and reports are kept for good, pictures for 90 days.** The owner decided this on 29 December 2026. It replaces the planned limit of 50 GB. The outline of the measured area stays, about 2 KB for each check, so the map, the preview and the card image are drawn again when someone opens an old check. That takes about half a minute and needs the image servers. Only the two photos for the command line are gone for good. The server cleans up when it starts and then once a day, the command line each time it is used.
 - The pictures are drawn again for each request, in about 0.2 seconds, and are not saved.
 - The demo website has the source text and the print view, but no card image and no reports, because it has no server.
 

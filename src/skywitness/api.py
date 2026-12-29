@@ -3,6 +3,7 @@
 It has no accounts and no limits, so do not open it to the internet as it is.
 """
 
+import asyncio
 import logging
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
@@ -23,13 +24,24 @@ from skywitness.imagery.picture import picture_path
 Record = dict[str, Any]
 
 
+async def _clean_every_day() -> None:
+    while True:
+        try:
+            await run_in_threadpool(website.delete_old_pictures)
+        except OSError as error:
+            logging.getLogger("uvicorn.error").warning("old pictures were not deleted: %s", error)
+        await asyncio.sleep(86400)
+
+
 @asynccontextmanager
 async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
     opened = open_checks()
     app.state.checks = await run_in_threadpool(opened.__enter__)
+    cleaning = asyncio.create_task(_clean_every_day())
     try:
         yield
     finally:
+        cleaning.cancel()
         await run_in_threadpool(opened.__exit__, None, None, None)
 
 

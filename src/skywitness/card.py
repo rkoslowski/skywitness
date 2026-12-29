@@ -2,6 +2,7 @@
 
 import re
 from datetime import date
+from pathlib import Path
 from typing import Any
 
 from skywitness.imagery.search import LANDSAT
@@ -146,7 +147,12 @@ def as_text(check: Record) -> str:
             f"{scene['visible_share']:.0%} visible"
         )
         lines += [f"          {link}" for link in scene["links"]]
-        lines.append(f"          picture: {shown_path(check['measurement']['pictures'][name])}")
+        picture = check["measurement"]["pictures"][name]
+        lines.append(
+            f"          picture: {shown_path(picture)}"
+            if Path(picture).exists()
+            else "          picture: deleted, but the links above still work"
+        )
     about = (
         [f"          The claim is about {region}. We checked only this place."] if region else []
     )
