@@ -41,6 +41,13 @@ _UNITS = {
 }
 
 
+_SIZE = re.compile(
+    r"(?<![\d.,])\d[\d.,]*(?:[ \u00a0\u202f]\d{3}(?!\d))*"
+    rf"(?:\s*(?:{'|'.join(_FACTORS)})\b)?[\s-]*(?:{'|'.join(_UNITS.values())})",
+    re.IGNORECASE,
+)
+
+
 def _unit_at(text: str) -> str | None:
     for unit, pattern in _UNITS.items():
         if re.match(rf"[\s-]*(?:{pattern})", text, re.IGNORECASE):
@@ -80,6 +87,12 @@ def _sizes(claim: str, digits: str | None = None) -> set[tuple[float, str | None
 def all_sizes(claim: str) -> set[tuple[float, str]]:
     """Every different number with a unit of area or a percent sign."""
     return {(value, unit) for value, unit in _sizes(claim) if unit}
+
+
+def size_text(claim: str) -> str | None:
+    """The one size as the claim writes it, such as "5,000 hectares", to mark it in the text."""
+    found = [size[0] for size in _SIZE.finditer(claim)]
+    return found[0] if len(found) == 1 else None
 
 
 def size_in_claim(answer: str, claim: str) -> tuple[float, str | None]:

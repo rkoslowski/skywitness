@@ -30,13 +30,20 @@ It shows the places it found and stops. Nothing is measured before you confirm t
 .devcontainer/run.sh uv run skywitness confirm CHECK_ID --place 1
 ```
 
-The same through the API, with its description at http://127.0.0.1:8000/docs. It has no accounts and no limits, so do not open it to the internet:
+### On the website
+
+The same website as the demo, but it checks new claims. It has no accounts and no limits, so do not open it to the internet:
 
 ```
+.devcontainer/run.sh sh -c "cd web && npm ci && npm run build"
 SKYWITNESS_PUBLISH=8000 .devcontainer/run.sh uv run uvicorn skywitness.api:app --host 0.0.0.0
 ```
 
-To measure one fire without a claim, a model or a database:
+Then open http://127.0.0.1:8000. The API is described at http://127.0.0.1:8000/docs.
+
+### One fire, without a claim
+
+This needs no model and no database:
 
 ```
 .devcontainer/run.sh uv run skywitness measure \
@@ -47,7 +54,7 @@ To measure one fire without a claim, a model or a database:
 
 ## The demo website
 
-The demo is at https://rkoslowski.github.io/skywitness/. `web/` replays finished checks on a map, with a slider between the images from before and after. It is only files: no server and no model. It checks no new claims.
+The demo is at https://rkoslowski.github.io/skywitness/. `web/` replays finished checks on a map, with a slider between the images from before and after. It is only files: no server and no model. It checks no new claims, unless the API serves it, as above.
 
 ```
 SKYWITNESS_PUBLISH=8000 .devcontainer/run.sh sh -c "cd web && npm ci && npm run dev"

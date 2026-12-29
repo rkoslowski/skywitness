@@ -1,23 +1,42 @@
 import { useCallback, useEffect, useState } from "react";
-import { type Check, checks, longDay, OUTCOMES, picture } from "./checks";
-import { EvidenceCard } from "./EvidenceCard";
+import * as api from "./api";
+import { type Box, type Check, checks, longDay, OUTCOMES, picture } from "./checks";
+import { EvidenceCard, StoppedCard } from "./EvidenceCard";
 import { MapStage } from "./MapStage";
+import { ClaimForm, PlaceForm, Working } from "./NewCheck";
+import { Sign } from "./Sign";
 import type { Step } from "./stage";
+import { useLiveCheck } from "./useLiveCheck";
 
 const REPOSITORY = "https://github.com/rkoslowski/skywitness";
 
-function Claim({ check }: { check: Check }) {
-  const [start, rest] = check.text.split(check.marked, 2);
+interface ClaimProps {
+  text: string;
+  marked: string | null;
+  origin?: string;
+  source?: string | null;
+}
+
+function Claim({ text, marked, origin, source }: ClaimProps) {
+  const at = marked ? text.indexOf(marked) : -1;
   return (
     <section className="claim">
       <blockquote>
-        {start}
-        <mark>{check.marked}</mark>
-        {rest}
+        {marked && at >= 0 ? (
+          <>
+            {text.slice(0, at)}
+            <mark>{marked}</mark>
+            {text.slice(at + marked.length)}
+          </>
+        ) : (
+          text
+        )}
       </blockquote>
-      <p className="small">
-        {check.origin} {check.source && <a href={check.source}>Read the fact-check</a>}
-      </p>
+      {origin && (
+        <p className="small">
+          {origin} {source && <a href={source}>Read the fact-check</a>}
+        </p>
+      )}
     </section>
   );
 }
@@ -46,7 +65,7 @@ function Progress({ check, step }: { check: Check; step: Step }) {
   );
 }
 
-function Picker({ chosen, onChoose }: { chosen: Check; onChoose: (check: Check) => void }) {
+function Picker({ chosen, onChoose }: { chosen: Check | null; onChoose: (check: Check) => void }) {
   return (
     <nav className="picker" aria-label="Saved checks">
       {checks.map((check) => (
@@ -59,7 +78,9 @@ function Picker({ chosen, onChoose }: { chosen: Check; onChoose: (check: Check) 
           <img src={picture(check, "small.webp")} alt="" />
           <span>
             {check.label}
-            <small>{OUTCOMES[check.result.outcome]}</small>
+            <small>
+              <Sign outcome={check.result.outcome} /> {OUTCOMES[check.result.outcome]}
+            </small>
           </span>
         </button>
       ))}
@@ -103,6 +124,7 @@ function About() {
           instead of guessing.
         </p>
       </section>
+      {!api.live && (
       <section>
         <h2>Check your own claim</h2>
         <p>
@@ -115,46 +137,147 @@ function About() {
           </a>
         </p>
       </section>
+      )}
     </>
   );
 }
 
-/** The check in the address, such as "#attabad", so that each one can be shared. */
-const linked = () => checks.find((check) => `#${check.slug}` === location.hash) ?? checks[0]!;
+/** The saved check in the address, such as "#attabad", so that each one can be shared. */
+const saved = () => checks.find((check) => `#${check.slug}` === location.hash) ?? null;
+/** The new check in the address, so that a reload does not lose it. */
+const own = () => /^#check=([0-9a-f-]{36})$/.exec(location.hash)?.[1];
 
 export function App() {
+  const { live, start, confirm, resume, open, reset } = useLiveCheck();
+  const [replay, setReplay] = useState<Check | null>(() => saved() ?? (api.live ? null : checks[0]!));
+  const [step, setStep] = useState<Step>("flying");
+  const [aiming, setAiming] = useState(false);
+  const [aimed, setAimed] = useState<Box | null>(null);
+  const [preview, setPreview] = useState<Box | null>(null);
+
   useEffect(() => {
-    const follow = () => setCheck(linked());
+    const follow = () => {
+      const id = api.live && own();
+      setReplay(saved() ?? (api.live ? null : checks[0]!));
+      if (id) void open(id);
+    };
+    follow();
     window.addEventListener("hashchange", follow);
     return () => window.removeEventListener("hashchange", follow);
-  }, []);
-  const [check, setCheck] = useState(linked);
-  const [step, setStep] = useState<Step>("flying");
-  const onStep = useCallback((next: Step) => setStep(next), []);
+  }, [open]);
+
   const choose = (next: Check) => {
-    setCheck(next);
+    reset();
+    setReplay(next);
     history.replaceState(null, "", `#${next.slug}`);
     window.scrollTo({ top: 0 });
   };
+  const again = (text = "") => {
+    reset(text);
+    setReplay(null);
+    history.replaceState(null, "", location.pathname);
+    window.scrollTo({ top: 0 });
+  };
+
+  const asking = !replay && live.phase === "asking";
+  const onTheWay = asking || (!replay && (live.phase === "running" || live.phase === "drawing"));
+  // Each step starts at the top, also after a click far down in the form.
+  useEffect(() => {
+    window.scrollTo({ top: 0 }); // returns a promise in some browsers, so not as the last value
+  }, [live.phase]);
+  const check = replay ?? (live.phase === "done" ? (live.check ?? null) : null);
+  const reached = useCallback((next: Step) => setStep(next), []);
+  const answer = "answer" in live ? live.answer : null;
   return (
     <div className="page">
+      <a className="skip" href="#result" onClick={(event) => {
+        event.preventDefault();
+        document.getElementById("result")?.focus();
+      }}>
+        Skip to the result
+      </a>
       <header>
         <h1>Skywitness</h1>
         <p>Checks claims about fires, lakes and forests against free satellite images.</p>
+        {api.live && (replay || live.phase !== "form") && (
+          <button type="button" className="plain" onClick={() => again()}>
+            Check a new claim
+          </button>
+        )}
       </header>
-      <Claim check={check} />
-      <div className="map-column">
-        <MapStage check={check} step={step} onStep={onStep} />
-        <Picker chosen={check} onChoose={choose} />
-      </div>
-      <main>
-        <div className="reveal" data-open={step === "done"} aria-live="polite">
-          {step === "done" ? (
-            <EvidenceCard check={check} />
-          ) : (
-            <Progress check={check} step={step} />
-          )}
+      {check && replay && <Claim {...check} />}
+      {!replay && answer && <Claim text={answer.text} marked={answer.marked} />}
+      {!replay && (live.phase === "form" || live.phase === "reading") && (
+        <div className="claim">
+          <ClaimForm
+            text={live.text}
+            busy={live.phase === "reading"}
+            problem={live.phase === "form" ? live.problem : undefined}
+            onStart={start}
+          />
         </div>
+      )}
+      <div className="map-column">
+        <MapStage
+          check={check}
+          step={step}
+          onStep={reached}
+          proposed={onTheWay ? preview : null}
+          aiming={asking && aiming}
+          onAimed={setAimed}
+        />
+        <Picker chosen={replay} onChoose={choose} />
+      </div>
+      <main id="result" tabIndex={-1}>
+        {asking && (
+          <PlaceForm
+            answer={live.answer}
+            aiming={aiming}
+            aimed={aimed}
+            onAim={setAiming}
+            onPreview={setPreview}
+            onConfirm={(given) => {
+              if (given.bbox) setPreview(given.bbox);
+              setAiming(false);
+              void confirm(live.answer, given);
+            }}
+          />
+        )}
+        {!replay && live.phase === "running" && <Working step={live.answer.step} />}
+        {!replay && live.phase === "drawing" && live.answer.result && (
+          <section aria-live="polite">
+            <StoppedCard result={live.answer.result} />
+            {live.answer.card && <p className="small">Drawing the map and the evidence.</p>}
+          </section>
+        )}
+        {!replay && live.phase === "interrupted" && (
+          <section>
+            <h2>The check stopped</h2>
+            <p className="problem" role="alert">
+              {live.problem}
+            </p>
+            <p>
+              <button type="button" className="button" onClick={() => resume(live.answer)}>
+                Go on with this check
+              </button>
+            </p>
+          </section>
+        )}
+        {!replay && live.phase === "done" && !live.check && live.answer.result && (
+          <section aria-live="polite">
+            <StoppedCard result={live.answer.result} />
+            <p>
+              <button type="button" className="button" onClick={() => again(live.answer.text)}>
+                Change the claim
+              </button>
+            </p>
+          </section>
+        )}
+        {check && (
+          <div className="reveal" data-open={step === "done"} aria-live="polite">
+            {step === "done" ? <EvidenceCard check={check} /> : <Progress check={check} step={step} />}
+          </div>
+        )}
         <About />
         <footer className="small">
           <p>

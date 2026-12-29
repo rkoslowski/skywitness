@@ -19,7 +19,7 @@ from langgraph.types import Command, interrupt
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
-from skywitness import pipeline
+from skywitness import pipeline, progress
 from skywitness.claims.places import MAX_PLACE_KM, PlaceUnclear, find_places, named_place
 
 Record = dict[str, Any]
@@ -201,14 +201,16 @@ class Checks:
                 raise ValueError("This check is already running.")
             if self._saved(run)["status"] != "waiting":
                 raise ValueError("This check is not waiting for an answer.")
-            self._graph.invoke(Command(resume=answer), _config(run))
+            with progress.of(run):
+                self._graph.invoke(Command(resume=answer), _config(run))
         return self.get(run)
 
     def resume(self, run: str) -> Record:
         """Go on after a crash, from the last step that was saved."""
         with self._running.claim(run) as mine:
             if mine and self._saved(run)["status"] == "stopped":
-                self._graph.invoke(None, _config(run))
+                with progress.of(run):
+                    self._graph.invoke(None, _config(run))
         return self.get(run)
 
     def get(self, run: str) -> Record:

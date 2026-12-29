@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from skywitness.claims.numbers import all_sizes, detect_language, size_in_claim
+from skywitness.claims.numbers import all_sizes, detect_language, size_in_claim, size_text
 
 
 @pytest.mark.parametrize(
@@ -75,3 +75,18 @@ def test_language_of_the_eval_claims(name: str) -> None:
     for claim in json.loads((folder / name).read_text()):
         assert detect_language(claim["en"]) == "en", claim["en"]
         assert detect_language(claim["de"]) == "de", claim["de"]
+
+
+@pytest.mark.parametrize(
+    ("claim", "marked"),
+    [
+        ("The fire near Paüls burned 5,000 hectares in July 2025.", "5,000 hectares"),
+        ("The lake lost 40% of its water.", "40%"),
+        ("About 1.2 million acres burned in 2024.", "1.2 million acres"),
+        ("Some 30 000 ha of forest are gone.", "30 000 ha"),
+        ("The lake dried up in 2024.", None),
+        ("The fire burned 20 ha or 30 ha.", None),
+    ],
+)
+def test_the_size_is_marked_as_the_claim_writes_it(claim: str, marked: str | None) -> None:
+    assert size_text(claim) == marked

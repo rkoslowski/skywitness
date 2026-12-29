@@ -364,17 +364,19 @@ Added on 27 December 2026 as a draft. They start only after milestone 5, in the 
 
 **Milestone 6: a polished interface**
 
+All items are built since 29 December 2026, see [ADR 0029](docs/adr/0029-check-claims-on-the-website.md):
+
 - example claims to click on the start page
 - live progress: finding images, measuring, deciding
-- draw the area on the map when the place search fails
-- switch between natural colours and the burn or water view, each explained in one sentence
-- a timeline of all clear images of the place
-- tips for fixing a claim, such as "add a month", taken from the reasons of the checkability gate
-- dark mode, keyboard control and colours that colour-blind people can tell apart
+- draw the area on the map when the place search fails: the map moves below a fixed frame
+- switch between natural colours and the burn, water or forest view, each explained in one sentence
+- a timeline of all satellite passes over the place, with their visible share
+- tips for fixing a claim, such as "add a month", taken from the reason codes
+- dark mode, which follows the system, keyboard control, and a different sign for each verdict
 
 Done when:
 
-- [ ] Someone without satellite knowledge checks a claim without help.
+- [ ] Someone without satellite knowledge checks a claim without help. **Needs a person.** The website is ready for it.
 
 **Milestone 7: better answers**
 

@@ -1,7 +1,7 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import { type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from "react";
-import { type Check, longDay } from "./checks";
-import { Stage, type Step } from "./stage";
+import { type Box, type Check, longDay, VIEWS } from "./checks";
+import { calm, Stage, type Step, type View } from "./stage";
 
 const STATUS: Partial<Record<Step, (check: Check) => string>> = {
   flying: (check) =>
@@ -11,21 +11,29 @@ const STATUS: Partial<Record<Step, (check: Check) => string>> = {
   measured: () => "Measuring what changed",
 };
 
+/** The API takes no larger area. As in claims/places.py. */
+const WIDEST_KM = 80;
+
 interface Props {
-  check: Check;
+  /** Without a check, the map shows the globe or `proposed`. */
+  check: Check | null;
   step: Step;
   onStep: (step: Step) => void;
+  proposed: Box | null;
+  aiming: boolean;
+  onAimed: (box: Box | null) => void;
 }
 
-const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-export function MapStage({ check, step, onStep }: Props) {
+export function MapStage({ check, step, onStep, proposed, aiming, onAimed }: Props) {
   const frame = useRef<HTMLDivElement>(null);
   const before = useRef<HTMLDivElement>(null);
   const after = useRef<HTMLDivElement>(null);
   const stage = useRef<Stage>(null);
   const [split, setSplit] = useState(1);
   const [broken, setBroken] = useState(false);
+  const [view, setView] = useState<View>("natural");
+  const [wide_km, setWide] = useState(0);
+  const aim = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!frame.current || !before.current || !after.current) return;
@@ -42,13 +50,38 @@ export function MapStage({ check, step, onStep }: Props) {
   }, [onStep]);
 
   useEffect(() => {
+    setView("natural");
+    if (!check) return;
     stage.current?.show(check, onStep, calm()).catch(() => {
       setBroken(true);
       onStep("done");
     });
   }, [check, onStep]);
 
-  const finish = () => step !== "done" && stage.current?.skip(check, onStep);
+  useEffect(() => {
+    // While the user aims, the map stays where it is.
+    if (!check && !aiming) void stage.current?.propose(proposed);
+  }, [check, proposed, aiming]);
+
+  useEffect(() => {
+    const [map, frame] = [stage.current, aim.current];
+    if (!aiming || !map || !frame) return;
+    const tell = () => {
+      const found = map.areaBehind(frame.getBoundingClientRect());
+      setWide(found.wide_km);
+      onAimed(found.wide_km <= WIDEST_KM ? found.box : null);
+    };
+    void map.propose(null);
+    tell();
+    return map.onMove(tell);
+  }, [aiming, onAimed]);
+
+  const finish = () => check && step !== "done" && stage.current?.skip(check, onStep);
+  const look = (next: View) => {
+    if (!check) return;
+    setView(next);
+    stage.current?.setView(check, next).catch(() => setView("natural"));
+  };
 
   const drag = (event: PointerEvent<HTMLDivElement>) => {
     if (!event.currentTarget.hasPointerCapture(event.pointerId) || !frame.current) return;
@@ -62,7 +95,7 @@ export function MapStage({ check, step, onStep }: Props) {
     stage.current?.setSplit(to);
   };
 
-  const sliding = step === "after" || step === "measured" || step === "done";
+  const sliding = check && (step === "after" || step === "measured" || step === "done");
   return (
     <div className="stage" ref={frame} data-step={step}>
       <div className="stage-map" ref={before} />
@@ -106,7 +139,28 @@ export function MapStage({ check, step, onStep }: Props) {
           </span>
         </div>
       )}
-      {!broken && step !== "done" && (
+      {!broken && check && step === "done" && (
+        <fieldset className="views">
+          <legend className="unseen">Colours of the images</legend>
+          {(["natural", "infrared"] as const).map((name) => (
+            <label key={name}>
+              <input type="radio" name="view" checked={view === name} onChange={() => look(name)} />
+              <span>{name === "natural" ? "Natural colours" : VIEWS[check.claim.type].name}</span>
+            </label>
+          ))}
+          {view === "infrared" && <p>{VIEWS[check.claim.type].meaning}</p>}
+        </fieldset>
+      )}
+      {!broken && aiming && (
+        <div className="aim" ref={aim}>
+          <p role="status">
+            {wide_km > WIDEST_KM
+              ? `${Math.round(wide_km).toLocaleString("en-GB")} km wide. Zoom in to ${WIDEST_KM} km or less.`
+              : `${wide_km < 10 ? wide_km.toFixed(1) : Math.round(wide_km)} km wide`}
+          </p>
+        </div>
+      )}
+      {!broken && check && step !== "done" && (
         <div className="status">
           <span role="status">{STATUS[step]?.(check)}</span>
           <button type="button" onClick={finish}>
@@ -118,7 +172,7 @@ export function MapStage({ check, step, onStep }: Props) {
         <a href="https://openfreemap.org">OpenFreeMap</a>{" "}
         <a href="https://www.openmaptiles.org/">© OpenMapTiles</a> Data from{" "}
         <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.{" "}
-        {check.card.credits[0]}
+        {check?.card.credits[0]}
       </p>
     </div>
   );

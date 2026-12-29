@@ -6,19 +6,23 @@ import os
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
+from datetime import date
+from pathlib import Path
 from threading import Event
 from types import SimpleNamespace
 from typing import Any
 
+import numpy as np
 import psycopg
 import pytest
 from fastapi.testclient import TestClient
 from langgraph.checkpoint.memory import InMemorySaver
 
-from skywitness import api, cli, graph, llm, pipeline
+from skywitness import api, cli, graph, llm, pipeline, progress, website
 from skywitness.card import as_text
 from skywitness.claims.places import Place, PlaceUnclear
 from skywitness.graph import Checks, open_checks
+from skywitness.imagery.webmap import save_mask
 from skywitness.version import shown_path
 
 CLAIM = "The fire near Paüls burned 5,000 hectares in July 2025."
@@ -52,7 +56,7 @@ MEASURED = {
 
 
 @pytest.fixture(autouse=True)
-def outside_world(monkeypatch: pytest.MonkeyPatch) -> dict[str, int]:
+def outside_world(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dict[str, int]:
     """No network. Counts how often each part of the outside world is asked."""
     asked = {"model": 0, "measure": 0}
 
@@ -70,6 +74,7 @@ def outside_world(monkeypatch: pytest.MonkeyPatch) -> dict[str, int]:
         asked["measure"] += 1
         return {"measurement": MEASURED}
 
+    monkeypatch.setenv("SKYWITNESS_CACHE", str(tmp_path))
     monkeypatch.setattr(llm, "ask", ask)
     monkeypatch.setattr(graph, "find_places", find)
     monkeypatch.setattr(graph, "named_place", lambda name: PAULS)
@@ -425,3 +430,66 @@ def test_picture_paths_are_shown_as_seen_from_outside(monkeypatch: pytest.Monkey
     monkeypatch.setenv("SKYWITNESS_HOST_CACHE", "/outside")
     assert shown_path("/inside/pictures/a.jpg") == "/outside/pictures/a.jpg"
     assert shown_path("/elsewhere/a.jpg") == "/elsewhere/a.jpg"
+
+
+def test_the_api_says_which_step_a_check_is_at(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    url = f"/checks/{client.post('/checks', json={'text': CLAIM}).json()['id']}"
+    seen = {}
+
+    def measure(*_: object) -> dict[str, Any]:
+        progress.tell("finding images")
+        seen.update(client.get(url).json())
+        return {"measurement": MEASURED}
+
+    monkeypatch.setattr(pipeline, "measure", measure)
+    done = client.post(f"{url}/confirm", json={"place": 0}).json()
+    assert (seen["status"], seen["step"]) == ("running", "finding images")
+    assert done["status"] == "done" and "step" not in done
+
+
+def test_the_api_draws_the_map_once(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    url = f"/checks/{client.post('/checks', json={'text': CLAIM}).json()['id']}"
+    assert client.get(f"{url}/map").status_code == 404  # not measured yet
+    client.post(f"{url}/confirm", json={"place": 0})
+    drawn = []
+
+    def make_map(measurement: Any, view: Any, pixels: np.ndarray, folder: Path, _: float) -> Any:
+        drawn.append(view)
+        (folder / "before.webp").write_bytes(b"picture")
+        return {"drawn_ha": float(pixels.sum())}
+
+    monkeypatch.setattr(website, "make_map", make_map)
+    save_mask(np.ones((2, 3), bool), website.map_folder(url.split("/")[-1]) / "mask.npz")
+    shown = client.get(f"{url}/map")
+    assert shown.json() == {"drawn_ha": 6.0} == client.get(f"{url}/map").json()
+    assert drawn == [("swir22", "nir08", "red")]
+    assert client.get(f"{url}/map/before.webp").content == b"picture"
+    for other in ("after.webp", "mask.npz", "..%2Fmask.npz"):
+        assert client.get(f"{url}/map/{other}").status_code == 404
+
+
+def test_the_api_gives_the_clear_days(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    url = f"/checks/{client.post('/checks', json={'text': CLAIM}).json()['id']}"
+    client.post(f"{url}/confirm", json={"place": 0})
+    asked, days = [], [{"day": "2025-06-28", "visible_share": 1.0}]
+    monkeypatch.setattr(website, "clear_days", lambda *wanted: asked.append(wanted) or days)
+    assert client.get(f"{url}/timeline").json() == days == client.get(f"{url}/timeline").json()
+    assert asked == [
+        ("sentinel-2-l2a", (0.2, 40.7, 0.6, 41.1), date(2025, 5, 29), date(2025, 9, 1))
+    ]
+
+
+def test_the_api_shows_the_website(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setenv("SKYWITNESS_WEB", str(tmp_path))
+    assert "npm run build" in client.get("/").text
+    (tmp_path / "assets").mkdir()
+    (tmp_path / "index.html").write_text('<html lang="en"><body>')
+    (tmp_path / "assets" / "app.js").write_text("run()")
+    assert client.get("/").text == '<html lang="en" data-live><body>'
+    assert client.get("/assets/app.js").text == "run()"
+    assert client.get("/assets/other.js").status_code == 404
+    assert client.get("/%2e%2e/secret").status_code == 404

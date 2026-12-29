@@ -70,7 +70,9 @@ def test_measure_takes_the_next_clear_image(monkeypatch: pytest.MonkeyPatch, cle
     monkeypatch.setattr(pipeline, "nearest_clear_pass", newer)
     monkeypatch.setattr(pipeline, "measure_change", lambda *_: next(results))
     monkeypatch.setattr(pipeline, "save_picture", lambda *_: "x.jpg")
-    measured = pipeline.measure(CLAIM, {"bbox": first.bbox}, "run")["measurement"]
+    monkeypatch.setattr(pipeline, "save_mask", lambda *_: None)
+    run = "3f0c1f0e-0000-4000-8000-000000000000"
+    measured = pipeline.measure(CLAIM, {"bbox": first.bbox}, run)["measurement"]
     assert days == [(date(2025, 7, 12), 1)]
     assert measured["best"] == (520 if clear else 450)
     if clear:

@@ -1,6 +1,7 @@
-/** The saved checks. They are written by web/export.py and never change here. */
+/** What a check looks like here. The saved ones are written by web/export.py and never change. */
 
 export type Outcome = "supported" | "partly_checked" | "contradicted" | "cannot_tell" | "declined";
+
 export type LonLat = [number, number];
 
 export interface Scene {
@@ -24,43 +25,99 @@ export interface Card {
   after: Scene;
   between: Scene[];
   first_look: { after: Scene } | null;
-  place: { name: string; source: string; searched: [number, number, number, number] };
+  place: { name: string; source: string; searched: Box };
   method: Record<string, string | number | boolean>;
   code_version: string;
   credits: string[];
 }
 
+/** west, south, east, north */
+export type Box = [number, number, number, number];
+
+export interface Result {
+  outcome: Outcome;
+  reason: string;
+  text: string;
+  tip?: string;
+}
+
+export interface Claim {
+  type: "wildfire" | "water_loss" | "forest_loss";
+  claimed: number | null;
+  claimed_unit: "ha" | "percent";
+  dried_up: boolean;
+}
+
+export interface Size {
+  unit: "ha" | "percent";
+  best: number;
+  low: number;
+  high: number;
+}
+
+export interface Pictures {
+  corners: [LonLat, LonLat, LonLat, LonLat];
+  size_px: [number, number];
+  drawn_ha: number;
+  middle: LonLat;
+  /** the outline of the measured area */
+  area: Box;
+}
+
+export interface Pass {
+  day: string;
+  visible_share: number;
+}
+
+/** A check with a measurement. */
 export interface Check {
   slug: string;
+  folder: string;
   label: string;
   text: string;
-  marked: string;
+  marked: string | null;
   origin: string;
   source: string | null;
-  checked_on: string;
-  result: { outcome: Outcome; reason: string; text: string };
-  claim: { type: string; claimed: number | null; claimed_unit: "ha" | "percent"; dried_up: boolean };
-  size: { unit: "ha" | "percent"; best: number; low: number; high: number };
+  checked_on: string | null;
+  result: Result;
+  claim: Claim;
+  size: Size;
   card: Card;
-  pictures: {
-    corners: [LonLat, LonLat, LonLat, LonLat];
-    size_px: [number, number];
-    drawn_ha: number;
-    middle: LonLat;
-    /** west, south, east, north of the measured area */
-    area: [number, number, number, number];
-  };
+  pictures: Pictures;
+  timeline: Pass[] | null;
 }
 
 const ORDER = ["pauls", "al-massira", "keratea", "attabad", "arauco", "stimagka"];
 
-const files = import.meta.glob<Check>("./checks/*.json", { eager: true, import: "default" });
-export const checks: Check[] = ORDER.flatMap(
-  (slug) => files[`./checks/${slug}.json`] ?? [],
-);
+type Saved = Omit<Check, "folder">;
+const files = import.meta.glob<Saved>("./checks/*.json", { eager: true, import: "default" });
+export const checks: Check[] = ORDER.flatMap((slug) => {
+  const saved = files[`./checks/${slug}.json`];
+  return saved ? { ...saved, folder: `${import.meta.env.BASE_URL}checks/${slug}` } : [];
+});
 
-export const picture = (check: Check, name: string) =>
-  `${import.meta.env.BASE_URL}checks/${check.slug}/${name}`;
+export const picture = (check: Check, name: string) => `${check.folder}/${name}`;
+
+/** Outside this share, a pass is too cloudy for a check. As in imagery/window.py. */
+export const CLEAR_SHARE = 0.8;
+
+export const percent = (share: number) => `${Math.floor(share * 100)}%`;
+
+/** The second view of the images, in light that the eye cannot see. */
+export const VIEWS: Record<Claim["type"], { name: string; meaning: string }> = {
+  wildfire: {
+    name: "Burn view",
+    meaning: "Infrared light, which the eye cannot see. Burnt ground is red to brown, living plants are green.",
+  },
+  water_loss: {
+    name: "Water view",
+    meaning: "Infrared light, which the eye cannot see. Open water is dark blue, dry ground is pink to brown.",
+  },
+  forest_loss: {
+    name: "Forest view",
+    meaning: "Infrared light, which the eye cannot see. Closed forest is dark green, cleared ground is pink to brown.",
+  },
+};
 
 export const OUTCOMES: Record<Outcome, string> = {
   supported: "Supported",
@@ -80,3 +137,19 @@ export const longDay = (day: string) =>
   });
 
 export const withLongDays = (text: string) => text.replace(/\d{4}-\d{2}-\d{2}/g, longDay);
+
+/** The same place and day in the free image viewer of the Copernicus programme. */
+export function viewer(check: Check, day: string): string {
+  const [lng, lat] = check.pictures.middle;
+  const query = new URLSearchParams({
+    zoom: "12",
+    lat: String(lat),
+    lng: String(lng),
+    themeId: "DEFAULT-THEME",
+    datasetId: "S2_L2A_CDAS",
+    fromTime: `${day}T00:00:00.000Z`,
+    toTime: `${day}T23:59:59.999Z`,
+    layerId: "1_TRUE_COLOR",
+  });
+  return `https://browser.dataspace.copernicus.eu/?${query}`;
+}
