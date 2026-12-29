@@ -47,8 +47,8 @@ _SAYS = {
         re.IGNORECASE,
     ),
     "less_than": re.compile(
-        r"\b(?:less|under|below|fewer|smaller|at most|up to|maximum|no more|not more|almost|nearly|"
-        r"just short|not even)\b|<",
+        # Without "nearly" and "almost": nearly 5,000 means about 5,000, not anything below it.
+        r"\b(?:less|under|below|fewer|smaller|at most|up to|maximum|no more|not more|not even)\b|<",
         re.IGNORECASE,
     ),
 }
