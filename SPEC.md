@@ -251,7 +251,7 @@ Rules for generating claims:
 
 ### Split
 
-Each event is assigned to development or test when it is generated, by event and region, half each. The same event never appears in both. The test set was frozen on 28 December 2026: 275 claims about 67 events, and the test half of Set B. `evals/data/frozen_test.json` has the checksums, and a test compares them. It is not looked at during tuning. The [plan for the single run](evals/reports/2026-12-29-test-plan.md) fixes beforehand what is run and reported. The run is done, and its [report](evals/reports/2026-12-29-frozen-test.md) is the official result. These claims are not used again.
+Each event is assigned to development or test when it is generated, by event and region, half each. The same event never appears in both. The test set was frozen on 28 December 2026: 275 claims about 67 events, and the test half of Set B. `evals/data/frozen_test.json` has the checksums, and a test compares them. It is not looked at during tuning. The [plan for the single run](evals/reports/2026-12-29-test-plan.md) fixes beforehand what is run and reported. The run is done, and its [report](evals/reports/2026-12-29-frozen-test.md) is the official result. The claims are opened now, so they are used for development only, and the next version needs a test with new events, see [ADR 0025](docs/adr/0025-opened-test-set.md).
 
 ### Metrics
 

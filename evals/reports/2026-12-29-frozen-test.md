@@ -112,7 +112,7 @@ The claim name ends with how it was made: `true`, `inflated`, `reduced` or `one_
 
 ## What happens now
 
-This stays the official result for this version. Later versions may fix mistakes, but they are not run on these claims again. **A new number needs new events.**
+This stays the official result for this version. The claims are opened now and may be used for development, see [ADR 0025](../../docs/adr/0025-opened-test-set.md). **A new test result needs new events.**
 
 A code audit on the same day, done before this result was known, found bugs that will be fixed in a later version. They are part of the version tested here.
 
