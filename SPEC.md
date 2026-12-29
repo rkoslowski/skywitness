@@ -43,7 +43,7 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 | `supported` | The measurement agrees with the claim | `matches` |
 | `partly_checked` | A change was confirmed, but the claim gives no size or also names a cause, or the size of a forest loss is unclear. Not a verdict on the whole claim. | `change_found`, `cause_not_checked`, `size_not_confirmed`, `more_than_claimed` |
 | `contradicted` | The measurement clearly disagrees | `exaggerated`, `understated`, `wrong_date`, `wrong_place`, `no_change_found` |
-| `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `more_than_forest_map`, `cut_off`, `part_of_region`, `place_unclear`, `date_unclear`, `size_unclear`, `claim_unclear` |
+| `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `more_than_forest_map`, `other_fires_nearby`, `cut_off`, `part_of_region`, `place_unclear`, `date_unclear`, `size_unclear`, `claim_unclear` |
 | `declined` | Out of scope, or not supported yet. This is not a verdict. | `out_of_scope`, `language_not_supported`, `type_not_supported` |
 
 `cannot_tell` is a good answer. Never push a verdict beyond the evidence.
@@ -136,7 +136,7 @@ The low bound counts only visible pixels above the strict threshold. The high bo
 
 **For water loss, both bounds are at least 20% away from the estimate.** Two satellites on two days never see quite the same lake. The margin was set on 11 development reservoirs, see the [report](evals/reports/2026-12-27-water-loss.md).
 
-**Only the largest fire counts.** The place is widened by 10 km, because a fire "near" a village rarely starts in it. Such a large window also holds harvested fields, which look a little like burnt ground. So the window is divided into cells of 200 m. Cells with at least a quarter burnt pixels that touch each other form one patch, and only the largest patch is measured. Two separate fires in the same period are therefore not added up.
+**Only the largest fire counts.** The place is widened by 10 km, because a fire "near" a village rarely starts in it. Such a large window also holds harvested fields, which look a little like burnt ground. So the window is divided into cells of 200 m. Cells with at least a quarter burnt pixels that touch each other form one patch, and only the largest patch is measured. Two separate fires in the same period are therefore not added up. The other patches are counted, so that a larger claim is not contradicted because of them, see [ADR 0024](docs/adr/0024-other-burnt-patches.md).
 
 **All forest loss around the place counts,** because clearings are often scattered. The place is widened by 10 km here too. Three things make forest sizes rough:
 
@@ -161,6 +161,7 @@ The low bound counts only visible pixels above the strict threshold. The high bo
 - For forest, a claim is never `understated`. Several clearings around a place are normal, and the claim may be about one of them. The reason is `more_than_claimed`. If forest was clearly lost but its size is open, the result is `partly_checked`. See [ADR 0015](docs/adr/0015-forest-claims.md).
 - If a forest claim is larger than all the forest on the map, it is never contradicted. The map is from the year 2000 and misses forest that grew later. The result is `cannot_tell` with `more_than_forest_map`. See [ADR 0022](docs/adr/0022-forest-map-too-small.md).
 - If any value from the low to the high bound would give the opposite verdict, the result is `cannot_tell` with `uncertain_measurement`. The whole range counts, not only its two ends.
+- If a fire claim seems too large, but the other burnt patches in the window could explain the difference, it is not contradicted. The result is `cannot_tell` with `other_fires_nearby`. See [ADR 0024](docs/adr/0024-other-burnt-patches.md).
 - If a fire reaches the edge of the searched window, its measured area is only a lower limit. It can show that a claim is too small, or support "more than X". It never shows that a claim is too large. Where it cannot decide, the result is `cannot_tell` with `cut_off`.
 - If the claim names a region that is too large to search, such as a state or a long river, and the user checks one place in it, the measured area is also only a lower limit. The same holds if the searched area covers less than half of the place that the claim names. A share, such as "ran dry" or "50% lost", says nothing about the rest of the region. Where this leaves the claim open, the result is `cannot_tell` with `part_of_region`.
 - If too little was visible, the result is `cannot_tell` with `cloud_cover`, whatever the ratio.
@@ -348,8 +349,8 @@ Done when:
 
 Done when:
 
-- [ ] The map, slider and evidence card work on a phone and a desktop.
-- [ ] The replay demo works as static files, with no server and no model calls.
+- [x] The map, slider and evidence card work on a phone and a desktop.
+- [x] The replay demo works as static files, with no server and no model calls. It is at https://rkoslowski.github.io/skywitness/.
 - [ ] Someone else can self-host by following the README.
 - [ ] The frozen test set has been run once, and that result is reported, good or bad.
 - [ ] The benchmark is published under CC BY 4.0, with Set C labels finished.

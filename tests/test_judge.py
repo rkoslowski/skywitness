@@ -140,3 +140,40 @@ def test_clouds_are_named_before_a_small_forest_map() -> None:
 
 def test_a_change_at_one_place_in_a_region_is_also_only_a_part() -> None:
     assert verdict(NO_SIZE, 1000) == ("partly_checked", "change_found")
+
+
+def fire_verdict(best: float, elsewhere: float, **claim: Any) -> tuple[str, str]:
+    found = {"best": best, "low": best, "high": best, "visible_share": 1.0, "unit": "ha"}
+    result = judge(FIRE | {"type": "wildfire"} | claim, found | {"elsewhere_ha": elsewhere})
+    return result["verdict"]["outcome"], result["verdict"]["reason"]
+
+
+@pytest.mark.parametrize(
+    ("best", "elsewhere", "comparison", "expected"),
+    [
+        (1000, 0, "about", ("contradicted", "exaggerated")),
+        (1000, 1000, "about", ("contradicted", "exaggerated")),  # even all together are too small
+        (1000, 8000, "about", ("cannot_tell", "other_fires_nearby")),
+        (1000, 30_000, "about", ("cannot_tell", "other_fires_nearby")),
+        (1000, 8000, "more_than", ("cannot_tell", "other_fires_nearby")),
+        # Other patches never weaken support, and never save a claim that is too small.
+        (9000, 30_000, "about", ("supported", "matches")),
+        (20_000, 30_000, "about", ("contradicted", "understated")),
+        (1000, 30_000, "less_than", ("contradicted", "understated")),
+    ],
+)
+def test_other_burnt_patches_can_only_open_a_claim_that_seems_too_large(
+    best: float, elsewhere: float, comparison: str, expected: tuple[str, str]
+) -> None:
+    claimed = 400.0 if expected[1] == "understated" and best == 1000 else 9000.0
+    assert fire_verdict(best, elsewhere, comparison=comparison, claimed=claimed) == expected
+
+
+def test_no_large_fire_does_not_rule_out_several_small_ones() -> None:
+    small = {"claimed": 20.0}
+    assert fire_verdict(4, 0, **small) == ("contradicted", "no_change_found")
+    assert fire_verdict(4, 15, **small) == ("cannot_tell", "other_fires_nearby")
+
+
+def test_checks_saved_before_other_patches_were_counted_still_work() -> None:
+    assert verdict(FIRE | {"type": "wildfire"}, 1000, region=False)[1] == "exaggerated"

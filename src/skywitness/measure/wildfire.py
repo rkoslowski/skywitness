@@ -5,7 +5,7 @@ from dataclasses import dataclass, replace
 import numpy as np
 
 from skywitness.imagery.window import Window
-from skywitness.measure.patch import largest_patch
+from skywitness.measure.patch import in_any_patch, largest_patch
 
 NIR = "nir08"  # B8A: healthy plants reflect it strongly
 SWIR = "swir22"  # B12: charred, dry ground reflects it strongly
@@ -41,6 +41,7 @@ class BurntArea:
     """`area_ha` and `high_ha` assume hidden pixels burnt as often as visible ones.
 
     `cut_off` means that the fire reaches the edge of the window, so its real area is larger.
+    `elsewhere_ha` is in other patches: more of the same fire, other fires, or harvested fields.
     """
 
     area_ha: float
@@ -48,6 +49,7 @@ class BurntArea:
     high_ha: float
     visible_share: float
     cut_off: bool = False
+    elsewhere_ha: float = 0.0
 
 
 def burn_index(window: Window) -> np.ndarray:
@@ -115,4 +117,6 @@ def measure_largest_fire(
     inside = burnt & patch
     cut_off = any(side.any() for side in (inside[0], inside[-1], inside[:, 0], inside[:, -1]))
     visible_share = min(fire.visible_share, whole.visible_share)
-    return replace(fire, visible_share=visible_share, cut_off=cut_off), patch
+    others = float((in_any_patch(burnt) & ~patch).sum() * pixel_area_ha) / whole.visible_share
+    fire = replace(fire, visible_share=visible_share, cut_off=cut_off, elsewhere_ha=others)
+    return fire, patch

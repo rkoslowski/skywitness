@@ -48,6 +48,7 @@ from skywitness.verdict.rules import (
     decide,
     loss_without_size,
     maybe_one_of_many,
+    maybe_several_fires,
     only_what_was_checked,
     ranges_agree,
     refuted_by_map,
@@ -267,6 +268,7 @@ def measure_change(
         best, low, high = burnt.area_ha, burnt.low_ha, burnt.high_ha
         visible_share = burnt.visible_share
         details: Record = {"method": asdict(method), "cut_off": burnt.cut_off}
+        details["elsewhere_ha"] = round(burnt.elsewhere_ha, 2)
     elif claim["type"] == "forest_loss":
         assert images.tree_cover is not None
         windows = [before, *(window for _, window in images.between), after]
@@ -392,6 +394,11 @@ def judge(claim: Record, measurement: Record) -> Record:
         elif claim.get("type") == "forest_loss":
             smallest = max(smallest, MIN_FOREST_SHARE * measurement["forest_ha"])
         verdict = decide(claim["claimed"], claim["comparison"], measured, smallest)
+        # Missing in lakes, and in checks saved before other patches were counted.
+        if elsewhere_ha := measurement.get("elsewhere_ha"):
+            whole = replace(measured, high=measured.high + elsewhere_ha)
+            together = decide(claim["claimed"], claim["comparison"], whole, smallest)
+            verdict = maybe_several_fires(verdict, together)
         if claim.get("type") == "forest_loss":
             verdict = loss_without_size(maybe_one_of_many(verdict), measured.low, smallest)
             verdict = refuted_by_map(verdict, claim["claimed"], measurement["forest_ha"])
