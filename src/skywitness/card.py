@@ -1,5 +1,7 @@
 """The evidence card: everything needed to judge and repeat a verdict. SPEC section 7."""
 
+import re
+from datetime import date
 from typing import Any
 
 from skywitness.imagery.search import LANDSAT
@@ -7,6 +9,14 @@ from skywitness.verdict.explain import CHANGES, LIMITS, amount, is_cut_off
 from skywitness.version import shown_path
 
 Record = dict[str, Any]
+
+OUTCOMES = {  # as in web/src/checks.ts
+    "supported": "Supported",
+    "partly_checked": "Partly checked",
+    "contradicted": "Contradicted",
+    "cannot_tell": "Cannot tell",
+    "declined": "Declined",
+}
 
 WHAT_IS_MEASURED = {
     "wildfire": "Burnt ground inside the largest burnt patch, without unburnt islands. News "
@@ -28,6 +38,16 @@ WITHIN_THE_PERIOD = (
     "Open water surface in two images from inside the claimed period. Many lakes rise and fall "
     "every year, and we did not compare with a normal year."
 )
+
+
+def with_long_days(text: str) -> str:
+    """ "2025-06-28" becomes "28 June 2025"."""
+
+    def long(found: re.Match[str]) -> str:
+        day = date.fromisoformat(found[0])
+        return f"{day.day} {day:%B %Y}"
+
+    return re.sub(r"\d{4}-\d{2}-\d{2}", long, text)
 
 
 def what_is_measured(claim: Record, measurement: Record) -> str:

@@ -2,15 +2,18 @@
 
 import json
 from collections.abc import Iterator
+from io import BytesIO
 from pathlib import Path
+from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
 from langgraph.checkpoint.memory import InMemorySaver
+from PIL import Image
 
-from skywitness import api, website
+from skywitness import api, card, graph, pipeline, shared, website
 from skywitness.graph import Checks, open_checks
-from tests.test_graph import CLAIM, outside_world  # noqa: F401  a fixture
+from tests.test_graph import CATALONIA, CLAIM, MEASURED, outside_world  # noqa: F401  a fixture
 
 WAR = "The missile attack burned 200 hectares near Paüls in July 2025."
 NOBODY = "3f0c1f0e-0000-4000-8000-000000000000"
@@ -136,5 +139,146 @@ def test_the_history_has_a_page(client: TestClient) -> None:
 
 def test_the_page_and_the_program_name_the_verdicts_alike() -> None:
     source = (Path(__file__).parent.parent / "web" / "src" / "checks.ts").read_text()
-    for outcome, name in website.OUTCOMES.items():
+    for outcome, name in card.OUTCOMES.items():
         assert f"{outcome}: {json.dumps(name)}" in source
+
+
+# Pictures for other sites and for articles
+
+DRAWN = {"corners": [[0.2, 41.1], [0.6, 41.1], [0.6, 40.7], [0.2, 40.7]], "size_px": [1000, 1000]}
+DRAWN |= {"area": [0.36, 40.86, 0.44, 40.94], "middle": [0.4, 40.9]}
+GREEN, BROWN, MAGENTA = (60, 120, 60), (120, 90, 60), (214, 0, 110)
+
+
+def painted(run: str) -> str:
+    """The map of a check: green before, brown after, with a measured square in the middle."""
+    folder = website.map_folder(run)
+    folder.mkdir(parents=True, exist_ok=True)
+    Image.new("RGB", (1000, 1000), GREEN).save(folder / "before.webp", lossless=True)
+    Image.new("RGB", (1000, 1000), BROWN).save(folder / "after.webp", lossless=True)
+    measured = Image.new("RGBA", (1000, 1000))
+    measured.paste((*MAGENTA, 255), (400, 400, 600, 600))
+    measured.save(folder / "measured.png")
+    (folder / "map.json").write_text(json.dumps(DRAWN))
+    return run
+
+
+@pytest.fixture
+def words(monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    """Everything that is written on a picture."""
+    written: list[str] = []
+    for name in ("write", "line"):  # a paragraph as a whole, and each of its lines
+        draw = getattr(shared.Sheet, name)
+
+        def note(sheet: Any, text: str, *args: Any, draw: Any = draw, **options: Any) -> None:
+            written.append(text)
+            draw(sheet, text, *args, **options)
+
+        monkeypatch.setattr(shared.Sheet, name, note)
+    return written
+
+
+def opened(client: TestClient, run: str, name: str) -> Image.Image:
+    answer = client.get(f"/checks/{run}/{name}.jpg")
+    assert answer.status_code == 200 and answer.headers["content-type"] == "image/jpeg"
+    assert len(answer.content) < 2_000_000
+    return Image.open(BytesIO(answer.content))
+
+
+def near(colour: Any, wanted: tuple[int, int, int]) -> bool:
+    return all(abs(a - b) < 12 for a, b in zip(colour, wanted, strict=True))
+
+
+def test_the_preview_says_what_was_claimed_and_found(client: TestClient, words: list[str]) -> None:
+    preview = opened(client, painted(checked(client)), "preview")
+    assert preview.size == shared.PREVIEW_PX
+    written = " | ".join(words)
+    for part in (CLAIM, "Contradicted", "28 June 2025", "2 August 2025", "2,144 hectares", "20 m"):
+        assert part in written
+    for part in ("5,000 hectares", "100%", "Copernicus Sentinel data 2025", "OpenStreetMap"):
+        assert part in written
+
+
+def test_only_the_picture_from_after_shows_the_measured_area(client: TestClient) -> None:
+    preview = opened(client, painted(checked(client)), "preview")
+    wide, middle = preview.width, shared.PANELS_PX // 2
+    assert near(preview.getpixel((wide // 4, middle)), GREEN)
+    assert near(preview.getpixel((wide * 3 // 4, middle)), MAGENTA)
+    assert near(preview.getpixel((wide - 20, middle)), BROWN)  # some ground around the area
+
+
+def test_a_picture_keeps_the_caveats(
+    client: TestClient, words: list[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(graph, "named_place", lambda name: CATALONIA)
+    cut = {"measurement": MEASURED | {"cut_off": True}}
+    monkeypatch.setattr(pipeline, "measure", lambda *_: cut)
+    run = client.post("/checks", json={"text": CLAIM}).json()["id"]
+    client.post(f"/checks/{run}/confirm", json={"bbox": [0.3, 40.8, 0.4, 40.9]})
+    for name in ("preview", "card"):
+        words.clear()
+        opened(client, painted(run), name)
+        written = " | ".join(words)
+        assert "Cannot tell" in written and "it may be larger" in written
+        assert "The claim is about Paüls. We checked only this place." in written
+
+
+def test_the_card_picture_has_everything_to_audit_the_verdict(
+    client: TestClient, words: list[str]
+) -> None:
+    run = painted(checked(client))
+    picture = opened(client, run, "card")
+    shown, written = client.get(f"/checks/{run}").json(), " | ".join(words)
+    card = shown["card"]
+    for part in (CLAIM, "Contradicted", "high confidence", "1,996 hectares", "2,313 hectares"):
+        assert part in written
+    for part in (card["limit"], card["what_is_measured"], *card["credits"], "S2", run, "RdNBR"):
+        assert part in written
+    for part in ("Paüls, Spain", "version test", website.with_long_days(shown["checked_on"])):
+        assert part in written
+    assert website.with_long_days(card["explanation"]) in written
+    assert picture.height > picture.width
+    bottom = picture.crop((0, picture.height - 200, picture.width, picture.height))
+    assert len(set(bottom.convert("L").tobytes())) > 50  # it ends soon after the last line
+
+
+def test_there_is_no_picture_without_a_measurement(client: TestClient) -> None:
+    waiting = client.post("/checks", json={"text": CLAIM}).json()["id"]
+    for run in (waiting, checked(client, WAR), NOBODY):
+        for name in ("preview", "card"):
+            assert client.get(f"/checks/{run}/{name}.jpg").status_code == 404
+
+
+@pytest.mark.parametrize("font", [shared.WORDS, shared.EVIDENCE, shared.BOLD])
+def test_names_from_many_countries_can_be_written(font: shared.Font) -> None:
+    for name in (
+        "Kuźnica",
+        "Şanlıurfa",  # noqa: RUF001
+        "Çoruh",
+        "Łódź",
+        "Reșița",
+        "Đakovo",
+        "Doğu",
+        "Čačak",
+        "Paüls",
+    ):
+        for letter in name:
+            assert shared.can_write(font, letter), letter
+    assert not shared.can_write(font, "湖")
+
+
+def test_a_word_that_cannot_be_written_is_not_dropped_silently() -> None:
+    name = "Barrage Al Massira سد المسيرة, Dar Chaffaï"
+    assert shared.legible(name, shared.EVIDENCE) == "Barrage Al Massira […], Dar Chaffaï"
+    assert shared.legible("Pau\u0308ls 湖", shared.WORDS) == "Paüls […]"
+
+
+def test_long_text_is_wrapped_and_visibly_cut() -> None:
+    sheet = shared.Sheet(400, 400)
+    lines = sheet.wrap("one two three four five six seven eight " * 9, shared.WORDS, 30, 300, 2)
+    assert len(lines) == 2 and lines[-1].endswith("…")
+    assert all(shared.length(line, shared.WORDS, 30) <= 300 for line in lines)
+    assert sheet.wrap("short", shared.WORDS, 30, 300, 2) == ["short"]
+    endless = sheet.wrap("x" * 200, shared.WORDS, 30, 300)  # such as a scene id
+    assert "".join(endless) == "x" * 200
+    assert all(shared.length(line, shared.WORDS, 30) <= 300 for line in endless)

@@ -13,23 +13,14 @@ from pathlib import Path
 from threading import Lock
 from typing import Any
 
-from skywitness import pipeline, progress
-from skywitness.card import card
+from skywitness import pipeline, progress, shared
+from skywitness.card import OUTCOMES, card, with_long_days
 from skywitness.claims.numbers import size_text
 from skywitness.imagery.timeline import clear_days
 from skywitness.imagery.webmap import FILES, QUICK_M, load_mask, make_map, map_folder
 
 Record = dict[str, Any]
-OUTCOMES = {  # as in web/src/checks.ts
-    "supported": "Supported",
-    "partly_checked": "Partly checked",
-    "contradicted": "Contradicted",
-    "cannot_tell": "Cannot tell",
-    "declined": "Declined",
-}
 AROUND_DAYS = 30  # the timeline starts this long before the first image, and ends after the last
-
-PREVIEW_PX = (1200, 630)  # the shape that chat apps and social networks ask for
 
 # One map at a time: each one downloads images. Two people who open the same check get one map.
 _drawing = Lock()
@@ -46,16 +37,6 @@ def title(check: Record) -> str:
     if check["status"] != "done":
         return check["text"]
     return f"{OUTCOMES[check['result']['outcome']]}: {check['text']}"
-
-
-def with_long_days(text: str) -> str:
-    """ "2025-06-28" becomes "28 June 2025"."""
-
-    def long(found: re.Match[str]) -> str:
-        day = date.fromisoformat(found[0])
-        return f"{day.day} {day:%B %Y}"
-
-    return re.sub(r"\d{4}-\d{2}-\d{2}", long, text)
 
 
 def page(name: str | None = None, preview: str = "") -> str:
@@ -88,8 +69,8 @@ def check_page(check: Record, server: str) -> str:
         "og:description": text,
         "og:url": f"{server}check/{check['id']}",
         "og:image": f"{server}checks/{check['id']}/preview.jpg",
-        "og:image:width": PREVIEW_PX[0],
-        "og:image:height": PREVIEW_PX[1],
+        "og:image:width": shared.PREVIEW_PX[0],
+        "og:image:height": shared.PREVIEW_PX[1],
         "og:image:alt": f"Satellite images from before and after. {title(check)}",
     }
     lines = [f'<meta property="{name}" content="{escape(str(v))}" />' for name, v in tags.items()]
@@ -154,6 +135,11 @@ def drawn_map(check: Record, finest_m: float = QUICK_M) -> Record:
         place / "map.json",
         lambda: make_map(measurement, view, load_mask(place / "mask.npz"), place, finest_m),
     )
+
+
+def picture(check: Record, draw: Callable[[Record, Record, Path], bytes]) -> bytes:
+    """`draw` is shared.preview or shared.card_picture. Not saved, because it takes no time."""
+    return draw(check, drawn_map(check), map_folder(check["id"]))
 
 
 def timeline(check: Record) -> list[Record]:

@@ -6,16 +6,17 @@ It has no accounts and no limits, so do not open it to the internet as it is.
 import logging
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Annotated, Any
 from uuid import UUID
 
 import psycopg
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
 
-from skywitness import website
+from skywitness import shared, website
 from skywitness.graph import Checks, open_checks
 from skywitness.imagery.picture import picture_path
 
@@ -135,6 +136,11 @@ def _made(run: UUID, checks: Checks, make: Callable[[Record], Any]) -> Any:
         raise HTTPException(404, "There is no map for this check.") from None
 
 
+def _picture(run: UUID, checks: Checks, draw: Callable[[Record, Record, Path], bytes]) -> Response:
+    content = _made(run, checks, lambda check: website.picture(check, draw))
+    return Response(content, media_type="image/jpeg")
+
+
 @app.get("/checks/{run}/map")
 def show_map(run: UUID, checks: Saved) -> Record:
     """Where the pictures of the map lie. The first call makes them, which takes a while."""
@@ -146,6 +152,18 @@ def map_picture(run: UUID, name: str) -> FileResponse:
     if (path := website.map_file(str(run), name)) is None:
         raise HTTPException(404, "No such picture.")
     return FileResponse(path)
+
+
+@app.get("/checks/{run}/preview.jpg")
+def preview(run: UUID, checks: Saved) -> Response:
+    """The picture that other sites show beside a link to the check."""
+    return _picture(run, checks, shared.preview)
+
+
+@app.get("/checks/{run}/card.jpg")
+def card_picture(run: UUID, checks: Saved) -> Response:
+    """The whole evidence card as one picture, with its sources and credits."""
+    return _picture(run, checks, shared.card_picture)
 
 
 @app.get("/checks/{run}/timeline")
