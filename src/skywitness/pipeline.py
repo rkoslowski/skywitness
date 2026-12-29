@@ -242,16 +242,18 @@ def find_images(claim: Record, place: Record) -> Images:
         before, after = (closest_clear_pass(COLLECTION, bbox, grid, bands, day) for day in days)
         return Images(bbox, bands, *before, *after)
 
-    def read(day: date) -> tuple[list[Item], Window] | NoClearPass:
+    def read(day: date, bands: tuple[str, ...]) -> tuple[list[Item], Window] | NoClearPass:
         try:
             return closest_clear_pass(COLLECTION, bbox, grid, bands, day)
         except NoClearPass as error:
             return error
 
     days = forest.comparison_days(start, end, middle(bbox), date.today())
+    # Only the first and the last image are shown, so the others need no third colour.
+    wanted = [bands, *[bands[:2]] * (len(days) - 2), bands]
     with ThreadPoolExecutor(IMAGES_AT_ONCE) as pool:
         cover = pool.submit(read_grid, "treecover2000", bbox, grid)
-        before, *between, after = pool.map(read, days)
+        before, *between, after = pool.map(read, days, wanted)
     for found in (before, after):
         if isinstance(found, NoClearPass):
             raise found
