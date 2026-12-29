@@ -129,9 +129,7 @@ def measured_pixels(claim: Record, images: Images, part: np.ndarray | None = Non
         assert images.tree_cover is not None
         windows = [before, *(window for _, window in images.between), after]
         return seen & forest.lost_pixels(windows, images.tree_cover, forest.METHOD.lost)
-    was, now = (
-        (water.water_index(window) > water.WATER_MNDWI) | window.water for window in (before, after)
-    )
+    was, now = (water.water_index(window) > water.WATER_NDWI for window in (before, after))
     return seen & was & ~now
 
 

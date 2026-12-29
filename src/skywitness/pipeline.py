@@ -77,10 +77,10 @@ LAKE_MARGIN_KM = 0.5
 LOOK_AGAIN_TYPES = ("wildfire", "water_loss")
 LOOK_AGAIN_REASONS = ("uncertain_measurement", "cloud_cover")
 
-# Shown as red, green and blue. The first two are the ones that the measurement needs.
+# Shown as red, green and blue. For fires and forest, the first two are the ones that are measured.
 PICTURE_BANDS = {
     "wildfire": (wildfire.SWIR, wildfire.NIR, "red"),
-    "water_loss": (water.SWIR, "nir08", water.GREEN),
+    "water_loss": ("swir16", water.NIR, water.GREEN),
     "forest_loss": (forest.SWIR, forest.NIR, "red"),
 }
 
@@ -308,7 +308,7 @@ def measure_change(
             best, low, high = lost.loss_percent, lost.low_percent, lost.high_percent
         visible_share = lost.visible_share
         details = {
-            "method": {"name": "MNDWI or SCL", "water": water.WATER_MNDWI},
+            "method": {"name": "NDWI", "water": water.WATER_NDWI},
             "water": {k: round(v, 2) for k, v in asdict(lost).items()},
         }
     return (

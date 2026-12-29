@@ -6,22 +6,20 @@ import pytest
 from skywitness.imagery.window import Window
 from skywitness.measure.water import (
     GREEN,
-    SWIR,
+    NIR,
     comparison_days,
     measure_water_loss,
     water_index,
 )
 
 
-def window(
-    mndwi: list[float], clear: list[bool] | None = None, water: list[bool] | None = None
-) -> Window:
-    """A one-row window with the wanted water index: green + SWIR is always 0.2."""
-    index = np.array([mndwi])
+def window(ndwi: list[float], clear: list[bool] | None = None) -> Window:
+    """A one-row window with the wanted water index: green + NIR is always 0.2."""
+    index = np.array([ndwi])
     return Window(
-        bands={GREEN: 0.1 * (1 + index), SWIR: 0.1 * (1 - index)},
-        clear=np.array([clear or [True] * len(mndwi)]),
-        water=np.array([water or [False] * len(mndwi)]),
+        bands={GREEN: 0.1 * (1 + index), NIR: 0.1 * (1 - index)},
+        clear=np.array([clear or [True] * len(ndwi)]),
+        water=np.zeros(index.shape, bool),
     )
 
 
@@ -49,11 +47,22 @@ def test_no_lake_can_lose_more_than_all_its_water() -> None:
     assert (result.low_percent, result.loss_percent, result.high_percent) == (80, 100, 100)
 
 
+def test_wet_mud_is_no_water() -> None:
+    # Mud is as dark as water in shortwave infrared, and the scene classification calls it water.
+    lake = window([0.8] * 4)
+    bands = {GREEN: np.array([[0.1, 0.1, 0.1, 0.1]]), NIR: np.array([[0.02, 0.02, 0.18, 0.18]])}
+    mud = Window(bands | {"swir16": np.full((1, 4), 0.03)}, lake.clear, np.ones((1, 4), bool))
+    assert measure_water_loss(lake, mud, 1).loss_ha == 2
+
+
 def test_glint_on_open_water_does_not_hide_the_lake() -> None:
-    # Sun glint pushes the index of water below zero, but the scene classification still sees it.
-    before = window([-0.05, -0.05, 0.8], water=[True, True, False])
-    result = measure_water_loss(before, window([-0.5, 0.8, 0.8]), 1)
-    assert (result.before_ha, result.low_ha, result.loss_ha) == (3, 0.8, 1)
+    # Sun glint adds about as much light to each band, so green stays brighter.
+    glint = Window(
+        {GREEN: np.array([[0.13]]), NIR: np.array([[0.11]]), "swir16": np.array([[0.14]])},
+        np.ones((1, 1), bool),
+        np.zeros((1, 1), bool),
+    )
+    assert measure_water_loss(glint, glint, 1).before_ha == 1
 
 
 def test_unsure_shore_pixels_widen_the_range() -> None:

@@ -23,7 +23,7 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 | Claim type | Main signal | Reference data for evals |
 |---|---|---|
 | Wildfire extent | Burn index change (RdNBR) | Copernicus EMS, EFFIS |
-| Reservoir or lake shrinkage | Water index (MNDWI) | JRC Global Surface Water, to 2024 |
+| Reservoir or lake shrinkage | Water index (NDWI) | JRC Global Surface Water, to 2024 |
 | Forest clearing | Moisture index drop (NDMI), one image per year | Hansen Global Forest Change, PRODES |
 
 - Claims in **English**. German is left for later, see [ADR 0010](docs/adr/0010-english-first.md). A German claim gets a clear message that it is not supported yet.
@@ -99,7 +99,7 @@ Band names are from Sentinel-2.
 | NBR (burn) | (B8A - B12) / (B8A + B12) | Healthy plants reflect near-infrared light (B8A). Charred, dry ground reflects more shortwave infrared (B12). |
 | dNBR | NBR before - NBR after | A high value means vegetation was lost to fire. |
 | RdNBR | dNBR / square root of NBR before | Sparse, dry plants start with a low NBR that cannot fall far. This compares the fall with the start. |
-| MNDWI (water) | (B03 - B11) / (B03 + B11) | Water reflects some green light (B03) and absorbs nearly all shortwave infrared (B11). |
+| NDWI (water) | (B03 - B8A) / (B03 + B8A) | Water reflects some green light (B03) and absorbs nearly all near-infrared light (B8A). Mud and plants reflect it. |
 | NDMI (moisture) | (B8A - B11) / (B8A + B11) | Water in the leaves absorbs shortwave infrared (B11). Bare ground and dry grass reflect it. |
 
 ### Corrections
@@ -122,7 +122,7 @@ These are starting points, to be set on development events in the milestone that
 | Burnt: main threshold | RdNBR of 0.63 or more. All three were set on 15 development fires, see [ADR 0012](docs/adr/0012-relative-burn-index.md). |
 | Burnt: strict threshold, for the low bound | RdNBR of 0.81 or more |
 | Burnt: loose threshold, for the high bound | RdNBR of 0.39 or more |
-| Water | MNDWI above 0, or labelled as water in the scene classification. Checked on 11 development reservoirs, see the [report](evals/reports/2026-12-27-water-loss.md). |
+| Water | NDWI above 0, see [ADR 0027](docs/adr/0027-water-without-mud.md) |
 | Forest: what counts | tree cover of 30% or more in the Hansen map of 2000 |
 | Forest: main, strict and loose threshold | NDMI falls by 5, 6 and 2.5 times the usual spread, and by 0.08 or more. Set on 42 development places, see [ADR 0015](docs/adr/0015-forest-claims.md). |
 | Forest: smallest loss | 0.2% of the forest in the window, or 5 ha if that is more |

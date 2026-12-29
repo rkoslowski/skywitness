@@ -85,6 +85,12 @@ Not used in version 1, so its licence and limits are **unverified**. Files on Ea
 - **Monthly maps:** on 27 December 2026 the JRC file server redirected to "temporarily unavailable". The [mirror](https://s3.waw4-1.cloudferro.com/swift/v1/global-surface-water/) linked from the download page has 2022 to 2024 under `download2024/monthlyhistory/VER1-5`, in tiles of 10 degrees that can be read in small windows. Tested, no account. Values: 0 no data, 1 land, 2 water.
 - **Watch out:** ends in 2024. The v1.5 monthly data covers only 2022 to 2024, so join it with v1.4 for earlier months. Images can be shifted by up to a 30 m pixel in some areas.
 
+### Water Data for Texas: lake levels
+
+- **Address:** https://waterdatafortexas.org/reservoirs/, a file per lake with the daily surface area
+- **Used for:** one comparison of our water area with gauges on 29 December 2026, see [ADR 0027](adr/0027-water-without-mud.md). It is not stored in the repository, and no verdict uses it.
+- **Licence:** not checked, because we publish only our own error numbers. **Check it before storing any of its data.**
+
 ## Places
 
 ### Nominatim (OpenStreetMap)
