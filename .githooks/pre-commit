@@ -4,5 +4,7 @@ set -eu
 if command -v gitleaks >/dev/null; then
     exec gitleaks git --staged --redact --no-banner
 fi
-exec podman run --rm --security-opt=label=disable -v "$PWD:/repo:ro" -w /repo \
+# In a git worktree, the commits are in the folder of the main checkout.
+common=$(git rev-parse --path-format=absolute --git-common-dir)
+exec podman run --rm --security-opt=label=disable -v "$PWD:/repo:ro" -v "$common:$common:ro" -w /repo \
     ghcr.io/gitleaks/gitleaks:v8.30.1 git --staged --redact --no-banner
