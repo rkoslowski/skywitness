@@ -9,7 +9,7 @@
  "result": {
   "outcome": "contradicted",
   "reason": "exaggerated",
-  "text": "The claim is contradicted. Between the images of 2025-06-28 and 2025-08-02, we measured a burnt area of 1,927 hectares, with a likely range of 1,504 hectares to 2,362 hectares. The claim of a burnt area of about 5,000 hectares is much larger than what the images show."
+  "text": "The claim is contradicted. Between the images of 2025-06-28 and 2025-08-02, we measured a burnt area of 1,991 hectares, with a likely range of 1,504 hectares to 2,426 hectares. This adds up all burnt patches we found. The largest has 1,927 hectares. The claim of a burnt area of about 5,000 hectares is much larger than what the images show."
  },
  "claim": {
   "type": "wildfire",
@@ -22,6 +22,7 @@
   "dried_up": false,
   "lasted_days": null,
   "names_cause": false,
+  "within": false,
   "start_given": false,
   "region": false
  },
@@ -31,15 +32,15 @@
    "reason": "exaggerated",
    "confidence": "high"
   },
-  "explanation": "The claim is contradicted. Between the images of 2025-06-28 and 2025-08-02, we measured a burnt area of 1,927 hectares, with a likely range of 1,504 hectares to 2,362 hectares. The claim of a burnt area of about 5,000 hectares is much larger than what the images show.",
+  "explanation": "The claim is contradicted. Between the images of 2025-06-28 and 2025-08-02, we measured a burnt area of 1,991 hectares, with a likely range of 1,504 hectares to 2,426 hectares. This adds up all burnt patches we found. The largest has 1,927 hectares. The claim of a burnt area of about 5,000 hectares is much larger than what the images show.",
   "claimed": "5,000 hectares",
-  "measured": "1,927 hectares",
+  "measured": "1,991 hectares",
   "range": [
    "1,504 hectares",
-   "2,362 hectares"
+   "2,426 hectares"
   ],
   "cut_off": false,
-  "what_is_measured": "Burnt ground inside the largest burnt patch, without unburnt islands. News reports may give the area inside the outer line, which is larger.",
+  "what_is_measured": "Burnt ground in all patches we found around the place, without unburnt islands and without patches that lie mostly on farm fields.",
   "limit": "The images show burnt ground. They do not show who or what started a fire.",
   "visible_share": 1.0,
   "resolution_m": 20,
@@ -79,6 +80,7 @@
     41.05496
    ]
   },
+  "whole_region": false,
   "region": null,
   "method": {
    "name": "RdNBR",
@@ -90,14 +92,15 @@
   "code_version": "0.1.0",
   "credits": [
    "Contains modified Copernicus Sentinel data 2025",
+   "Farm fields: © ESA WorldCover project 2021, CC BY 4.0",
    "Place data © OpenStreetMap contributors, ODbL"
   ]
  },
  "size": {
   "unit": "ha",
-  "best": 1927.08,
+  "best": 1991.24,
   "low": 1503.88,
-  "high": 2361.8
+  "high": 2425.96
  },
  "pictures": {
   "corners": [
@@ -122,16 +125,16 @@
    2565,
    2601
   ],
-  "drawn_ha": 1927.1,
+  "drawn_ha": 1910.7,
   "middle": [
-   0.44441,
-   40.91217
+   0.44524,
+   40.91136
   ],
   "area": [
-   0.40569,
-   40.88661,
-   0.47982,
-   40.94086
+   0.40586,
+   40.88211,
+   0.48124,
+   40.94107
   ]
  },
  "timeline": [

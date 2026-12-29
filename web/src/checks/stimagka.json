@@ -22,6 +22,7 @@
   "dried_up": false,
   "lasted_days": null,
   "names_cause": false,
+  "within": false,
   "start_given": false,
   "region": false
  },
@@ -96,6 +97,7 @@
     37.99833
    ]
   },
+  "whole_region": false,
   "region": null,
   "method": {
    "name": "RdNBR",
@@ -106,7 +108,8 @@
   },
   "code_version": "0.1.0",
   "credits": [
-   "Contains modified Copernicus Sentinel data 2024"
+   "Contains modified Copernicus Sentinel data 2024",
+   "Farm fields: © ESA WorldCover project 2021, CC BY 4.0"
   ]
  },
  "size": {

@@ -9,7 +9,7 @@
  "result": {
   "outcome": "partly_checked",
   "reason": "size_not_confirmed",
-  "text": "We could check only a part of the claim. The images show that forest was lost around this place in this period. They do not show why, who was to blame or anything else in the claim. Our measurement of lost forest is too rough, so we do not judge the claimed size. Between the images of 2020-01-04 and 2024-01-13, we measured a loss of forest of 32,905 hectares, with a likely range of 25,960 hectares to 55,532 hectares. The images show a loss of forest of about 30,000 hectares, but our measurement is too rough to judge the claimed size."
+  "text": "We could check only a part of the claim. The images show that forest was lost around this place in this period. They do not show why, who was to blame or anything else in the claim. Our measurement of lost forest is too rough, so we do not judge the claimed size. Between the images of 2020-01-04 and 2024-01-13, we measured a loss of forest of 32,905 hectares, with a likely range of 25,960 hectares to 55,532 hectares. Claimed: a loss of forest of about 30,000 hectares. The images show such a loss, but our measurement is too rough to judge the claimed size."
  },
  "claim": {
   "type": "forest_loss",
@@ -22,6 +22,7 @@
   "dried_up": false,
   "lasted_days": null,
   "names_cause": false,
+  "within": false,
   "start_given": false,
   "region": false
  },
@@ -31,7 +32,7 @@
    "reason": "size_not_confirmed",
    "confidence": null
   },
-  "explanation": "We could check only a part of the claim. The images show that forest was lost around this place in this period. They do not show why, who was to blame or anything else in the claim. Our measurement of lost forest is too rough, so we do not judge the claimed size. Between the images of 2020-01-04 and 2024-01-13, we measured a loss of forest of 32,905 hectares, with a likely range of 25,960 hectares to 55,532 hectares. The images show a loss of forest of about 30,000 hectares, but our measurement is too rough to judge the claimed size.",
+  "explanation": "We could check only a part of the claim. The images show that forest was lost around this place in this period. They do not show why, who was to blame or anything else in the claim. Our measurement of lost forest is too rough, so we do not judge the claimed size. Between the images of 2020-01-04 and 2024-01-13, we measured a loss of forest of 32,905 hectares, with a likely range of 25,960 hectares to 55,532 hectares. Claimed: a loss of forest of about 30,000 hectares. The images show such a loss, but our measurement is too rough to judge the claimed size.",
   "claimed": "30,000 hectares",
   "measured": "32,905 hectares",
   "range": [
@@ -136,6 +137,7 @@
     -37.05511
    ]
   },
+  "whole_region": false,
   "region": null,
   "method": {
    "name": "NDMI, yearly",
