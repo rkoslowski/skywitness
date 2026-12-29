@@ -23,6 +23,7 @@ DEFAULT_URL = "https://nominatim.openstreetmap.org/search"
 DEFAULT_CLIENT = "satellite-claim-checker/0.1"
 WAIT_S = 1.1
 MAX_RESULTS = 5
+KEEP_EMPTY_S = 24 * 60 * 60  # the map grows, so a place may be found later
 KM_PER_DEGREE = 111.32
 
 # Larger than this, the claim names a region and not a place that can be searched for one event.
@@ -110,8 +111,12 @@ def look_up(name: str) -> list[dict[str, Any]]:
     folder = cache_folder() / "places"
     folder.mkdir(parents=True, exist_ok=True)
     stored = folder / f"{hashlib.sha256(query.lower().encode()).hexdigest()[:32]}.json"
-    if stored.exists():
-        return json.loads(stored.read_text())
+    try:
+        answer = json.loads(stored.read_text())
+        if answer or time.time() - stored.stat().st_mtime < KEEP_EMPTY_S:
+            return answer
+    except (FileNotFoundError, ValueError):  # not asked yet, or stopped while it was saved
+        pass
     answer = _ask(query, folder)
     stored.write_text(json.dumps(answer, ensure_ascii=False))
     return answer
