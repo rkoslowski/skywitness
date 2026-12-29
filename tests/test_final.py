@@ -69,7 +69,7 @@ def test_the_run_happens_once(tmp_path, ready) -> None:
 
 
 def test_a_changed_test_set_stops_the_run(tmp_path, ready, monkeypatch) -> None:
-    monkeypatch.setattr(final.freeze, "changed", lambda: ["claims_all_test.json"])
+    monkeypatch.setattr(final.freeze, "changed", lambda _: ["claims_all_test.json"])
     with pytest.raises(SystemExit, match="Changed since the freeze"):
         final.may_start(True, tmp_path)
 
