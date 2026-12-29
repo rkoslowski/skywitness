@@ -1,14 +1,19 @@
 """The whole run with a pretend model, place search and measurement."""
 
+import argparse
 import json
+import os
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
+from threading import Event
 from typing import Any
 
+import psycopg
 import pytest
 from fastapi.testclient import TestClient
 from langgraph.checkpoint.memory import InMemorySaver
 
-from skywitness import api, graph, llm, pipeline
+from skywitness import api, cli, graph, llm, pipeline
 from skywitness.card import as_text
 from skywitness.claims.places import Place, PlaceUnclear
 from skywitness.graph import Checks, open_checks
@@ -259,6 +264,70 @@ def test_a_crash_while_measuring_can_be_resumed(monkeypatch: pytest.MonkeyPatch)
     assert checks.resume(run)["status"] == "done"
 
 
+def look_while_it_measures(
+    monkeypatch: pytest.MonkeyPatch, works_on_it: Checks, looks_at_it: Checks
+) -> None:
+    started, go_on = Event(), Event()
+    works = pipeline.measure
+
+    def slow(*args: Any) -> dict[str, Any]:
+        started.set()
+        assert go_on.wait(10)
+        return works(*args)
+
+    monkeypatch.setattr(pipeline, "measure", slow)
+    run = works_on_it.start(CLAIM)["id"]
+    with ThreadPoolExecutor(1) as pool:
+        first = pool.submit(works_on_it.confirm, run, {"place": 0})
+        try:
+            assert started.wait(10)
+            assert looks_at_it.get(run)["status"] == "running"
+            assert looks_at_it.resume(run)["status"] == "running"
+            with pytest.raises(ValueError, match="already running"):
+                looks_at_it.confirm(run, {"place": 0})
+        finally:
+            go_on.set()
+        assert first.result()["status"] == "done"
+    assert looks_at_it.get(run)["status"] == "done"
+
+
+def test_a_running_check_is_not_started_twice(
+    monkeypatch: pytest.MonkeyPatch, outside_world: dict[str, int]
+) -> None:
+    checks = Checks(InMemorySaver())
+    look_while_it_measures(monkeypatch, checks, checks)
+    assert outside_world["measure"] == 1
+
+
+@pytest.mark.db
+def test_another_program_sees_that_a_check_is_running(
+    monkeypatch: pytest.MonkeyPatch, outside_world: dict[str, int]
+) -> None:
+    with open_checks() as one, open_checks() as other:
+        look_while_it_measures(monkeypatch, one, other)
+    assert outside_world["measure"] == 1
+
+
+@pytest.mark.db
+def test_checks_go_on_after_the_database_was_restarted() -> None:
+    with open_checks() as checks:
+        run = checks.start(CLAIM)["id"]
+        url = os.environ.get("SKYWITNESS_DATABASE_URL") or graph.DEFAULT_DATABASE
+        with psycopg.connect(url, autocommit=True) as admin:
+            admin.execute(
+                "select pg_terminate_backend(pid) from pg_stat_activity "
+                "where datname = current_database() and pid <> pg_backend_pid()"
+            )
+        assert checks.confirm(run, {"place": 0})["status"] == "done"
+
+
+def test_the_command_line_says_that_the_database_is_down(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SKYWITNESS_DATABASE_URL", "postgresql://nobody@127.0.0.1:1/none")
+    monkeypatch.setattr(graph, "DATABASE_WAIT_S", 0.2)
+    with pytest.raises(SystemExit, match="database did not answer"):
+        cli.run_check(argparse.Namespace(command="show", id="any"))
+
+
 @pytest.fixture
 def client() -> Iterator[TestClient]:
     checks = Checks(InMemorySaver())
@@ -302,6 +371,15 @@ def test_the_api_after_a_failed_service(
     assert client.post(f"{url}/resume").json()["card"]["measured"] == "2,144 hectares"
 
 
+def test_the_api_says_that_the_database_is_down(client: TestClient) -> None:
+    def down() -> Checks:
+        raise psycopg.OperationalError("host=secret is down")
+
+    api.app.dependency_overrides[api._checks] = down
+    failed = client.get("/checks/3f0c1f0e-0000-4000-8000-000000000000")
+    assert failed.status_code == 503 and "secret" not in failed.text
+
+
 @pytest.mark.db
 def test_a_check_goes_on_after_a_restart(outside_world: dict[str, int]) -> None:
     with open_checks() as checks:
@@ -318,7 +396,7 @@ def test_a_check_goes_on_after_a_restart(outside_world: dict[str, int]) -> None:
 
 def test_picture_paths_are_shown_as_seen_from_outside(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("SKYWITNESS_CACHE", "/inside")
-    monkeypatch.delenv("SKYWITNESS_HOST_CACHE", raising=False)
+    monkeypatch.delenv("SKYWITNESS_HOST_CACHE")
     assert shown_path("/inside/pictures/a.jpg") == "/inside/pictures/a.jpg"
     monkeypatch.setenv("SKYWITNESS_HOST_CACHE", "/outside")
     assert shown_path("/inside/pictures/a.jpg") == "/outside/pictures/a.jpg"

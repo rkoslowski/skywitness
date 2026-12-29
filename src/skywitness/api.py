@@ -9,6 +9,7 @@ from contextlib import asynccontextmanager
 from typing import Annotated, Any
 from uuid import UUID
 
+import psycopg
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, JSONResponse
@@ -35,8 +36,9 @@ app = FastAPI(title="Skywitness", lifespan=_lifespan)
 
 
 @app.exception_handler(OSError)
-def _service_down(_: Request, error: OSError) -> JSONResponse:
-    """The model or an image server did not answer. The details are for the log only."""
+@app.exception_handler(psycopg.OperationalError)
+def _service_down(_: Request, error: Exception) -> JSONResponse:
+    """The model, an image server or the database did not answer. Details are for the log only."""
     logging.getLogger("uvicorn.error").warning("a service failed: %s", error)
     message = "A service that this check needs did not answer. Try again, or resume the check."
     return JSONResponse({"detail": message}, status_code=503)
