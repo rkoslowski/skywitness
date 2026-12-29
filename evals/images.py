@@ -49,7 +49,9 @@ def image_key(claim: dict[str, Any]) -> str:
     return f"{claim['event']}_{claim['start']}_{claim['end']}"
 
 
-def make_pair(kind: str, key: str, bbox: list[float], start: date, end: date) -> dict[str, Any]:
+def make_pair(
+    kind: str, key: str, bbox: list[float], start: date, end: date, folder: Path = CACHE
+) -> dict[str, Any]:
     west, south, east, north = bbox
     place = (west, south, east, north)
     size_m = max(make_grid(place).shape) * 20
@@ -73,7 +75,7 @@ def make_pair(kind: str, key: str, bbox: list[float], start: date, end: date) ->
             pair[name] = None
             continue
         jpeg = to_jpeg(window, bands)
-        (CACHE / f"{key}_{name}.jpg").write_bytes(jpeg)
+        (folder / f"{key}_{name}.jpg").write_bytes(jpeg)
         pair[name] = {
             "day": acquired(items[0]).date().isoformat(),
             "scene_ids": [item.id for item in items],

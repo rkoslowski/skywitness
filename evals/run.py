@@ -61,10 +61,10 @@ def fingerprint(system: str, claim: Json, pair: Json) -> str | None:
     return hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
 
 
-def load_images(claim: Json, pair: Json) -> list[str]:
+def load_images(claim: Json, pair: Json, folder: Path = CACHE) -> list[str]:
     urls = []
     for name in ("before", "after"):
-        jpeg = (CACHE / f"{image_key(claim)}_{name}.jpg").read_bytes()
+        jpeg = (folder / f"{image_key(claim)}_{name}.jpg").read_bytes()
         if hashlib.sha256(jpeg).hexdigest() != pair[name]["sha256"]:
             raise ValueError(f"{image_key(claim)}_{name}.jpg differs from images_dev.json")
         urls.append("data:image/jpeg;base64," + base64.b64encode(jpeg).decode())
