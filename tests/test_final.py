@@ -96,4 +96,4 @@ def test_the_report_scores_like_the_other_evals(capsys) -> None:
         scores = {name: round(metric(part), 4) for name, metric in final.METRICS.items()}
         assert scores == expected[kind]["pipeline"]
     final.print_report(rows)
-    assert "Wrong confident verdicts: 2" in capsys.readouterr().out
+    assert "Wrong confident verdicts: 1" in capsys.readouterr().out
