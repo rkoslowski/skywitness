@@ -129,12 +129,14 @@ def measure_place(claim: Json, place: Json, compare: bool = True) -> Json:
         return {"error": pipeline.no_image(error)["stop"]}
     both = compare and claim["type"] == "wildfire"
     methods = METHODS if both else {"pipeline": wildfire.METHOD}
-    found = {name: pipeline.measure_change(claim, images, m)[0] for name, m in methods.items()}
+    found = {
+        name: pipeline.measure_whole(claim, place, images, m)[1] for name, m in methods.items()
+    }
     if claim["type"] in pipeline.LOOK_AGAIN_TYPES:
         # For every claim, because the same measurement is open for one size and not for another.
         try:
             newer = pipeline.newer_image(images)
-            found["newer"] = pipeline.measure_change(claim, newer)[0]
+            found["newer"] = pipeline.measure_whole(claim, place, newer)[1]
         except NoClearPass as error:
             found["newer"] = {"error": pipeline.no_image(error)["stop"]}
     return found

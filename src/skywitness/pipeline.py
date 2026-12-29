@@ -11,7 +11,10 @@ from datetime import date, timedelta
 from typing import Any
 
 import numpy as np
+from odc.geo.geobox import GeoBox
 from pystac import Item
+from rasterio.enums import Resampling
+from rasterio.warp import reproject
 
 from skywitness import llm
 from skywitness.claims.checkability import (
@@ -37,7 +40,7 @@ from skywitness.imagery.offset import STORED_OFFSET
 from skywitness.imagery.picture import save_picture
 from skywitness.imagery.search import Bbox, acquired, middle
 from skywitness.imagery.select import NoClearPass, closest_clear_pass, nearest_clear_pass
-from skywitness.imagery.window import Window, make_grid
+from skywitness.imagery.window import MIN_VISIBLE_SHARE, Window, make_grid
 from skywitness.measure import forest, water, wildfire
 from skywitness.verdict.explain import explain, is_cut_off
 from skywitness.verdict.rules import (
@@ -67,6 +70,7 @@ _DRIED_UP = re.compile(r"\b(?:dried (?:up|out)|completely dry|ran dry|run dry)\b
 
 # A fire near a village or a lake rarely starts in it. A lake is where its name says.
 FIRE_MARGIN_KM = 10.0
+WIDER_MARGIN_KM = 20.0  # only for a fire that reaches the edge of the first search, ADR 0026
 LAKE_MARGIN_KM = 0.5
 
 # An open verdict for one of these may be settled by a newer image. Forest already uses many.
@@ -262,14 +266,20 @@ def find_images(claim: Record, place: Record) -> Images:
 
 
 def measure_change(
-    claim: Record, images: Images, method: wildfire.Method = wildfire.METHOD
+    claim: Record,
+    images: Images,
+    method: wildfire.Method = wildfire.METHOD,
+    part: np.ndarray | None = None,
 ) -> tuple[Record, np.ndarray | None]:
-    """The measurement, and the patch that was measured if there is one."""
+    """The measurement, and the patch that was measured if there is one.
+
+    `part` holds pixels of the fire that is meant.
+    """
     fire = claim["type"] == "wildfire"
     before, after = images.before, images.after
     unit, patch = "ha", None
     if fire:
-        burnt, patch = wildfire.measure_largest_fire(before, after, PIXEL_HA, method)
+        burnt, patch = wildfire.measure_largest_fire(before, after, PIXEL_HA, method, part)
         best, low, high = burnt.area_ha, burnt.low_ha, burnt.high_ha
         visible_share = burnt.visible_share
         details: Record = {"method": asdict(method), "cut_off": burnt.cut_off}
@@ -321,6 +331,52 @@ def measure_change(
     )
 
 
+def moved(mask: np.ndarray, old: GeoBox, new: GeoBox) -> np.ndarray:
+    """The same pixels on another grid."""
+    result = np.zeros(new.shape, dtype=np.uint8)
+    reproject(
+        mask.astype(np.uint8),
+        result,
+        src_transform=old.transform,
+        src_crs=str(old.crs),
+        dst_transform=new.transform,
+        dst_crs=str(new.crs),
+        resampling=Resampling.nearest,
+    )
+    return result > 0
+
+
+def measure_whole(
+    claim: Record, place: Record, images: Images, method: wildfire.Method = wildfire.METHOD
+) -> tuple[Images, Record, np.ndarray | None]:
+    """`measure_change`, but a fire that reaches the edge is followed further out, once.
+
+    Also returns the images that were used. The first result stays if clouds hide the wider area.
+    """
+    first = measure_change(claim, images, method)
+    west, south, east, north = place["bbox"]
+    bbox = widen((west, south, east, north), WIDER_MARGIN_KM)
+    if not is_cut_off(first[0]) or first[1] is None or images.bbox == bbox:
+        return images, *first
+    grid = make_grid(bbox, RESOLUTION_M)
+    # From the days that were clear enough the first time, not from the days of the claim.
+    before, after = (acquired(i[0]).date() for i in (images.before_items, images.after_items))
+    try:
+        wider = Images(
+            bbox,
+            images.bands,
+            *nearest_clear_pass(COLLECTION, bbox, grid, images.bands, before, -1),
+            *nearest_clear_pass(COLLECTION, bbox, grid, images.bands, after, 1),
+        )
+    except NoClearPass:
+        return images, *first
+    part = moved(first[1], make_grid(images.bbox, RESOLUTION_M), grid)
+    found, patch = measure_change(claim, wider, method, part)
+    if patch is None or found["visible_share"] < MIN_VISIBLE_SHARE:
+        return images, *first
+    return wider, found, patch
+
+
 def no_image(error: NoClearPass) -> Record:
     reason = "cloud_cover" if error.hidden else "no_scenes"
     return _stop(Stop("cannot_tell", reason, str(error)))
@@ -355,14 +411,14 @@ def measure(claim: Record, place: Record, run: str) -> Record:
         images = find_images(claim, place)
     except NoClearPass as error:
         return no_image(error)
-    measurement, patch = measure_change(claim, images)
+    images, measurement, patch = measure_whole(claim, place, images)
     if may_look_again(claim, measurement):
         try:
             newer = newer_image(images)
         except NoClearPass:
             newer = None
         if newer:
-            second, second_patch = measure_change(claim, newer)
+            newer, second, second_patch = measure_whole(claim, place, newer)
             chosen = choose(claim, measurement, second)
             if chosen is not measurement:
                 images, measurement, patch = newer, chosen, second_patch

@@ -49,6 +49,14 @@ def test_cells_that_touch_at_a_corner_belong_together() -> None:
     assert patch is not None and patch[:20, :20].all() and not patch[40:, 40:].any()
 
 
+def test_a_smaller_patch_is_kept_if_it_is_the_one_asked_for() -> None:
+    field = np.zeros((200, 200), bool)
+    field[125:130, 25:30] = True
+    patch = largest_patch(fire_and_fields() > 0.27, field)
+    assert patch is not None and patch[120:140, 20:40].all() and not patch[:60].any()
+    assert largest_patch(fire_and_fields() > 0.27, np.zeros((200, 200), bool)) is None
+
+
 def test_scattered_pixels_are_no_patch() -> None:
     changed = np.zeros((95, 43), bool)  # not a multiple of the cell size
     changed[::7, ::7] = True

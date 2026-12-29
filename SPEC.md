@@ -136,7 +136,7 @@ The low bound counts only visible pixels above the strict threshold. The high bo
 
 **For water loss, both bounds are at least 20% away from the estimate.** Two satellites on two days never see quite the same lake. The margin was set on 11 development reservoirs, see the [report](evals/reports/2026-12-27-water-loss.md).
 
-**Only the largest fire counts.** The place is widened by 10 km, because a fire "near" a village rarely starts in it. Such a large window also holds harvested fields, which look a little like burnt ground. So the window is divided into cells of 200 m. Cells with at least a quarter burnt pixels that touch each other form one patch, and only the largest patch is measured. Two separate fires in the same period are therefore not added up. The other patches are counted, so that a larger claim is not contradicted because of them, see [ADR 0024](docs/adr/0024-other-burnt-patches.md).
+**Only the largest fire counts.** The place is widened by 10 km, because a fire "near" a village rarely starts in it. Such a large window also holds harvested fields, which look a little like burnt ground. So the window is divided into cells of 200 m. Cells with at least a quarter burnt pixels that touch each other form one patch, and only the largest patch is measured. Two separate fires in the same period are therefore not added up. If the patch reaches the edge, the search is widened once, to 20 km around the place, and the same fire is measured there, see [ADR 0026](docs/adr/0026-wider-fire-search.md). The other patches are counted, so that a larger claim is not contradicted because of them, see [ADR 0024](docs/adr/0024-other-burnt-patches.md).
 
 **A lake is searched only 0.5 km around its outline,** which comes from the map or from the user's own box. Fires and forest at a lake still get the 10 km.
 
@@ -163,10 +163,10 @@ The low bound counts only visible pixels above the strict threshold. The high bo
 - **Forest: only whether it was lost.** Its size is too rough to judge, so a forest claim is never `supported` and never `contradicted`. If even the low bound shows a loss, the result is `partly_checked`. Otherwise it is `cannot_tell` with `no_clear_loss`, because the images can miss a loss. The table above does not apply. See [ADR 0028](docs/adr/0028-forest-lost-or-not.md).
 - If any value from the low to the high bound would give the opposite verdict, the result is `cannot_tell` with `uncertain_measurement`. The whole range counts, not only its two ends.
 - If a fire claim seems too large, but the other burnt patches in the window could explain the difference, it is not contradicted. The result is `cannot_tell` with `other_fires_nearby`. See [ADR 0024](docs/adr/0024-other-burnt-patches.md).
-- If a fire reaches the edge of the searched window, its measured area is only a lower limit. It can show that a claim is too small, or support "more than X". It never shows that a claim is too large. Where it cannot decide, the result is `cannot_tell` with `cut_off`.
+- If a fire reaches the edge of the wider window too, its measured area is only a lower limit. It can show that a claim is too small, or support "more than X". It never shows that a claim is too large. Where it cannot decide, the result is `cannot_tell` with `cut_off`.
 - If the claim names a region that is too large to search, such as a state or a long river, and the user checks one place in it, the measured area is also only a lower limit. The same holds if the searched area covers less than half of the place that the claim names. A share, such as "ran dry" or "50% lost", says nothing about the rest of the region. Where this leaves the claim open, the result is `cannot_tell` with `part_of_region`.
 - If too little was visible, the result is `cannot_tell` with `cloud_cover`, whatever the ratio.
-- If no change is found and enough was visible, the claim is contradicted.
+- If no change is found and enough was visible, the claim is contradicted. This holds for fires and lakes.
 
 **These bands are final** since 28 December 2026. They are the ones that were set in advance: on development events they gave no wrong verdict, so there was no reason to use the one change that was allowed.
 

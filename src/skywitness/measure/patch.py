@@ -24,13 +24,16 @@ def in_any_patch(changed: np.ndarray) -> np.ndarray:
     return changed & _to_pixels(cells, changed.shape)
 
 
-def largest_patch(changed: np.ndarray) -> np.ndarray | None:
+def largest_patch(changed: np.ndarray, part: np.ndarray | None = None) -> np.ndarray | None:
     """The area of the largest patch, one cell wider on each side, or None if there is none.
 
     A wide window also holds harvested fields and cloud edges. They are small or scattered, so
     they stay below the wanted share of a cell or do not touch the main patch.
+
+    With `part`, only a patch that shares a cell with those pixels counts.
     """
     counts = _changed_per_cell(changed)
+    wanted = None if part is None else _changed_per_cell(part) > 0
     open_cells = {
         (int(y), int(x)) for y, x in np.argwhere(counts >= MIN_CHANGED_SHARE * CELL_PX**2)
     }
@@ -43,7 +46,7 @@ def largest_patch(changed: np.ndarray) -> np.ndarray | None:
             open_cells -= near
             patch.extend(near)
         count = sum(int(counts[cell]) for cell in patch)
-        if count > best_count:
+        if count > best_count and (wanted is None or any(wanted[cell] for cell in patch)):
             best, best_count = patch, count
     if not best:
         return None

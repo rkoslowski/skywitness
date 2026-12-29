@@ -97,14 +97,16 @@ EXAMPLES = {
 
 
 @contextmanager
-def kept_images() -> Iterator[list[Images]]:
-    """Every pair of images that is measured, so that the pictures show the same ones."""
-    kept: list[Images] = []
+def kept_images() -> Iterator[list[tuple[Images, np.ndarray | None]]]:
+    """All that is measured, so that the pictures show the same images and the same fire."""
+    kept: list[tuple[Images, np.ndarray | None]] = []
     measure_change = pipeline.measure_change
 
-    def keep(claim: Record, images: Images) -> tuple[Record, np.ndarray | None]:
-        kept.append(images)
-        return measure_change(claim, images)
+    def keep(
+        claim: Record, images: Images, method: wildfire.Method, part: np.ndarray | None = None
+    ) -> tuple[Record, np.ndarray | None]:
+        kept.append((images, part))
+        return measure_change(claim, images, method, part)
 
     pipeline.measure_change = keep
     try:
@@ -113,12 +115,12 @@ def kept_images() -> Iterator[list[Images]]:
         pipeline.measure_change = measure_change
 
 
-def measured_pixels(claim: Record, images: Images) -> np.ndarray:
+def measured_pixels(claim: Record, images: Images, part: np.ndarray | None = None) -> np.ndarray:
     """The same pixels that the measurement counted."""
     before, after = images.before, images.after
     seen = before.clear & after.clear
     if claim["type"] == "wildfire":
-        _, patch = wildfire.measure_largest_fire(before, after, pipeline.PIXEL_HA)
+        _, patch = wildfire.measure_largest_fire(before, after, pipeline.PIXEL_HA, part=part)
         if patch is None:
             return np.zeros(seen.shape, dtype=bool)
         fall = wildfire.index_fall(before, after, wildfire.METHOD)
@@ -243,9 +245,11 @@ def export(slug: str) -> None:
     }
     if measurement := check.get("measurement"):
         claim = check["claim"]
-        used = measurement["after"]["ids"]
-        images = next(i for i in kept if [item.id for item in i.after_items] == used)
-        pixels = measured_pixels(claim, images)
+        used = measurement["after"]["ids"], measurement["bbox"]
+        images, part = next(
+            k for k in kept if ([i.id for i in k[0].after_items], list(k[0].bbox)) == used
+        )
+        pixels = measured_pixels(claim, images, part)
         grid = make_grid(images.bbox, pipeline.RESOLUTION_M)
         onto = web_grid(images.bbox)
         colour = [read_window(i, COLOURS, onto) for i in (images.before_items, images.after_items)]
