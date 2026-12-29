@@ -1,5 +1,6 @@
 import { type Check, longDay, OUTCOMES, percent, type Result, type Scene, viewer, withLongDays } from "./checks";
 import { Ruler } from "./Ruler";
+import { PrintedImages, Share } from "./Share";
 import { Sign } from "./Sign";
 import { Timeline } from "./Timeline";
 
@@ -40,7 +41,7 @@ export function StoppedCard({ result }: { result: Result }) {
   );
 }
 
-export function EvidenceCard({ check }: { check: Check }) {
+export function EvidenceCard({ check, images }: { check: Check; images: string[] }) {
   const { card } = check;
   const { outcome, confidence } = card.verdict;
   // The heading already says what the first sentence says.
@@ -54,6 +55,7 @@ export function EvidenceCard({ check }: { check: Check }) {
       </h2>
       {confidence && <p className="confidence">with {confidence} confidence</p>}
       <Ruler check={check} />
+      <PrintedImages check={check} images={images} />
       <p>{explanation}</p>
       {check.result.tip && <Tip text={check.result.tip} />}
 
@@ -115,6 +117,7 @@ export function EvidenceCard({ check }: { check: Check }) {
         </dl>
       </details>
       <p className="small">{card.credits.join(". ")}.</p>
+      <Share check={check} />
     </article>
   );
 }

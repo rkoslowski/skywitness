@@ -85,7 +85,7 @@ a:hover {
   clip-path: inset(50%);
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root {
     --ink: #e6eaf5;
     --soft-ink: #aab3d1;
@@ -346,6 +346,34 @@ summary {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Take the result along */
+.share {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.card .share h3,
+.share p + p {
+  margin: 0;
+}
+
+.source {
+  padding: 0.75rem 1rem;
+  background: var(--hover);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.printed {
+  display: none;
 }
 
 /* Below the card */
@@ -1106,6 +1134,98 @@ textarea,
   .ruler-claimed,
   .ruler-measured,
   .progress li {
+    animation: none;
+  }
+}
+
+/* On paper, or as a PDF: the claim, the evidence card, and both images instead of the map. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  :root {
+    font-size: 9.5pt;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    background: none;
+  }
+
+  .page {
+    display: block;
+  }
+
+  .page > header p,
+  .ways,
+  .skip,
+  .map-column,
+  .timeline,
+  .actions,
+  .tip,
+  .share .small,
+  .share > p:first-of-type,
+  main > section,
+  footer,
+  .scenes td:last-child {
+    display: none;
+  }
+
+  .page > header,
+  .claim,
+  main {
+    max-width: none;
+    padding: 0 0 1rem;
+  }
+
+  .claim blockquote {
+    margin: 0;
+    font-size: 1.75rem;
+  }
+
+  .verdict {
+    font-size: 2.75rem;
+  }
+
+  .source {
+    padding: 0;
+    background: none;
+  }
+
+  .printed {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm;
+  }
+
+  .printed figure {
+    margin: 0;
+    break-inside: avoid;
+  }
+
+  .printed img {
+    display: block;
+    width: 100%;
+  }
+
+  .printed figcaption {
+    margin-top: 1mm;
+    font-weight: 700;
+  }
+
+  .ruler > div,
+  .scenes tr,
+  .share,
+  .facts dd {
+    break-inside: avoid;
+  }
+
+  h3,
+  .facts dt {
+    break-after: avoid;
+  }
+
+  .ruler-claimed,
+  .ruler-measured {
     animation: none;
   }
 }

@@ -85,6 +85,7 @@ export async function finished(answer: Answer): Promise<Check | undefined> {
   if (!result || !claim || !size || !card) return undefined;
   const pictures = await ask<Pictures>(`checks/${id}/map`);
   return {
+    id,
     slug: id,
     folder: `checks/${id}/map`,
     label: "Your check",

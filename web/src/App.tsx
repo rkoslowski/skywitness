@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import * as api from "./api";
 import { type Box, type Check, checks, longDay, OUTCOMES, picture } from "./checks";
 import { EvidenceCard, StoppedCard } from "./EvidenceCard";
 import { MapStage } from "./MapStage";
 import { ClaimForm, PlaceForm, Working } from "./NewCheck";
+import { useCutImages } from "./Share";
 import { Sign } from "./Sign";
 import type { Step } from "./stage";
 import { useLiveCheck } from "./useLiveCheck";
@@ -172,6 +174,16 @@ export function App() {
     return () => window.removeEventListener("hashchange", follow);
   }, [open]);
 
+  useEffect(() => {
+    // Paper shows the finished card, even in the middle of the flight, and nobody can open a part of it.
+    const complete = () => {
+      flushSync(() => setStep("done"));
+      document.querySelector(".card details")?.setAttribute("open", "");
+    };
+    window.addEventListener("beforeprint", complete);
+    return () => window.removeEventListener("beforeprint", complete);
+  }, []);
+
   const choose = (next: Check) => {
     reset();
     setReplay(next);
@@ -196,6 +208,7 @@ export function App() {
     window.scrollTo({ top: 0 }); // returns a promise in some browsers, so not as the last value
   }, [live.phase]);
   const check = replay ?? (live.phase === "done" ? (live.check ?? null) : null);
+  const images = useCutImages(check);
   const reached = useCallback((next: Step) => setStep(next), []);
   const answer = "answer" in live ? live.answer : null;
   const title = (!replay && answer?.title) || TITLE;
@@ -294,7 +307,7 @@ export function App() {
         )}
         {check && (
           <div className="reveal" data-open={step === "done"} aria-live="polite">
-            {step === "done" ? <EvidenceCard check={check} /> : <Progress check={check} step={step} />}
+            {step === "done" ? <EvidenceCard check={check} images={images} /> : <Progress check={check} step={step} />}
           </div>
         )}
         <About />

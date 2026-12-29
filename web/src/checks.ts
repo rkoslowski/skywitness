@@ -72,6 +72,7 @@ export interface Pass {
 
 /** A check with a measurement. */
 export interface Check {
+  id?: string; // only if this server has it
   slug: string;
   folder: string;
   label: string;
