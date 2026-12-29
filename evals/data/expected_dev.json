@@ -25,10 +25,10 @@
    "unneeded_cannot_tell": 0.1935
   },
   "pipeline_dnbr": {
-   "macro_f1": 0.7798,
-   "right": 0.6935,
+   "macro_f1": 0.7725,
+   "right": 0.6774,
    "wrong_confident": 0.0161,
-   "unneeded_cannot_tell": 0.2903
+   "unneeded_cannot_tell": 0.3065
   }
  },
  "water_loss": {
@@ -51,10 +51,10 @@
    "unneeded_cannot_tell": 0.0
   },
   "pipeline": {
-   "macro_f1": 0.9333,
-   "right": 0.9048,
+   "macro_f1": 0.9595,
+   "right": 0.9286,
    "wrong_confident": 0.0,
-   "unneeded_cannot_tell": 0.0952
+   "unneeded_cannot_tell": 0.0714
   }
  },
  "forest_loss": {
@@ -65,10 +65,10 @@
    "unneeded_cannot_tell": 0.0
   },
   "pipeline": {
-   "macro_f1": 0.1349,
-   "right": 0.1,
+   "macro_f1": 0.0881,
+   "right": 0.0778,
    "wrong_confident": 0.0,
-   "unneeded_cannot_tell": 0.3551
+   "unneeded_cannot_tell": 0.3623
   }
  },
  "gate": {

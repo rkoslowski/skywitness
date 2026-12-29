@@ -2,6 +2,8 @@
 
 Date: 27 December 2026. Development reservoirs only.
 
+**Older method.** Since 29 December 2026, water is found with near-infrared light instead ([ADR 0027](../../docs/adr/0027-water-without-mud.md)). `python -m evals.water` prints the new numbers: the typical error is 13%, 10 of 11 reservoirs are within 25%, and the range holds the JRC value for 9 of 11.
+
 **Result:** the lost area is within 25% of the JRC value for all 11 reservoirs. The typical error is 14%. **The low to high range contains the JRC value for 9 of 11.** It is at least 20% wide on each side. Without that margin it was 3 of 11.
 
 ## The idea
