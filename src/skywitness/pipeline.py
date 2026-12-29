@@ -46,12 +46,10 @@ from skywitness.verdict.rules import (
     Measured,
     Verdict,
     decide,
-    loss_without_size,
-    maybe_one_of_many,
+    forest_lost,
     maybe_several_fires,
     only_what_was_checked,
     ranges_agree,
-    refuted_by_map,
 )
 from skywitness.version import code_version
 
@@ -389,6 +387,9 @@ def judge(claim: Record, measurement: Record) -> Record:
     """Apply the rules of SPEC section 6."""
     region = claim.get("region", False)
     measured = _measured(claim, measurement)
+    if claim.get("type") == "forest_loss":
+        smallest = max(MIN_CHANGE_HA, MIN_FOREST_SHARE * measurement["forest_ha"])
+        return {"verdict": asdict(forest_lost(claim["claimed"], measured, smallest))}
     if claim["dried_up"]:
         verdict = decide(None, None, measured, DRIED_UP_PERCENT)
         if verdict.reason == "no_change_found" and measured.best > 0:
@@ -398,17 +399,12 @@ def judge(claim: Record, measurement: Record) -> Record:
         if measurement["unit"] == "percent":
             lake_ha = measurement["water"]["before_ha"]
             smallest = min(100.0, 100 * MIN_CHANGE_HA / lake_ha) if lake_ha else 100.0
-        elif claim.get("type") == "forest_loss":
-            smallest = max(smallest, MIN_FOREST_SHARE * measurement["forest_ha"])
         verdict = decide(claim["claimed"], claim["comparison"], measured, smallest)
         # Missing in lakes, and in checks saved before other patches were counted.
         if elsewhere_ha := measurement.get("elsewhere_ha"):
             whole = replace(measured, high=measured.high + elsewhere_ha)
             together = decide(claim["claimed"], claim["comparison"], whole, smallest)
             verdict = maybe_several_fires(verdict, together)
-        if claim.get("type") == "forest_loss":
-            verdict = loss_without_size(maybe_one_of_many(verdict), measured.low, smallest)
-            verdict = refuted_by_map(verdict, claim["claimed"], measurement["forest_ha"])
     # An area at one place is a lower limit for the region. A share says nothing about the rest.
     share = measurement["unit"] == "percent" and verdict.outcome != "cannot_tell"
     if region and (share or verdict.reason == "cut_off"):

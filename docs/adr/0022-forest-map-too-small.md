@@ -1,6 +1,6 @@
 # 0022: Never contradict a claim about more forest than the map shows
 
-Date: 28 December 2026. Status: accepted by the owner.
+Date: 28 December 2026. Status: accepted by the owner. Replaced by [ADR 0028](0028-forest-lost-or-not.md).
 
 ## Context
 

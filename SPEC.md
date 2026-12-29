@@ -41,9 +41,9 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 | Outcome | Meaning | Reason codes |
 |---|---|---|
 | `supported` | The measurement agrees with the claim | `matches` |
-| `partly_checked` | A change was confirmed, but the claim gives no size or also names a cause, or the size of a forest loss is unclear. Not a verdict on the whole claim. | `change_found`, `cause_not_checked`, `size_not_confirmed`, `more_than_claimed` |
+| `partly_checked` | A change was confirmed, but the claim gives no size or also names a cause, or it is about lost forest, whose size is never judged. Not a verdict on the whole claim. | `change_found`, `cause_not_checked`, `size_not_confirmed` |
 | `contradicted` | The measurement clearly disagrees | `exaggerated`, `understated`, `wrong_date`, `wrong_place`, `no_change_found` |
-| `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `more_than_forest_map`, `other_fires_nearby`, `cut_off`, `part_of_region`, `place_unclear`, `date_unclear`, `size_unclear`, `claim_unclear` |
+| `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `no_clear_loss`, `other_fires_nearby`, `cut_off`, `part_of_region`, `place_unclear`, `date_unclear`, `size_unclear`, `claim_unclear` |
 | `declined` | Out of scope, or not supported yet. This is not a verdict. | `out_of_scope`, `language_not_supported`, `type_not_supported` |
 
 `cannot_tell` is a good answer. Never push a verdict beyond the evidence.
@@ -160,8 +160,7 @@ The low bound counts only visible pixels above the strict threshold. The high bo
 | No number | never: `partly_checked` if a change above the minimum size was found | no change found | `cannot_tell` |
 
 - Support for a part of a claim is not support for the claim. If the size agrees but the claim also names a cause, the result is `partly_checked`. If the checked part is wrong, the whole claim is contradicted. See [ADR 0014](docs/adr/0014-partly-checked.md).
-- For forest, a claim is never `understated`. Several clearings around a place are normal, and the claim may be about one of them. The reason is `more_than_claimed`. If forest was clearly lost but its size is open, the result is `partly_checked`. See [ADR 0015](docs/adr/0015-forest-claims.md).
-- If a forest claim is larger than all the forest on the map, it is never contradicted. The map is from the year 2000 and misses forest that grew later. The result is `cannot_tell` with `more_than_forest_map`. See [ADR 0022](docs/adr/0022-forest-map-too-small.md).
+- **Forest: only whether it was lost.** Its size is too rough to judge, so a forest claim is never `supported` and never `contradicted`. If even the low bound shows a loss, the result is `partly_checked`. Otherwise it is `cannot_tell` with `no_clear_loss`, because the images can miss a loss. The table above does not apply. See [ADR 0028](docs/adr/0028-forest-lost-or-not.md).
 - If any value from the low to the high bound would give the opposite verdict, the result is `cannot_tell` with `uncertain_measurement`. The whole range counts, not only its two ends.
 - If a fire claim seems too large, but the other burnt patches in the window could explain the difference, it is not contradicted. The result is `cannot_tell` with `other_fires_nearby`. See [ADR 0024](docs/adr/0024-other-burnt-patches.md).
 - If a fire reaches the edge of the searched window, its measured area is only a lower limit. It can show that a claim is too small, or support "more than X". It never shows that a claim is too large. Where it cannot decide, the result is `cannot_tell` with `cut_off`.
@@ -247,7 +246,7 @@ Rules for generating claims:
 - **Wrong place:** first check that no real event happened there.
 - **Shifted date:** shift further than the gap between usable scenes. A burn scar stays visible for months.
 - **Area:** stay out of the undecided bands in section 6.
-- **Forest:** Hansen gives only the year, so claims are about whole years. A claim with a reduced area has the right answer `cannot_tell`, because it may be about one clearing of several. It was labelled before `partly_checked` was used for forest, so that answer counts as a miss.
+- **Forest:** Hansen gives only the year, so claims are about whole years. A claim with a reduced area has the right answer `cannot_tell`, because it may be about one clearing of several. The labels are about sizes, which are no longer judged, so most forest answers count as a miss.
 
 ### Split
 

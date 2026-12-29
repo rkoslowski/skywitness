@@ -1,6 +1,6 @@
 # 0015: Check forest claims roughly, and only refute clear exaggeration
 
-Date: 27 December 2026. Status: accepted by the owner, the thresholds and `partly_checked` on 28 December 2026.
+Date: 27 December 2026. Status: accepted by the owner, the thresholds and `partly_checked` on 28 December 2026. The size rules were replaced by [ADR 0028](0028-forest-lost-or-not.md).
 
 ## Context
 

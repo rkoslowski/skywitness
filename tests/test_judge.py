@@ -50,35 +50,32 @@ def test_clouds_are_named_first() -> None:
 FOREST = FIRE | {"type": "forest_loss"}
 
 
-@pytest.mark.parametrize(
-    ("best", "comparison", "expected"),
-    [
-        (9000, "about", ("supported", "matches")),
-        (3000, "about", ("contradicted", "exaggerated")),
-        # There is often more than one clearing around a place, and the claim may mean one of them.
-        (20_000, "about", ("partly_checked", "more_than_claimed")),
-        (20_000, "less_than", ("partly_checked", "more_than_claimed")),
-        (20_000, "more_than", ("supported", "matches")),
-    ],
-)
-def test_a_forest_claim_may_be_about_a_part_of_all_the_loss(best, comparison, expected) -> None:
+@pytest.mark.parametrize("comparison", ["about", "more_than", "less_than"])
+@pytest.mark.parametrize("best", [3000, 9000, 20_000])
+@pytest.mark.parametrize("region", [False, True])
+def test_the_size_of_a_forest_loss_is_never_judged(best, comparison, region) -> None:
     claim = FOREST | {"comparison": comparison}
-    assert verdict(claim, best, region=False) == expected
+    assert verdict(claim, best, region=region) == ("partly_checked", "size_not_confirmed")
+
+
+@pytest.mark.parametrize("claimed", [9000.0, None])
+def test_no_visible_forest_loss_refutes_nothing(claimed) -> None:
+    claim = FOREST | {"claimed": claimed}
+    assert verdict(claim, 0, region=False) == ("cannot_tell", "no_clear_loss")
 
 
 @pytest.mark.parametrize(
-    ("low", "region", "visible", "expected"),
+    ("low", "visible", "expected"),
     [
-        (3000, False, 1.0, ("partly_checked", "size_not_confirmed")),
-        (4, False, 1.0, ("cannot_tell", "uncertain_measurement")),  # maybe nothing was lost
-        (3000, True, 1.0, PART),
-        (3000, False, 0.5, ("cannot_tell", "cloud_cover")),
+        (5, 1.0, ("partly_checked", "size_not_confirmed")),
+        (4, 1.0, ("cannot_tell", "no_clear_loss")),  # maybe nothing was lost
+        (3000, 0.5, ("cannot_tell", "cloud_cover")),
     ],
 )
-def test_clear_forest_loss_of_an_unclear_size(low, region, visible, expected) -> None:
+def test_forest_loss_counts_only_if_even_the_low_bound_shows_it(low, visible, expected) -> None:
     found = {"best": 5000, "low": low, "high": 20_000, "visible_share": visible}
     found |= {"unit": "ha", "forest_ha": 100.0}
-    result = judge(FOREST | {"region": region}, found)["verdict"]
+    result = judge(FOREST | {"region": False}, found)["verdict"]
     assert (result["outcome"], result["reason"]) == expected
     # The same range for a fire stays open.
     fire = judge(FIRE | {"type": "wildfire", "region": False}, found)["verdict"]
@@ -88,8 +85,10 @@ def test_clear_forest_loss_of_an_unclear_size(low, region, visible, expected) ->
 def test_forest_loss_must_stand_out_from_the_noise_in_a_large_forest() -> None:
     claim = FOREST | {"claimed": None, "comparison": None}
     noise = 40_000 * MIN_FOREST_SHARE
-    assert verdict(claim, noise / 2, region=False, forest_ha=40_000)[1] == "no_change_found"
+    assert verdict(claim, noise / 2, region=False, forest_ha=40_000)[1] == "no_clear_loss"
     assert verdict(claim, noise * 2, region=False, forest_ha=40_000)[1] == "change_found"
+    small = FOREST | {"claimed": noise / 2}
+    assert verdict(small, noise * 2, region=False, forest_ha=40_000)[1] == "too_small_to_see"
 
 
 NO_SIZE = FIRE | {"claimed": None, "comparison": None}
@@ -116,26 +115,6 @@ def test_support_for_a_part_is_not_support_for_the_claim(
     claim: dict[str, Any], best: float, expected: tuple[str, str]
 ) -> None:
     assert verdict(claim, best, region=False) == expected
-
-
-@pytest.mark.parametrize(
-    ("best", "forest_ha", "expected"),
-    [
-        # The map is from the year 2000. Forest that grew later is not on it.
-        (0, 8999, ("cannot_tell", "more_than_forest_map")),
-        (3000, 8999, ("cannot_tell", "more_than_forest_map")),
-        (0, 9000, ("contradicted", "no_change_found")),
-        (3000, 9000, ("contradicted", "exaggerated")),
-        (8000, 8999, ("supported", "matches")),  # a loss that was seen still counts
-    ],
-)
-def test_a_forest_map_that_is_too_small_cannot_refute_a_claim(best, forest_ha, expected) -> None:
-    assert verdict(FOREST, best, region=False, forest_ha=forest_ha) == expected
-    assert verdict(FOREST | BLAME, best, region=False, forest_ha=forest_ha)[0] != "supported"
-
-
-def test_clouds_are_named_before_a_small_forest_map() -> None:
-    assert verdict(FOREST, 0, 0.5, region=False, forest_ha=1)[1] == "cloud_cover"
 
 
 def test_a_change_at_one_place_in_a_region_is_also_only_a_part() -> None:
