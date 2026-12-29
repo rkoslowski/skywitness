@@ -13,6 +13,7 @@ from rasterio.windows import from_bounds
 
 from skywitness.claims.places import widen
 from skywitness.imagery.search import Bbox
+from skywitness.imagery.window import GIVE_UP
 
 VERSION = "GFC-2025-v1.13"
 URL = (
@@ -47,7 +48,7 @@ def tiles(bbox: Bbox) -> list[tuple[str, Bbox]]:
 
 def _read(layer: str, tile: str, part: Bbox) -> np.ndarray:
     with (
-        rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR"),
+        rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", **GIVE_UP),
         rasterio.open(f"{URL}_{layer}_{tile}.tif") as file,
     ):
         window = from_bounds(*part, file.transform).round_offsets().round_lengths()

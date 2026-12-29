@@ -3,14 +3,10 @@
 The images are free on Planetary Computer, but every link needs a token that anyone can ask for.
 """
 
-import json
-import urllib.request
 from collections import defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
-from functools import lru_cache
-from time import monotonic
 
 import numpy as np
 import odc.stac
@@ -18,12 +14,10 @@ import pystac_client
 from odc.geo.geobox import GeoBox
 from pystac import Item
 
+from skywitness.imagery.planetary import STAC_URL, signer
 from skywitness.imagery.search import Bbox, acquired
 
-STAC_URL = "https://planetarycomputer.microsoft.com/api/stac/v1"
-TOKEN_URL = "https://planetarycomputer.microsoft.com/api/sas/v1/token/"
 COLLECTION = "sentinel-1-rtc"
-TOKEN_USED_S = 30 * 60  # it lasts about 45 minutes
 _READ_THREADS = 8
 
 
@@ -38,16 +32,6 @@ class RadarPass:
     orbit: int
     ids: tuple[str, ...]
     vv_db: np.ndarray
-
-
-@lru_cache(maxsize=2)
-def _token(collection: str, period: int) -> str:
-    with urllib.request.urlopen(TOKEN_URL + collection, timeout=30) as response:
-        return json.load(response)["token"]
-
-
-def signed(url: str) -> str:
-    return f"{url}?{_token(COLLECTION, int(monotonic() // TOKEN_USED_S))}"
 
 
 def search_radar(bbox: Bbox, first: date, last: date) -> list[Item]:
@@ -76,7 +60,7 @@ def read_radar(items: list[Item], grid: GeoBox) -> RadarPass:
         geobox=grid,
         groupby="sat:relative_orbit",
         resampling="average",
-        patch_url=signed,
+        patch_url=signer(COLLECTION),
         pool=_READ_THREADS,
     )
     if data.sizes["time"] != 1:

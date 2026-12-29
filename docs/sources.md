@@ -39,9 +39,17 @@ Not used in the product, see [ADR 0016](adr/0016-no-flood-claims.md).
 - **Access:** searching is open. Tested. Image files use S3 addresses that need credentials from a free account.
 - **Limits:** 12 TB per 30 days, 4 connections, 20 MB/s each. Read at second hand from the [quota page](https://documentation.dataspace.copernicus.eu/Quotas.html), so confirm before relying on them.
 
-### Landsat
+### Landsat on Planetary Computer: claims before 2017
 
-Not used in version 1, so its licence and limits are **unverified**. Files on Earth Search point to the `usgs-landsat` S3 bucket. Planetary Computer also lists Landsat.
+- **Address:** https://planetarycomputer.microsoft.com/api/stac/v1, collection `landsat-c2-l2` (Collection 2, Level 2, 30 m)
+- **Licence:** USGS sets [no restrictions on use](https://www.usgs.gov/faqs/are-there-any-restrictions-use-or-redistribution-landsat-data) and asks for credit. Ours: "Landsat images courtesy of the U.S. Geological Survey". Read on 29 December 2026.
+- **Access:** no account. An anonymous token is fetched first. Tested on 29 December 2026 with images from 2022 to 2025.
+- **Limits:** tokens last about 45 minutes. No request limit found. **Unverified.**
+- **Watch out:**
+  - Pixels must be scaled: value × 0.0000275 - 0.2. The offset matters for every index, see [ADR 0001](adr/0001-imagery-source-and-offset.md).
+  - Landsat 7 lost a part on 31 May 2003. Later images have stripes without data, so they are not used.
+  - Images of "tier 2" can be shifted, so they are not used.
+- **Alternative:** Earth Search lists Landsat too, but its files lie in a bucket where reading costs money.
 
 ## Reference data for evals
 
@@ -62,6 +70,14 @@ Not used in version 1, so its licence and limits are **unverified**. Files on Ea
 - **Licence:** CC BY 4.0
 - **Access:** the current burnt area file (`effis_layer.zip`, 263 MB) downloads without an account. The address was tested, the content was not. Older data needs a request form.
 - **Watch out:** covers Europe and nearby regions. Before 2018 it was based on 250 m images and fires of about 30 ha or more. Sentinel-2 was added in 2018.
+
+### MODIS burnt area on Planetary Computer: whole regions
+
+- **Address:** same API, collection `modis-64A1-061`, one map a month at 500 m, made by NASA.
+- **Used for:** the test of whole regions in [ADR 0032](adr/0032-add-up-fires.md). It comes from other satellites, so it is independent of ours.
+- **Access:** tested on 29 December 2026. The usual token for a collection fails (error 403). The `sign` address for a single file works.
+- **Licence:** Planetary Computer only says "proprietary", and we did not read NASA's own page. None of its data is stored, only our error numbers. **Check it before storing any.**
+- **Watch out:** the last month found was before August 2025. Its pixels cover 25 ha, so it misses small fires and rounds the edges of large ones.
 
 ### Hansen Global Forest Change
 
@@ -106,6 +122,15 @@ Not used in version 1, so its licence and limits are **unverified**. Files on Ea
 
 - **Address:** https://www.geonames.org/export/
 - **Licence:** CC BY. 10,000 requests a day, 1,000 an hour, or a full download.
+
+## Land cover
+
+### ESA WorldCover 2021: which ground is a farm field
+
+- **Address:** https://planetarycomputer.microsoft.com/api/stac/v1, collection `esa-worldcover`. No account, anonymous token as for Landsat. Tested on 29 December 2026.
+- **Licence:** CC BY 4.0. Credit "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium".
+- **Used for:** class 40 (cropland). Harvested fields look like burnt ground, so patches that lie mostly on fields are no fires. See [ADR 0032](adr/0032-add-up-fires.md).
+- **Watch out:** one map for all years. Land that was forest in 1995 and is a field now counts as a field. Olive groves and vineyards are often mapped as something else.
 
 ## Background map
 
