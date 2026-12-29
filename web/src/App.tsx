@@ -158,6 +158,7 @@ export function App() {
   const { live, start, confirm, resume, open, reset } = useLiveCheck();
   const [replay, setReplay] = useState<Check | null>(() => saved() ?? (api.live ? null : checks[0]!));
   const [step, setStep] = useState<Step>("flying");
+  const [article, setArticle] = useState<api.Article | null>(null);
   const [aiming, setAiming] = useState(false);
   const [aimed, setAimed] = useState<Box | null>(null);
   const [preview, setPreview] = useState<Box | null>(null);
@@ -246,6 +247,8 @@ export function App() {
             text={live.text}
             busy={live.phase === "reading"}
             problem={live.phase === "form" ? live.problem : undefined}
+            article={article}
+            onArticle={setArticle}
             onStart={start}
           />
         </div>

@@ -17,7 +17,8 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
 
-from skywitness import shared, website
+from skywitness import articles, shared, website
+from skywitness.fetch import PageProblem
 from skywitness.graph import Checks, open_checks
 from skywitness.imagery.picture import picture_path
 
@@ -69,6 +70,11 @@ class NewCheck(BaseModel):
     text: str = Field(min_length=10, max_length=1000)
 
 
+class Link(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    url: str = Field(min_length=1, max_length=2000)
+
+
 class Report(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     text: str = Field(min_length=1, max_length=2000)
@@ -100,6 +106,15 @@ def _shown(check: Record) -> Record:
 @app.post("/checks", status_code=201)
 def start(new: NewCheck, checks: Saved) -> Record:
     return _shown(checks.start(new.text))
+
+
+@app.post("/articles")
+def claims_in_article(link: Link) -> Record:
+    """Sentences of an article that could be checked. Nothing is saved or measured."""
+    try:
+        return articles.find(link.url)
+    except PageProblem as problem:
+        raise HTTPException(422, str(problem)) from None
 
 
 @app.get("/checks")

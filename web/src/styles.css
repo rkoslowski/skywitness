@@ -560,6 +560,7 @@ button.button:disabled {
 }
 
 textarea,
+.search input,
 .place input:not([type="radio"]) {
   border: 1px solid var(--soft-ink);
   border-radius: 0;
@@ -570,6 +571,8 @@ textarea,
 
 .new textarea {
   width: 100%;
+  min-height: calc(3 * 1.35em + 1.2rem);
+  field-sizing: content; /* what goes to the model stays in sight */
   padding: 0.6rem 0.8rem;
   border-width: 0 0 0 0.6rem;
   border-color: var(--claimed);
@@ -679,10 +682,23 @@ textarea,
   padding: 0.45rem 0.6rem;
 }
 
-.place .search {
+.search {
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 0.5rem 1rem;
+}
+
+.article .small {
+  margin-bottom: 0.75rem;
+}
+
+.new .article {
+  margin-top: 2.5rem;
+}
+
+.article h2 {
+  margin-top: 1.5rem;
+  overflow-wrap: anywhere;
 }
 
 .search label {

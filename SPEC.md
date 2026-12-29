@@ -416,14 +416,14 @@ Done when:
 
 **Milestone 9: more ways in**
 
-- paste a link to an article, then choose which of its claims to check
+- paste a link to an article, then choose which of its claims to check. Built on 29 December 2026, see [ADR 0036](docs/adr/0036-claims-from-an-article.md)
 - claims in German, see [ADR 0010](docs/adr/0010-english-first.md)
 - check a list of claims from a spreadsheet
 - a browser extension, last
 
 Done when:
 
-- [ ] Instructions hidden in an article cannot change a verdict, and a test proves it.
+- [x] Instructions hidden in an article cannot change a verdict, and a test proves it. The model never reads the article, only the sentence that the user picks.
 
 **Milestone 10: more kinds of change**
 
