@@ -225,9 +225,10 @@ class Checks:
         record = {"id": run, **snapshot.values}
         if snapshot.interrupts:
             return record | {"status": "waiting", "question": snapshot.interrupts[0].value}
-        if snapshot.next:
-            return record | {"status": "stopped"}
-        return record | {"status": "done", "result": pipeline.outcome(record)}
+        # Not `snapshot.next`: between two steps it is empty as well.
+        if record.get("stop") or record.get("explanation"):
+            return record | {"status": "done", "result": pipeline.outcome(record)}
+        return record | {"status": "stopped"}
 
 
 def _config(run: str) -> Any:

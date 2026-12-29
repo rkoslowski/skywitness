@@ -6,6 +6,7 @@ import os
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from threading import Event
+from types import SimpleNamespace
 from typing import Any
 
 import psycopg
@@ -262,6 +263,14 @@ def test_a_crash_while_measuring_can_be_resumed(monkeypatch: pytest.MonkeyPatch)
     assert checks.get(run)["status"] == "stopped"
     monkeypatch.setattr(pipeline, "measure", works)
     assert checks.resume(run)["status"] == "done"
+
+
+def test_a_check_between_two_steps_is_not_done(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A step has ended, but the next one is not saved yet, so the state names no next step."""
+    checks = Checks(InMemorySaver())
+    between = SimpleNamespace(values={"text": CLAIM}, interrupts=(), next=())
+    monkeypatch.setattr(checks._graph, "get_state", lambda _: between)
+    assert checks.get("any")["status"] == "stopped"
 
 
 def look_while_it_measures(
