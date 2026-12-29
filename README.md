@@ -6,7 +6,15 @@ Checks claims about physical change at a place against free satellite images, an
 
 ## Try it
 
-You need Podman, and a model file for reading the claim. The first run builds the dev container.
+You need Podman, and a model file for reading the claim. Get the model first. It is 4.6 GB, free and under Apache-2.0:
+
+```
+mkdir -p ~/.local/share/skywitness/models && cd ~/.local/share/skywitness/models
+curl -LO https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_0.gguf
+echo "a555b900214b477d8880e7832e0b8925e139b0159640036b09fe472b6f2097f2  gemma-4-E4B-it-Q4_0.gguf" | sha256sum -c
+```
+
+Then, in the folder of this repository. The first run builds the dev container:
 
 ```
 cp .env.example .env                  # then set a database password in it, in both places
