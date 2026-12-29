@@ -131,7 +131,7 @@ def _run_check(args: argparse.Namespace) -> None:
                 show(checks.resume(args.id))
             else:
                 answer = {k: getattr(args, k) for k in ("search", "bbox", "start", "end")}
-                answer["place"] = args.place and args.place - 1
+                answer["place"] = None if args.place is None else args.place - 1
                 given = {k: v for k, v in answer.items() if v is not None}
                 show(checks.confirm(args.id, given))
         except KeyError:

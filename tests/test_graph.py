@@ -5,6 +5,7 @@ import json
 import os
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from threading import Event
 from types import SimpleNamespace
 from typing import Any
@@ -328,6 +329,20 @@ def test_checks_go_on_after_the_database_was_restarted() -> None:
                 "where datname = current_database() and pid <> pg_backend_pid()"
             )
         assert checks.confirm(run, {"place": 0})["status"] == "done"
+
+
+def test_place_0_is_refused(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    outside_world: dict[str, int],
+) -> None:
+    checks = Checks(InMemorySaver())
+    run = checks.start(CLAIM)["id"]
+    monkeypatch.setattr(graph, "open_checks", lambda: nullcontext(checks))
+    monkeypatch.setattr("sys.argv", ["skywitness", "confirm", run, "--place", "0"])
+    cli.main()
+    assert "Problem: Choose one of the listed places" in capsys.readouterr().out
+    assert outside_world["measure"] == 0
 
 
 def test_the_command_line_says_that_the_database_is_down(monkeypatch: pytest.MonkeyPatch) -> None:
