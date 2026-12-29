@@ -98,3 +98,16 @@ def test_only_the_measured_fire_can_be_cut_off() -> None:
     assert not measure_largest_fire(*windows(fall), 1)[0].cut_off
     fall[120:140, :20] = 0.7  # a smaller field reaches the edge
     assert not measure_largest_fire(*windows(fall), 1)[0].cut_off
+
+
+def test_other_burnt_patches_are_counted_but_not_added() -> None:
+    before, after = windows(fire_and_fields())
+    fire, _ = measure_largest_fire(before, after, 1)
+    # The two fields. The scattered single pixels are no patch.
+    assert (fire.area_ha, fire.elsewhere_ha) == (1200, 800)
+
+
+def test_a_single_fire_has_nothing_elsewhere() -> None:
+    fall = np.zeros((100, 100))
+    fall[20:50, 20:60] = 0.7
+    assert measure_largest_fire(*windows(fall), 1)[0].elsewhere_ha == 0
