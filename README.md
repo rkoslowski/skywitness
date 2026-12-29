@@ -41,6 +41,8 @@ SKYWITNESS_PUBLISH=8000 .devcontainer/run.sh uv run uvicorn skywitness.api:app -
 
 Then open http://127.0.0.1:8000. The API is described at http://127.0.0.1:8000/docs.
 
+You can also paste a link to an English article. Code finds sentences in it that can be checked, and you pick one. The model never reads the article, and nothing of it is saved.
+
 Each check has its own address, and "Past checks" lists all of them. Below the evidence you can copy a text with all sources, save the card as an image, or print it as a PDF. Checks are kept for good. Their pictures are deleted after 90 days and drawn again when you open the check. Visitors can report a wrong result. Read the reports with:
 
 ```

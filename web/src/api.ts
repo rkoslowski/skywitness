@@ -71,6 +71,14 @@ async function ask<T>(path: string, body?: object): Promise<T> {
 }
 
 export const start = (text: string) => ask<Answer>("checks", { text });
+/** What an article claims. Nothing of it is saved. */
+export interface Article {
+  title: string;
+  published: string | null;
+  /** `sentence` as it stands in the article, `claim` with one size only */
+  claims: { sentence: string; claim: string }[];
+}
+export const article = (url: string) => ask<Article>("articles", { url });
 export const past = (limit: number) => ask<Past[]>(`checks?limit=${limit}`);
 /** The permanent address of a check. */
 export const page = (id: string) => `check/${id}`;

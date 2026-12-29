@@ -1,10 +1,20 @@
-import { type FormEvent, useEffect, useState } from "react";
-import type { Answer, Confirmation, Step } from "./api";
+import { type FormEvent, useEffect, useRef, useState } from "react";
+import type { Answer, Article, Confirmation, Step } from "./api";
+import { ArticleForm } from "./ArticleForm";
 import { type Box, checks, WIDEST_KM, wide_km } from "./checks";
 
 /** The empty page: a claim to type, or one to pick. */
-export function ClaimForm(props: { text: string; busy: boolean; problem?: string; onStart: (text: string) => void }) {
+export function ClaimForm(props: {
+  text: string;
+  busy: boolean;
+  problem?: string;
+  article: Article | null;
+  onArticle: (article: Article | null) => void;
+  onStart: (text: string) => void;
+}) {
   const [text, setText] = useState(props.text);
+  const [picked, setPicked] = useState<{ sentence: string; claim: string } | null>(null);
+  const box = useRef<HTMLTextAreaElement>(null);
   useEffect(() => setText(props.text), [props.text]);
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -16,6 +26,7 @@ export function ClaimForm(props: { text: string; busy: boolean; problem?: string
         <label htmlFor="claim">Which claim do you want to check?</label>
         <textarea
           id="claim"
+          ref={box}
           rows={3}
           minLength={10}
           maxLength={1000}
@@ -30,6 +41,12 @@ export function ClaimForm(props: { text: string; busy: boolean; problem?: string
             event.currentTarget.form?.requestSubmit();
           }}
         />
+        {picked && text && (
+          <p className="small" role="status">
+            Add what the sentence leaves out: the place with its country, and the date with its year.
+            {picked.claim !== picked.sentence && " The same size in a second unit was left out."}
+          </p>
+        )}
         {props.problem && (
           <p className="problem" role="alert">
             {props.problem}
@@ -39,6 +56,17 @@ export function ClaimForm(props: { text: string; busy: boolean; problem?: string
           {props.busy ? "Reading the claim" : "Check this claim"}
         </button>
       </form>
+      <ArticleForm
+        article={props.article}
+        busy={props.busy}
+        onRead={props.onArticle}
+        onPick={(found) => {
+          setText(found.claim);
+          setPicked(found);
+          box.current?.focus();
+          box.current?.scrollIntoView({ block: "center" });
+        }}
+      />
       <h2>Or start with one of these</h2>
       <ul className="examples">
         {checks.map((check) => (
