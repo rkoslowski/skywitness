@@ -6,6 +6,7 @@ export type LonLat = [number, number];
 
 export interface Scene {
   day: string;
+  days?: string[]; // only if a whole region is put together from several
   ids: string[];
   links: string[];
   visible_share: number;
@@ -87,7 +88,7 @@ export interface Check {
   timeline: Pass[] | null;
 }
 
-const ORDER = ["pauls", "al-massira", "keratea", "attabad", "arauco", "stimagka"];
+const ORDER = ["pauls", "al-massira", "paggaio", "attabad", "arauco", "stimagka"];
 
 type Saved = Omit<Check, "folder">;
 const files = import.meta.glob<Saved>("./checks/*.json", { eager: true, import: "default" });
@@ -138,8 +139,10 @@ export const longDay = (day: string) =>
 
 export const withLongDays = (text: string) => text.replace(/\d{4}-\d{2}-\d{2}/g, longDay);
 
-/** The same place and day in the free image viewer of the Copernicus programme. */
-export function viewer(check: Check, day: string): string {
+/** The same place and day in the free image viewer of the Copernicus programme. It has no old
+ * Landsat images, so those link to the entry of the image itself. */
+export function viewer(check: Check, { day, links }: { day: string; links?: string[] }): string {
+  if (links?.[0]?.includes("/landsat-")) return links[0];
   const [lng, lat] = check.pictures.middle;
   const query = new URLSearchParams({
     zoom: "12",
@@ -152,4 +155,13 @@ export function viewer(check: Check, day: string): string {
     layerId: "1_TRUE_COLOR",
   });
   return `https://browser.dataspace.copernicus.eu/?${query}`;
+}
+
+/** The widest area that is searched for one change. Larger places are whole regions. */
+export const WIDEST_KM = 80;
+
+/** The longer side of a box: west, south, east, north in degrees. */
+export function wide_km([west, south, east, north]: Box): number {
+  const degree_km = 111.32;
+  return degree_km * Math.max(north - south, (east - west) * Math.cos((((south + north) / 2) * Math.PI) / 180));
 }

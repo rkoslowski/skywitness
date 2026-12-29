@@ -1,6 +1,6 @@
 # 0024: Do not contradict a fire claim if other burnt patches could explain it
 
-Date: 29 December 2026. Status: accepted by the owner.
+Date: 29 December 2026. Status: accepted by the owner. Replaced on 29 December 2026 by [ADR 0032](0032-add-up-fires.md), which waits for the owner's OK.
 
 ## Context
 

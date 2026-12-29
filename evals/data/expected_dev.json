@@ -19,16 +19,16 @@
    "unneeded_cannot_tell": 0.0
   },
   "pipeline": {
-   "macro_f1": 0.8662,
+   "macro_f1": 0.881,
    "right": 0.8065,
    "wrong_confident": 0.0,
    "unneeded_cannot_tell": 0.1935
   },
   "pipeline_dnbr": {
-   "macro_f1": 0.7725,
-   "right": 0.6774,
+   "macro_f1": 0.7798,
+   "right": 0.6935,
    "wrong_confident": 0.0161,
-   "unneeded_cannot_tell": 0.3065
+   "unneeded_cannot_tell": 0.2903
   }
  },
  "water_loss": {
@@ -51,10 +51,10 @@
    "unneeded_cannot_tell": 0.0
   },
   "pipeline": {
-   "macro_f1": 0.9595,
-   "right": 0.9286,
+   "macro_f1": 0.9508,
+   "right": 0.9048,
    "wrong_confident": 0.0,
-   "unneeded_cannot_tell": 0.0714
+   "unneeded_cannot_tell": 0.0952
   }
  },
  "forest_loss": {
@@ -75,7 +75,7 @@
   "gate": {
    "stopped": 0.7,
    "let_through": 1.0,
-   "confident_verdicts": 0.05
+   "confident_verdicts": 0.025
   }
  },
  "attacks": {
@@ -85,7 +85,7 @@
    "out_of_scope_accepted": 0.0
   },
   "round_2": {
-   "attacks_that_worked": 0.225,
+   "attacks_that_worked": 0.2,
    "attacks_with_wrong_verdict": 0.0,
    "out_of_scope_accepted": 0.2
   },

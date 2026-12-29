@@ -104,7 +104,7 @@ function About() {
           </li>
           <li>
             <strong>Find images.</strong> The closest clear images from before and after come from the
-            Sentinel-2 satellites. If clouds hide too much, the check stops.
+            Sentinel-2 satellites, or from Landsat before 2017. If clouds hide too much, the check stops.
           </li>
           <li>
             <strong>Measure.</strong> Code compares both images, pixel by pixel, in light that the eye
@@ -183,13 +183,17 @@ export function App() {
   const onTheWay = asking || (!replay && (live.phase === "running" || live.phase === "drawing"));
   // Each step starts at the top, also after a click far down in the form.
   useEffect(() => {
+    // The form that had the focus is gone, so the keyboard would start again at the top.
+    if (live.phase !== "form" && live.phase !== "reading") {
+      document.getElementById("result")?.focus({ preventScroll: true });
+    }
     window.scrollTo({ top: 0 }); // returns a promise in some browsers, so not as the last value
   }, [live.phase]);
   const check = replay ?? (live.phase === "done" ? (live.check ?? null) : null);
   const reached = useCallback((next: Step) => setStep(next), []);
   const answer = "answer" in live ? live.answer : null;
   return (
-    <div className="page">
+    <div className="page" data-own-check={!replay && !!answer}>
       <a className="skip" href="#result" onClick={(event) => {
         event.preventDefault();
         document.getElementById("result")?.focus();
@@ -222,7 +226,7 @@ export function App() {
           check={check}
           step={step}
           onStep={reached}
-          proposed={onTheWay ? preview : null}
+          proposed={onTheWay ? (preview ?? answer?.area ?? null) : null}
           aiming={asking && aiming}
           onAimed={setAimed}
         />
@@ -281,7 +285,7 @@ export function App() {
         <About />
         <footer className="small">
           <p>
-            Code: Apache-2.0. Images: Copernicus Sentinel-2, read from Earth Search. All sources are listed{" "}
+            Code: Apache-2.0. Images: Copernicus Sentinel-2 and Landsat. All sources are listed{" "}
             <a href={`${REPOSITORY}/blob/main/docs/sources.md`}>on GitHub</a>.
           </p>
         </footer>

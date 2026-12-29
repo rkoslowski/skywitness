@@ -13,7 +13,7 @@ from datetime import date
 from typing import Any
 
 from skywitness.claims.places import KM_PER_DEGREE
-from skywitness.claims.scope import ARCHIVE_START, Stop
+from skywitness.claims.scope import Stop, first_day
 from skywitness.imagery.search import Bbox, middle
 from skywitness.measure import forest, water
 from skywitness.verdict.rules import MIN_CHANGE_HA
@@ -117,16 +117,16 @@ def check_claim_and_place(claim: Record, place: Record) -> Stop | None:
         )
     start, end = date.fromisoformat(claim["start"]), date.fromisoformat(claim["end"])
     if claim["type"] == "water_loss":
-        before = water.comparison_days(start, end)[0]
+        before = start if claim.get("within") else water.comparison_days(start, end)[0]
     else:
         west, south, east, north = place["bbox"]
         where = middle((west, south, east, north))
         before = forest.comparison_days(start, end, where, date.today())[0]
-    if before < ARCHIVE_START:
+    if before < (archive := first_day(claim["type"])):
         return Stop(
             "cannot_tell",
             "before_archive",
             f"To check this, we would need an image from {before:%B %Y}. Usable images start in "
-            f"{ARCHIVE_START.year}.",
+            f"{archive.year}.",
         )
     return None

@@ -20,7 +20,14 @@ from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
 from skywitness import pipeline, progress
-from skywitness.claims.places import MAX_PLACE_KM, PlaceUnclear, find_places, named_place
+from skywitness.claims.checkability import LAKE_KINDS
+from skywitness.claims.places import (
+    MAX_PLACE_KM,
+    MAX_REGION_KM,
+    PlaceUnclear,
+    find_places,
+    named_place,
+)
 
 Record = dict[str, Any]
 DEFAULT_DATABASE = "postgresql://skywitness@127.0.0.1:5433/skywitness"
@@ -52,7 +59,8 @@ def _read(state: State) -> Record:
 
 def _locate(state: State) -> Record:
     name = state["claim"]["place"]
-    found = _search(name)  # first, because it saves the answer that named_place reads
+    # First, because it saves the answer that named_place reads.
+    found = _search(name, state["claim"])
     named = named_place(name)
     return found | {
         "region": named is not None and named.size_km > MAX_PLACE_KM,
@@ -60,11 +68,15 @@ def _locate(state: State) -> Record:
     }
 
 
-def _search(name: str) -> Record:
+def _search(name: str, claim: Record) -> Record:
+    largest_km = MAX_REGION_KM if claim["type"] == "wildfire" else MAX_PLACE_KM
     try:
-        return {"places": [asdict(p) for p in find_places(name)], "problem": None}
+        places = find_places(name, largest_km)
     except PlaceUnclear as error:
         return {"places": [], "problem": str(error)}
+    if claim["type"] == "water_loss":  # a dam often has the name of its lake
+        places = sorted(places, key=lambda place: place.kind not in LAKE_KINDS)
+    return {"places": [asdict(place) for place in places], "problem": None}
 
 
 def _confirm(state: State) -> Command:
@@ -73,7 +85,8 @@ def _confirm(state: State) -> Command:
         {"claim": state["claim"], "places": state["places"], "problem": state.get("problem")}
     )
     if isinstance(answer, dict) and isinstance(answer.get("search"), str):
-        return Command(goto="confirm", update=_search(answer["search"]) | {"searched": True})
+        found = _search(answer["search"], state["claim"])
+        return Command(goto="confirm", update=found | {"searched": True})
     try:
         confirmed = pipeline.read_confirmation(
             answer, state["places"], state["claim"], date.today()

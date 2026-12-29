@@ -69,7 +69,7 @@ export function Timeline({ check }: { check: Check }) {
       />
       <p>
         {longDay(pass.day)}: {percent(pass.visible_share)} visible{role && `, ${role}`}.{" "}
-        <a href={viewer(check, pass.day)} target="_blank" rel="noreferrer">
+        <a href={viewer(check, pass)} target="_blank" rel="noreferrer">
           Open this image
         </a>
       </p>

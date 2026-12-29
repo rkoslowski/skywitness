@@ -83,7 +83,7 @@ def test_a_fire_at_the_edge_is_followed_further_out(searches: dict[str, Any]) ->
     images, found = measured()
     assert not found["cut_off"]
     assert found["best"] == pytest.approx(3000, rel=0.01)  # 2 by 15 km, not the larger fire
-    assert found["elsewhere_ha"] == pytest.approx(3600, rel=0.02)
+    assert found["others_ha"] == pytest.approx(3600, rel=0.02)
     assert found["bbox"] == list(images.bbox) == list(widen(BOX, 20.0))
     # It starts at the days of the first images, so it never takes one that was too cloudy.
     assert searches["asked"][2:] == [

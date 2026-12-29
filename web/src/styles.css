@@ -997,6 +997,11 @@ textarea,
     font-size: 0.875rem;
   }
 
+  /* The next step comes first, not the examples. */
+  .page[data-own-check="true"] .picker {
+    display: none;
+  }
+
   .picker {
     scroll-snap-type: x proximity;
     scrollbar-width: none;

@@ -58,6 +58,9 @@ def test_a_sentence_from_the_facts_passes() -> None:
         (GOOD + " The fire was caused by arson.", "word 'arson'"),
         (GOOD + " This result is supported by the data.", "a verdict: supported"),
         (GOOD + " So the claim is wrong.", "a verdict: wrong"),
+        # The model wrote this for a measured loss of 20,628 hectares.
+        ("The images show a loss of about 5,000 hectares.", "the claimed size as a finding"),
+        ("About 5,000 hectares burned, but the claim is larger.", "the claimed size as a finding"),
     ],
 )
 def test_an_invented_statement_is_caught(text: str, problem: str) -> None:

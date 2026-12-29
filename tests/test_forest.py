@@ -1,11 +1,14 @@
+import socket
 from datetime import date
 
 import numpy as np
 import pytest
+from rasterio.errors import RasterioIOError
 
 from skywitness import pipeline
+from skywitness.imagery import forest_map
 from skywitness.imagery.forest_map import tile_name, tiles
-from skywitness.imagery.window import Window
+from skywitness.imagery.window import GIVE_UP, Window
 from skywitness.measure.forest import (
     NIR,
     SWIR,
@@ -182,3 +185,14 @@ def test_the_images_in_between_load_only_what_is_measured(monkeypatch: pytest.Mo
     first, *between, last = (loaded[day] for day in sorted(loaded))
     assert first == last == (SWIR, NIR, "red")  # these two are also shown as pictures
     assert between and set(between) == {(SWIR, NIR)}
+
+
+def test_a_server_that_stops_answering_does_not_block_forever(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    with socket.create_server(("127.0.0.1", 0)) as silent:  # it accepts, and never answers
+        port = silent.getsockname()[1]
+        monkeypatch.setattr(forest_map, "URL", f"/vsicurl/http://127.0.0.1:{port}/map")
+        monkeypatch.setitem(GIVE_UP, "GDAL_HTTP_LOW_SPEED_TIME", "1")
+        with pytest.raises(RasterioIOError):
+            forest_map.read_box("lossyear", (0.1, 40.1, 0.2, 40.2))

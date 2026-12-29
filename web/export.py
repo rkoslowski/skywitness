@@ -67,10 +67,11 @@ EXAMPLES = {
         "30,000 hectares",
         WRITTEN,
     ),
-    "keratea": Example(
-        "In August 2025, a wildfire destroyed 1,600 hectares around Keratea, Greece.",
-        "Fire near Athens",
-        "1,600 hectares",
+    "paggaio": Example(
+        "The wildfire near Paggaio, Greece, burned about 1,500 hectares between 22 August and "
+        "4 September 2024.",
+        "Fire under clouds",
+        "1,500 hectares",
         WRITTEN,
     ),
 }

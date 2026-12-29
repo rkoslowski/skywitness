@@ -44,7 +44,7 @@ def shown(check: Record) -> Record:
     view = {name: check[name] for name in names if name in check}
     view["marked"] = size_text(check["text"])
     if check["status"] == "running" and (step := progress.step(check["id"])):
-        view["step"] = step
+        view |= {"step": step, "area": check["place"]["bbox"]}
     if check["status"] == "done" and (measured := check.get("measurement")):
         view["card"] = card(check)
         view["size"] = {name: measured[name] for name in ("unit", "best", "low", "high")}
@@ -78,6 +78,8 @@ def drawn_map(check: Record, finest_m: float = QUICK_M) -> Record:
     """Where the pictures lie. Raises KeyError if the check has no measurement."""
     measurement, place = _measurement(check), map_folder(check["id"])
     view = pipeline.PICTURE_BANDS[check["claim"]["type"]]
+    if measurement.get("whole_region"):  # several passes over a large area, so more takes minutes
+        finest_m = max(finest_m, measurement["resolution_m"])
     return _once(
         place / "map.json",
         lambda: make_map(measurement, view, load_mask(place / "mask.npz"), place, finest_m),
@@ -96,7 +98,7 @@ def timeline(check: Record) -> list[Record]:
     return _once(
         map_folder(check["id"]) / "timeline.json",
         lambda: clear_days(
-            pipeline.COLLECTION,
+            measurement["collection"],
             (west, south, east, north),
             min(days) - around,
             min(max(days) + around, date.today()),

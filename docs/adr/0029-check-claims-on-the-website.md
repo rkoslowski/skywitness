@@ -19,7 +19,7 @@ The website only replayed saved checks. A new claim needed the command line, whi
 
 ## Consequences
 
-- The API still has no accounts and no limits. It is meant for one's own computer. Opening it to the internet is a decision for milestone 10.
+- The API still has no accounts and no limits. It is meant for one's own computer. Opening it to the internet is a separate decision.
 - With several API processes, the step is missing if another process answers. The page then only says that the check is running.
 - The map and the timeline of a check stay in the cache folder. Nothing deletes them yet.
 - The timeline reads the cloud layer of every pass at 160 m. It is only for looking, and no verdict uses it.

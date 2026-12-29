@@ -22,6 +22,7 @@
   "dried_up": true,
   "lasted_days": null,
   "names_cause": false,
+  "within": false,
   "start_given": false,
   "region": false
  },
@@ -75,6 +76,7 @@
     36.39666
    ]
   },
+  "whole_region": false,
   "region": null,
   "method": {
    "name": "NDWI",

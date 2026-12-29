@@ -5,7 +5,13 @@ from dataclasses import dataclass, replace
 import numpy as np
 
 from skywitness.imagery.window import Window
-from skywitness.measure.patch import in_any_patch, largest_patch
+from skywitness.measure.patch import (
+    REGION_CELL_PX,
+    beside,
+    in_patches,
+    largest_patch,
+    patches_area,
+)
 
 NIR = "nir08"  # B8A: healthy plants reflect it strongly
 SWIR = "swir22"  # B12: charred, dry ground reflects it strongly
@@ -41,7 +47,7 @@ class BurntArea:
     """`area_ha` and `high_ha` assume hidden pixels burnt as often as visible ones.
 
     `cut_off` means that the fire reaches the edge of the window, so its real area is larger.
-    `elsewhere_ha` is in other patches: more of the same fire, other fires, or harvested fields.
+    `others_ha` is in other burnt patches: more of the same fire, or other fires.
     """
 
     area_ha: float
@@ -49,7 +55,8 @@ class BurntArea:
     high_ha: float
     visible_share: float
     cut_off: bool = False
-    elsewhere_ha: float = 0.0
+    others_ha: float = 0.0
+    others_high_ha: float = 0.0
 
 
 def burn_index(window: Window) -> np.ndarray:
@@ -104,17 +111,20 @@ def measure_largest_fire(
     pixel_area_ha: float,
     method: Method = METHOD,
     part: np.ndarray | None = None,
+    fields: np.ndarray | None = None,
 ) -> tuple[BurntArea, np.ndarray | None]:
     """The largest connected burnt area in a wide window, and where it is.
 
     The visible share is the lower one of the whole window and the fire, because a cloud over the
     fire matters more than a cloud somewhere else. With `part`, it is the fire that holds these
-    pixels, even if another one is larger.
+    pixels, even if another one is larger. Patches that lie mostly on `fields` are no fires. If
+    they touch the fire, nobody can tell whether they burned too, so they raise the high bound.
     """
     whole = measure_burnt_area(before, after, pixel_area_ha, method)
     burnt = index_fall(before, after, method) >= method.burnt
     burnt &= before.clear & after.clear & ~before.water
-    patch = largest_patch(burnt, part)
+    fires = in_patches(burnt, fields)
+    patch = largest_patch(fires, part)
     if patch is None:
         # Scattered pixels are no fire, but they limit how sure we can be of that.
         return BurntArea(0.0, 0.0, whole.area_ha, whole.visible_share), None
@@ -122,6 +132,47 @@ def measure_largest_fire(
     inside = burnt & patch
     cut_off = any(side.any() for side in (inside[0], inside[-1], inside[:, 0], inside[:, -1]))
     visible_share = min(fire.visible_share, whole.visible_share)
-    others = float((in_any_patch(burnt) & ~patch).sum() * pixel_area_ha) / whole.visible_share
-    fire = replace(fire, visible_share=visible_share, cut_off=cut_off, elsewhere_ha=others)
+    others = float((fires & ~patch).sum() * pixel_area_ha) / whole.visible_share
+
+    def beside_ha(kept: np.ndarray) -> float:
+        unsure = beside(burnt, kept) & ~fires & ~patch
+        return float(unsure.sum() * pixel_area_ha) / whole.visible_share
+
+    own_ha = beside_ha(fires & patch)
+    fire = replace(
+        fire,
+        high_ha=fire.high_ha + own_ha,
+        visible_share=visible_share,
+        cut_off=cut_off,
+        others_ha=others,
+        others_high_ha=others + beside_ha(fires) - own_ha,
+    )
     return fire, patch
+
+
+def measure_all_fires(
+    before: Window,
+    after: Window,
+    pixel_area_ha: float,
+    fields: np.ndarray,
+    inside: np.ndarray,
+    method: Method = METHOD,
+) -> tuple[BurntArea, np.ndarray]:
+    """All burnt patches inside a region, without those on farm fields, and their pixels."""
+    fall = index_fall(before, after, method)
+    seen = inside & before.clear & after.clear & np.isfinite(fall)
+    visible_share = float(seen.sum() / inside.sum())
+    if visible_share == 0:
+        raise ValueError("nothing is visible in both images")
+
+    changed = seen & ~before.water & (fall >= method.burnt)
+    # As for a single fire, only ground in and right around the patches counts for the bounds. Dry
+    # meadows and vineyards elsewhere in the region pass the loose threshold too.
+    around = patches_area(changed, fields, REGION_CELL_PX, wider=1) & seen & ~before.water
+    pixels = changed & patches_area(changed, fields, REGION_CELL_PX)
+    low, high = (
+        float((around & (fall >= t)).sum() * pixel_area_ha) for t in (method.low, method.high)
+    )
+    high += float((beside(changed, pixels, REGION_CELL_PX) & ~around).sum() * pixel_area_ha)
+    area_ha = float(pixels.sum() * pixel_area_ha)
+    return BurntArea(area_ha / visible_share, low, high / visible_share, visible_share), pixels

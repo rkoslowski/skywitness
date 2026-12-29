@@ -4,7 +4,7 @@ from typing import Any
 
 import pytest
 
-from skywitness.pipeline import judge
+from skywitness.pipeline import add_other_fires, judge
 from skywitness.verdict.rules import MIN_FOREST_SHARE
 
 FIRE = {"claimed": 9000.0, "claimed_unit": "ha", "comparison": "about", "dried_up": False}
@@ -121,37 +121,37 @@ def test_a_change_at_one_place_in_a_region_is_also_only_a_part() -> None:
     assert verdict(NO_SIZE, 1000) == ("partly_checked", "change_found")
 
 
-def fire_verdict(best: float, elsewhere: float, **claim: Any) -> tuple[str, str]:
+def fire_verdict(best: float, others: float, **claim: Any) -> tuple[str, str]:
     found = {"best": best, "low": best, "high": best, "visible_share": 1.0, "unit": "ha"}
-    result = judge(FIRE | {"type": "wildfire"} | claim, found | {"elsewhere_ha": elsewhere})
-    return result["verdict"]["outcome"], result["verdict"]["reason"]
+    asked = FIRE | {"type": "wildfire"} | claim
+    result = judge(
+        asked, add_other_fires(asked, found | {"others_ha": others, "others_high_ha": others})
+    )["verdict"]
+    return result["outcome"], result["reason"]
 
 
 @pytest.mark.parametrize(
-    ("best", "elsewhere", "comparison", "expected"),
+    ("best", "others", "comparison", "expected"),
     [
         (1000, 0, "about", ("contradicted", "exaggerated")),
         (1000, 1000, "about", ("contradicted", "exaggerated")),  # even all together are too small
+        (7000, 2000, "about", ("supported", "matches")),
+        # The claim may mean only the largest one, and would then be far too large.
         (1000, 8000, "about", ("cannot_tell", "other_fires_nearby")),
         (1000, 30_000, "about", ("cannot_tell", "other_fires_nearby")),
         (1000, 8000, "more_than", ("cannot_tell", "other_fires_nearby")),
-        # Other patches never weaken support, and never save a claim that is too small.
+        # Other fires never weaken support, and never save a claim that is too small.
         (9000, 30_000, "about", ("supported", "matches")),
+        (8000, 30_000, "about", ("supported", "matches")),
         (20_000, 30_000, "about", ("contradicted", "understated")),
         (1000, 30_000, "less_than", ("contradicted", "understated")),
     ],
 )
-def test_other_burnt_patches_can_only_open_a_claim_that_seems_too_large(
-    best: float, elsewhere: float, comparison: str, expected: tuple[str, str]
+def test_other_fires_count_only_if_the_claim_is_larger_than_the_largest(
+    best: float, others: float, comparison: str, expected: tuple[str, str]
 ) -> None:
     claimed = 400.0 if expected[1] == "understated" and best == 1000 else 9000.0
-    assert fire_verdict(best, elsewhere, comparison=comparison, claimed=claimed) == expected
-
-
-def test_no_large_fire_does_not_rule_out_several_small_ones() -> None:
-    small = {"claimed": 20.0}
-    assert fire_verdict(4, 0, **small) == ("contradicted", "no_change_found")
-    assert fire_verdict(4, 15, **small) == ("cannot_tell", "other_fires_nearby")
+    assert fire_verdict(best, others, comparison=comparison, claimed=claimed) == expected
 
 
 def test_checks_saved_before_other_patches_were_counted_still_work() -> None:

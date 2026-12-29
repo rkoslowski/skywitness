@@ -43,8 +43,8 @@ ANSWERS = DATA / "answers_pipeline_dev.json"
 MEASURED = DATA / "measured_pipeline_dev.json"
 # The one in use, and the plain index that it replaced, see ADR 0012.
 METHODS = {"pipeline": wildfire.METHOD, "pipeline_dnbr": wildfire.DNBR}
-AT_ONCE = 8
-IMAGES_KEPT = 40  # one takes about 15 MB
+AT_ONCE = 4  # each can need 1.5 GB
+IMAGES_KEPT = 12  # one takes 15 to 150 MB
 
 
 def load(path: Path) -> Json:
@@ -118,7 +118,8 @@ def confirmed_places(kind: str) -> dict[str, Json]:
 def key_of(claim: Json, place: Json) -> str:
     """Claims about the same place and period share a measurement."""
     names = ("type", "start", "end", "claimed_unit")
-    return " ".join([*(claim[n] for n in names), *map(str, place["bbox"])])
+    key = " ".join([*(claim[n] for n in names), *map(str, place["bbox"])])
+    return f"{key} within" if claim.get("within") else key
 
 
 def measure_place(claim: Json, place: Json, compare: bool = True) -> Json:
@@ -146,8 +147,8 @@ def measurement_for(claim: Json, found: Json, name: str = "pipeline") -> Json:
     """The one that the product would use, as `skywitness.pipeline.measure` picks it."""
     first = found[name]
     if name != "pipeline" or not pipeline.may_look_again(claim, first) or "error" in found["newer"]:
-        return first
-    return pipeline.choose(claim, first, found["newer"])
+        return pipeline.add_other_fires(claim, first)
+    return pipeline.add_other_fires(claim, pipeline.choose(claim, first, found["newer"]))
 
 
 @contextmanager

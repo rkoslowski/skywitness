@@ -13,13 +13,13 @@ The claims were written by a program and only counted. Nobody has opened the fil
 
 ## What is run
 
-**442 new claims.** None of the events was used before, for development or for testing.
+**442 new claims.** None of the events was used before, for development or for testing. But 3 of the 20 fires and 1 of the 24 lakes lie within 15 km of a place that was. They are other events at a similar place, so they may be a little easier.
 
 | Kind | Claims | Events |
 |---|---|---|
 | Fires | 78 | 20 fires from 13 emergencies |
 | Lakes | 94 | 24 |
-| Forest | 230 | 53 places |
+| Forest | 230 | 51 places |
 | Uncheckable | 40 | the same events |
 
 - **Fires** come from Copernicus emergency maps. At most three maps of one emergency are used, and claims from one emergency count as related.
@@ -38,4 +38,18 @@ Good or bad, all of it is published.
 
 ## What we expect
 
-To be filled in before publishing. The development scores of the current version are in the [report on better measuring](2026-12-29-better-measuring.md).
+Scores of this version on claims that it was built with. The opened claims are the ones from the first test, used for development since. Intervals: 95%, by event.
+
+| | Goal | Claims we build with, all (324) | Fires and lakes (104) | Opened fires and lakes (134) |
+|---|---|---|---|---|
+| Macro F1 | at least 85% | 51% (41 to 60) | 91% (83 to 97) | 84% |
+| Confident and wrong | under 5% | 0% (0 to 1) | 0% | 2% |
+| Unneeded `cannot_tell` | under 15% | 27% (19 to 36) | 15% (6 to 28) | 22% |
+
+**We expect:**
+
+- Over all claims, macro F1 of about 50%, far below the goal. Forest claims are about sizes, and the program no longer judges the size of a forest loss.
+- For fires and lakes, results closer to the opened claims than to the others: macro F1 of 75 to 90%, 1 to 5% confident and wrong, 15 to 30% unneeded `cannot_tell`.
+- In the first test, the share of confident mistakes was 6% where development had shown 1%. So a rise would be no surprise.
+
+More detail is in the reports on [better measuring](2026-12-29-better-measuring.md) and [better answers](2026-12-29-better-answers.md).

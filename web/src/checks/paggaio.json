@@ -1,0 +1,267 @@
+{
+ "slug": "paggaio",
+ "label": "Fire under clouds",
+ "text": "The wildfire near Paggaio, Greece, burned about 1,500 hectares between 22 August and 4 September 2024.",
+ "marked": "1,500 hectares",
+ "origin": "We wrote this claim for the demo.",
+ "source": null,
+ "checked_on": "2026-12-29",
+ "result": {
+  "outcome": "cannot_tell",
+  "reason": "cloud_cover",
+  "text": "We cannot tell whether the claim is right. Between the images of 2024-08-17 and 2024-09-04, we measured a burnt area of 572 hectares, with a likely range of 37 hectares to 3,731 hectares. This adds up all burnt patches we found. The largest has 83 hectares. Claimed: a burnt area of about 1,500 hectares. Clouds hide too much of the place.",
+  "tip": "Mark a smaller area on the map, or try dates a few weeks later."
+ },
+ "claim": {
+  "type": "wildfire",
+  "place": "Paggaio, Greece",
+  "start": "2024-08-22",
+  "end": "2024-09-04",
+  "claimed": 1500.0,
+  "claimed_unit": "ha",
+  "comparison": "about",
+  "dried_up": false,
+  "lasted_days": null,
+  "names_cause": false,
+  "within": false,
+  "start_given": false,
+  "region": false
+ },
+ "card": {
+  "verdict": {
+   "outcome": "cannot_tell",
+   "reason": "cloud_cover",
+   "confidence": null
+  },
+  "explanation": "We cannot tell whether the claim is right. Between the images of 2024-08-17 and 2024-09-04, we measured a burnt area of 572 hectares, with a likely range of 37 hectares to 3,731 hectares. This adds up all burnt patches we found. The largest has 83 hectares. Claimed: a burnt area of about 1,500 hectares. Clouds hide too much of the place.",
+  "claimed": "1,500 hectares",
+  "measured": "572 hectares",
+  "range": [
+   "37 hectares",
+   "3,731 hectares"
+  ],
+  "cut_off": false,
+  "what_is_measured": "Burnt ground in all patches we found around the place, without unburnt islands and without patches that lie mostly on farm fields.",
+  "limit": "The images show burnt ground. They do not show who or what started a fire.",
+  "visible_share": 0.5542,
+  "resolution_m": 20,
+  "before": {
+   "day": "2024-08-17",
+   "ids": [
+    "S2A_34TGL_20240817_0_L2A",
+    "S2A_35TKF_20240817_0_L2A"
+   ],
+   "links": [
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_34TGL_20240817_0_L2A",
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_35TKF_20240817_0_L2A"
+   ],
+   "visible_share": 0.9999
+  },
+  "after": {
+   "day": "2024-09-04",
+   "ids": [
+    "S2B_34TGL_20240904_0_L2A",
+    "S2B_35TKF_20240904_0_L2A"
+   ],
+   "links": [
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_34TGL_20240904_0_L2A",
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_35TKF_20240904_0_L2A"
+   ],
+   "visible_share": 0.8845
+  },
+  "between": [],
+  "first_look": null,
+  "place": {
+   "name": "Paggaio Municipality, Kavala Regional Unit, Eastern Macedonia and Thrace, Macedonia and Thrace, Greece",
+   "source": "relation/2346653",
+   "searched": [
+    23.74118,
+    40.62802,
+    24.47654,
+    41.09592
+   ]
+  },
+  "whole_region": false,
+  "region": null,
+  "method": {
+   "name": "RdNBR",
+   "burnt": 0.63,
+   "low": 0.81,
+   "high": 0.39,
+   "relative": true
+  },
+  "code_version": "0.1.0",
+  "credits": [
+   "Contains modified Copernicus Sentinel data 2024",
+   "Farm fields: © ESA WorldCover project 2021, CC BY 4.0",
+   "Place data © OpenStreetMap contributors, ODbL"
+  ]
+ },
+ "size": {
+  "unit": "ha",
+  "best": 572.11,
+  "low": 36.96,
+  "high": 3730.88
+ },
+ "pictures": {
+  "corners": [
+   [
+    23.74109759999998,
+    41.09600528842955
+   ],
+   [
+    24.476740430769212,
+    41.09600528842955
+   ],
+   [
+    24.476740430769212,
+    40.627992292175826
+   ],
+   [
+    23.74109759999998,
+    40.627992292175826
+   ]
+  ],
+  "size_px": [
+   2601,
+   2188
+  ],
+  "drawn_ha": 474.6,
+  "middle": [
+   24.01131,
+   40.98244
+  ],
+  "area": [
+   23.76387,
+   40.83309,
+   24.32412,
+   41.08848
+  ]
+ },
+ "timeline": [
+  {
+   "day": "2024-07-18",
+   "visible_share": 0.96
+  },
+  {
+   "day": "2024-07-21",
+   "visible_share": 0.91
+  },
+  {
+   "day": "2024-07-23",
+   "visible_share": 0.72
+  },
+  {
+   "day": "2024-07-26",
+   "visible_share": 0.89
+  },
+  {
+   "day": "2024-07-28",
+   "visible_share": 0.98
+  },
+  {
+   "day": "2024-07-31",
+   "visible_share": 0.73
+  },
+  {
+   "day": "2024-08-02",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2024-08-05",
+   "visible_share": 0.88
+  },
+  {
+   "day": "2024-08-07",
+   "visible_share": 0.97
+  },
+  {
+   "day": "2024-08-10",
+   "visible_share": 0.48
+  },
+  {
+   "day": "2024-08-12",
+   "visible_share": 0.99
+  },
+  {
+   "day": "2024-08-15",
+   "visible_share": 0.96
+  },
+  {
+   "day": "2024-08-17",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2024-08-20",
+   "visible_share": 0.71
+  },
+  {
+   "day": "2024-08-22",
+   "visible_share": 0.95
+  },
+  {
+   "day": "2024-08-25",
+   "visible_share": 0.72
+  },
+  {
+   "day": "2024-08-27",
+   "visible_share": 0.97
+  },
+  {
+   "day": "2024-09-01",
+   "visible_share": 0.13
+  },
+  {
+   "day": "2024-09-04",
+   "visible_share": 0.88
+  },
+  {
+   "day": "2024-09-06",
+   "visible_share": 0.88
+  },
+  {
+   "day": "2024-09-09",
+   "visible_share": 0.9
+  },
+  {
+   "day": "2024-09-11",
+   "visible_share": 0.33
+  },
+  {
+   "day": "2024-09-14",
+   "visible_share": 0.73
+  },
+  {
+   "day": "2024-09-16",
+   "visible_share": 0.9
+  },
+  {
+   "day": "2024-09-19",
+   "visible_share": 0.56
+  },
+  {
+   "day": "2024-09-21",
+   "visible_share": 0.72
+  },
+  {
+   "day": "2024-09-24",
+   "visible_share": 0.47
+  },
+  {
+   "day": "2024-09-26",
+   "visible_share": 0.99
+  },
+  {
+   "day": "2024-09-29",
+   "visible_share": 0.22
+  },
+  {
+   "day": "2024-10-01",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2024-10-04",
+   "visible_share": 0.92
+  }
+ ]
+}

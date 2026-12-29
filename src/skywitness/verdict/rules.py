@@ -71,17 +71,6 @@ def ranges_agree(first: Measured, second: Measured) -> bool:
     return first.low <= second.high and second.low <= first.high
 
 
-def maybe_several_fires(verdict: Verdict, together: Verdict) -> Verdict:
-    """Only the largest burnt patch is measured, and a claim may count others too. ADR 0024.
-
-    `together` is the verdict if any part of the other patches could belong to the claim.
-    """
-    too_large = verdict.reason in ("exaggerated", "no_change_found")
-    if not too_large or together.outcome == "contradicted":
-        return verdict
-    return Verdict("cannot_tell", "other_fires_nearby")
-
-
 def compare(claimed: float | None, comparison: str | None, value: float, smallest: float) -> str:
     """What the claim would be worth if exactly `value` had changed."""
     if value < smallest:

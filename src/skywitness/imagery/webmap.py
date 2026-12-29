@@ -16,8 +16,9 @@ from rasterio.io import MemoryFile
 from rasterio.warp import Resampling, reproject, transform
 from rasterio.windows import Window as Cut
 
-from skywitness.imagery.search import EARTH_SEARCH_URL, Bbox, middle
-from skywitness.imagery.window import Window, make_grid, read_window
+from skywitness.imagery.search import Bbox, middle, server_url
+from skywitness.imagery.select import together
+from skywitness.imagery.window import Window, make_grid
 from skywitness.version import cache_folder
 
 WEB_MAP = "EPSG:3857"  # what the map draws in
@@ -59,7 +60,7 @@ def load_mask(path: Path) -> np.ndarray:
 
 
 def find_items(collection: str, ids: list[str]) -> list[Item]:
-    client = pystac_client.Client.open(EARTH_SEARCH_URL)
+    client = pystac_client.Client.open(server_url(collection))
     return list(client.search(collections=[collection], ids=ids).items())
 
 
@@ -170,7 +171,7 @@ def make_map(
 
     def read(name: str) -> Window:
         items = find_items(measurement["collection"], measurement[name]["ids"])
-        return read_window(items, bands, onto)
+        return together(items, bands, onto, -1 if name == "before" else 1)
 
     with ThreadPoolExecutor(2) as pool:
         before, after = pool.map(read, ("before", "after"))

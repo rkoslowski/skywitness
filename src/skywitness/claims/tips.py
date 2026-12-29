@@ -14,5 +14,6 @@ TIPS = {
     "too_brief": "Pick a claim about a state that lasted at least a week.",
     "cloud_cover": "Mark a smaller area on the map, or try dates a few weeks later.",
     "part_of_region": "Check one place at a time, and compare it with a claim about that place.",
-    "cut_off": "Mark the whole fire on the map, so that it is measured to its edge.",
+    "other_fires_nearby": "Find out whether the number counts one fire or several.",
+    "cut_off": "Mark the whole fire or lake on the map, so that it is measured to its edge.",
 }

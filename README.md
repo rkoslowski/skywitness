@@ -2,7 +2,7 @@
 
 Checks claims about physical change at a place against free satellite images, and shows the evidence.
 
-**Status:** early. It checks English claims about burnt area, lakes that lost water and cleared forest, on the command line and through an HTTP API. It is not ready for the public. See [SPEC.md](SPEC.md) for the plan.
+**Status:** early. It checks English claims about burnt area (also of a whole province), lakes that lost water and cleared forest, on a website, on the command line and through an HTTP API. Fires and lakes can go back to 1985. It is not ready for the public. The [write-up](docs/write-up.md) tells what it does, how well, and what we learned. See [SPEC.md](SPEC.md) for the plan and [next steps](docs/next-steps.md) for where to go on.
 
 ## Try it
 
@@ -68,6 +68,6 @@ SKYWITNESS_PUBLISH=8000 .devcontainer/run.sh sh -c "cd web && npm ci && npm run 
 
 ## Credits
 
-Contains modified Copernicus Sentinel data 2019 to 2026. Places are searched with Nominatim, © OpenStreetMap contributors, ODbL. Images are read from [Earth Search](https://earth-search.aws.element84.com/v1). The demo map comes from [OpenFreeMap](https://openfreemap.org), © OpenMapTiles, data from OpenStreetMap. All sources and licences are in [docs/sources.md](docs/sources.md).
+Contains modified Copernicus Sentinel data 2019 to 2026. Landsat images courtesy of the U.S. Geological Survey. Farm fields: © ESA WorldCover project 2021, CC BY 4.0. Places are searched with Nominatim, © OpenStreetMap contributors, ODbL. Images are read from [Earth Search](https://earth-search.aws.element84.com/v1) and [Planetary Computer](https://planetarycomputer.microsoft.com). The demo map comes from [OpenFreeMap](https://openfreemap.org), © OpenMapTiles, data from OpenStreetMap. All sources and licences are in [docs/sources.md](docs/sources.md).
 
 Code: [Apache-2.0](LICENSE).

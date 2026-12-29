@@ -9,7 +9,7 @@
  "result": {
   "outcome": "supported",
   "reason": "matches",
-  "text": "The claim is supported. This covers the size, the place and the dates, not the cause. Between the images of 2022-06-30 and 2024-06-29, we measured a loss of water surface of 1,349 hectares, with a likely range of 1,079 hectares to 1,619 hectares. The claim of a loss of water surface of about 1,600 hectares agrees with our measurement."
+  "text": "The claim is supported. This covers the size, the place and the dates, not the cause. Between the images of 2022-06-30 and 2024-06-29, we measured a loss of water surface of 1,394 hectares, with a likely range of 1,115 hectares to 1,673 hectares. The claim of a loss of water surface of about 1,600 hectares agrees with our measurement."
  },
  "claim": {
   "type": "water_loss",
@@ -22,6 +22,7 @@
   "dried_up": false,
   "lasted_days": null,
   "names_cause": false,
+  "within": false,
   "start_given": false,
   "region": false
  },
@@ -31,17 +32,17 @@
    "reason": "matches",
    "confidence": "medium"
   },
-  "explanation": "The claim is supported. This covers the size, the place and the dates, not the cause. Between the images of 2022-06-30 and 2024-06-29, we measured a loss of water surface of 1,349 hectares, with a likely range of 1,079 hectares to 1,619 hectares. The claim of a loss of water surface of about 1,600 hectares agrees with our measurement.",
+  "explanation": "The claim is supported. This covers the size, the place and the dates, not the cause. Between the images of 2022-06-30 and 2024-06-29, we measured a loss of water surface of 1,394 hectares, with a likely range of 1,115 hectares to 1,673 hectares. The claim of a loss of water surface of about 1,600 hectares agrees with our measurement.",
   "claimed": "1,600 hectares",
-  "measured": "1,349 hectares",
+  "measured": "1,394 hectares",
   "range": [
-   "1,079 hectares",
-   "1,619 hectares"
+   "1,115 hectares",
+   "1,673 hectares"
   ],
   "cut_off": false,
   "what_is_measured": "Open water surface in two images from the same season. The range is likely, not certain: it held the reference value for 9 of the 11 lakes we compared.",
   "limit": "The images show the water surface. They do not show depth, volume or the cause.",
-  "visible_share": 0.9902,
+  "visible_share": 0.9581,
   "resolution_m": 20,
   "before": {
    "day": "2022-06-30",
@@ -79,6 +80,7 @@
     32.51008
    ]
   },
+  "whole_region": false,
   "region": null,
   "method": {
    "name": "NDWI",
@@ -92,9 +94,9 @@
  },
  "size": {
   "unit": "ha",
-  "best": 1348.76,
-  "low": 1079.01,
-  "high": 1618.51
+  "best": 1394.08,
+  "low": 1115.26,
+  "high": 1672.9
  },
  "pictures": {
   "corners": [
