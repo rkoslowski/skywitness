@@ -353,12 +353,13 @@ Done when:
 
 - [x] The map, slider and evidence card work on a phone and a desktop.
 - [x] The replay demo works as static files, with no server and no model calls. It is at https://rkoslowski.github.io/skywitness/.
-- [ ] Someone else can self-host by following the README.
 - [x] The frozen test set has been run once, and that result is reported, good or bad. None of the three goals was reached, see the [report](evals/reports/2026-12-29-frozen-test.md).
 - [ ] The benchmark is published under CC BY 4.0, with Set C labels finished.
-- [ ] The write-up and a 90-second video are done.
+- [ ] The write-up is done.
 
-### Milestones 6 to 10: after the release (draft)
+The trial by someone else and the video moved to milestone 11 on 29 December 2026.
+
+### Milestones 6 to 11: after the release (draft)
 
 Added on 27 December 2026 as a draft. They start only after milestone 5, in the order at the end. An item that adds a dependency, a data source or a new claim type still needs the owner's approval when its turn comes.
 
@@ -420,7 +421,14 @@ Done when:
 
 - [ ] Each new type has its own reference data and eval report.
 
-**Order:** region search first, because two of the first four real claims fail without it. Then milestones 6 and 8. Milestones 9 and 10 widen the scope, so they wait until people use the tool.
+**Milestone 11: show it to others**
+
+Done when:
+
+- [ ] Someone else can self-host by following the README.
+- [ ] A 90-second video is done.
+
+**Order:** changed by the owner on 29 December 2026: milestone 6, then 7. Before that it was: region search first, because two of the first four real claims fail without it. Then milestones 6 and 8. Milestones 9 and 10 widen the scope, so they wait until people use the tool.
 
 **Left out on purpose:** user accounts, a chat window, confidence as a percentage, and saying who caused a change.
 
