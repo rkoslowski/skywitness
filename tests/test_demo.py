@@ -56,11 +56,24 @@ def test_the_drawn_area_of_a_fire_is_the_measured_one() -> None:
     assert drawn.sum() * PIXEL_HA == pytest.approx(fire.area_ha)
 
 
+def test_a_fire_that_was_followed_further_out_is_drawn_not_the_largest_one() -> None:
+    nir, swir = np.full((40, 80), 0.35), np.full((40, 80), 0.10)
+    before = window({wildfire.NIR: nir, wildfire.SWIR: swir})
+    burnt_nir, burnt_swir = nir.copy(), swir.copy()
+    for columns in (slice(0, 10), slice(40, 80)):
+        burnt_nir[:, columns], burnt_swir[:, columns] = 0.08, 0.25
+    after = window({wildfire.NIR: burnt_nir, wildfire.SWIR: burnt_swir})
+    part = np.zeros((40, 80), dtype=bool)
+    part[:, :10] = True
+    drawn = measured_pixels({"type": "wildfire"}, images(before, after), part)
+    assert drawn[:, :10].all() and not drawn[:, 10:].any()
+
+
 def test_the_drawn_area_of_a_lake_is_the_water_that_is_gone() -> None:
     def lake(columns: int) -> Window:
-        green, swir = np.full((20, 20), 0.10), np.full((20, 20), 0.30)
-        swir[:, :columns] = 0.01
-        return window({water.GREEN: green, water.SWIR: swir})
+        green, nir = np.full((20, 20), 0.10), np.full((20, 20), 0.30)
+        nir[:, :columns] = 0.01
+        return window({water.GREEN: green, water.NIR: nir})
 
     drawn = measured_pixels({"type": "water_loss"}, images(lake(12), lake(5)))
     assert drawn[:, 5:12].all() and drawn.sum() == 20 * 7

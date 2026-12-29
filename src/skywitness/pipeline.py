@@ -11,7 +11,10 @@ from datetime import date, timedelta
 from typing import Any
 
 import numpy as np
+from odc.geo.geobox import GeoBox
 from pystac import Item
+from rasterio.enums import Resampling
+from rasterio.warp import reproject
 
 from skywitness import llm
 from skywitness.claims.checkability import (
@@ -37,7 +40,7 @@ from skywitness.imagery.offset import STORED_OFFSET
 from skywitness.imagery.picture import save_picture
 from skywitness.imagery.search import Bbox, acquired, middle
 from skywitness.imagery.select import NoClearPass, closest_clear_pass, nearest_clear_pass
-from skywitness.imagery.window import Window, make_grid
+from skywitness.imagery.window import MIN_VISIBLE_SHARE, Window, make_grid
 from skywitness.measure import forest, water, wildfire
 from skywitness.verdict.explain import explain, is_cut_off
 from skywitness.verdict.rules import (
@@ -46,12 +49,10 @@ from skywitness.verdict.rules import (
     Measured,
     Verdict,
     decide,
-    loss_without_size,
-    maybe_one_of_many,
+    forest_lost,
     maybe_several_fires,
     only_what_was_checked,
     ranges_agree,
-    refuted_by_map,
 )
 from skywitness.version import code_version
 
@@ -69,16 +70,17 @@ _DRIED_UP = re.compile(r"\b(?:dried (?:up|out)|completely dry|ran dry|run dry)\b
 
 # A fire near a village or a lake rarely starts in it. A lake is where its name says.
 FIRE_MARGIN_KM = 10.0
+WIDER_MARGIN_KM = 20.0  # only for a fire that reaches the edge of the first search, ADR 0026
 LAKE_MARGIN_KM = 0.5
 
 # An open verdict for one of these may be settled by a newer image. Forest already uses many.
 LOOK_AGAIN_TYPES = ("wildfire", "water_loss")
 LOOK_AGAIN_REASONS = ("uncertain_measurement", "cloud_cover")
 
-# Shown as red, green and blue. The first two are the ones that the measurement needs.
+# Shown as red, green and blue. For fires and forest, the first two are the ones that are measured.
 PICTURE_BANDS = {
     "wildfire": (wildfire.SWIR, wildfire.NIR, "red"),
-    "water_loss": (water.SWIR, "nir08", water.GREEN),
+    "water_loss": ("swir16", water.NIR, water.GREEN),
     "forest_loss": (forest.SWIR, forest.NIR, "red"),
 }
 
@@ -264,14 +266,20 @@ def find_images(claim: Record, place: Record) -> Images:
 
 
 def measure_change(
-    claim: Record, images: Images, method: wildfire.Method = wildfire.METHOD
+    claim: Record,
+    images: Images,
+    method: wildfire.Method = wildfire.METHOD,
+    part: np.ndarray | None = None,
 ) -> tuple[Record, np.ndarray | None]:
-    """The measurement, and the patch that was measured if there is one."""
+    """The measurement, and the patch that was measured if there is one.
+
+    `part` holds pixels of the fire that is meant.
+    """
     fire = claim["type"] == "wildfire"
     before, after = images.before, images.after
     unit, patch = "ha", None
     if fire:
-        burnt, patch = wildfire.measure_largest_fire(before, after, PIXEL_HA, method)
+        burnt, patch = wildfire.measure_largest_fire(before, after, PIXEL_HA, method, part)
         best, low, high = burnt.area_ha, burnt.low_ha, burnt.high_ha
         visible_share = burnt.visible_share
         details: Record = {"method": asdict(method), "cut_off": burnt.cut_off}
@@ -300,7 +308,7 @@ def measure_change(
             best, low, high = lost.loss_percent, lost.low_percent, lost.high_percent
         visible_share = lost.visible_share
         details = {
-            "method": {"name": "MNDWI or SCL", "water": water.WATER_MNDWI},
+            "method": {"name": "NDWI", "water": water.WATER_NDWI},
             "water": {k: round(v, 2) for k, v in asdict(lost).items()},
         }
     return (
@@ -321,6 +329,52 @@ def measure_change(
         },
         patch,
     )
+
+
+def moved(mask: np.ndarray, old: GeoBox, new: GeoBox) -> np.ndarray:
+    """The same pixels on another grid."""
+    result = np.zeros(new.shape, dtype=np.uint8)
+    reproject(
+        mask.astype(np.uint8),
+        result,
+        src_transform=old.transform,
+        src_crs=str(old.crs),
+        dst_transform=new.transform,
+        dst_crs=str(new.crs),
+        resampling=Resampling.nearest,
+    )
+    return result > 0
+
+
+def measure_whole(
+    claim: Record, place: Record, images: Images, method: wildfire.Method = wildfire.METHOD
+) -> tuple[Images, Record, np.ndarray | None]:
+    """`measure_change`, but a fire that reaches the edge is followed further out, once.
+
+    Also returns the images that were used. The first result stays if clouds hide the wider area.
+    """
+    first = measure_change(claim, images, method)
+    west, south, east, north = place["bbox"]
+    bbox = widen((west, south, east, north), WIDER_MARGIN_KM)
+    if not is_cut_off(first[0]) or first[1] is None or images.bbox == bbox:
+        return images, *first
+    grid = make_grid(bbox, RESOLUTION_M)
+    # From the days that were clear enough the first time, not from the days of the claim.
+    before, after = (acquired(i[0]).date() for i in (images.before_items, images.after_items))
+    try:
+        wider = Images(
+            bbox,
+            images.bands,
+            *nearest_clear_pass(COLLECTION, bbox, grid, images.bands, before, -1),
+            *nearest_clear_pass(COLLECTION, bbox, grid, images.bands, after, 1),
+        )
+    except NoClearPass:
+        return images, *first
+    part = moved(first[1], make_grid(images.bbox, RESOLUTION_M), grid)
+    found, patch = measure_change(claim, wider, method, part)
+    if patch is None or found["visible_share"] < MIN_VISIBLE_SHARE:
+        return images, *first
+    return wider, found, patch
 
 
 def no_image(error: NoClearPass) -> Record:
@@ -357,14 +411,14 @@ def measure(claim: Record, place: Record, run: str) -> Record:
         images = find_images(claim, place)
     except NoClearPass as error:
         return no_image(error)
-    measurement, patch = measure_change(claim, images)
+    images, measurement, patch = measure_whole(claim, place, images)
     if may_look_again(claim, measurement):
         try:
             newer = newer_image(images)
         except NoClearPass:
             newer = None
         if newer:
-            second, second_patch = measure_change(claim, newer)
+            newer, second, second_patch = measure_whole(claim, place, newer)
             chosen = choose(claim, measurement, second)
             if chosen is not measurement:
                 images, measurement, patch = newer, chosen, second_patch
@@ -389,6 +443,9 @@ def judge(claim: Record, measurement: Record) -> Record:
     """Apply the rules of SPEC section 6."""
     region = claim.get("region", False)
     measured = _measured(claim, measurement)
+    if claim.get("type") == "forest_loss":
+        smallest = max(MIN_CHANGE_HA, MIN_FOREST_SHARE * measurement["forest_ha"])
+        return {"verdict": asdict(forest_lost(claim["claimed"], measured, smallest))}
     if claim["dried_up"]:
         verdict = decide(None, None, measured, DRIED_UP_PERCENT)
         if verdict.reason == "no_change_found" and measured.best > 0:
@@ -398,17 +455,12 @@ def judge(claim: Record, measurement: Record) -> Record:
         if measurement["unit"] == "percent":
             lake_ha = measurement["water"]["before_ha"]
             smallest = min(100.0, 100 * MIN_CHANGE_HA / lake_ha) if lake_ha else 100.0
-        elif claim.get("type") == "forest_loss":
-            smallest = max(smallest, MIN_FOREST_SHARE * measurement["forest_ha"])
         verdict = decide(claim["claimed"], claim["comparison"], measured, smallest)
         # Missing in lakes, and in checks saved before other patches were counted.
         if elsewhere_ha := measurement.get("elsewhere_ha"):
             whole = replace(measured, high=measured.high + elsewhere_ha)
             together = decide(claim["claimed"], claim["comparison"], whole, smallest)
             verdict = maybe_several_fires(verdict, together)
-        if claim.get("type") == "forest_loss":
-            verdict = loss_without_size(maybe_one_of_many(verdict), measured.low, smallest)
-            verdict = refuted_by_map(verdict, claim["claimed"], measurement["forest_ha"])
     # An area at one place is a lower limit for the region. A share says nothing about the rest.
     share = measurement["unit"] == "percent" and verdict.outcome != "cannot_tell"
     if region and (share or verdict.reason == "cut_off"):

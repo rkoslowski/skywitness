@@ -8,12 +8,12 @@ import numpy as np
 from skywitness.imagery.window import Window
 
 GREEN = "green"  # B03: water reflects a little of it
-SWIR = "swir16"  # B11: water absorbs nearly all of it
-BANDS = (GREEN, SWIR)
+NIR = "nir08"  # B8A: water absorbs nearly all of it, mud and plants do not
+BANDS = (GREEN, NIR)
 
-# Starting values from SPEC section 5, checked on development reservoirs.
-WATER_MNDWI = 0.0
-UNSURE_MNDWI = 0.1  # this close to the threshold, a pixel can be shore, mud or plants
+# Zero is where green and near-infrared are equal. Compared with other rules in ADR 0027.
+WATER_NDWI = 0.0
+UNSURE_NDWI = 0.1  # this close to the threshold, a pixel can be shore, mud or plants
 
 # The bounds are at least this share away from the estimate. The shore line alone gave a range that
 # held the reference value for only 3 of 11 development reservoirs, because two satellites on two
@@ -47,10 +47,10 @@ def comparison_days(start: date, end: date) -> tuple[date, date]:
 
 
 def water_index(window: Window) -> np.ndarray:
-    """MNDWI: above zero for open water, below zero for land."""
-    green, swir = window.bands[GREEN], window.bands[SWIR]
-    total = green + swir
-    return np.divide(green - swir, total, out=np.full_like(total, np.nan), where=total > 0)
+    """NDWI: above zero for open water, below zero for land."""
+    green, nir = window.bands[GREEN], window.bands[NIR]
+    total = green + nir
+    return np.divide(green - nir, total, out=np.full_like(total, np.nan), where=total > 0)
 
 
 def measure_water_loss(before: Window, after: Window, pixel_area_ha: float) -> WaterLoss:
@@ -61,25 +61,23 @@ def measure_water_loss(before: Window, after: Window, pixel_area_ha: float) -> W
     if visible_share == 0:
         raise ValueError("nothing is visible in both images")
 
-    # The index alone misses open water with sun glint, and the scene classification (SCL) alone
-    # misses some shallow water. See evals/reports/2026-12-27-water-loss.md.
-    def water_ha(window: Window, index: np.ndarray, threshold: float) -> float:
-        return float((visible & ((index > threshold) | window.water)).sum() * pixel_area_ha)
+    def water_ha(index: np.ndarray, threshold: float) -> float:
+        return float((visible & (index > threshold)).sum() * pixel_area_ha)
 
     def loss(first_threshold: float, last_threshold: float) -> tuple[float, float]:
-        start = water_ha(before, first, first_threshold)
-        lost = max(0.0, start - water_ha(after, last, last_threshold))
+        start = water_ha(first, first_threshold)
+        lost = max(0.0, start - water_ha(last, last_threshold))
         return lost, 100 * lost / start if start else 0.0
 
-    best_ha, best_percent = loss(WATER_MNDWI, WATER_MNDWI)
+    best_ha, best_percent = loss(WATER_NDWI, WATER_NDWI)
     # Low: only sure water counts before, and unsure pixels still count as water after.
-    low_ha, low_percent = loss(UNSURE_MNDWI, -UNSURE_MNDWI)
-    high_ha, high_percent = loss(-UNSURE_MNDWI, UNSURE_MNDWI)
+    low_ha, low_percent = loss(UNSURE_NDWI, -UNSURE_NDWI)
+    high_ha, high_percent = loss(-UNSURE_NDWI, UNSURE_NDWI)
     loss_ha = best_ha / visible_share
     less, more = 1 - MIN_MARGIN, 1 + MIN_MARGIN
     return WaterLoss(
-        before_ha=water_ha(before, first, WATER_MNDWI) / visible_share,
-        after_ha=water_ha(after, last, WATER_MNDWI) / visible_share,
+        before_ha=water_ha(first, WATER_NDWI) / visible_share,
+        after_ha=water_ha(last, WATER_NDWI) / visible_share,
         loss_ha=loss_ha,
         low_ha=min(low_ha, less * loss_ha),
         high_ha=max(high_ha / visible_share, more * loss_ha),

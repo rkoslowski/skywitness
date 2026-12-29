@@ -38,7 +38,9 @@ NOT_THE_CAUSE = (
     "The size, the place and the dates agree with the images. The images do not show who or what "
     "caused it."
 )
-SIZE_NOT_CONFIRMED = "We could not confirm the claimed size."
+SIZE_NOT_JUDGED = (
+    "Our measurement of lost forest is too rough, so we do not judge the claimed size."
+)
 REASONS = {
     "matches": "The claim agrees with our measurement.",
     "change_found": "The images show such a change at this place in this period.",
@@ -49,10 +51,8 @@ REASONS = {
     "uncertain_measurement": "Our measurement is too uncertain to decide.",
     "size_not_confirmed": "The images show such a loss, but our measurement is too rough to judge "
     "the claimed size.",
-    "more_than_claimed": "The images show more lost forest around this place than claimed. "
-    "The claim may be about only one part of it.",
-    "more_than_forest_map": "The claim is about more forest than our map shows here. The map is "
-    "from the year 2000, so forest that grew later is missing.",
+    "no_clear_loss": "We see no clear loss of forest. The images can miss one, so this is no "
+    "proof against the claim.",
     "other_fires_nearby": "We measured only the largest burnt patch. There are other patches "
     "nearby that look burnt, and the claim may count them too.",
     "cut_off": "The fire goes on outside the area we searched, so we do not know its full size.",
@@ -120,8 +120,8 @@ def opening(claim: Record, verdict: Record) -> str:
     text = OPENINGS[verdict["outcome"]]
     if verdict["reason"] == "change_found":
         return f"{text} {ONLY_THE_CHANGE[claim['type']]}"
-    if verdict["reason"] in ("size_not_confirmed", "more_than_claimed"):
-        return f"{text} {ONLY_THE_CHANGE[claim['type']]} {SIZE_NOT_CONFIRMED}"
+    if verdict["reason"] == "size_not_confirmed":
+        return f"{text} {ONLY_THE_CHANGE[claim['type']]} {SIZE_NOT_JUDGED}"
     if verdict["reason"] == "cause_not_checked":
         return f"{text} {NOT_THE_CAUSE}"
     return f"{text} {COVERS_SIZE}" if verdict["outcome"] == "supported" else text

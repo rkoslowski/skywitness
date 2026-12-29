@@ -99,17 +99,22 @@ def measure_burnt_area(
 
 
 def measure_largest_fire(
-    before: Window, after: Window, pixel_area_ha: float, method: Method = METHOD
+    before: Window,
+    after: Window,
+    pixel_area_ha: float,
+    method: Method = METHOD,
+    part: np.ndarray | None = None,
 ) -> tuple[BurntArea, np.ndarray | None]:
     """The largest connected burnt area in a wide window, and where it is.
 
     The visible share is the lower one of the whole window and the fire, because a cloud over the
-    fire matters more than a cloud somewhere else.
+    fire matters more than a cloud somewhere else. With `part`, it is the fire that holds these
+    pixels, even if another one is larger.
     """
     whole = measure_burnt_area(before, after, pixel_area_ha, method)
     burnt = index_fall(before, after, method) >= method.burnt
     burnt &= before.clear & after.clear & ~before.water
-    patch = largest_patch(burnt)
+    patch = largest_patch(burnt, part)
     if patch is None:
         # Scattered pixels are no fire, but they limit how sure we can be of that.
         return BurntArea(0.0, 0.0, whole.area_ha, whole.visible_share), None

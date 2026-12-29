@@ -52,33 +52,23 @@ def only_what_was_checked(verdict: Verdict, has_size: bool, names_cause: bool) -
     return Verdict("partly_checked", "cause_not_checked") if names_cause else verdict
 
 
-def loss_without_size(verdict: Verdict, low: float, smallest: float) -> Verdict:
-    """For forest, the loss is often clear and only its size is not. ADR 0015."""
-    if verdict.reason not in ("uncertain_measurement", "more_than_claimed") or low < smallest:
-        return verdict
-    reason = "size_not_confirmed" if verdict.reason == "uncertain_measurement" else verdict.reason
-    return Verdict("partly_checked", reason)
+def forest_lost(claimed: float | None, measured: Measured, smallest: float) -> Verdict:
+    """Only whether forest was lost. ADR 0028.
+
+    The size is too rough to judge, and a loss that we do not see may still be there. So a forest
+    claim is never supported and never contradicted.
+    """
+    if measured.visible_share < MIN_VISIBLE_SHARE:
+        return Verdict("cannot_tell", "cloud_cover")
+    if claimed is not None and claimed < smallest:
+        return Verdict("cannot_tell", "too_small_to_see")
+    if measured.low < smallest:
+        return Verdict("cannot_tell", "no_clear_loss")
+    return Verdict("partly_checked", "change_found" if claimed is None else "size_not_confirmed")
 
 
 def ranges_agree(first: Measured, second: Measured) -> bool:
     return first.low <= second.high and second.low <= first.high
-
-
-def maybe_one_of_many(verdict: Verdict) -> Verdict:
-    """For forest, a claim that is too small may mean one clearing of several. ADR 0015."""
-    if verdict.reason != "understated":
-        return verdict
-    return Verdict("cannot_tell", "more_than_claimed")
-
-
-def refuted_by_map(verdict: Verdict, claimed: float | None, forest_ha: float) -> Verdict:
-    """The forest map is from the year 2000 and misses newer forest. ADR 0022.
-
-    If the claim is about more forest than the map shows, a missing loss proves nothing.
-    """
-    if verdict.outcome != "contradicted" or claimed is None or claimed <= forest_ha:
-        return verdict
-    return Verdict("cannot_tell", "more_than_forest_map")
 
 
 def maybe_several_fires(verdict: Verdict, together: Verdict) -> Verdict:

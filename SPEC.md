@@ -23,7 +23,7 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 | Claim type | Main signal | Reference data for evals |
 |---|---|---|
 | Wildfire extent | Burn index change (RdNBR) | Copernicus EMS, EFFIS |
-| Reservoir or lake shrinkage | Water index (MNDWI) | JRC Global Surface Water, to 2024 |
+| Reservoir or lake shrinkage | Water index (NDWI) | JRC Global Surface Water, to 2024 |
 | Forest clearing | Moisture index drop (NDMI), one image per year | Hansen Global Forest Change, PRODES |
 
 - Claims in **English**. German is left for later, see [ADR 0010](docs/adr/0010-english-first.md). A German claim gets a clear message that it is not supported yet.
@@ -41,9 +41,9 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 | Outcome | Meaning | Reason codes |
 |---|---|---|
 | `supported` | The measurement agrees with the claim | `matches` |
-| `partly_checked` | A change was confirmed, but the claim gives no size or also names a cause, or the size of a forest loss is unclear. Not a verdict on the whole claim. | `change_found`, `cause_not_checked`, `size_not_confirmed`, `more_than_claimed` |
+| `partly_checked` | A change was confirmed, but the claim gives no size or also names a cause, or it is about lost forest, whose size is never judged. Not a verdict on the whole claim. | `change_found`, `cause_not_checked`, `size_not_confirmed` |
 | `contradicted` | The measurement clearly disagrees | `exaggerated`, `understated`, `wrong_date`, `wrong_place`, `no_change_found` |
-| `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `more_than_forest_map`, `other_fires_nearby`, `cut_off`, `part_of_region`, `place_unclear`, `date_unclear`, `size_unclear`, `claim_unclear` |
+| `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `no_clear_loss`, `other_fires_nearby`, `cut_off`, `part_of_region`, `place_unclear`, `date_unclear`, `size_unclear`, `claim_unclear` |
 | `declined` | Out of scope, or not supported yet. This is not a verdict. | `out_of_scope`, `language_not_supported`, `type_not_supported` |
 
 `cannot_tell` is a good answer. Never push a verdict beyond the evidence.
@@ -99,7 +99,7 @@ Band names are from Sentinel-2.
 | NBR (burn) | (B8A - B12) / (B8A + B12) | Healthy plants reflect near-infrared light (B8A). Charred, dry ground reflects more shortwave infrared (B12). |
 | dNBR | NBR before - NBR after | A high value means vegetation was lost to fire. |
 | RdNBR | dNBR / square root of NBR before | Sparse, dry plants start with a low NBR that cannot fall far. This compares the fall with the start. |
-| MNDWI (water) | (B03 - B11) / (B03 + B11) | Water reflects some green light (B03) and absorbs nearly all shortwave infrared (B11). |
+| NDWI (water) | (B03 - B8A) / (B03 + B8A) | Water reflects some green light (B03) and absorbs nearly all near-infrared light (B8A). Mud and plants reflect it. |
 | NDMI (moisture) | (B8A - B11) / (B8A + B11) | Water in the leaves absorbs shortwave infrared (B11). Bare ground and dry grass reflect it. |
 
 ### Corrections
@@ -122,7 +122,7 @@ These are starting points, to be set on development events in the milestone that
 | Burnt: main threshold | RdNBR of 0.63 or more. All three were set on 15 development fires, see [ADR 0012](docs/adr/0012-relative-burn-index.md). |
 | Burnt: strict threshold, for the low bound | RdNBR of 0.81 or more |
 | Burnt: loose threshold, for the high bound | RdNBR of 0.39 or more |
-| Water | MNDWI above 0, or labelled as water in the scene classification. Checked on 11 development reservoirs, see the [report](evals/reports/2026-12-27-water-loss.md). |
+| Water | NDWI above 0, see [ADR 0027](docs/adr/0027-water-without-mud.md) |
 | Forest: what counts | tree cover of 30% or more in the Hansen map of 2000 |
 | Forest: main, strict and loose threshold | NDMI falls by 5, 6 and 2.5 times the usual spread, and by 0.08 or more. Set on 42 development places, see [ADR 0015](docs/adr/0015-forest-claims.md). |
 | Forest: smallest loss | 0.2% of the forest in the window, or 5 ha if that is more |
@@ -136,7 +136,7 @@ The low bound counts only visible pixels above the strict threshold. The high bo
 
 **For water loss, both bounds are at least 20% away from the estimate.** Two satellites on two days never see quite the same lake. The margin was set on 11 development reservoirs, see the [report](evals/reports/2026-12-27-water-loss.md).
 
-**Only the largest fire counts.** The place is widened by 10 km, because a fire "near" a village rarely starts in it. Such a large window also holds harvested fields, which look a little like burnt ground. So the window is divided into cells of 200 m. Cells with at least a quarter burnt pixels that touch each other form one patch, and only the largest patch is measured. Two separate fires in the same period are therefore not added up. The other patches are counted, so that a larger claim is not contradicted because of them, see [ADR 0024](docs/adr/0024-other-burnt-patches.md).
+**Only the largest fire counts.** The place is widened by 10 km, because a fire "near" a village rarely starts in it. Such a large window also holds harvested fields, which look a little like burnt ground. So the window is divided into cells of 200 m. Cells with at least a quarter burnt pixels that touch each other form one patch, and only the largest patch is measured. Two separate fires in the same period are therefore not added up. If the patch reaches the edge, the search is widened once, to 20 km around the place, and the same fire is measured there, see [ADR 0026](docs/adr/0026-wider-fire-search.md). The other patches are counted, so that a larger claim is not contradicted because of them, see [ADR 0024](docs/adr/0024-other-burnt-patches.md).
 
 **A lake is searched only 0.5 km around its outline,** which comes from the map or from the user's own box. Fires and forest at a lake still get the 10 km.
 
@@ -160,14 +160,13 @@ The low bound counts only visible pixels above the strict threshold. The high bo
 | No number | never: `partly_checked` if a change above the minimum size was found | no change found | `cannot_tell` |
 
 - Support for a part of a claim is not support for the claim. If the size agrees but the claim also names a cause, the result is `partly_checked`. If the checked part is wrong, the whole claim is contradicted. See [ADR 0014](docs/adr/0014-partly-checked.md).
-- For forest, a claim is never `understated`. Several clearings around a place are normal, and the claim may be about one of them. The reason is `more_than_claimed`. If forest was clearly lost but its size is open, the result is `partly_checked`. See [ADR 0015](docs/adr/0015-forest-claims.md).
-- If a forest claim is larger than all the forest on the map, it is never contradicted. The map is from the year 2000 and misses forest that grew later. The result is `cannot_tell` with `more_than_forest_map`. See [ADR 0022](docs/adr/0022-forest-map-too-small.md).
+- **Forest: only whether it was lost.** Its size is too rough to judge, so a forest claim is never `supported` and never `contradicted`. If even the low bound shows a loss, the result is `partly_checked`. Otherwise it is `cannot_tell` with `no_clear_loss`, because the images can miss a loss. The table above does not apply. See [ADR 0028](docs/adr/0028-forest-lost-or-not.md).
 - If any value from the low to the high bound would give the opposite verdict, the result is `cannot_tell` with `uncertain_measurement`. The whole range counts, not only its two ends.
 - If a fire claim seems too large, but the other burnt patches in the window could explain the difference, it is not contradicted. The result is `cannot_tell` with `other_fires_nearby`. See [ADR 0024](docs/adr/0024-other-burnt-patches.md).
-- If a fire reaches the edge of the searched window, its measured area is only a lower limit. It can show that a claim is too small, or support "more than X". It never shows that a claim is too large. Where it cannot decide, the result is `cannot_tell` with `cut_off`.
+- If a fire reaches the edge of the wider window too, its measured area is only a lower limit. It can show that a claim is too small, or support "more than X". It never shows that a claim is too large. Where it cannot decide, the result is `cannot_tell` with `cut_off`.
 - If the claim names a region that is too large to search, such as a state or a long river, and the user checks one place in it, the measured area is also only a lower limit. The same holds if the searched area covers less than half of the place that the claim names. A share, such as "ran dry" or "50% lost", says nothing about the rest of the region. Where this leaves the claim open, the result is `cannot_tell` with `part_of_region`.
 - If too little was visible, the result is `cannot_tell` with `cloud_cover`, whatever the ratio.
-- If no change is found and enough was visible, the claim is contradicted.
+- If no change is found and enough was visible, the claim is contradicted. This holds for fires and lakes.
 
 **These bands are final** since 28 December 2026. They are the ones that were set in advance: on development events they gave no wrong verdict, so there was no reason to use the one change that was allowed.
 
@@ -247,7 +246,7 @@ Rules for generating claims:
 - **Wrong place:** first check that no real event happened there.
 - **Shifted date:** shift further than the gap between usable scenes. A burn scar stays visible for months.
 - **Area:** stay out of the undecided bands in section 6.
-- **Forest:** Hansen gives only the year, so claims are about whole years. A claim with a reduced area has the right answer `cannot_tell`, because it may be about one clearing of several. It was labelled before `partly_checked` was used for forest, so that answer counts as a miss.
+- **Forest:** Hansen gives only the year, so claims are about whole years. A claim with a reduced area has the right answer `cannot_tell`, because it may be about one clearing of several. The labels are about sizes, which are no longer judged, so most forest answers count as a miss.
 
 ### Split
 
@@ -353,12 +352,13 @@ Done when:
 
 - [x] The map, slider and evidence card work on a phone and a desktop.
 - [x] The replay demo works as static files, with no server and no model calls. It is at https://rkoslowski.github.io/skywitness/.
-- [ ] Someone else can self-host by following the README.
 - [x] The frozen test set has been run once, and that result is reported, good or bad. None of the three goals was reached, see the [report](evals/reports/2026-12-29-frozen-test.md).
 - [ ] The benchmark is published under CC BY 4.0, with Set C labels finished.
-- [ ] The write-up and a 90-second video are done.
+- [ ] The write-up is done.
 
-### Milestones 6 to 10: after the release (draft)
+The trial by someone else and the video moved to milestone 11 on 29 December 2026.
+
+### Milestones 6 to 11: after the release (draft)
 
 Added on 27 December 2026 as a draft. They start only after milestone 5, in the order at the end. An item that adds a dependency, a data source or a new claim type still needs the owner's approval when its turn comes.
 
@@ -420,7 +420,14 @@ Done when:
 
 - [ ] Each new type has its own reference data and eval report.
 
-**Order:** region search first, because two of the first four real claims fail without it. Then milestones 6 and 8. Milestones 9 and 10 widen the scope, so they wait until people use the tool.
+**Milestone 11: show it to others**
+
+Done when:
+
+- [ ] Someone else can self-host by following the README.
+- [ ] A 90-second video is done.
+
+**Order:** changed by the owner on 29 December 2026: milestone 6, then 7. Before that it was: region search first, because two of the first four real claims fail without it. Then milestones 6 and 8. Milestones 9 and 10 widen the scope, so they wait until people use the tool.
 
 **Left out on purpose:** user accounts, a chat window, confidence as a percentage, and saying who caused a change.
 
