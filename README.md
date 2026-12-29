@@ -2,7 +2,7 @@
 
 Checks claims about physical change at a place against free satellite images, and shows the evidence.
 
-**Status:** early. It checks English claims about burnt area and about lakes that lost water, on the command line and through an HTTP API. It is not ready for the public. See [SPEC.md](SPEC.md) for the plan.
+**Status:** early. It checks English claims about burnt area, lakes that lost water and cleared forest, on the command line and through an HTTP API. It is not ready for the public. See [SPEC.md](SPEC.md) for the plan.
 
 ## Try it
 
@@ -39,13 +39,13 @@ To measure one fire without a claim, a model or a database:
 
 ## The demo website
 
-`web/` replays finished checks on a map, with a slider between the images from before and after. It is only files: no server and no model. It checks no new claims.
+The demo is at https://rkoslowski.github.io/skywitness/. `web/` replays finished checks on a map, with a slider between the images from before and after. It is only files: no server and no model. It checks no new claims.
 
 ```
 SKYWITNESS_PUBLISH=8000 .devcontainer/run.sh sh -c "cd web && npm ci && npm run dev"
 ```
 
-`npm run build` writes the site to `web/dist`, for any web server. To run the example checks again, start the model server first:
+`npm run build` writes the site to `web/dist`, for any web server. A change in `web/` on `main` is published by `.github/workflows/pages.yml`. To run the example checks again, start the model server first:
 
 ```
 .devcontainer/run.sh uv run python web/export.py
