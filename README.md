@@ -2,7 +2,7 @@
 
 Checks claims about physical change at a place against free satellite images, and shows the evidence.
 
-**Status:** early. It checks English claims about burnt area (also of a whole province), lakes that lost water and cleared forest, on a website, on the command line and through an HTTP API. Fires and lakes can go back to 1985. It is not ready for the public. The [write-up](docs/write-up.md) tells what it does, how well, and what we learned. See [SPEC.md](SPEC.md) for the plan and [next steps](docs/next-steps.md) for where to go on.
+**Status:** early. It checks English claims about burnt area (also of a whole province), lakes that lost water and cleared forest, on a website, on the command line and through an HTTP API. A result can be saved as an image or a PDF, with its sources and credits. Fires and lakes can go back to 1985. It is not ready for the public. The [write-up](docs/write-up.md) tells what it does, how well, and what we learned. See [SPEC.md](SPEC.md) for the plan and [next steps](docs/next-steps.md) for where to go on.
 
 ## Try it
 
@@ -41,6 +41,12 @@ SKYWITNESS_PUBLISH=8000 .devcontainer/run.sh uv run uvicorn skywitness.api:app -
 
 Then open http://127.0.0.1:8000. The API is described at http://127.0.0.1:8000/docs.
 
+Each check has its own address, and "Past checks" lists all of them. Below the evidence you can copy a text with all sources, save the card as an image, or print it as a PDF. Visitors can report a wrong result. Read the reports with:
+
+```
+.devcontainer/run.sh uv run skywitness reports
+```
+
 ### One fire, without a claim
 
 This needs no model and no database:
@@ -69,5 +75,7 @@ SKYWITNESS_PUBLISH=8000 .devcontainer/run.sh sh -c "cd web && npm ci && npm run 
 ## Credits
 
 Contains modified Copernicus Sentinel data 2019 to 2026. Landsat images courtesy of the U.S. Geological Survey. Farm fields: © ESA WorldCover project 2021, CC BY 4.0. Places are searched with Nominatim, © OpenStreetMap contributors, ODbL. Images are read from [Earth Search](https://earth-search.aws.element84.com/v1) and [Planetary Computer](https://planetarycomputer.microsoft.com). The demo map comes from [OpenFreeMap](https://openfreemap.org), © OpenMapTiles, data from OpenStreetMap. All sources and licences are in [docs/sources.md](docs/sources.md).
+
+Fonts: [B612](src/skywitness/fonts/B612-LICENSE) and [Besley](src/skywitness/fonts/Besley-LICENSE), SIL Open Font License 1.1.
 
 Code: [Apache-2.0](LICENSE).
