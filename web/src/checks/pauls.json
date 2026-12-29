@@ -5,7 +5,7 @@
  "marked": "5,000 hectares",
  "origin": "We wrote this claim for the demo.",
  "source": null,
- "checked_on": "2026-12-28",
+ "checked_on": "2026-12-29",
  "result": {
   "outcome": "contradicted",
   "reason": "exaggerated",
@@ -22,18 +22,8 @@
   "dried_up": false,
   "lasted_days": null,
   "names_cause": false,
+  "start_given": false,
   "region": false
- },
- "place": {
-  "name": "Paüls, Baix Ebre, Tarragona, Catalonia, 43593, Spain",
-  "bbox": [
-   0.3602632,
-   40.8808156,
-   0.4670309,
-   40.9651315
-  ],
-  "kind": "village",
-  "source": "relation/340533"
  },
  "card": {
   "verdict": {
@@ -97,11 +87,17 @@
    "high": 0.39,
    "relative": true
   },
-  "code_version": "0.1.0+7cbac99",
+  "code_version": "0.1.0",
   "credits": [
    "Contains modified Copernicus Sentinel data 2025",
    "Place data © OpenStreetMap contributors, ODbL"
   ]
+ },
+ "size": {
+  "unit": "ha",
+  "best": 1927.08,
+  "low": 1503.88,
+  "high": 2361.8
  },
  "pictures": {
   "corners": [
@@ -138,10 +134,122 @@
    40.94086
   ]
  },
- "size": {
-  "unit": "ha",
-  "best": 1927.08,
-  "low": 1503.88,
-  "high": 2361.8
- }
+ "timeline": [
+  {
+   "day": "2025-05-29",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-06-03",
+   "visible_share": 0.9
+  },
+  {
+   "day": "2025-06-05",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2025-06-08",
+   "visible_share": 0.81
+  },
+  {
+   "day": "2025-06-13",
+   "visible_share": 0.75
+  },
+  {
+   "day": "2025-06-15",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-06-18",
+   "visible_share": 0.97
+  },
+  {
+   "day": "2025-06-23",
+   "visible_share": 0.57
+  },
+  {
+   "day": "2025-06-25",
+   "visible_share": 0.33
+  },
+  {
+   "day": "2025-06-28",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-07-03",
+   "visible_share": 0.9
+  },
+  {
+   "day": "2025-07-05",
+   "visible_share": 0.96
+  },
+  {
+   "day": "2025-07-08",
+   "visible_share": 0.27
+  },
+  {
+   "day": "2025-07-13",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-07-15",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-07-18",
+   "visible_share": 0.89
+  },
+  {
+   "day": "2025-07-23",
+   "visible_share": 0.07
+  },
+  {
+   "day": "2025-07-25",
+   "visible_share": 0.98
+  },
+  {
+   "day": "2025-07-28",
+   "visible_share": 0.93
+  },
+  {
+   "day": "2025-08-02",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-08-04",
+   "visible_share": 0.62
+  },
+  {
+   "day": "2025-08-07",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-08-12",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-08-14",
+   "visible_share": 0.99
+  },
+  {
+   "day": "2025-08-17",
+   "visible_share": 0.3
+  },
+  {
+   "day": "2025-08-22",
+   "visible_share": 0.85
+  },
+  {
+   "day": "2025-08-24",
+   "visible_share": 0.7
+  },
+  {
+   "day": "2025-08-27",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2025-09-01",
+   "visible_share": 0.96
+  }
+ ]
 }

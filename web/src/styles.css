@@ -7,6 +7,10 @@
   --line: #c9d1cf;
   --claimed: #ffd91a;
   --measured: #d6006e;
+  --hover: #dfe6da;
+  --button-hover: #2c3879;
+  --navy: #1d2657; /* on the map, which has the same labels by day and by night */
+  color-scheme: light dark;
   --words: "Besley Variable", Georgia, serif;
   --evidence: "B612", Verdana, sans-serif;
   color: var(--ink);
@@ -81,6 +85,17 @@ a:hover {
   clip-path: inset(50%);
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e6eaf5;
+    --soft-ink: #aab3d1;
+    --paper: #12183a;
+    --line: #3a4474;
+    --hover: #202957;
+    --button-hover: #ffffff;
+  }
+}
+
 /* The page: evidence on the left, and a map that stays in place on the right. */
 .page {
   display: grid;
@@ -144,7 +159,7 @@ main {
 mark {
   padding-inline: 0.12em;
   background: linear-gradient(transparent 14%, var(--claimed) 14% 88%, transparent 88%);
-  color: inherit;
+  color: var(--navy);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
@@ -185,7 +200,7 @@ mark {
 
 .verdict {
   margin: 0;
-  font-size: clamp(2.5rem, 4.4vw, 3.75rem);
+  font-size: clamp(2.125rem, 3.3vw, 3.25rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1;
@@ -351,7 +366,299 @@ section p + p {
 }
 
 .button:hover {
-  background: #2c3879;
+  background: var(--button-hover);
+}
+
+/* A verdict has a shape, not only a word. */
+.sign {
+  width: 0.82em;
+  height: 0.82em;
+  margin-right: 0.28em;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+  vertical-align: -0.06em;
+}
+
+.picker .sign {
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-right: 0.1rem;
+  vertical-align: -0.15rem;
+}
+
+.tip {
+  padding: 0.75rem 1rem;
+  background: var(--hover);
+}
+
+/* The satellite passes */
+.timeline {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.card .timeline h3 {
+  margin: 0;
+}
+
+.timeline p + p {
+  margin: 0;
+}
+
+.passes {
+  position: relative;
+  height: 3.25rem;
+  margin: 0.4rem 0.5rem 0;
+  border-bottom: 1px solid var(--soft-ink);
+}
+
+.pass {
+  position: absolute;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--line);
+}
+
+.pass-clear {
+  background: var(--ink);
+}
+
+.pass[data-chosen] {
+  width: 6px;
+  margin-left: -3px;
+}
+
+/* The two images that were measured: a small mark under the line. */
+.pass-used {
+  position: absolute;
+  top: 100%;
+  width: 0.8rem;
+  height: 0.55rem;
+  margin: 2px 0 0 -0.4rem;
+  background: var(--measured);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.timeline input {
+  width: 100%;
+  margin: 0.4rem 0 0;
+  accent-color: var(--ink);
+}
+
+/* A new check */
+.skip {
+  position: absolute;
+  z-index: 9;
+  top: 0;
+  left: 0;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-110%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
+}
+
+.plain,
+.search button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.plain {
+  margin-top: 0.75rem;
+}
+
+button.button {
+  border: 0;
+  font: 700 1rem/1.6 var(--evidence);
+  cursor: pointer;
+}
+
+button.button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.new form,
+.place form {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.new form > label {
+  font-weight: 700;
+}
+
+textarea,
+.place input:not([type="radio"]) {
+  border: 1px solid var(--soft-ink);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.new textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border-width: 0 0 0 0.6rem;
+  border-color: var(--claimed);
+  background: var(--hover);
+  font: 500 clamp(1.375rem, 2vw, 1.75rem) / 1.35 var(--words);
+  resize: vertical;
+}
+
+.new textarea::placeholder {
+  color: var(--soft-ink);
+}
+
+.new h2 {
+  margin: 2.5rem 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.examples {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.examples li {
+  border-top: 1px solid var(--line);
+}
+
+.examples button {
+  width: 100%;
+  padding: 0.65rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.examples button:hover {
+  background: var(--hover);
+}
+
+.problem {
+  padding-left: 0.75rem;
+  border-left: 0.3rem solid var(--ink);
+  font-weight: 700;
+}
+
+.place {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.place h2 {
+  margin: 0;
+}
+
+.place fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.place legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.choice input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.2rem 0 0;
+  accent-color: var(--ink);
+}
+
+.choice small {
+  display: block;
+  color: var(--soft-ink);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.dates label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.dates input,
+.search input {
+  padding: 0.45rem 0.6rem;
+}
+
+.place .search {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.search label {
+  grid-column: 1 / -1;
+}
+
+.search input {
+  width: 100%;
+}
+
+.working ol {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  padding-left: 1.4rem;
+}
+
+.working li {
+  color: var(--soft-ink);
+}
+
+.working li[data-state="now"] {
+  color: inherit;
+  font-weight: 700;
+}
+
+.working li[data-state="done"]::marker {
+  content: "✓ ";
 }
 
 /* The map */
@@ -360,7 +667,7 @@ section p + p {
   flex: 1;
   overflow: hidden;
   min-height: 0;
-  background: var(--ink);
+  background: var(--navy);
 }
 
 .stage-map {
@@ -410,7 +717,7 @@ section p + p {
   height: 3rem;
   border-radius: 50%;
   background: #fff;
-  color: var(--ink);
+  color: var(--navy);
   place-items: center;
   transform: translateY(-50%);
 }
@@ -421,6 +728,7 @@ section p + p {
   top: 1rem;
   padding: 0.3rem 0.6rem;
   background: #fff;
+  color: var(--navy);
   font-size: 0.875rem;
   line-height: 1.3;
   pointer-events: none;
@@ -443,7 +751,7 @@ section p + p {
 
 .chip-claimed {
   background: var(--claimed);
-  color: var(--ink);
+  color: var(--navy);
 }
 
 .chip-measured {
@@ -458,6 +766,7 @@ section p + p {
   left: 50%;
   display: flex;
   background: #fff;
+  color: var(--navy);
   font-size: 0.9375rem;
   white-space: nowrap;
   transform: translateX(-50%);
@@ -479,13 +788,82 @@ section p + p {
   cursor: pointer;
 }
 
+.views {
+  position: absolute;
+  z-index: 4;
+  bottom: 2rem;
+  left: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  max-width: min(27rem, calc(100% - 2rem));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  color: var(--navy);
+  font-size: 0.875rem;
+}
+
+.views label {
+  position: relative;
+  cursor: pointer;
+}
+
+.views input {
+  position: absolute;
+  opacity: 0;
+}
+
+.views label span {
+  display: block;
+  padding: 0.45rem 0.8rem;
+}
+
+.views input:checked + span {
+  background: var(--navy);
+  color: #fff;
+}
+
+.views input:focus-visible + span {
+  outline: 3px solid var(--claimed);
+}
+
+.views p {
+  flex-basis: 100%;
+  padding: 0.5rem 0.8rem;
+  line-height: 1.45;
+}
+
+/* The area that a user marks. The map moves below it. */
+.aim {
+  position: absolute;
+  z-index: 3;
+  inset: 20%;
+  border: 3px solid var(--claimed);
+  box-shadow: 0 0 0 100vmax rgb(29 38 87 / 35%);
+  pointer-events: none;
+}
+
+.aim p {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-top: 0.5rem;
+  padding: 0.2rem 0.55rem;
+  background: var(--claimed);
+  color: var(--navy);
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
 .map-credit {
   position: absolute;
   z-index: 2;
   right: 0;
   bottom: 0;
   padding: 0.1rem 0.5rem;
-  background: rgb(241 244 240 / 88%);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
   font-size: 0.6875rem;
   line-height: 1.5;
 }
@@ -534,7 +912,7 @@ section p + p {
 }
 
 .picker button:hover {
-  background: #dfe6da;
+  background: var(--hover);
 }
 
 .picker button[aria-pressed="true"] {
@@ -585,6 +963,17 @@ section p + p {
   .day {
     top: 0.6rem;
     font-size: 0.8125rem;
+  }
+
+  .views {
+    left: 0.6rem;
+    max-width: calc(100% - 1.2rem);
+    font-size: 0.75rem;
+  }
+
+  .views label span,
+  .views p {
+    padding: 0.3rem 0.55rem;
   }
 
   .day-before {

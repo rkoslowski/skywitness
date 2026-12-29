@@ -4,7 +4,7 @@ It has no accounts and no limits, so do not open it to the internet as it is.
 """
 
 import logging
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from typing import Annotated, Any
 from uuid import UUID
@@ -12,10 +12,10 @@ from uuid import UUID
 import psycopg
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
-from skywitness.card import card
+from skywitness import website
 from skywitness.graph import Checks, open_checks
 from skywitness.imagery.picture import picture_path
 
@@ -71,10 +71,8 @@ class Confirmation(BaseModel):
 
 
 def _shown(check: Record) -> Record:
-    """Without the model calls and file paths, which are for the owner of the server."""
-    shown = {k: check[k] for k in ("id", "status", "text", "question", "result") if k in check}
-    if check["status"] == "done" and "measurement" in check:
-        shown["card"] = card(check)
+    shown = website.shown(check)
+    if "card" in shown:
         shown["card"]["pictures"] = {
             name: f"/checks/{check['id']}/pictures/{name}" for name in ("before", "after")
         }
@@ -122,3 +120,43 @@ def picture(run: UUID, name: str) -> FileResponse:
     if not path.exists():
         raise HTTPException(404, "No such picture.")
     return FileResponse(path, media_type="image/jpeg")
+
+
+def _made(run: UUID, checks: Checks, make: Callable[[Record], Any]) -> Any:
+    try:
+        return make(checks.get(str(run)))
+    except (KeyError, FileNotFoundError):
+        raise HTTPException(404, "There is no map for this check.") from None
+
+
+@app.get("/checks/{run}/map")
+def show_map(run: UUID, checks: Saved) -> Record:
+    """Where the pictures of the map lie. The first call makes them, which takes a while."""
+    return _made(run, checks, website.drawn_map)
+
+
+@app.get("/checks/{run}/map/{name}")
+def map_picture(run: UUID, name: str) -> FileResponse:
+    if (path := website.map_file(str(run), name)) is None:
+        raise HTTPException(404, "No such picture.")
+    return FileResponse(path)
+
+
+@app.get("/checks/{run}/timeline")
+def show_timeline(run: UUID, checks: Saved) -> list[Record]:
+    """Every satellite pass around the two images, and how much of the place it shows."""
+    return _made(run, checks, website.timeline)
+
+
+@app.get("/", include_in_schema=False)
+def site() -> HTMLResponse:
+    return HTMLResponse(website.page())
+
+
+@app.get("/{path:path}", include_in_schema=False)
+def site_file(path: str) -> FileResponse:
+    root = website.folder().resolve()
+    file = (root / path).resolve()
+    if not file.is_relative_to(root) or not file.is_file():
+        raise HTTPException(404, "No such page.")
+    return FileResponse(file)

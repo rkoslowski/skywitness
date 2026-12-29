@@ -5,7 +5,7 @@
  "marked": "540 hectares",
  "origin": "We wrote this claim for the demo.",
  "source": null,
- "checked_on": "2026-12-28",
+ "checked_on": "2026-12-29",
  "result": {
   "outcome": "supported",
   "reason": "matches",
@@ -22,18 +22,8 @@
   "dried_up": false,
   "lasted_days": null,
   "names_cause": false,
+  "start_given": false,
   "region": false
- },
- "place": {
-  "name": "marked by hand",
-  "bbox": [
-   22.6299,
-   37.8461,
-   22.7283,
-   37.9085
-  ],
-  "kind": "marked",
-  "source": "user"
  },
  "card": {
   "verdict": {
@@ -114,10 +104,16 @@
    "high": 0.39,
    "relative": true
   },
-  "code_version": "0.1.0+7cbac99",
+  "code_version": "0.1.0",
   "credits": [
    "Contains modified Copernicus Sentinel data 2024"
   ]
+ },
+ "size": {
+  "unit": "ha",
+  "best": 481.24,
+  "low": 400.32,
+  "high": 594.84
  },
  "pictures": {
   "corners": [
@@ -154,10 +150,158 @@
    37.89515
   ]
  },
- "size": {
-  "unit": "ha",
-  "best": 481.24,
-  "low": 400.32,
-  "high": 594.84
- }
+ "timeline": [
+  {
+   "day": "2024-05-29",
+   "visible_share": 0.8
+  },
+  {
+   "day": "2024-06-01",
+   "visible_share": 0.99
+  },
+  {
+   "day": "2024-06-03",
+   "visible_share": 0.0
+  },
+  {
+   "day": "2024-06-06",
+   "visible_share": 0.11
+  },
+  {
+   "day": "2024-06-08",
+   "visible_share": 0.99
+  },
+  {
+   "day": "2024-06-11",
+   "visible_share": 0.94
+  },
+  {
+   "day": "2024-06-13",
+   "visible_share": 0.63
+  },
+  {
+   "day": "2024-06-16",
+   "visible_share": 0.94
+  },
+  {
+   "day": "2024-06-18",
+   "visible_share": 0.99
+  },
+  {
+   "day": "2024-06-21",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2024-06-23",
+   "visible_share": 0.98
+  },
+  {
+   "day": "2024-06-26",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2024-06-28",
+   "visible_share": 0.93
+  },
+  {
+   "day": "2024-07-01",
+   "visible_share": 0.46
+  },
+  {
+   "day": "2024-07-03",
+   "visible_share": 0.63
+  },
+  {
+   "day": "2024-07-06",
+   "visible_share": 0.98
+  },
+  {
+   "day": "2024-07-08",
+   "visible_share": 0.98
+  },
+  {
+   "day": "2024-07-11",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2024-07-13",
+   "visible_share": 0.97
+  },
+  {
+   "day": "2024-07-16",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2024-07-18",
+   "visible_share": 0.97
+  },
+  {
+   "day": "2024-07-21",
+   "visible_share": 0.99
+  },
+  {
+   "day": "2024-07-23",
+   "visible_share": 0.98
+  },
+  {
+   "day": "2024-07-26",
+   "visible_share": 0.73
+  },
+  {
+   "day": "2024-07-28",
+   "visible_share": 0.98
+  },
+  {
+   "day": "2024-07-31",
+   "visible_share": 0.8
+  },
+  {
+   "day": "2024-08-02",
+   "visible_share": 0.97
+  },
+  {
+   "day": "2024-08-05",
+   "visible_share": 0.97
+  },
+  {
+   "day": "2024-08-07",
+   "visible_share": 0.98
+  },
+  {
+   "day": "2024-08-10",
+   "visible_share": 0.96
+  },
+  {
+   "day": "2024-08-12",
+   "visible_share": 0.99
+  },
+  {
+   "day": "2024-08-15",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2024-08-17",
+   "visible_share": 0.98
+  },
+  {
+   "day": "2024-08-20",
+   "visible_share": 0.29
+  },
+  {
+   "day": "2024-08-22",
+   "visible_share": 0.89
+  },
+  {
+   "day": "2024-08-25",
+   "visible_share": 1.0
+  },
+  {
+   "day": "2024-08-27",
+   "visible_share": 0.94
+  },
+  {
+   "day": "2024-09-01",
+   "visible_share": 0.25
+  }
+ ]
 }

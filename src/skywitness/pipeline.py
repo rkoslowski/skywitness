@@ -16,7 +16,7 @@ from pystac import Item
 from rasterio.enums import Resampling
 from rasterio.warp import reproject
 
-from skywitness import llm
+from skywitness import llm, progress
 from skywitness.claims.checkability import (
     LAKE_KINDS,
     check_claim_and_place,
@@ -35,11 +35,13 @@ from skywitness.claims.scope import (
     names_cause,
     names_only_the_end,
 )
+from skywitness.claims.tips import TIPS
 from skywitness.imagery.forest_map import VERSION, read_grid
 from skywitness.imagery.offset import STORED_OFFSET
 from skywitness.imagery.picture import save_picture
 from skywitness.imagery.search import Bbox, acquired, middle
 from skywitness.imagery.select import NoClearPass, closest_clear_pass, nearest_clear_pass
+from skywitness.imagery.webmap import map_folder, save_mask
 from skywitness.imagery.window import MIN_VISIBLE_SHARE, Window, make_grid
 from skywitness.measure import forest, water, wildfire
 from skywitness.verdict.explain import explain, is_cut_off
@@ -405,12 +407,31 @@ def choose(claim: Record, first: Record, second: Record) -> Record:
     return second | {"first_look": look}
 
 
+def drawn_pixels(claim: Record, images: Images, patch: np.ndarray | None) -> np.ndarray:
+    """The same pixels that the measurement counted, for the map. `patch` is the measured fire."""
+    before, after = images.before, images.after
+    seen = before.clear & after.clear
+    if claim["type"] == "wildfire":
+        if patch is None:
+            return np.zeros_like(seen)
+        fall = wildfire.index_fall(before, after, wildfire.METHOD)
+        return patch & seen & ~before.water & (fall >= wildfire.METHOD.burnt)
+    if claim["type"] == "forest_loss":
+        assert images.tree_cover is not None
+        windows = [before, *(window for _, window in images.between), after]
+        return seen & forest.lost_pixels(windows, images.tree_cover, forest.METHOD.lost)
+    was, now = (water.water_index(window) > water.WATER_NDWI for window in (before, after))
+    return seen & was & ~now
+
+
 def measure(claim: Record, place: Record, run: str) -> Record:
     """Find images from before and after, and measure the change between them."""
+    progress.tell("finding images")
     try:
         images = find_images(claim, place)
     except NoClearPass as error:
         return no_image(error)
+    progress.tell("measuring")
     images, measurement, patch = measure_whole(claim, place, images)
     if may_look_again(claim, measurement):
         try:
@@ -426,6 +447,7 @@ def measure(claim: Record, place: Record, run: str) -> Record:
         "before": save_picture(images.before, images.bands, run, "before"),
         "after": save_picture(images.after, images.bands, run, "after", patch),
     }
+    save_mask(drawn_pixels(claim, images, patch), map_folder(run) / "mask.npz")
     return {"measurement": measurement | {"pictures": pictures}}
 
 
@@ -441,6 +463,7 @@ def _measured(claim: Record, measurement: Record) -> Measured:
 
 def judge(claim: Record, measurement: Record) -> Record:
     """Apply the rules of SPEC section 6."""
+    progress.tell("deciding")
     region = claim.get("region", False)
     measured = _measured(claim, measurement)
     if claim.get("type") == "forest_loss":
@@ -477,11 +500,13 @@ def word(claim: Record, verdict: Record, measurement: Record) -> Record:
 
 
 def outcome(state: Record) -> Record:
-    """The end of a run: a verdict, or the reason why there is none."""
+    """The end of a run: a verdict, or the reason why there is none, and a tip if one can help."""
     if stop := state.get("stop"):
-        return {"outcome": stop["outcome"], "reason": stop["reason"], "text": stop["message"]}
-    return {
-        "outcome": state["verdict"]["outcome"],
-        "reason": state["verdict"]["reason"],
-        "text": state["explanation"]["text"],
-    }
+        end = {"outcome": stop["outcome"], "reason": stop["reason"], "text": stop["message"]}
+    else:
+        verdict = state["verdict"]
+        end = {"outcome": verdict["outcome"], "reason": verdict["reason"]}
+        end["text"] = state["explanation"]["text"]
+    if tip := TIPS.get(end["reason"]):
+        end["tip"] = tip
+    return end

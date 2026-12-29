@@ -1,23 +1,7 @@
-import { type Check, longDay, OUTCOMES, type Scene, withLongDays } from "./checks";
+import { type Check, longDay, OUTCOMES, percent, type Result, type Scene, viewer, withLongDays } from "./checks";
 import { Ruler } from "./Ruler";
-
-const percent = (share: number) => `${Math.floor(share * 100)}%`;
-
-/** The same place and day in the free image viewer of the Copernicus programme. */
-function viewer(check: Check, scene: Scene): string {
-  const [lng, lat] = check.pictures.middle;
-  const query = new URLSearchParams({
-    zoom: "12",
-    lat: String(lat),
-    lng: String(lng),
-    themeId: "DEFAULT-THEME",
-    datasetId: "S2_L2A_CDAS",
-    fromTime: `${scene.day}T00:00:00.000Z`,
-    toTime: `${scene.day}T23:59:59.999Z`,
-    layerId: "1_TRUE_COLOR",
-  });
-  return `https://browser.dataspace.copernicus.eu/?${query}`;
-}
+import { Sign } from "./Sign";
+import { Timeline } from "./Timeline";
 
 function SceneRow({ name, check, scene }: { name: string; check: Check; scene: Scene }) {
   return (
@@ -26,11 +10,33 @@ function SceneRow({ name, check, scene }: { name: string; check: Check; scene: S
       <td>{longDay(scene.day)}</td>
       <td>{percent(scene.visible_share)} visible</td>
       <td>
-        <a href={viewer(check, scene)} target="_blank" rel="noreferrer">
+        <a href={viewer(check, scene.day)} target="_blank" rel="noreferrer">
           Open image<span className="unseen"> from {longDay(scene.day)} in the Copernicus Browser</span>
         </a>
       </td>
     </tr>
+  );
+}
+
+function Tip({ text }: { text: string }) {
+  return (
+    <p className="tip">
+      <strong>What you can try.</strong> {text}
+    </p>
+  );
+}
+
+/** For a claim that was not measured. */
+export function StoppedCard({ result }: { result: Result }) {
+  return (
+    <article className="card" aria-label="Result">
+      <h2 className="verdict">
+        <Sign outcome={result.outcome} />
+        {OUTCOMES[result.outcome]}
+      </h2>
+      <p>{withLongDays(result.text)}</p>
+      {result.tip && <Tip text={result.tip} />}
+    </article>
   );
 }
 
@@ -42,10 +48,14 @@ export function EvidenceCard({ check }: { check: Check }) {
   const scenes = [...card.before.links, ...card.between.flatMap((s) => s.links), ...card.after.links];
   return (
     <article className="card" aria-label="Evidence">
-      <h2 className="verdict">{OUTCOMES[outcome]}</h2>
+      <h2 className="verdict">
+        <Sign outcome={outcome} />
+        {OUTCOMES[outcome]}
+      </h2>
       {confidence && <p className="confidence">with {confidence} confidence</p>}
       <Ruler check={check} />
       <p>{explanation}</p>
+      {check.result.tip && <Tip text={check.result.tip} />}
 
       <table className="scenes">
         <caption>The satellite images</caption>
@@ -65,6 +75,8 @@ export function EvidenceCard({ check }: { check: Check }) {
         {percent(card.visible_share)} of the searched area is visible in both images.
         {card.first_look && " The first look was not enough to decide, so a newer image was used too."}
       </p>
+
+      <Timeline check={check} />
 
       <h3>What this does not show</h3>
       <p>
@@ -86,9 +98,9 @@ export function EvidenceCard({ check }: { check: Check }) {
               .map(([key, value]) => (key === "name" ? value : `${key.replaceAll("_", " ")} ${value}`))
               .join(", ")}
           </dd>
-          <dt>Checked</dt>
+          <dt>{check.checked_on ? "Checked" : "Program"}</dt>
           <dd>
-            {longDay(check.checked_on)}, code version {card.code_version}
+            {check.checked_on && `${longDay(check.checked_on)}, `}code version {card.code_version}
           </dd>
           <dt>Scenes</dt>
           <dd>
