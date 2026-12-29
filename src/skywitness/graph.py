@@ -28,6 +28,7 @@ from skywitness.claims.places import (
     find_places,
     named_place,
 )
+from skywitness.reports import Reports, ReportsHere, ReportsInDatabase
 
 Record = dict[str, Any]
 DEFAULT_DATABASE = "postgresql://skywitness@127.0.0.1:5433/skywitness"
@@ -182,7 +183,13 @@ class RunningInDatabase:
 class Checks:
     """Start a check, answer its question, and look it up again. Each check has an id."""
 
-    def __init__(self, saver: BaseCheckpointSaver, running: Running | None = None) -> None:
+    def __init__(
+        self,
+        saver: BaseCheckpointSaver,
+        running: Running | None = None,
+        reports: Reports | None = None,
+    ) -> None:
+        self._reports = reports or ReportsHere()
         self._saver, self._running = saver, running or RunningHere()
         graph = StateGraph(State)
         graph.add_node("read", _read)
@@ -246,6 +253,16 @@ class Checks:
         newest = sorted(begun, key=lambda run: begun[run], reverse=True)
         return [self.get(run) | {"begun": begun[run]} for run in newest]
 
+    def report(self, run: str, text: str) -> None:
+        """Keep what someone thinks is wrong. It never changes the check itself."""
+        if self._saved(run)["status"] != "done":
+            raise ValueError("This check has no result yet.")
+        self._reports.add(run, text)
+
+    def reports(self) -> list[Record]:
+        """Newest first."""
+        return self._reports.newest()
+
     def _saved(self, run: str) -> Record:
         snapshot = self._graph.get_state(_config(run))
         if not snapshot.values:
@@ -279,7 +296,7 @@ def open_checks() -> Iterator[Checks]:
         pool.wait(DATABASE_WAIT_S)
         saver = PostgresSaver(pool)
         saver.setup()
-        yield Checks(saver, RunningInDatabase(url, pool))
+        yield Checks(saver, RunningInDatabase(url, pool), ReportsInDatabase(pool))
 
 
 def unsaved_checks() -> Checks:

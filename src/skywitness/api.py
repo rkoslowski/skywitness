@@ -57,6 +57,11 @@ class NewCheck(BaseModel):
     text: str = Field(min_length=10, max_length=1000)
 
 
+class Report(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    text: str = Field(min_length=1, max_length=2000)
+
+
 class Confirmation(BaseModel):
     """Give `place` (a position in the list), `bbox` (marked by hand) or `search` (a new name).
 
@@ -116,6 +121,18 @@ def resume(run: UUID, checks: Saved) -> Record:
         return _shown(checks.resume(str(run)))
     except KeyError:
         raise HTTPException(404, "No such check.") from None
+
+
+@app.post("/checks/{run}/reports", status_code=201)
+def report(run: UUID, wrong: Report, checks: Saved) -> Record:
+    """Say that a result is wrong. A person reads it: `skywitness reports` lists them."""
+    try:
+        checks.report(str(run), wrong.text)
+    except KeyError:
+        raise HTTPException(404, "No such check.") from None
+    except ValueError as error:
+        raise HTTPException(409, str(error)) from None
+    return {}
 
 
 @app.get("/checks/{run}/pictures/{name}")

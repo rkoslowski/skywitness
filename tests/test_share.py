@@ -2,17 +2,20 @@
 
 import json
 from collections.abc import Iterator
+from contextlib import nullcontext
 from io import BytesIO
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 from langgraph.checkpoint.memory import InMemorySaver
 from PIL import Image
 
-from skywitness import api, card, graph, pipeline, shared, website
+from skywitness import api, card, cli, graph, pipeline, shared, website
 from skywitness.graph import Checks, open_checks
+from skywitness.imagery.webmap import save_mask
 from tests.test_graph import CATALONIA, CLAIM, MEASURED, outside_world  # noqa: F401  a fixture
 
 WAR = "The missile attack burned 200 hectares near Paüls in July 2025."
@@ -94,12 +97,12 @@ def test_a_check_says_when_it_ended(client: TestClient) -> None:
 
 def test_the_title_starts_with_the_verdict(client: TestClient) -> None:
     waiting = client.post("/checks", json={"text": CLAIM}).json()
-    assert waiting["title"] == CLAIM
+    assert waiting["title"] == f"Not checked yet: {CLAIM}"
     assert client.get(f"/checks/{checked(client)}").json()["title"] == f"Contradicted: {CLAIM}"
 
 
 def test_a_check_has_a_page_that_other_sites_can_preview(client: TestClient) -> None:
-    run = checked(client)
+    run = painted(checked(client))
     page = client.get(f"/check/{run}")
     assert page.status_code == 200 and "data-live" in page.text
     assert f"<title>Contradicted: {CLAIM}</title>" in page.text
@@ -124,6 +127,16 @@ def test_only_a_measured_check_has_a_preview(client: TestClient) -> None:
     for run in (waiting, checked(client, WAR)):
         page = client.get(f"/check/{run}")
         assert page.status_code == 200 and "og:" not in page.text
+
+
+def test_a_check_without_a_saved_map_promises_no_picture(client: TestClient) -> None:
+    """Such as those from before milestone 6."""
+    run = checked(client)
+    assert client.get(f"/checks/{run}/preview.jpg").status_code == 404
+    page = client.get(f"/check/{run}").text
+    assert "og:title" in page and "og:image" not in page and "summary_large_image" not in page
+    save_mask(np.ones((2, 3), bool), website.map_folder(run) / "mask.npz")
+    assert "og:image" in client.get(f"/check/{run}").text  # the map is drawn when it is needed
 
 
 def test_the_page_of_an_unknown_check_is_not_found(client: TestClient) -> None:
@@ -282,3 +295,66 @@ def test_long_text_is_wrapped_and_visibly_cut() -> None:
     endless = sheet.wrap("x" * 200, shared.WORDS, 30, 300)  # such as a scene id
     assert "".join(endless) == "x" * 200
     assert all(shared.length(line, shared.WORDS, 30) <= 300 for line in endless)
+
+
+# "This result is wrong"
+
+WRONG = "The fire went on until 9 August, but the image is from 2 August."
+
+
+def test_a_wrong_result_can_be_reported(client: TestClient) -> None:
+    run = checked(client)
+    before = client.get(f"/checks/{run}").json()
+    sent = client.post(f"/checks/{run}/reports", json={"text": f"  {WRONG} "})
+    assert sent.status_code == 201
+    assert client.get(f"/checks/{run}").json() == before  # nobody but a person acts on it
+    checks = api.app.dependency_overrides[api._checks]()
+    (report,) = checks.reports()
+    assert (report["run"], report["text"]) == (run, WRONG)
+    assert report["sent"].startswith("20")
+
+
+def test_reports_are_not_public(client: TestClient) -> None:
+    run = checked(client)
+    client.post(f"/checks/{run}/reports", json={"text": WRONG})
+    assert client.get(f"/checks/{run}/reports").status_code == 404
+    assert WRONG not in client.get(f"/checks/{run}").text + client.get("/checks").text
+
+
+def test_only_a_finished_check_can_be_reported(client: TestClient) -> None:
+    waiting = client.post("/checks", json={"text": CLAIM}).json()["id"]
+    assert client.post(f"/checks/{waiting}/reports", json={"text": WRONG}).status_code == 409
+    assert client.post(f"/checks/{NOBODY}/reports", json={"text": WRONG}).status_code == 404
+    declined = checked(client, WAR)  # a claim can be declined wrongly
+    assert client.post(f"/checks/{declined}/reports", json={"text": WRONG}).status_code == 201
+    for text in ("", "    ", "x" * 2001):
+        assert client.post(f"/checks/{declined}/reports", json={"text": text}).status_code == 422
+
+
+def test_reports_are_read_on_the_command_line(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    checks = api.app.dependency_overrides[api._checks]()
+    monkeypatch.setattr(graph, "open_checks", lambda: nullcontext(checks))
+    monkeypatch.setattr("sys.argv", ["skywitness", "reports"])
+    cli.main()
+    assert "No reports" in capsys.readouterr().out
+    run = checked(client, f"{CLAIM}\x1b[2J")
+    # Anybody can write a report or a claim, so they must not control the terminal of the reader.
+    client.post(f"/checks/{run}/reports", json={"text": f"{WRONG}\x1b[2J\nSecond line"})
+    cli.main()
+    printed = capsys.readouterr().out
+    for part in (WRONG, "Second line", run, f"Contradicted: {CLAIM}"):
+        assert part in printed
+    assert "\x1b" not in printed
+
+
+@pytest.mark.db
+def test_reports_are_kept_in_the_database() -> None:
+    with open_checks() as checks:
+        run = checks.confirm(checks.start(CLAIM)["id"], {"place": 0})["id"]
+        checks.report(run, "first")
+        checks.report(run, "second")
+    with open_checks() as checks:  # opening it again keeps what is there
+        assert [report["text"] for report in checks.reports()] == ["second", "first"]
+        assert checks.reports()[0]["run"] == run

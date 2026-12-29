@@ -14,7 +14,7 @@ from threading import Lock
 from typing import Any
 
 from skywitness import pipeline, progress, shared
-from skywitness.card import OUTCOMES, card, with_long_days
+from skywitness.card import card, title, with_long_days
 from skywitness.claims.numbers import size_text
 from skywitness.imagery.timeline import clear_days
 from skywitness.imagery.webmap import FILES, QUICK_M, load_mask, make_map, map_folder
@@ -30,13 +30,6 @@ def folder() -> Path:
     """The built website. The README shows how to build it."""
     here = Path(__file__).parents[2] / "web" / "dist"
     return Path(os.environ.get("SKYWITNESS_WEB") or here)
-
-
-def title(check: Record) -> str:
-    """The verdict comes first, so that a link never spreads a wrong claim as if it were true."""
-    if check["status"] != "done":
-        return check["text"]
-    return f"{OUTCOMES[check['result']['outcome']]}: {check['text']}"
 
 
 def page(name: str | None = None, preview: str = "") -> str:
@@ -68,14 +61,20 @@ def check_page(check: Record, server: str) -> str:
         "og:title": title(check),
         "og:description": text,
         "og:url": f"{server}check/{check['id']}",
+    }
+    images = {
         "og:image": f"{server}checks/{check['id']}/preview.jpg",
         "og:image:width": shared.PREVIEW_PX[0],
         "og:image:height": shared.PREVIEW_PX[1],
         "og:image:alt": f"Satellite images from before and after. {title(check)}",
     }
+    drawable = any((map_folder(check["id"]) / name).exists() for name in ("map.json", "mask.npz"))
+    if drawable:
+        tags |= images
     lines = [f'<meta property="{name}" content="{escape(str(v))}" />' for name, v in tags.items()]
     lines.append(f'<meta name="description" content="{escape(text)}" />')
-    lines.append('<meta name="twitter:card" content="summary_large_image" />')
+    if drawable:
+        lines.append('<meta name="twitter:card" content="summary_large_image" />')
     return page(title(check), "\n    ".join(lines))
 
 

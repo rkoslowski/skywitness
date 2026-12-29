@@ -372,6 +372,27 @@ summary {
   gap: 0.75rem;
 }
 
+.report {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  margin-top: 1.5rem;
+}
+
+.report label {
+  font-weight: 700;
+}
+
+.report textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  resize: vertical;
+}
+
+.report p {
+  margin: 0;
+}
+
 .printed {
   display: none;
 }
@@ -1161,6 +1182,7 @@ textarea,
   .map-column,
   .timeline,
   .actions,
+  .report,
   .tip,
   .share .small,
   .share > p:first-of-type,

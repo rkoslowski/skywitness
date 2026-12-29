@@ -40,6 +40,13 @@ WITHIN_THE_PERIOD = (
 )
 
 
+def title(check: Record) -> str:
+    """The verdict comes first, so that a link never spreads a wrong claim as if it were true."""
+    if check["status"] != "done":
+        return f"Not checked yet: {check['text']}"
+    return f"{OUTCOMES[check['result']['outcome']]}: {check['text']}"
+
+
 def with_long_days(text: str) -> str:
     """ "2025-06-28" becomes "28 June 2025"."""
 

@@ -77,13 +77,31 @@ export const page = (id: string) => `check/${id}`;
 export const look = (id: string) => ask<Answer>(`checks/${id}`);
 export const confirm = (id: string, answer: Confirmation) => ask<Answer>(`checks/${id}/confirm`, answer);
 export const resume = (id: string) => ask<Answer>(`checks/${id}/resume`, {});
+export const report = (id: string, text: string) => ask<object>(`checks/${id}/reports`, { text });
 export const timeline = (check: Check) => ask<Pass[]>(check.folder.replace(/map$/, "timeline"));
+
+/** Without a map, the evidence is still complete, so show it for the searched area. */
+function withoutMap(card: Card): Pictures {
+  const [west, south, east, north] = card.place.searched;
+  return {
+    corners: [
+      [west, north],
+      [east, north],
+      [east, south],
+      [west, south],
+    ],
+    size_px: [1000, 1000],
+    drawn_ha: 0,
+    middle: [(west + east) / 2, (south + north) / 2],
+    area: card.place.searched,
+  };
+}
 
 /** Draws the map of a finished check. Undefined if nothing was measured. */
 export async function finished(answer: Answer): Promise<Check | undefined> {
   const { id, text, marked, result, claim, size, card } = answer;
   if (!result || !claim || !size || !card) return undefined;
-  const pictures = await ask<Pictures>(`checks/${id}/map`);
+  const pictures = await ask<Pictures>(`checks/${id}/map`).catch(() => null);
   return {
     id,
     slug: id,
@@ -98,7 +116,8 @@ export async function finished(answer: Answer): Promise<Check | undefined> {
     claim,
     size,
     card,
-    pictures,
+    pictures: pictures ?? withoutMap(card),
+    mapless: !pictures,
     timeline: null,
   };
 }

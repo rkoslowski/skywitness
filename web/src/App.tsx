@@ -5,6 +5,7 @@ import { type Box, type Check, checks, longDay, OUTCOMES, picture } from "./chec
 import { EvidenceCard, StoppedCard } from "./EvidenceCard";
 import { MapStage } from "./MapStage";
 import { ClaimForm, PlaceForm, Working } from "./NewCheck";
+import { Report } from "./Report";
 import { useCutImages } from "./Share";
 import { Sign } from "./Sign";
 import type { Step } from "./stage";
@@ -303,11 +304,13 @@ export function App() {
                 Change the claim
               </button>
             </p>
+            <Report key={live.answer.id} id={live.answer.id} />
           </section>
         )}
         {check && (
           <div className="reveal" data-open={step === "done"} aria-live="polite">
             {step === "done" ? <EvidenceCard check={check} images={images} /> : <Progress check={check} step={step} />}
+            {step === "done" && check.id && <Report key={check.id} id={check.id} />}
           </div>
         )}
         <About />

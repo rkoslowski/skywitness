@@ -40,7 +40,7 @@ export function Share({ check }: { check: Check }) {
         <button type="button" className="button" onClick={copy}>
           Copy this text
         </button>
-        {check.id && (
+        {check.id && !check.mapless && (
           <a className="button" href={`checks/${check.id}/card.jpg`} download={`skywitness-${check.id.slice(0, 8)}.jpg`}>
             Save as image
           </a>
