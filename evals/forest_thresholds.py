@@ -174,7 +174,9 @@ def period_of(claim: Json) -> Period:
 def main() -> None:
     STORE.mkdir(parents=True, exist_ok=True)
     places = confirmed_places("forest_loss")
-    boxes = {period_of(c): pipeline.searched_box(places[c["event"]]) for c in claims()}
+    boxes = {
+        period_of(c): pipeline.searched_box(places[c["event"]], "forest_loss") for c in claims()
+    }
     needed = {
         (period[0], box, day)
         for period, box in boxes.items()

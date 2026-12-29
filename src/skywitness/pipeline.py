@@ -67,7 +67,7 @@ HA_PER_UNIT = {"ha": 1.0, "km2": 100.0, "m2": 0.0001, "acre": 0.404686}
 DRIED_UP_PERCENT = 80.0
 _DRIED_UP = re.compile(r"\b(?:dried (?:up|out)|completely dry|ran dry|run dry)\b", re.IGNORECASE)
 
-# A fire near a village rarely starts in it. A lake is where its name says.
+# A fire near a village or a lake rarely starts in it. A lake is where its name says.
 FIRE_MARGIN_KM = 10.0
 LAKE_MARGIN_KM = 0.5
 
@@ -182,16 +182,21 @@ def read_confirmation(answer: Any, places: list[Record], claim: Record, today: d
     return {"place": place | {"bbox": list(place["bbox"])}, "claim": claim | dates}
 
 
-def searched_box(place: Record) -> Bbox:
-    margin_km = LAKE_MARGIN_KM if place["kind"] in LAKE_KINDS else FIRE_MARGIN_KM
+def searched_box(place: Record, change: str) -> Bbox:
+    """The place and its surroundings. `change` is the type of the claim."""
     west, south, east, north = place["bbox"]
+    # A box marked by hand is the lake itself. A point does not say how large the lake is.
+    outlined = place["kind"] in LAKE_KINDS or (place["kind"] == "marked" and west < east)
+    margin_km = LAKE_MARGIN_KM if change == "water_loss" and outlined else FIRE_MARGIN_KM
     return widen((west, south, east, north), margin_km)
 
 
-def checks_only_a_part(place: Record, named: Record) -> bool:
+def checks_only_a_part(place: Record, named: Record, change: str) -> bool:
     """Whether the confirmed place leaves out most of the one that the claim names."""
     west, south, east, north = named["bbox"]
-    return is_only_a_part(searched_box(place), (west, south, east, north))
+    if place["kind"] == "marked":  # a lake marked in its village is the lake that is meant
+        place = place | {"kind": "place"}
+    return is_only_a_part(searched_box(place, change), (west, south, east, north))
 
 
 def gate(claim: Record, place: Record) -> Record:
@@ -224,7 +229,7 @@ class Images:
 
 def find_images(claim: Record, place: Record) -> Images:
     """The last clear images before the change and the first ones after it."""
-    bbox = searched_box(place)
+    bbox = searched_box(place, claim["type"])
     grid = make_grid(bbox, RESOLUTION_M)
     bands = PICTURE_BANDS[claim["type"]]
     start, end = date.fromisoformat(claim["start"]), date.fromisoformat(claim["end"])

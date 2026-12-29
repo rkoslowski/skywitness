@@ -83,7 +83,9 @@ def _confirm(state: State) -> Command:
     # Whoever picks a match for the name in the claim says that the claim means that place.
     elsewhere = state.get("searched", False) or confirmed["place"]["source"] == "user"
     named = state.get("named")
-    part = named is not None and pipeline.checks_only_a_part(confirmed["place"], named)
+    part = named is not None and pipeline.checks_only_a_part(
+        confirmed["place"], named, state["claim"]["type"]
+    )
     confirmed["claim"]["region"] = elsewhere and (state.get("region", False) or part)
     return Command(goto="gate", update=confirmed | {"problem": None})
 

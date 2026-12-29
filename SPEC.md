@@ -138,6 +138,8 @@ The low bound counts only visible pixels above the strict threshold. The high bo
 
 **Only the largest fire counts.** The place is widened by 10 km, because a fire "near" a village rarely starts in it. Such a large window also holds harvested fields, which look a little like burnt ground. So the window is divided into cells of 200 m. Cells with at least a quarter burnt pixels that touch each other form one patch, and only the largest patch is measured. Two separate fires in the same period are therefore not added up. The other patches are counted, so that a larger claim is not contradicted because of them, see [ADR 0024](docs/adr/0024-other-burnt-patches.md).
 
+**A lake is searched only 0.5 km around its outline,** which comes from the map or from the user's own box. Fires and forest at a lake still get the 10 km.
+
 **All forest loss around the place counts,** because clearings are often scattered. The place is widened by 10 km here too. Three things make forest sizes rough:
 
 - **Forest varies.** A dry year changes the index of a whole forest. So the usual change of the forest at that place is taken off, and a fall is measured in *spreads*: how much the forest there normally varies between two images.
