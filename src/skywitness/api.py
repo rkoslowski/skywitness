@@ -10,7 +10,7 @@ from typing import Annotated, Any
 from uuid import UUID
 
 import psycopg
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
@@ -84,6 +84,12 @@ def start(new: NewCheck, checks: Saved) -> Record:
     return _shown(checks.start(new.text))
 
 
+@app.get("/checks")
+def past(checks: Saved, limit: Annotated[int, Query(ge=1, le=1000)] = 50) -> list[Record]:
+    """Past checks, newest first."""
+    return [website.listed(check) for check in checks.past(limit)]
+
+
 @app.get("/checks/{run}")
 def show(run: UUID, checks: Saved) -> Record:
     try:
@@ -151,6 +157,20 @@ def show_timeline(run: UUID, checks: Saved) -> list[Record]:
 @app.get("/", include_in_schema=False)
 def site() -> HTMLResponse:
     return HTMLResponse(website.page())
+
+
+@app.get("/history", include_in_schema=False)
+def history() -> HTMLResponse:
+    return HTMLResponse(website.page("Skywitness: past checks"))
+
+
+@app.get("/check/{run}", include_in_schema=False)
+def check_page(run: UUID, request: Request, checks: Saved) -> HTMLResponse:
+    """The permanent address of a check."""
+    try:
+        return HTMLResponse(website.check_page(checks.get(str(run)), str(request.base_url)))
+    except KeyError:
+        return HTMLResponse(website.page("Skywitness: no such check"), 404)
 
 
 @app.get("/{path:path}", include_in_schema=False)

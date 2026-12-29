@@ -183,7 +183,7 @@ class Checks:
     """Start a check, answer its question, and look it up again. Each check has an id."""
 
     def __init__(self, saver: BaseCheckpointSaver, running: Running | None = None) -> None:
-        self._running = running or RunningHere()
+        self._saver, self._running = saver, running or RunningHere()
         graph = StateGraph(State)
         graph.add_node("read", _read)
         graph.add_node("locate", _locate)
@@ -235,11 +235,22 @@ class Checks:
             record["status"] = "running"
         return record
 
+    def past(self, limit: int) -> list[Record]:
+        """The newest checks, newest first. `begun` is when each one was started."""
+        # Every check has exactly one step of this kind, the first one. So no second list is needed.
+        first = self._saver.list(None, filter={"source": "input"}, limit=limit)
+        begun = {
+            step.config.get("configurable", {})["thread_id"]: step.checkpoint["ts"]
+            for step in first
+        }
+        newest = sorted(begun, key=lambda run: begun[run], reverse=True)
+        return [self.get(run) | {"begun": begun[run]} for run in newest]
+
     def _saved(self, run: str) -> Record:
         snapshot = self._graph.get_state(_config(run))
         if not snapshot.values:
             raise KeyError(run)
-        record = {"id": run, **snapshot.values}
+        record = {"id": run, "changed": snapshot.created_at, **snapshot.values}
         if snapshot.interrupts:
             return record | {"status": "waiting", "question": snapshot.interrupts[0].value}
         # Not `snapshot.next`: between two steps it is empty as well.

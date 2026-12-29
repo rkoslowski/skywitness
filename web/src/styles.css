@@ -125,6 +125,13 @@ h1 {
   font-size: 0.875rem;
 }
 
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.75rem;
+}
+
 main {
   display: grid;
   align-content: start;
@@ -481,10 +488,6 @@ main:focus {
   cursor: pointer;
 }
 
-.plain {
-  margin-top: 0.75rem;
-}
-
 button.button {
   border: 0;
   font: 700 1rem/1.6 var(--evidence);
@@ -659,6 +662,77 @@ textarea,
 
 .working li[data-state="done"]::marker {
   content: "✓ ";
+}
+
+/* Past checks */
+.history {
+  max-width: 60rem;
+  margin-inline: auto;
+}
+
+.history > header {
+  padding: 1.75rem clamp(1.25rem, 3vw, 3rem) 0;
+}
+
+.history main {
+  gap: 1.5rem;
+  justify-items: start;
+  max-width: none;
+}
+
+.history h2 {
+  margin: 0;
+}
+
+.past {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.past li {
+  border-top: 1px solid var(--line);
+}
+
+.past a {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 0.75rem 0;
+  text-decoration: none;
+}
+
+.past a:hover {
+  background: var(--hover);
+}
+
+.past img,
+.past i {
+  width: 100%;
+  height: 4.25rem;
+  object-fit: cover;
+  background: var(--hover);
+}
+
+.past strong {
+  display: -webkit-box;
+  overflow: hidden;
+  font: 500 1.125rem/1.35 var(--words);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.past small {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--soft-ink);
+  font-size: 0.875rem;
+}
+
+.past .sign {
+  margin-right: 0.1rem;
 }
 
 /* The map */
@@ -945,8 +1019,14 @@ textarea,
     display: contents;
   }
 
-  .page > header {
+  .page > header,
+  .history > header {
     padding-top: 1rem;
+  }
+
+  .past a {
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0.9rem;
   }
 
   .claim {

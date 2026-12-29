@@ -1,6 +1,6 @@
 /** Talks to the Skywitness API, if this page was served by it. The demo is only files. */
 
-import type { Box, Card, Check, Claim, Pass, Pictures, Result, Size } from "./checks";
+import type { Box, Card, Check, Claim, Outcome, Pass, Pictures, Result, Size } from "./checks";
 
 export const live = "live" in document.documentElement.dataset;
 
@@ -21,8 +21,11 @@ export type Step = "finding images" | "measuring" | "deciding";
 export interface Answer {
   id: string;
   status: "waiting" | "running" | "stopped" | "done";
+  /** the verdict and the claim */
+  title: string;
   text: string;
   marked: string | null;
+  checked_on?: string;
   question?: Question;
   step?: Step;
   area?: Box;
@@ -30,6 +33,16 @@ export interface Answer {
   claim?: Claim;
   size?: Size;
   card?: Card;
+}
+
+/** One line of the history. */
+export interface Past {
+  id: string;
+  status: Answer["status"];
+  text: string;
+  begun: string;
+  outcome?: Outcome;
+  picture: boolean;
 }
 
 export interface Confirmation {
@@ -58,6 +71,9 @@ async function ask<T>(path: string, body?: object): Promise<T> {
 }
 
 export const start = (text: string) => ask<Answer>("checks", { text });
+export const past = (limit: number) => ask<Past[]>(`checks?limit=${limit}`);
+/** The permanent address of a check. */
+export const page = (id: string) => `check/${id}`;
 export const look = (id: string) => ask<Answer>(`checks/${id}`);
 export const confirm = (id: string, answer: Confirmation) => ask<Answer>(`checks/${id}/confirm`, answer);
 export const resume = (id: string) => ask<Answer>(`checks/${id}/resume`, {});
@@ -69,14 +85,14 @@ export async function finished(answer: Answer): Promise<Check | undefined> {
   if (!result || !claim || !size || !card) return undefined;
   const pictures = await ask<Pictures>(`checks/${id}/map`);
   return {
-    slug: `check=${id}`,
+    slug: id,
     folder: `checks/${id}/map`,
     label: "Your check",
     text,
     marked,
     origin: "You entered this claim.",
     source: null,
-    checked_on: null,
+    checked_on: answer.checked_on ?? null,
     result,
     claim,
     size,

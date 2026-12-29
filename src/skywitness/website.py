@@ -1,9 +1,14 @@
-"""What the website shows of a check: the card, the map and the timeline. Both are made once."""
+"""What the website shows of a check: its page, the card, the map and the timeline.
+
+The map and the timeline are made once.
+"""
 
 import json
 import os
+import re
 from collections.abc import Callable
 from datetime import date, timedelta
+from html import escape
 from pathlib import Path
 from threading import Lock
 from typing import Any
@@ -15,7 +20,16 @@ from skywitness.imagery.timeline import clear_days
 from skywitness.imagery.webmap import FILES, QUICK_M, load_mask, make_map, map_folder
 
 Record = dict[str, Any]
+OUTCOMES = {  # as in web/src/checks.ts
+    "supported": "Supported",
+    "partly_checked": "Partly checked",
+    "contradicted": "Contradicted",
+    "cannot_tell": "Cannot tell",
+    "declined": "Declined",
+}
 AROUND_DAYS = 30  # the timeline starts this long before the first image, and ends after the last
+
+PREVIEW_PX = (1200, 630)  # the shape that chat apps and social networks ask for
 
 # One map at a time: each one downloads images. Two people who open the same check get one map.
 _drawing = Lock()
@@ -27,28 +41,84 @@ def folder() -> Path:
     return Path(os.environ.get("SKYWITNESS_WEB") or here)
 
 
-def page() -> str:
-    """The start page, marked so that it offers to check new claims."""
+def title(check: Record) -> str:
+    """The verdict comes first, so that a link never spreads a wrong claim as if it were true."""
+    if check["status"] != "done":
+        return check["text"]
+    return f"{OUTCOMES[check['result']['outcome']]}: {check['text']}"
+
+
+def with_long_days(text: str) -> str:
+    """ "2025-06-28" becomes "28 June 2025"."""
+
+    def long(found: re.Match[str]) -> str:
+        day = date.fromisoformat(found[0])
+        return f"{day.day} {day:%B %Y}"
+
+    return re.sub(r"\d{4}-\d{2}-\d{2}", long, text)
+
+
+def page(name: str | None = None, preview: str = "") -> str:
+    """The website, marked so that it offers to check new claims. `preview` is HTML."""
     file = folder() / "index.html"
     if not file.exists():
         return (
             "The website is not built. Run in the folder web: npm ci && npm run build. "
             "The API works without it, see /docs."
         )
-    return file.read_text().replace('<html lang="en"', '<html lang="en" data-live', 1)
+    html = file.read_text().replace('<html lang="en"', '<html lang="en" data-live', 1)
+    # All addresses in the page are relative, and the page of a check lies one folder deeper.
+    html = html.replace("<head>", '<head>\n    <base href="/" />', 1)
+    if name:
+        html = re.sub("<title>.*?</title>", lambda _: f"<title>{escape(name)}</title>", html)
+    if preview:
+        html = re.sub(r'<meta\s+name="description".*?/>', lambda _: preview, html, flags=re.DOTALL)
+    return html
+
+
+def check_page(check: Record, server: str) -> str:
+    """The page of one check. Other sites read its title, text and picture to show a preview."""
+    if check["status"] != "done" or "measurement" not in check:
+        return page(title(check))
+    text = with_long_days(check["result"]["text"])
+    tags = {
+        "og:type": "article",
+        "og:site_name": "Skywitness",
+        "og:title": title(check),
+        "og:description": text,
+        "og:url": f"{server}check/{check['id']}",
+        "og:image": f"{server}checks/{check['id']}/preview.jpg",
+        "og:image:width": PREVIEW_PX[0],
+        "og:image:height": PREVIEW_PX[1],
+        "og:image:alt": f"Satellite images from before and after. {title(check)}",
+    }
+    lines = [f'<meta property="{name}" content="{escape(str(v))}" />' for name, v in tags.items()]
+    lines.append(f'<meta name="description" content="{escape(text)}" />')
+    lines.append('<meta name="twitter:card" content="summary_large_image" />')
+    return page(title(check), "\n    ".join(lines))
 
 
 def shown(check: Record) -> Record:
     """Without the model calls and file paths, which are for the owner of the server."""
     names = ("id", "status", "text", "question", "result", "claim")
     view = {name: check[name] for name in names if name in check}
-    view["marked"] = size_text(check["text"])
+    view |= {"marked": size_text(check["text"]), "title": title(check)}
+    if check["status"] == "done":
+        view["checked_on"] = check["changed"][:10]
     if check["status"] == "running" and (step := progress.step(check["id"])):
         view |= {"step": step, "area": check["place"]["bbox"]}
     if check["status"] == "done" and (measured := check.get("measurement")):
         view["card"] = card(check)
         view["size"] = {name: measured[name] for name in ("unit", "best", "low", "high")}
     return view
+
+
+def listed(check: Record) -> Record:
+    """One line of the history."""
+    view = {name: check[name] for name in ("id", "status", "text", "begun")}
+    if check["status"] == "done":
+        view["outcome"] = check["result"]["outcome"]
+    return view | {"picture": map_file(check["id"], "small.webp") is not None}
 
 
 def map_file(run: str, name: str) -> Path | None:
