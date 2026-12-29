@@ -25,6 +25,7 @@ export interface Answer {
   marked: string | null;
   question?: Question;
   step?: Step;
+  area?: Box;
   result?: Result;
   claim?: Claim;
   size?: Size;

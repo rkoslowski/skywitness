@@ -1,6 +1,6 @@
 import { type FormEvent, useEffect, useState } from "react";
 import type { Answer, Confirmation, Step } from "./api";
-import { type Box, checks } from "./checks";
+import { type Box, checks, WIDEST_KM, wide_km } from "./checks";
 
 /** The empty page: a claim to type, or one to pick. */
 export function ClaimForm(props: { text: string; busy: boolean; problem?: string; onStart: (text: string) => void }) {
@@ -111,6 +111,9 @@ export function PlaceForm({ answer, aiming, aimed, onAim, onPreview, onConfirm }
                 />
                 <span>
                   {name} <small>{[found.kind.replaceAll("_", " "), ...rest].join(", ")}</small>
+                  {wide_km(found.bbox) > WIDEST_KM && (
+                    <small>The whole region: all fires inside its border are added up. This takes several minutes.</small>
+                  )}
                 </span>
               </label>
             );
@@ -125,7 +128,7 @@ export function PlaceForm({ answer, aiming, aimed, onAim, onPreview, onConfirm }
         <div className="dates">
           <label>
             Changed from
-            <input type="date" required min="2017-01-01" value={start} onChange={(e) => setStart(e.target.value)} />
+            <input type="date" required min={claim.type === "forest_loss" ? "2017-01-01" : "1985-01-01"} value={start} onChange={(e) => setStart(e.target.value)} />
           </label>
           <label>
             until

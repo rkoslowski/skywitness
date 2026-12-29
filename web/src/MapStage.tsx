@@ -1,6 +1,6 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import { type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from "react";
-import { type Box, type Check, longDay, VIEWS } from "./checks";
+import { type Box, type Check, longDay, VIEWS, WIDEST_KM } from "./checks";
 import { calm, Stage, type Step, type View } from "./stage";
 
 const STATUS: Partial<Record<Step, (check: Check) => string>> = {
@@ -12,7 +12,6 @@ const STATUS: Partial<Record<Step, (check: Check) => string>> = {
 };
 
 /** The API takes no larger area. As in claims/places.py. */
-const WIDEST_KM = 80;
 
 interface Props {
   /** Without a check, the map shows the globe or `proposed`. */

@@ -7,11 +7,11 @@ function SceneRow({ name, check, scene }: { name: string; check: Check; scene: S
   return (
     <tr>
       <th scope="row">{name}</th>
-      <td>{longDay(scene.day)}</td>
+      <td>{(scene.days ?? [scene.day]).map(longDay).join(", ")}</td>
       <td>{percent(scene.visible_share)} visible</td>
       <td>
-        <a href={viewer(check, scene.day)} target="_blank" rel="noreferrer">
-          Open image<span className="unseen"> from {longDay(scene.day)} in the Copernicus Browser</span>
+        <a href={viewer(check, scene)} target="_blank" rel="noreferrer">
+          Open image<span className="unseen"> from {longDay(scene.day)}</span>
         </a>
       </td>
     </tr>
