@@ -11,7 +11,7 @@ import psycopg
 from pystac import Item
 
 from skywitness import graph
-from skywitness.card import as_text
+from skywitness.card import as_text, title
 from skywitness.imagery.offset import STORED_OFFSET
 from skywitness.imagery.search import Bbox, acquired
 from skywitness.imagery.select import NoClearPass, nearest_clear_pass
@@ -113,6 +113,21 @@ Nothing is measured before you confirm. Choose one:
 Add --start and --end to correct the dates.""")
 
 
+def show_reports(checks: graph.Checks) -> None:
+    reports = checks.reports()
+    if not reports:
+        print("No reports of wrong results.")
+    for report in reports:
+        # Anybody can write one, so leave out what would control the terminal.
+        name, text = (
+            "".join(c for c in written if c.isprintable() or c == "\n")
+            for written in (title(checks.get(report["run"])), report["text"])
+        )
+        print(f"{report['sent'][:16].replace('T', ' ')}  {name}")
+        print(f"  skywitness show {report['run']}")
+        print("\n".join(f"  > {line}" for line in text.splitlines()) + "\n")
+
+
 def run_check(args: argparse.Namespace) -> None:
     try:
         _run_check(args)
@@ -129,6 +144,8 @@ def _run_check(args: argparse.Namespace) -> None:
                 show(checks.get(args.id))
             elif args.command == "resume":
                 show(checks.resume(args.id))
+            elif args.command == "reports":
+                show_reports(checks)
             else:
                 answer = {k: getattr(args, k) for k in ("search", "bbox", "start", "end")}
                 answer["place"] = None if args.place is None else args.place - 1
@@ -162,7 +179,9 @@ def main() -> None:
     for cmd in (confirm, show_parser, resume):
         cmd.add_argument("id")
         cmd.set_defaults(run=run_check)
-    check.set_defaults(run=run_check)
+    reports = commands.add_parser("reports", help="read what people reported as wrong")
+    for cmd in (check, reports):
+        cmd.set_defaults(run=run_check)
     cmd = commands.add_parser("measure", help="measure the burnt area of one wildfire")
     cmd.add_argument(
         "--bbox", nargs=4, type=float, required=True, metavar=("WEST", "SOUTH", "EAST", "NORTH")

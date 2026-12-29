@@ -43,7 +43,7 @@ export function useLiveCheck() {
       setLive({ phase: "reading", text });
       try {
         const answer = await api.start(text);
-        if (run === latest.current) history.replaceState(null, "", `#check=${answer.id}`);
+        if (run === latest.current) history.replaceState(null, "", api.page(answer.id));
         await follow(run, answer);
       } catch (error) {
         if (run === latest.current) setLive({ phase: "form", text, problem: why(error) });

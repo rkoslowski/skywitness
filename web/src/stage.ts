@@ -286,6 +286,9 @@ export class Stage {
       const arrived = this.before.once("moveend");
       this.before.flyTo({ ...camera, duration: 5200, curve: 1.5, essential: true });
       await arrived;
+      // A new window size, also from printing, ends the flight wherever it is.
+      const end = !stale() && this.before.cameraForBounds(view(check), { padding: this.padding(check) });
+      if (end) this.before.jumpTo(end);
     }
     const [, , mask] = await files;
     if (stale() || !mask) return;

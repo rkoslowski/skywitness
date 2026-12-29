@@ -50,6 +50,7 @@ export function MapStage({ check, step, onStep, proposed, aiming, onAimed }: Pro
 
   useEffect(() => {
     setView("natural");
+    setBroken(!stage.current); // the pictures of the last check may have been missing
     if (!check) return;
     stage.current?.show(check, onStep, calm()).catch(() => {
       setBroken(true);
@@ -101,7 +102,9 @@ export function MapStage({ check, step, onStep, proposed, aiming, onAimed }: Pro
       <div className="stage-map stage-after" ref={after} />
       {broken && (
         <p className="stage-problem">
-          The map could not be drawn in this browser. The evidence on this page is complete without it.
+          {check?.mapless
+            ? "There is no map for this check. The evidence on this page is complete without it."
+            : "The map could not be drawn in this browser. The evidence on this page is complete without it."}
         </p>
       )}
       {!broken && sliding && (

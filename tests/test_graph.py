@@ -275,7 +275,7 @@ def test_a_crash_while_measuring_can_be_resumed(monkeypatch: pytest.MonkeyPatch)
 def test_a_check_between_two_steps_is_not_done(monkeypatch: pytest.MonkeyPatch) -> None:
     """A step has ended, but the next one is not saved yet, so the state names no next step."""
     checks = Checks(InMemorySaver())
-    between = SimpleNamespace(values={"text": CLAIM}, interrupts=(), next=())
+    between = SimpleNamespace(values={"text": CLAIM}, interrupts=(), next=(), created_at="")
     monkeypatch.setattr(checks._graph, "get_state", lambda _: between)
     assert checks.get("any")["status"] == "stopped"
 

@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import * as api from "./api";
 import { type Box, type Check, checks, longDay, OUTCOMES, picture } from "./checks";
 import { EvidenceCard, StoppedCard } from "./EvidenceCard";
 import { MapStage } from "./MapStage";
 import { ClaimForm, PlaceForm, Working } from "./NewCheck";
+import { Report } from "./Report";
+import { useCutImages } from "./Share";
 import { Sign } from "./Sign";
 import type { Step } from "./stage";
 import { useLiveCheck } from "./useLiveCheck";
@@ -145,7 +148,11 @@ function About() {
 /** The saved check in the address, such as "#attabad", so that each one can be shared. */
 const saved = () => checks.find((check) => `#${check.slug}` === location.hash) ?? null;
 /** The new check in the address, so that a reload does not lose it. */
-const own = () => /^#check=([0-9a-f-]{36})$/.exec(location.hash)?.[1];
+const own = () => /^\/check\/([0-9a-f-]{36})$/.exec(location.pathname)?.[1];
+/** How that address looked before milestone 8. */
+const old = () => /^#check=([0-9a-f-]{36})$/.exec(location.hash)?.[1];
+
+const TITLE = "Skywitness: check claims against satellite images";
 
 export function App() {
   const { live, start, confirm, resume, open, reset } = useLiveCheck();
@@ -157,6 +164,8 @@ export function App() {
 
   useEffect(() => {
     const follow = () => {
+      const moved = api.live && old();
+      if (moved) return location.replace(api.page(moved));
       const id = api.live && own();
       setReplay(saved() ?? (api.live ? null : checks[0]!));
       if (id) void open(id);
@@ -166,16 +175,26 @@ export function App() {
     return () => window.removeEventListener("hashchange", follow);
   }, [open]);
 
+  useEffect(() => {
+    // Paper shows the finished card, even in the middle of the flight, and nobody can open a part of it.
+    const complete = () => {
+      flushSync(() => setStep("done"));
+      document.querySelector(".card details")?.setAttribute("open", "");
+    };
+    window.addEventListener("beforeprint", complete);
+    return () => window.removeEventListener("beforeprint", complete);
+  }, []);
+
   const choose = (next: Check) => {
     reset();
     setReplay(next);
-    history.replaceState(null, "", `#${next.slug}`);
+    history.replaceState(null, "", `./#${next.slug}`);
     window.scrollTo({ top: 0 });
   };
   const again = (text = "") => {
     reset(text);
     setReplay(null);
-    history.replaceState(null, "", location.pathname);
+    history.replaceState(null, "", "./");
     window.scrollTo({ top: 0 });
   };
 
@@ -190,8 +209,13 @@ export function App() {
     window.scrollTo({ top: 0 }); // returns a promise in some browsers, so not as the last value
   }, [live.phase]);
   const check = replay ?? (live.phase === "done" ? (live.check ?? null) : null);
+  const images = useCutImages(check);
   const reached = useCallback((next: Step) => setStep(next), []);
   const answer = "answer" in live ? live.answer : null;
+  const title = (!replay && answer?.title) || TITLE;
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
   return (
     <div className="page" data-own-check={!replay && !!answer}>
       <a className="skip" href="#result" onClick={(event) => {
@@ -203,10 +227,15 @@ export function App() {
       <header>
         <h1>Skywitness</h1>
         <p>Checks claims about fires, lakes and forests against free satellite images.</p>
-        {api.live && (replay || live.phase !== "form") && (
-          <button type="button" className="plain" onClick={() => again()}>
-            Check a new claim
-          </button>
+        {api.live && (
+          <nav className="ways">
+            {(replay || live.phase !== "form") && (
+              <button type="button" className="plain" onClick={() => again()}>
+                Check a new claim
+              </button>
+            )}
+            <a href="history">Past checks</a>
+          </nav>
         )}
       </header>
       {check && replay && <Claim {...check} />}
@@ -275,11 +304,13 @@ export function App() {
                 Change the claim
               </button>
             </p>
+            <Report key={live.answer.id} id={live.answer.id} />
           </section>
         )}
         {check && (
           <div className="reveal" data-open={step === "done"} aria-live="polite">
-            {step === "done" ? <EvidenceCard check={check} /> : <Progress check={check} step={step} />}
+            {step === "done" ? <EvidenceCard check={check} images={images} /> : <Progress check={check} step={step} />}
+            {step === "done" && check.id && <Report key={check.id} id={check.id} />}
           </div>
         )}
         <About />

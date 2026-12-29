@@ -72,6 +72,8 @@ export interface Pass {
 
 /** A check with a measurement. */
 export interface Check {
+  id?: string; // only if this server has it
+  mapless?: boolean; // measured before maps were saved, or an image server does not answer
   slug: string;
   folder: string;
   label: string;

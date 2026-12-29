@@ -6,16 +6,17 @@ It has no accounts and no limits, so do not open it to the internet as it is.
 import logging
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Annotated, Any
 from uuid import UUID
 
 import psycopg
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
 
-from skywitness import website
+from skywitness import shared, website
 from skywitness.graph import Checks, open_checks
 from skywitness.imagery.picture import picture_path
 
@@ -56,6 +57,11 @@ class NewCheck(BaseModel):
     text: str = Field(min_length=10, max_length=1000)
 
 
+class Report(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    text: str = Field(min_length=1, max_length=2000)
+
+
 class Confirmation(BaseModel):
     """Give `place` (a position in the list), `bbox` (marked by hand) or `search` (a new name).
 
@@ -82,6 +88,12 @@ def _shown(check: Record) -> Record:
 @app.post("/checks", status_code=201)
 def start(new: NewCheck, checks: Saved) -> Record:
     return _shown(checks.start(new.text))
+
+
+@app.get("/checks")
+def past(checks: Saved, limit: Annotated[int, Query(ge=1, le=1000)] = 50) -> list[Record]:
+    """Past checks, newest first."""
+    return [website.listed(check) for check in checks.past(limit)]
 
 
 @app.get("/checks/{run}")
@@ -111,6 +123,18 @@ def resume(run: UUID, checks: Saved) -> Record:
         raise HTTPException(404, "No such check.") from None
 
 
+@app.post("/checks/{run}/reports", status_code=201)
+def report(run: UUID, wrong: Report, checks: Saved) -> Record:
+    """Say that a result is wrong. A person reads it: `skywitness reports` lists them."""
+    try:
+        checks.report(str(run), wrong.text)
+    except KeyError:
+        raise HTTPException(404, "No such check.") from None
+    except ValueError as error:
+        raise HTTPException(409, str(error)) from None
+    return {}
+
+
 @app.get("/checks/{run}/pictures/{name}")
 def picture(run: UUID, name: str) -> FileResponse:
     try:
@@ -129,6 +153,11 @@ def _made(run: UUID, checks: Checks, make: Callable[[Record], Any]) -> Any:
         raise HTTPException(404, "There is no map for this check.") from None
 
 
+def _picture(run: UUID, checks: Checks, draw: Callable[[Record, Record, Path], bytes]) -> Response:
+    content = _made(run, checks, lambda check: website.picture(check, draw))
+    return Response(content, media_type="image/jpeg")
+
+
 @app.get("/checks/{run}/map")
 def show_map(run: UUID, checks: Saved) -> Record:
     """Where the pictures of the map lie. The first call makes them, which takes a while."""
@@ -142,6 +171,18 @@ def map_picture(run: UUID, name: str) -> FileResponse:
     return FileResponse(path)
 
 
+@app.get("/checks/{run}/preview.jpg")
+def preview(run: UUID, checks: Saved) -> Response:
+    """The picture that other sites show beside a link to the check."""
+    return _picture(run, checks, shared.preview)
+
+
+@app.get("/checks/{run}/card.jpg")
+def card_picture(run: UUID, checks: Saved) -> Response:
+    """The whole evidence card as one picture, with its sources and credits."""
+    return _picture(run, checks, shared.card_picture)
+
+
 @app.get("/checks/{run}/timeline")
 def show_timeline(run: UUID, checks: Saved) -> list[Record]:
     """Every satellite pass around the two images, and how much of the place it shows."""
@@ -151,6 +192,20 @@ def show_timeline(run: UUID, checks: Saved) -> list[Record]:
 @app.get("/", include_in_schema=False)
 def site() -> HTMLResponse:
     return HTMLResponse(website.page())
+
+
+@app.get("/history", include_in_schema=False)
+def history() -> HTMLResponse:
+    return HTMLResponse(website.page("Skywitness: past checks"))
+
+
+@app.get("/check/{run}", include_in_schema=False)
+def check_page(run: UUID, request: Request, checks: Saved) -> HTMLResponse:
+    """The permanent address of a check."""
+    try:
+        return HTMLResponse(website.check_page(checks.get(str(run)), str(request.base_url)))
+    except KeyError:
+        return HTMLResponse(website.page("Skywitness: no such check"), 404)
 
 
 @app.get("/{path:path}", include_in_schema=False)

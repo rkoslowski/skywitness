@@ -85,7 +85,7 @@ a:hover {
   clip-path: inset(50%);
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root {
     --ink: #e6eaf5;
     --soft-ink: #aab3d1;
@@ -123,6 +123,13 @@ h1 {
   max-width: 28rem;
   color: var(--soft-ink);
   font-size: 0.875rem;
+}
+
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.75rem;
 }
 
 main {
@@ -341,6 +348,55 @@ summary {
   list-style: none;
 }
 
+/* Take the result along */
+.share {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.card .share h3,
+.share p + p {
+  margin: 0;
+}
+
+.source {
+  padding: 0.75rem 1rem;
+  background: var(--hover);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.report {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  margin-top: 1.5rem;
+}
+
+.report label {
+  font-weight: 700;
+}
+
+.report textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  resize: vertical;
+}
+
+.report p {
+  margin: 0;
+}
+
+.printed {
+  display: none;
+}
+
 /* Below the card */
 .steps {
   display: grid;
@@ -479,10 +535,6 @@ main:focus {
   text-decoration: underline;
   text-underline-offset: 0.2em;
   cursor: pointer;
-}
-
-.plain {
-  margin-top: 0.75rem;
 }
 
 button.button {
@@ -659,6 +711,77 @@ textarea,
 
 .working li[data-state="done"]::marker {
   content: "✓ ";
+}
+
+/* Past checks */
+.history {
+  max-width: 60rem;
+  margin-inline: auto;
+}
+
+.history > header {
+  padding: 1.75rem clamp(1.25rem, 3vw, 3rem) 0;
+}
+
+.history main {
+  gap: 1.5rem;
+  justify-items: start;
+  max-width: none;
+}
+
+.history h2 {
+  margin: 0;
+}
+
+.past {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.past li {
+  border-top: 1px solid var(--line);
+}
+
+.past a {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 0.75rem 0;
+  text-decoration: none;
+}
+
+.past a:hover {
+  background: var(--hover);
+}
+
+.past img,
+.past i {
+  width: 100%;
+  height: 4.25rem;
+  object-fit: cover;
+  background: var(--hover);
+}
+
+.past strong {
+  display: -webkit-box;
+  overflow: hidden;
+  font: 500 1.125rem/1.35 var(--words);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.past small {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--soft-ink);
+  font-size: 0.875rem;
+}
+
+.past .sign {
+  margin-right: 0.1rem;
 }
 
 /* The map */
@@ -945,8 +1068,14 @@ textarea,
     display: contents;
   }
 
-  .page > header {
+  .page > header,
+  .history > header {
     padding-top: 1rem;
+  }
+
+  .past a {
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0.9rem;
   }
 
   .claim {
@@ -1026,6 +1155,99 @@ textarea,
   .ruler-claimed,
   .ruler-measured,
   .progress li {
+    animation: none;
+  }
+}
+
+/* On paper, or as a PDF: the claim, the evidence card, and both images instead of the map. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  :root {
+    font-size: 9.5pt;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    background: none;
+  }
+
+  .page {
+    display: block;
+  }
+
+  .page > header p,
+  .ways,
+  .skip,
+  .map-column,
+  .timeline,
+  .actions,
+  .report,
+  .tip,
+  .share .small,
+  .share > p:first-of-type,
+  main > section,
+  footer,
+  .scenes td:last-child {
+    display: none;
+  }
+
+  .page > header,
+  .claim,
+  main {
+    max-width: none;
+    padding: 0 0 1rem;
+  }
+
+  .claim blockquote {
+    margin: 0;
+    font-size: 1.75rem;
+  }
+
+  .verdict {
+    font-size: 2.75rem;
+  }
+
+  .source {
+    padding: 0;
+    background: none;
+  }
+
+  .printed {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm;
+  }
+
+  .printed figure {
+    margin: 0;
+    break-inside: avoid;
+  }
+
+  .printed img {
+    display: block;
+    width: 100%;
+  }
+
+  .printed figcaption {
+    margin-top: 1mm;
+    font-weight: 700;
+  }
+
+  .ruler > div,
+  .scenes tr,
+  .share,
+  .facts dd {
+    break-inside: avoid;
+  }
+
+  h3,
+  .facts dt {
+    break-after: avoid;
+  }
+
+  .ruler-claimed,
+  .ruler-measured {
     animation: none;
   }
 }

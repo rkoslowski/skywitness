@@ -1,6 +1,6 @@
 # Skywitness specification
 
-Status: approved on 26 December 2026. Milestones 1 to 7 are built, see [section 11](#11-milestones). What comes next is in [next steps](docs/next-steps.md).
+Status: approved on 26 December 2026. Milestones 1 to 8 are built, see [section 11](#11-milestones). What comes next is in [next steps](docs/next-steps.md).
 
 Decisions and their reasons are in [docs/adr](docs/adr). Data sources, licences and limits are in [docs/sources.md](docs/sources.md).
 
@@ -192,6 +192,7 @@ Everything needed to repeat the verdict is stored with it.
 | `place` | name, shape as GeoJSON, source, confirmed by user |
 | `measurement` | scene IDs, dates, offset handling, thresholds, area with bounds, visible share, code version |
 | `verdict` | outcome, reason code, confidence, measurement, explanation |
+| `reports` | check, text, time. Written by anybody, read by a person, never used by the program. |
 | `model_calls` | saved with each check: step, model, output, tokens, duration. See [ADR 0017](docs/adr/0017-no-langfuse.md). |
 
 `confidence` is `high`, `medium` or `low`, set by fixed rules from the bounds and the visible share. It is not a number from the LLM.
@@ -209,6 +210,7 @@ Milestone 1 uses files. Postgres arrives in milestone 2.
 | Storage | Postgres. Image cache on disk, up to 50 GB, oldest removed first. |
 | Models | A local llama.cpp server by default. An API model by changing one setting. |
 | Web | TypeScript, React, MapLibre |
+| Pictures to share | Pillow, see [ADR 0035](docs/adr/0035-share-a-result.md) |
 | CI | GitHub Actions |
 | Self-hosting | Podman Quadlets |
 
@@ -223,6 +225,8 @@ src/skywitness/
   llm.py      the one model interface
   graph.py    LangGraph wiring
   api.py      FastAPI
+  shared.py   preview picture and card image
+  reports.py  what people reported as wrong
 evals/        generators, frozen sets, baselines, runner, reports
 web/          map, slider, static replay export
 deploy/       Quadlets
@@ -398,14 +402,17 @@ Done when:
 
 **Milestone 8: share and reuse**
 
+All items are built since 29 December 2026, see [ADR 0035](docs/adr/0035-share-a-result.md):
+
 - a permanent link for each check, with a preview picture
 - the evidence card as PDF and as an image
 - a history of past checks
 - a button to report a wrong result. Reports are read by a person.
+- added on the way: a text with all sources and credits, ready to copy
 
 Done when:
 
-- [ ] A journalist can use a result in an article, with its sources and credits.
+- [x] A journalist can use a result in an article, with its sources and credits. The image, the PDF and the text work today. The link works for others only once the website has a public server, which the owner decides.
 
 **Milestone 9: more ways in**
 

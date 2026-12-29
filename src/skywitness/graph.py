@@ -28,6 +28,7 @@ from skywitness.claims.places import (
     find_places,
     named_place,
 )
+from skywitness.reports import Reports, ReportsHere, ReportsInDatabase
 
 Record = dict[str, Any]
 DEFAULT_DATABASE = "postgresql://skywitness@127.0.0.1:5433/skywitness"
@@ -182,8 +183,14 @@ class RunningInDatabase:
 class Checks:
     """Start a check, answer its question, and look it up again. Each check has an id."""
 
-    def __init__(self, saver: BaseCheckpointSaver, running: Running | None = None) -> None:
-        self._running = running or RunningHere()
+    def __init__(
+        self,
+        saver: BaseCheckpointSaver,
+        running: Running | None = None,
+        reports: Reports | None = None,
+    ) -> None:
+        self._reports = reports or ReportsHere()
+        self._saver, self._running = saver, running or RunningHere()
         graph = StateGraph(State)
         graph.add_node("read", _read)
         graph.add_node("locate", _locate)
@@ -235,11 +242,32 @@ class Checks:
             record["status"] = "running"
         return record
 
+    def past(self, limit: int) -> list[Record]:
+        """The newest checks, newest first. `begun` is when each one was started."""
+        # Every check has exactly one step of this kind, the first one. So no second list is needed.
+        first = self._saver.list(None, filter={"source": "input"}, limit=limit)
+        begun = {
+            step.config.get("configurable", {})["thread_id"]: step.checkpoint["ts"]
+            for step in first
+        }
+        newest = sorted(begun, key=lambda run: begun[run], reverse=True)
+        return [self.get(run) | {"begun": begun[run]} for run in newest]
+
+    def report(self, run: str, text: str) -> None:
+        """Keep what someone thinks is wrong. It never changes the check itself."""
+        if self._saved(run)["status"] != "done":
+            raise ValueError("This check has no result yet.")
+        self._reports.add(run, text)
+
+    def reports(self) -> list[Record]:
+        """Newest first."""
+        return self._reports.newest()
+
     def _saved(self, run: str) -> Record:
         snapshot = self._graph.get_state(_config(run))
         if not snapshot.values:
             raise KeyError(run)
-        record = {"id": run, **snapshot.values}
+        record = {"id": run, "changed": snapshot.created_at, **snapshot.values}
         if snapshot.interrupts:
             return record | {"status": "waiting", "question": snapshot.interrupts[0].value}
         # Not `snapshot.next`: between two steps it is empty as well.
@@ -268,7 +296,7 @@ def open_checks() -> Iterator[Checks]:
         pool.wait(DATABASE_WAIT_S)
         saver = PostgresSaver(pool)
         saver.setup()
-        yield Checks(saver, RunningInDatabase(url, pool))
+        yield Checks(saver, RunningInDatabase(url, pool), ReportsInDatabase(pool))
 
 
 def unsaved_checks() -> Checks:
