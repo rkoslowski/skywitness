@@ -420,7 +420,7 @@ def test_a_check_goes_on_after_a_restart(outside_world: dict[str, int]) -> None:
 
 def test_picture_paths_are_shown_as_seen_from_outside(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("SKYWITNESS_CACHE", "/inside")
-    monkeypatch.delenv("SKYWITNESS_HOST_CACHE")
+    monkeypatch.delenv("SKYWITNESS_HOST_CACHE", raising=False)
     assert shown_path("/inside/pictures/a.jpg") == "/inside/pictures/a.jpg"
     monkeypatch.setenv("SKYWITNESS_HOST_CACHE", "/outside")
     assert shown_path("/inside/pictures/a.jpg") == "/outside/pictures/a.jpg"
