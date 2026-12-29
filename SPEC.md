@@ -1,6 +1,6 @@
 # Skywitness specification
 
-Status: approved on 26 December 2026. No code exists yet.
+Status: approved on 26 December 2026. Milestones 1 to 7 are built, see [section 11](#11-milestones). What comes next is in [next steps](docs/next-steps.md).
 
 Decisions and their reasons are in [docs/adr](docs/adr). Data sources, licences and limits are in [docs/sources.md](docs/sources.md).
 
@@ -27,7 +27,7 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 | Forest clearing | Moisture index drop (NDMI), one image per year | Hansen Global Forest Change, PRODES |
 
 - Claims in **English**. German is left for later, see [ADR 0010](docs/adr/0010-english-first.md). A German claim gets a clear message that it is not supported yet.
-- Events from **2017 onwards**. Earlier claims return `cannot_tell` with `before_archive`.
+- Events from **2017 onwards** with Sentinel-2. Fires and lakes from **1985 onwards** with Landsat, at 30 m, see [ADR 0030](docs/adr/0030-landsat-before-2017.md). Earlier claims return `cannot_tell` with `before_archive`.
 - Worldwide, although the wildfire reference data is mostly European.
 
 **Out of scope, and declined clearly:** military activity, attacks, troop or vehicle locations, border movements, and anything about an identifiable person or private home. Free imagery is mostly too coarse for these, and a wrong answer could hurt someone.
@@ -109,7 +109,7 @@ Band names are from Sentinel-2.
   - `sentinel-2-c1-l2a`: not corrected. Subtract 1,000.
   - The metadata is misleading, so this rule rests on pixel tests. See [ADR 0001](docs/adr/0001-imagery-source-and-offset.md).
 - **Clouds and shadow.** Mask them with the scene classification layer (SCL) and always report the share of the area that was visible.
-- **Season.** Compare similar times of year. A wildfire uses scenes close to the event. Reservoirs compare the same month over several years. A claim about one month or one summer is compared with a year earlier. Forest uses the same day of every year, from before the period until after it: in summer, or in the dry season near the equator.
+- **Season.** Compare similar times of year. A wildfire uses scenes close to the event. Reservoirs compare the same month over several years. A claim about one month or one summer is compared with a year earlier, unless it says that the change happened within that time ("between May and August"). Then only images from inside the period count, see [ADR 0031](docs/adr/0031-short-lake-changes.md). Forest uses the same day of every year, from before the period until after it: in summer, or in the dry season near the equator.
 - **Duplicates.** The same satellite pass can appear more than once. Keep one item per tile and pass.
 - **Several tiles.** One event can cross image tiles in different map zones. Bring them onto one grid before counting pixels, so that nothing is counted twice.
 
@@ -136,9 +136,11 @@ The low bound counts only visible pixels above the strict threshold. The high bo
 
 **For water loss, both bounds are at least 20% away from the estimate.** Two satellites on two days never see quite the same lake. The margin was set on 11 development reservoirs, see the [report](evals/reports/2026-12-27-water-loss.md).
 
-**Only the largest fire counts.** The place is widened by 10 km, because a fire "near" a village rarely starts in it. Such a large window also holds harvested fields, which look a little like burnt ground. So the window is divided into cells of 200 m. Cells with at least a quarter burnt pixels that touch each other form one patch, and only the largest patch is measured. Two separate fires in the same period are therefore not added up. If the patch reaches the edge, the search is widened once, to 20 km around the place, and the same fire is measured there, see [ADR 0026](docs/adr/0026-wider-fire-search.md). The other patches are counted, so that a larger claim is not contradicted because of them, see [ADR 0024](docs/adr/0024-other-burnt-patches.md).
+**Fires are measured as patches.** The place is widened by 10 km, because a fire "near" a village rarely starts in it. Such a large window also holds harvested fields, which look a little like burnt ground. So the window is divided into cells of 200 m. Cells with at least a quarter burnt pixels that touch each other form one patch. A patch that lies mostly on farm fields, taken from a land cover map, is no fire. The largest patch is measured. If the claim is larger than it, all other patches in the window are added, see [ADR 0032](docs/adr/0032-add-up-fires.md). If the largest patch reaches the edge, the search is widened once, to 20 km around the place, and the same fire is measured there, see [ADR 0026](docs/adr/0026-wider-fire-search.md).
 
-**A lake is searched only 0.5 km around its outline,** which comes from the map or from the user's own box. Fires and forest at a lake still get the 10 km.
+**A whole region can be searched for fires,** up to 200 km wide and at 100 m. All burnt patches inside its border are added up. Several satellite passes are put together for this, the closest one first.
+
+**A lake is searched only 0.5 km around its outline,** which comes from the map or from the user's own box. Fires and forest at a lake still get the 10 km. The visible share of a lake is taken at the lake itself, because a cloud over it matters more than one over the hills.
 
 **All forest loss around the place counts,** because clearings are often scattered. The place is widened by 10 km here too. Three things make forest sizes rough:
 
@@ -162,8 +164,8 @@ The low bound counts only visible pixels above the strict threshold. The high bo
 - Support for a part of a claim is not support for the claim. If the size agrees but the claim also names a cause, the result is `partly_checked`. If the checked part is wrong, the whole claim is contradicted. See [ADR 0014](docs/adr/0014-partly-checked.md).
 - **Forest: only whether it was lost.** Its size is too rough to judge, so a forest claim is never `supported` and never `contradicted`. If even the low bound shows a loss, the result is `partly_checked`. Otherwise it is `cannot_tell` with `no_clear_loss`, because the images can miss a loss. The table above does not apply. See [ADR 0028](docs/adr/0028-forest-lost-or-not.md).
 - If any value from the low to the high bound would give the opposite verdict, the result is `cannot_tell` with `uncertain_measurement`. The whole range counts, not only its two ends.
-- If a fire claim seems too large, but the other burnt patches in the window could explain the difference, it is not contradicted. The result is `cannot_tell` with `other_fires_nearby`. See [ADR 0024](docs/adr/0024-other-burnt-patches.md).
-- If a fire reaches the edge of the wider window too, its measured area is only a lower limit. It can show that a claim is too small, or support "more than X". It never shows that a claim is too large. Where it cannot decide, the result is `cannot_tell` with `cut_off`.
+- If a fire claim is larger than the largest burnt patch, it is compared with all patches together. If that leaves it open, the result is `cannot_tell` with `other_fires_nearby`, because the claim may mean all of them or only one. See [ADR 0032](docs/adr/0032-add-up-fires.md).
+- If a fire reaches the edge of the wider window too, its measured area is only a lower limit. It can show that a claim is too small, or support "more than X". It never shows that a claim is too large. Where it cannot decide, the result is `cannot_tell` with `cut_off`. A lake that goes on outside its outline on the map is treated the same way. See [ADR 0034](docs/adr/0034-follow-a-lake.md).
 - If the claim names a region that is too large to search, such as a state or a long river, and the user checks one place in it, the measured area is also only a lower limit. The same holds if the searched area covers less than half of the place that the claim names. A share, such as "ran dry" or "50% lost", says nothing about the rest of the region. Where this leaves the claim open, the result is `cannot_tell` with `part_of_region`.
 - If too little was visible, the result is `cannot_tell` with `cloud_cover`, whatever the ratio.
 - If no change is found and enough was visible, the claim is contradicted. This holds for fires and lakes.
@@ -354,7 +356,7 @@ Done when:
 - [x] The replay demo works as static files, with no server and no model calls. It is at https://rkoslowski.github.io/skywitness/.
 - [x] The frozen test set has been run once, and that result is reported, good or bad. None of the three goals was reached, see the [report](evals/reports/2026-12-29-frozen-test.md).
 - [ ] The benchmark is published under CC BY 4.0, with Set C labels finished. It is ready in [benchmark](benchmark/README.md), and waits for the owner.
-- [ ] The write-up is done.
+- [x] The write-up is done: [Can free satellite images check a claim?](docs/write-up.md)
 
 The trial by someone else and the video moved to milestone 11 on 29 December 2026.
 
@@ -380,14 +382,19 @@ Done when:
 
 **Milestone 7: better answers**
 
-- search whole regions, and add up several fires
-- Landsat images for claims before 2017, once its licence is checked
-- radar as a backup when cloud hides a lake
-- for short changes, use only images from inside the claimed period
+All items are done since 29 December 2026:
+
+- search whole regions, and add up several fires ([ADR 0032](docs/adr/0032-add-up-fires.md))
+- Landsat images for claims before 2017. Its licence allows any use ([ADR 0030](docs/adr/0030-landsat-before-2017.md))
+- radar as a backup when cloud hides a lake: tested, and left out because it is too rough ([ADR 0033](docs/adr/0033-no-radar-for-lakes.md))
+- for short changes, use only images from inside the claimed period ([ADR 0031](docs/adr/0031-short-lake-changes.md))
+- added on the way: follow a lake beyond its outline on the map ([ADR 0034](docs/adr/0034-follow-a-lake.md))
 
 Done when:
 
 - [ ] Fewer claims end in `cannot_tell`, and wrong confident verdicts did not rise.
+
+**Only half reached.** Wrong confident verdicts did not rise (3 of 238 fire and lake claims). But 46 of them have no verdict, 3 more than before. Only new kinds of claims get more answers: old ones, regions and several fires. See the [report](evals/reports/2026-12-29-better-answers.md).
 
 **Milestone 8: share and reuse**
 
