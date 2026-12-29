@@ -348,8 +348,8 @@ Done when:
 
 Done when:
 
-- [ ] The map, slider and evidence card work on a phone and a desktop.
-- [ ] The replay demo works as static files, with no server and no model calls.
+- [x] The map, slider and evidence card work on a phone and a desktop.
+- [x] The replay demo works as static files, with no server and no model calls. It is at https://rkoslowski.github.io/skywitness/.
 - [ ] Someone else can self-host by following the README.
 - [ ] The frozen test set has been run once, and that result is reported, good or bad.
 - [ ] The benchmark is published under CC BY 4.0, with Set C labels finished.
