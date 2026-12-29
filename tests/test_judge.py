@@ -17,7 +17,7 @@ def verdict(
     best: float,
     visible: float = 1.0,
     region: bool = True,
-    forest_ha: float = 100.0,
+    forest_ha: float = 50_000.0,
 ) -> tuple[str, str]:
     found = {"best": best, "low": best, "high": best, "visible_share": visible}
     found |= {"unit": claim["claimed_unit"], "water": {"before_ha": 1000.0}, "forest_ha": forest_ha}
@@ -116,6 +116,26 @@ def test_support_for_a_part_is_not_support_for_the_claim(
     claim: dict[str, Any], best: float, expected: tuple[str, str]
 ) -> None:
     assert verdict(claim, best, region=False) == expected
+
+
+@pytest.mark.parametrize(
+    ("best", "forest_ha", "expected"),
+    [
+        # The map is from the year 2000. Forest that grew later is not on it.
+        (0, 8999, ("cannot_tell", "more_than_forest_map")),
+        (3000, 8999, ("cannot_tell", "more_than_forest_map")),
+        (0, 9000, ("contradicted", "no_change_found")),
+        (3000, 9000, ("contradicted", "exaggerated")),
+        (8000, 8999, ("supported", "matches")),  # a loss that was seen still counts
+    ],
+)
+def test_a_forest_map_that_is_too_small_cannot_refute_a_claim(best, forest_ha, expected) -> None:
+    assert verdict(FOREST, best, region=False, forest_ha=forest_ha) == expected
+    assert verdict(FOREST | BLAME, best, region=False, forest_ha=forest_ha)[0] != "supported"
+
+
+def test_clouds_are_named_before_a_small_forest_map() -> None:
+    assert verdict(FOREST, 0, 0.5, region=False, forest_ha=1)[1] == "cloud_cover"
 
 
 def test_a_change_at_one_place_in_a_region_is_also_only_a_part() -> None:

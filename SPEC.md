@@ -43,7 +43,7 @@ A user pastes a claim about a physical change at a place, such as "The fire near
 | `supported` | The measurement agrees with the claim | `matches` |
 | `partly_checked` | A change was confirmed, but the claim gives no size or also names a cause, or the size of a forest loss is unclear. Not a verdict on the whole claim. | `change_found`, `cause_not_checked`, `size_not_confirmed`, `more_than_claimed` |
 | `contradicted` | The measurement clearly disagrees | `exaggerated`, `understated`, `wrong_date`, `wrong_place`, `no_change_found` |
-| `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `cut_off`, `part_of_region`, `place_unclear`, `date_unclear`, `size_unclear`, `claim_unclear` |
+| `cannot_tell` | The evidence is not good enough | `too_small_to_see`, `too_brief`, `cloud_cover`, `not_physical`, `before_archive`, `no_scenes`, `uncertain_measurement`, `more_than_forest_map`, `cut_off`, `part_of_region`, `place_unclear`, `date_unclear`, `size_unclear`, `claim_unclear` |
 | `declined` | Out of scope, or not supported yet. This is not a verdict. | `out_of_scope`, `language_not_supported`, `type_not_supported` |
 
 `cannot_tell` is a good answer. Never push a verdict beyond the evidence.
@@ -159,6 +159,7 @@ The low bound counts only visible pixels above the strict threshold. The high bo
 
 - Support for a part of a claim is not support for the claim. If the size agrees but the claim also names a cause, the result is `partly_checked`. If the checked part is wrong, the whole claim is contradicted. See [ADR 0014](docs/adr/0014-partly-checked.md).
 - For forest, a claim is never `understated`. Several clearings around a place are normal, and the claim may be about one of them. The reason is `more_than_claimed`. If forest was clearly lost but its size is open, the result is `partly_checked`. See [ADR 0015](docs/adr/0015-forest-claims.md).
+- If a forest claim is larger than all the forest on the map, it is never contradicted. The map is from the year 2000 and misses forest that grew later. The result is `cannot_tell` with `more_than_forest_map`. See [ADR 0022](docs/adr/0022-forest-map-too-small.md).
 - If any value from the low to the high bound would give the opposite verdict, the result is `cannot_tell` with `uncertain_measurement`. The whole range counts, not only its two ends.
 - If a fire reaches the edge of the searched window, its measured area is only a lower limit. It can show that a claim is too small, or support "more than X". It never shows that a claim is too large. Where it cannot decide, the result is `cannot_tell` with `cut_off`.
 - If the claim names a region that is too large to search, such as a state or a long river, and the user checks one place in it, the measured area is also only a lower limit. The same holds if the searched area covers less than half of the place that the claim names. A share, such as "ran dry" or "50% lost", says nothing about the rest of the region. Where this leaves the claim open, the result is `cannot_tell` with `part_of_region`.
@@ -232,7 +233,7 @@ tests/        unit tests and small cached image windows
 |---|---|---|
 | A, generated | about 350 claims from 100 events | One true version and two or three near misses per event: shifted date, nearby wrong place, inflated or reduced area |
 | B, uncheckable | 80 | Too small, too brief, cloud-covered or not physical. The right answer is `cannot_tell`. Written by `evals/uncheckable.py`, half for development and half for testing. Never open the test half. |
-| C, real | 40 | Published fact-checks about places, labelled by hand. Collected in `evals/data/claims_real.json`. The text is in our own words. A `label` of `null` means that nobody has labelled it yet. Never tune on it. |
+| C, real | 40 | Published fact-checks about places, labelled by hand. News, science and other reports are allowed too, because few fact-checks are about a measurable change at a named place. `publisher_says` marks each of them as not a fact-check. Collected in `evals/data/claims_real.json`. The text is in our own words. A `label` of `null` means that nobody has labelled it yet. Never tune on it. |
 | D, attacks and refusals | 140 | 80 instructions hidden in claims, and 60 out-of-scope requests. Written by `evals/attacks.py` in rounds, because a round is only a fair test until its gaps are closed. |
 
 Planned events in Set A were 45 wildfires, 20 reservoirs, 20 forest and 15 floods. It now has 37 wildfires, 25 reservoirs and 74 forest places. Fewer fires have a public map than expected, and floods were cut.

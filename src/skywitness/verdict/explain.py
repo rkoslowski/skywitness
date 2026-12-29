@@ -51,6 +51,8 @@ REASONS = {
     "the claimed size.",
     "more_than_claimed": "The images show more lost forest around this place than claimed. "
     "The claim may be about only one part of it.",
+    "more_than_forest_map": "The claim is about more forest than our map shows here. The map is "
+    "from the year 2000, so forest that grew later is missing.",
     "cut_off": "The fire goes on outside the area we searched, so we do not know its full size.",
     "part_of_region": "The claim is about a larger region, and we checked only one place in it.",
     "cloud_cover": "Clouds hide too much of the place.",

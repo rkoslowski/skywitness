@@ -71,6 +71,16 @@ def maybe_one_of_many(verdict: Verdict) -> Verdict:
     return Verdict("cannot_tell", "more_than_claimed")
 
 
+def refuted_by_map(verdict: Verdict, claimed: float | None, forest_ha: float) -> Verdict:
+    """The forest map is from the year 2000 and misses newer forest. ADR 0022.
+
+    If the claim is about more forest than the map shows, a missing loss proves nothing.
+    """
+    if verdict.outcome != "contradicted" or claimed is None or claimed <= forest_ha:
+        return verdict
+    return Verdict("cannot_tell", "more_than_forest_map")
+
+
 def compare(claimed: float | None, comparison: str | None, value: float, smallest: float) -> str:
     """What the claim would be worth if exactly `value` had changed."""
     if value < smallest:

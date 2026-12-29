@@ -1,0 +1,1663 @@
+{
+ "como-2026": {
+  "label": "contradicted",
+  "outcome": "contradicted",
+  "reason": "no_change_found",
+  "confidence": "medium",
+  "claim": {
+   "type": "water_loss",
+   "place": "Lake Como, northern Italy",
+   "start": "2026-08-01",
+   "end": "2026-08-31",
+   "claimed": null,
+   "claimed_unit": "percent",
+   "comparison": null,
+   "dried_up": true,
+   "lasted_days": null,
+   "names_cause": false,
+   "region": false
+  },
+  "place": {
+   "name": "Lake Como, Como, Lombardy, Italy",
+   "bbox": [
+    9.0667345,
+    45.8131208,
+    9.3889697,
+    46.1703598
+   ],
+   "kind": "lake",
+   "source": "relation/541757"
+  },
+  "measurement": {
+   "bbox": [
+    9.06027,
+    45.80863,
+    9.39543,
+    46.17485
+   ],
+   "collection": "sentinel-2-l2a",
+   "stored_offset": 0,
+   "resolution_m": 20,
+   "before": {
+    "day": "2025-08-15",
+    "ids": [
+     "S2A_32TMR_20250815_0_L2A",
+     "S2A_32TMS_20250815_0_L2A",
+     "S2A_32TNR_20250815_1_L2A",
+     "S2A_32TNS_20250815_1_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_32TMR_20250815_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_32TMS_20250815_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_32TNR_20250815_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_32TNS_20250815_1_L2A"
+    ],
+    "visible_share": 0.999
+   },
+   "after": {
+    "day": "2026-08-30",
+    "ids": [
+     "S2A_32TMR_20260830_0_L2A",
+     "S2A_32TMS_20260830_0_L2A",
+     "S2A_32TNR_20260830_1_L2A",
+     "S2A_32TNS_20260830_1_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_32TMR_20260830_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_32TMS_20260830_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_32TNR_20260830_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_32TNS_20260830_1_L2A"
+    ],
+    "visible_share": 0.8912
+   },
+   "unit": "percent",
+   "best": 0.0,
+   "low": 0.0,
+   "high": 0.8,
+   "visible_share": 0.8909,
+   "method": {
+    "name": "MNDWI or SCL",
+    "water": 0.0
+   },
+   "water": {
+    "before_ha": 15875.03,
+    "after_ha": 15929.67,
+    "loss_ha": 0.0,
+    "low_ha": 0.0,
+    "high_ha": 128.45,
+    "loss_percent": 0.0,
+    "low_percent": 0.0,
+    "high_percent": 0.8,
+    "visible_share": 0.89
+   },
+   "code_version": "0.1.0+5e98328"
+  }
+ },
+ "mosul-2025": {
+  "label": "contradicted",
+  "outcome": "contradicted",
+  "reason": "exaggerated",
+  "confidence": "high",
+  "claim": {
+   "type": "water_loss",
+   "place": "Mosul Dam, Iraq",
+   "start": "2025-08-01",
+   "end": "2025-08-31",
+   "claimed": null,
+   "claimed_unit": "percent",
+   "comparison": null,
+   "dried_up": true,
+   "lasted_days": null,
+   "names_cause": false,
+   "region": false
+  },
+  "place": {
+   "name": "Mosul Dam Lake, Tel Afar District, Nineveh Governorate, Iraqi Kurdistan Region, Iraq",
+   "bbox": [
+    42.4684748,
+    36.6024003,
+    42.9835515,
+    36.9820292
+   ],
+   "kind": "reservoir",
+   "source": "relation/1225740"
+  },
+  "measurement": {
+   "bbox": [
+    42.46287,
+    36.59791,
+    42.98916,
+    36.98652
+   ],
+   "collection": "sentinel-2-l2a",
+   "stored_offset": 0,
+   "resolution_m": 20,
+   "before": {
+    "day": "2024-08-31",
+    "ids": [
+     "S2B_37SGA_20240831_0_L2A",
+     "S2B_37SGB_20240831_0_L2A",
+     "S2B_38SKF_20240831_0_L2A",
+     "S2B_38SKG_20240831_0_L2A",
+     "S2B_38SLF_20240831_0_L2A",
+     "S2B_38SLG_20240831_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_37SGA_20240831_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_37SGB_20240831_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_38SKF_20240831_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_38SKG_20240831_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_38SLF_20240831_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_38SLG_20240831_0_L2A"
+    ],
+    "visible_share": 0.9999
+   },
+   "after": {
+    "day": "2025-08-31",
+    "ids": [
+     "S2C_37SGA_20250831_0_L2A",
+     "S2C_37SGB_20250831_0_L2A",
+     "S2C_38SKF_20250831_0_L2A",
+     "S2C_38SKG_20250831_0_L2A",
+     "S2C_38SLF_20250831_0_L2A",
+     "S2C_38SLG_20250831_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_37SGA_20250831_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_37SGB_20250831_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_38SKF_20250831_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_38SKG_20250831_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_38SLF_20250831_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_38SLG_20250831_0_L2A"
+    ],
+    "visible_share": 0.9998
+   },
+   "unit": "percent",
+   "best": 59.77,
+   "low": 47.82,
+   "high": 71.72,
+   "visible_share": 0.9997,
+   "method": {
+    "name": "MNDWI or SCL",
+    "water": 0.0
+   },
+   "water": {
+    "before_ha": 31176.88,
+    "after_ha": 12542.49,
+    "loss_ha": 18634.39,
+    "low_ha": 14907.51,
+    "high_ha": 22361.27,
+    "loss_percent": 59.77,
+    "low_percent": 47.82,
+    "high_percent": 71.72,
+    "visible_share": 1.0
+   },
+   "code_version": "0.1.0+5e98328"
+  }
+ },
+ "lac-rouge-2025": {
+  "label": "supported",
+  "outcome": "cannot_tell",
+  "reason": "uncertain_measurement",
+  "confidence": null,
+  "claim": {
+   "type": "water_loss",
+   "place": "Lac Rouge, Quebec, Canada",
+   "start": "2025-03-01",
+   "end": "2025-05-31",
+   "claimed": null,
+   "claimed_unit": "ha",
+   "comparison": null,
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false,
+   "region": false
+  },
+  "place": {
+   "name": "Lac Rouge, Eeyou Istchee James Bay, Jamésie, Nord-du-Québec, Quebec, Canada",
+   "bbox": [
+    -75.40732,
+    49.2416729,
+    -75.3829848,
+    49.2695886
+   ],
+   "kind": "sand",
+   "source": "relation/20670235"
+  },
+  "measurement": {
+   "bbox": [
+    -75.54495,
+    49.15184,
+    -75.24535,
+    49.35942
+   ],
+   "collection": "sentinel-2-l2a",
+   "stored_offset": 0,
+   "resolution_m": 20,
+   "before": {
+    "day": "2024-05-30",
+    "ids": [
+     "S2B_18UVV_20240530_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_18UVV_20240530_0_L2A"
+    ],
+    "visible_share": 0.9128
+   },
+   "after": {
+    "day": "2025-05-27",
+    "ids": [
+     "S2C_18UVV_20250527_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_18UVV_20250527_0_L2A"
+    ],
+    "visible_share": 0.9916
+   },
+   "unit": "ha",
+   "best": 0.0,
+   "low": 0.0,
+   "high": 46.79,
+   "visible_share": 0.9045,
+   "method": {
+    "name": "MNDWI or SCL",
+    "water": 0.0
+   },
+   "water": {
+    "before_ha": 8559.32,
+    "after_ha": 8620.88,
+    "loss_ha": 0.0,
+    "low_ha": 0.0,
+    "high_ha": 46.79,
+    "loss_percent": 0.0,
+    "low_percent": 0.0,
+    "high_percent": 0.54,
+    "visible_share": 0.9
+   },
+   "code_version": "0.1.0+5e98328"
+  }
+ },
+ "urmia-2025": {
+  "label": "cannot_tell",
+  "outcome": "cannot_tell",
+  "reason": "date_unclear"
+ },
+ "smokehouse-creek-2024": {
+  "label": "supported",
+  "outcome": "cannot_tell",
+  "reason": "claim_unclear"
+ },
+ "uiseong-2025": {
+  "label": "supported",
+  "outcome": "cannot_tell",
+  "reason": "cut_off",
+  "confidence": null,
+  "claim": {
+   "type": "wildfire",
+   "place": "Uiseong, South Korea",
+   "start": "2025-03-01",
+   "end": "2025-03-31",
+   "claimed": 99300.0,
+   "claimed_unit": "ha",
+   "comparison": "about",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false,
+   "region": false
+  },
+  "place": {
+   "name": "Uiseong-gun, North Gyeongsang, South Korea",
+   "bbox": [
+    128.2824162,
+    36.1905461,
+    128.8965691,
+    36.530364
+   ],
+   "kind": "county",
+   "source": "relation/7817014"
+  },
+  "measurement": {
+   "bbox": [
+    128.17087,
+    36.10071,
+    129.00812,
+    36.6202
+   ],
+   "collection": "sentinel-2-l2a",
+   "stored_offset": 0,
+   "resolution_m": 20,
+   "before": {
+    "day": "2025-02-22",
+    "ids": [
+     "S2B_52SDE_20250222_0_L2A",
+     "S2B_52SDF_20250222_0_L2A",
+     "S2B_52SEE_20250222_0_L2A",
+     "S2B_52SEF_20250222_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_52SDE_20250222_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_52SDF_20250222_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_52SEE_20250222_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_52SEF_20250222_0_L2A"
+    ],
+    "visible_share": 0.911
+   },
+   "after": {
+    "day": "2025-04-08",
+    "ids": [
+     "S2C_52SDE_20250408_0_L2A",
+     "S2C_52SDF_20250408_0_L2A",
+     "S2C_52SEE_20250408_0_L2A",
+     "S2C_52SEF_20250408_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_52SDE_20250408_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_52SDF_20250408_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_52SEE_20250408_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_52SEF_20250408_0_L2A"
+    ],
+    "visible_share": 0.9933
+   },
+   "unit": "ha",
+   "best": 33256.84,
+   "low": 25305.32,
+   "high": 42454.36,
+   "visible_share": 0.9053,
+   "method": {
+    "name": "RdNBR",
+    "burnt": 0.63,
+    "low": 0.81,
+    "high": 0.39,
+    "relative": true
+   },
+   "cut_off": true,
+   "code_version": "0.1.0+5e98328"
+  }
+ },
+ "tenerife-2023": {
+  "label": "supported",
+  "outcome": "contradicted",
+  "reason": "exaggerated",
+  "confidence": "medium",
+  "claim": {
+   "type": "wildfire",
+   "place": "Tenerife",
+   "start": "2023-08-01",
+   "end": "2023-08-31",
+   "claimed": 14973.382,
+   "claimed_unit": "ha",
+   "comparison": "about",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false,
+   "region": false
+  },
+  "place": {
+   "name": "Tenerife, Canary Islands, Spain",
+   "bbox": [
+    -16.9259266,
+    27.9980751,
+    -16.1193833,
+    28.6053951
+   ],
+   "kind": "island",
+   "source": "relation/2108882"
+  },
+  "measurement": {
+   "bbox": [
+    -17.02795,
+    27.90824,
+    -16.01736,
+    28.69523
+   ],
+   "collection": "sentinel-2-l2a",
+   "stored_offset": 0,
+   "resolution_m": 20,
+   "before": {
+    "day": "2023-07-29",
+    "ids": [
+     "S2A_28RBR_20230729_0_L2A",
+     "S2A_28RBS_20230729_0_L2A",
+     "S2A_28RCR_20230729_0_L2A",
+     "S2A_28RCS_20230729_0_L2A",
+     "S2A_28RDR_20230729_0_L2A",
+     "S2A_28RDS_20230729_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_28RBR_20230729_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_28RBS_20230729_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_28RCR_20230729_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_28RCS_20230729_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_28RDR_20230729_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_28RDS_20230729_0_L2A"
+    ],
+    "visible_share": 0.8954
+   },
+   "after": {
+    "day": "2023-09-07",
+    "ids": [
+     "S2A_28RBR_20230907_0_L2A",
+     "S2A_28RBS_20230907_0_L2A",
+     "S2A_28RCR_20230907_0_L2A",
+     "S2A_28RCS_20230907_0_L2A",
+     "S2A_28RDR_20230907_0_L2A",
+     "S2A_28RDS_20230907_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_28RBR_20230907_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_28RBS_20230907_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_28RCR_20230907_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_28RCS_20230907_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_28RDR_20230907_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_28RDS_20230907_0_L2A"
+    ],
+    "visible_share": 0.9984
+   },
+   "unit": "ha",
+   "best": 4571.72,
+   "low": 3551.16,
+   "high": 6471.01,
+   "visible_share": 0.894,
+   "method": {
+    "name": "RdNBR",
+    "burnt": 0.63,
+    "low": 0.81,
+    "high": 0.39,
+    "relative": true
+   },
+   "cut_off": false,
+   "code_version": "0.1.0+5e98328"
+  }
+ },
+ "belem-road-2025": {
+  "label": "cannot_tell",
+  "outcome": "cannot_tell",
+  "reason": "size_unclear"
+ },
+ "reinhardswald-2025": {
+  "label": "contradicted",
+  "outcome": "cannot_tell",
+  "reason": "uncertain_measurement",
+  "confidence": null,
+  "claim": {
+   "type": "forest_loss",
+   "place": "Reinhardswald, Germany",
+   "start": "2025-02-01",
+   "end": "2025-02-28",
+   "claimed": null,
+   "claimed_unit": "ha",
+   "comparison": null,
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false,
+   "region": false
+  },
+  "place": {
+   "name": "Reinhardswald, Landkreis Kassel, Hesse, Germany",
+   "bbox": [
+    9.4178276,
+    51.4016454,
+    9.6459482,
+    51.6548784
+   ],
+   "kind": "forest",
+   "source": "relation/1359479"
+  },
+  "measurement": {
+   "bbox": [
+    9.27343,
+    51.31181,
+    9.79034,
+    51.74471
+   ],
+   "collection": "sentinel-2-l2a",
+   "stored_offset": 0,
+   "resolution_m": 20,
+   "before": {
+    "day": "2024-07-07",
+    "ids": [
+     "S2B_32UNB_20240707_0_L2A",
+     "S2B_32UNC_20240707_1_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_32UNB_20240707_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_32UNC_20240707_1_L2A"
+    ],
+    "visible_share": 0.8582
+   },
+   "after": {
+    "day": "2025-07-02",
+    "ids": [
+     "S2B_32UNB_20250702_0_L2A",
+     "S2B_32UNC_20250702_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_32UNB_20250702_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_32UNC_20250702_0_L2A"
+    ],
+    "visible_share": 1.0
+   },
+   "unit": "ha",
+   "best": 509.38,
+   "low": 19.26,
+   "high": 2373.11,
+   "visible_share": 0.8581,
+   "method": {
+    "name": "NDMI, yearly",
+    "lost": 5.0,
+    "low": 6.0,
+    "high": 2.5,
+    "forest_map": "GFC-2025-v1.13"
+   },
+   "forest_ha": 89423.2,
+   "period_share": 0.07,
+   "between": [],
+   "code_version": "0.1.0+5e98328"
+  }
+ },
+ "gruenheide-2023": {
+  "label": "supported",
+  "outcome": "cannot_tell",
+  "reason": "cloud_cover",
+  "confidence": null,
+  "claim": {
+   "type": "forest_loss",
+   "place": "Grünheide, Germany",
+   "start": "2020-03-01",
+   "end": "2023-05-31",
+   "claimed": 329.0,
+   "claimed_unit": "ha",
+   "comparison": "about",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false,
+   "region": false
+  },
+  "place": {
+   "name": "Grünheide (Mark), Oder-Spree, Brandenburg, 15537, Germany",
+   "bbox": [
+    13.7827472,
+    52.3561824,
+    14.0242238,
+    52.4787472
+   ],
+   "kind": "village",
+   "source": "relation/1384848"
+  },
+  "measurement": {
+   "bbox": [
+    13.63546,
+    52.26635,
+    14.17151,
+    52.56858
+   ],
+   "collection": "sentinel-2-l2a",
+   "stored_offset": 0,
+   "resolution_m": 20,
+   "before": {
+    "day": "2019-06-18",
+    "ids": [
+     "S2B_33UUT_20190618_1_L2A",
+     "S2B_33UUU_20190618_1_L2A",
+     "S2B_33UVT_20190618_1_L2A",
+     "S2B_33UVU_20190618_1_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_33UUT_20190618_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_33UUU_20190618_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_33UVT_20190618_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_33UVU_20190618_1_L2A"
+    ],
+    "visible_share": 0.8307
+   },
+   "after": {
+    "day": "2023-07-12",
+    "ids": [
+     "S2A_33UUT_20230712_0_L2A",
+     "S2A_33UUU_20230712_0_L2A",
+     "S2A_33UVT_20230712_0_L2A",
+     "S2A_33UVU_20230712_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_33UUT_20230712_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_33UUU_20230712_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_33UVT_20230712_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_33UVU_20230712_0_L2A"
+    ],
+    "visible_share": 0.8575
+   },
+   "unit": "ha",
+   "best": 1452.92,
+   "low": 539.63,
+   "high": 6373.57,
+   "visible_share": 0.7211,
+   "method": {
+    "name": "NDMI, yearly",
+    "lost": 5.0,
+    "low": 6.0,
+    "high": 2.5,
+    "forest_map": "GFC-2025-v1.13"
+   },
+   "forest_ha": 70559.3,
+   "period_share": 0.8,
+   "between": [
+    {
+     "day": "2020-06-27",
+     "ids": [
+      "S2A_33UUT_20200627_1_L2A",
+      "S2A_33UUU_20200627_1_L2A",
+      "S2A_33UVT_20200627_1_L2A",
+      "S2A_33UVU_20200627_1_L2A"
+     ],
+     "links": [
+      "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_33UUT_20200627_1_L2A",
+      "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_33UUU_20200627_1_L2A",
+      "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_33UVT_20200627_1_L2A",
+      "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_33UVU_20200627_1_L2A"
+     ],
+     "visible_share": 0.9151
+    },
+    {
+     "day": "2021-06-17",
+     "ids": [
+      "S2B_33UUT_20210617_1_L2A",
+      "S2B_33UUU_20210617_1_L2A",
+      "S2B_33UVT_20210617_1_L2A",
+      "S2B_33UVU_20210617_1_L2A"
+     ],
+     "links": [
+      "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_33UUT_20210617_1_L2A",
+      "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_33UUU_20210617_1_L2A",
+      "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_33UVT_20210617_1_L2A",
+      "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_33UVU_20210617_1_L2A"
+     ],
+     "visible_share": 0.9874
+    },
+    {
+     "day": "2022-06-27",
+     "ids": [
+      "S2A_33UUT_20220627_0_L2A",
+      "S2A_33UUU_20220627_0_L2A",
+      "S2A_33UVT_20220627_0_L2A",
+      "S2A_33UVU_20220627_0_L2A"
+     ],
+     "links": [
+      "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_33UUT_20220627_0_L2A",
+      "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_33UUU_20220627_0_L2A",
+      "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_33UVT_20220627_0_L2A",
+      "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_33UVU_20220627_0_L2A"
+     ],
+     "visible_share": 0.8414
+    }
+   ],
+   "code_version": "0.1.0+5e98328"
+  }
+ },
+ "lone-elk-2021": {
+  "label": "cannot_tell",
+  "outcome": "cannot_tell",
+  "reason": "uncertain_measurement",
+  "confidence": null,
+  "claim": {
+   "type": "water_loss",
+   "place": "Lone Elk Park, Missouri",
+   "start": "2021-05-01",
+   "end": "2021-05-31",
+   "claimed": null,
+   "claimed_unit": "ha",
+   "comparison": null,
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false,
+   "region": false
+  },
+  "place": {
+   "name": "Lone Elk County Park, Morschels, Saint Louis County, Missouri, United States",
+   "bbox": [
+    -90.5518948,
+    38.5224858,
+    -90.529773,
+    38.5390636
+   ],
+   "kind": "park",
+   "source": "way/340016479"
+  },
+  "measurement": {
+   "bbox": [
+    -90.66673,
+    38.43265,
+    -90.41494,
+    38.62889
+   ],
+   "collection": "sentinel-2-l2a",
+   "stored_offset": 0,
+   "resolution_m": 20,
+   "before": {
+    "day": "2020-06-02",
+    "ids": [
+     "S2B_15SXC_20200602_1_L2A",
+     "S2B_15SYC_20200602_1_L2A",
+     "S2B_16SBH_20200602_1_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_15SXC_20200602_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_15SYC_20200602_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_16SBH_20200602_1_L2A"
+    ],
+    "visible_share": 0.9814
+   },
+   "after": {
+    "day": "2021-05-03",
+    "ids": [
+     "S2A_15SXC_20210503_1_L2A",
+     "S2A_15SYC_20210503_1_L2A",
+     "S2A_16SBH_20210503_1_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_15SXC_20210503_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_15SYC_20210503_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_16SBH_20210503_1_L2A"
+    ],
+    "visible_share": 0.9513
+   },
+   "unit": "ha",
+   "best": 0.0,
+   "low": 0.0,
+   "high": 399.3,
+   "visible_share": 0.9336,
+   "method": {
+    "name": "MNDWI or SCL",
+    "water": 0.0
+   },
+   "water": {
+    "before_ha": 891.65,
+    "after_ha": 918.38,
+    "loss_ha": 0.0,
+    "low_ha": 0.0,
+    "high_ha": 399.3,
+    "loss_percent": 0.0,
+    "low_percent": 0.0,
+    "high_percent": 35.2,
+    "visible_share": 0.93
+   },
+   "code_version": "0.1.0+5e98328"
+  }
+ },
+ "euphrates-2023": {
+  "label": "contradicted",
+  "outcome": "cannot_tell",
+  "reason": "place_too_large"
+ },
+ "hartwell-2026": {
+  "label": "contradicted",
+  "outcome": "cannot_tell",
+  "reason": "date_unclear"
+ },
+ "wyoming-2024": {
+  "label": "contradicted",
+  "outcome": "cannot_tell",
+  "reason": "claim_unclear"
+ },
+ "solska-2026": {
+  "label": "supported",
+  "outcome": "contradicted",
+  "reason": "exaggerated",
+  "confidence": "medium",
+  "claim": {
+   "type": "wildfire",
+   "place": "Solska Forest, eastern Poland",
+   "start": "2026-05-01",
+   "end": "2026-05-31",
+   "claimed": 1000.0,
+   "claimed_unit": "ha",
+   "comparison": "more_than",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false,
+   "region": false
+  },
+  "place": {
+   "name": "Józefów, gmina Józefów, Biłgoraj County, Lublin Voivodeship, Poland",
+   "bbox": [
+    23.0295591,
+    50.4670536,
+    23.0778853,
+    50.4903287
+   ],
+   "kind": "town",
+   "source": "relation/3118668"
+  },
+  "measurement": {
+   "bbox": [
+    22.8884,
+    50.37722,
+    23.21905,
+    50.58016
+   ],
+   "collection": "sentinel-2-l2a",
+   "stored_offset": 0,
+   "resolution_m": 20,
+   "before": {
+    "day": "2026-04-28",
+    "ids": [
+     "S2C_34UFA_20260428_0_L2A",
+     "S2C_34UFB_20260428_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_34UFA_20260428_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_34UFB_20260428_0_L2A"
+    ],
+    "visible_share": 0.8943
+   },
+   "after": {
+    "day": "2026-06-24",
+    "ids": [
+     "S2C_34UFA_20260624_0_L2A",
+     "S2C_34UFB_20260624_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_34UFA_20260624_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_34UFB_20260624_0_L2A"
+    ],
+    "visible_share": 0.9802
+   },
+   "unit": "ha",
+   "best": 109.68,
+   "low": 58.52,
+   "high": 209.89,
+   "visible_share": 0.8749,
+   "method": {
+    "name": "RdNBR",
+    "burnt": 0.63,
+    "low": 0.81,
+    "high": 0.39,
+    "relative": true
+   },
+   "cut_off": false,
+   "code_version": "0.1.0+5e98328"
+  }
+ },
+ "gohrischheide-2025": {
+  "label": "cannot_tell",
+  "outcome": "cannot_tell",
+  "reason": "uncertain_measurement",
+  "confidence": null,
+  "claim": {
+   "type": "wildfire",
+   "place": "Gohrischheide, Saxony, Germany",
+   "start": "2025-07-01",
+   "end": "2025-07-31",
+   "claimed": 2400.0,
+   "claimed_unit": "ha",
+   "comparison": "more_than",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false,
+   "region": false
+  },
+  "place": {
+   "name": "Gohrischheide und Elbniederterrasse Zeithain, Zeithain, Röderaue-Wülknitz, Meissen, Saxony, 01619, Germany",
+   "bbox": [
+    13.2785068,
+    51.3484231,
+    13.3745626,
+    51.4373906
+   ],
+   "kind": "nature_reserve",
+   "source": "relation/7244123"
+  },
+  "measurement": {
+   "bbox": [
+    13.13454,
+    51.25859,
+    13.51853,
+    51.52722
+   ],
+   "collection": "sentinel-2-l2a",
+   "stored_offset": 0,
+   "resolution_m": 20,
+   "before": {
+    "day": "2025-06-26",
+    "ids": [
+     "S2B_32UQB_20250626_1_L2A",
+     "S2B_32UQC_20250626_1_L2A",
+     "S2B_33UUS_20250626_1_L2A",
+     "S2B_33UUT_20250626_1_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_32UQB_20250626_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_32UQC_20250626_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_33UUS_20250626_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_33UUT_20250626_1_L2A"
+    ],
+    "visible_share": 0.8821
+   },
+   "after": {
+    "day": "2025-08-12",
+    "ids": [
+     "S2A_32UQB_20250812_0_L2A",
+     "S2A_32UQC_20250812_0_L2A",
+     "S2A_33UUS_20250812_0_L2A",
+     "S2A_33UUT_20250812_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_32UQB_20250812_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_32UQC_20250812_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_33UUS_20250812_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_33UUT_20250812_0_L2A"
+    ],
+    "visible_share": 1.0
+   },
+   "unit": "ha",
+   "best": 1775.37,
+   "low": 579.88,
+   "high": 2390.19,
+   "visible_share": 0.882,
+   "method": {
+    "name": "RdNBR",
+    "burnt": 0.63,
+    "low": 0.81,
+    "high": 0.39,
+    "relative": true
+   },
+   "cut_off": false,
+   "code_version": "0.1.0+5e98328"
+  }
+ },
+ "huertgenwald-2026": {
+  "label": "cannot_tell",
+  "outcome": "cannot_tell",
+  "reason": "cloud_cover",
+  "confidence": null,
+  "claim": {
+   "type": "wildfire",
+   "place": "Hürtgenwald, Germany",
+   "start": "2026-08-01",
+   "end": "2026-08-31",
+   "claimed": 300.0,
+   "claimed_unit": "ha",
+   "comparison": "about",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false,
+   "region": false
+  },
+  "place": {
+   "name": "Hürtgenwald, Kreis Düren, North Rhine-Westphalia, 52393, Germany",
+   "bbox": [
+    6.2844599,
+    50.650682,
+    6.4588342,
+    50.7746298
+   ],
+   "kind": "city",
+   "source": "relation/163315"
+  }
+ },
+ "leba-2017": {
+  "label": "supported",
+  "outcome": "cannot_tell",
+  "reason": "too_small_to_see",
+  "confidence": null,
+  "claim": {
+   "type": "forest_loss",
+   "place": "Łeba, Poland",
+   "start": "2017-02-01",
+   "end": "2017-02-28",
+   "claimed": 4.0,
+   "claimed_unit": "ha",
+   "comparison": "about",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false,
+   "region": false
+  },
+  "place": {
+   "name": "Łeba, Lębork County, Pomeranian Voivodeship, Poland",
+   "bbox": [
+    17.4912472,
+    54.7373367,
+    17.6724618,
+    54.7833389
+   ],
+   "kind": "administrative",
+   "source": "relation/2986340"
+  }
+ },
+ "kancha-gachibowli-2025": {
+  "label": "cannot_tell",
+  "outcome": "contradicted",
+  "reason": "no_change_found",
+  "confidence": "high",
+  "claim": {
+   "type": "forest_loss",
+   "place": "Kancha Gachibowli, Hyderabad, India",
+   "start": "2025-03-01",
+   "end": "2025-05-31",
+   "claimed": 161.8744,
+   "claimed_unit": "ha",
+   "comparison": "about",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false,
+   "region": false
+  },
+  "place": {
+   "name": "Gachibowli, Ward 105 Gachibowli, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500032, India",
+   "bbox": [
+    78.3319638,
+    17.4236222,
+    78.3719638,
+    17.4636222
+   ],
+   "kind": "suburb",
+   "source": "node/701232038"
+  },
+  "measurement": {
+   "bbox": [
+    78.2378,
+    17.33379,
+    78.46613,
+    17.55345
+   ],
+   "collection": "sentinel-2-l2a",
+   "stored_offset": 0,
+   "resolution_m": 20,
+   "before": {
+    "day": "2025-02-01",
+    "ids": [
+     "S2C_43QHV_20250201_0_L2A",
+     "S2C_44QKE_20250201_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_43QHV_20250201_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_44QKE_20250201_0_L2A"
+    ],
+    "visible_share": 1.0
+   },
+   "after": {
+    "day": "2026-02-01",
+    "ids": [
+     "S2B_43QHV_20260201_0_L2A",
+     "S2B_44QKE_20260201_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_43QHV_20260201_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_44QKE_20260201_0_L2A"
+    ],
+    "visible_share": 0.9973
+   },
+   "unit": "ha",
+   "best": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "visible_share": 0.9973,
+   "method": {
+    "name": "NDMI, yearly",
+    "lost": 5.0,
+    "low": 6.0,
+    "high": 2.5,
+    "forest_map": "GFC-2025-v1.13"
+   },
+   "forest_ha": 9.9,
+   "period_share": 0.25,
+   "between": [],
+   "code_version": "0.1.0+5e98328"
+  }
+ },
+ "gag-2025": {
+  "label": "cannot_tell",
+  "outcome": "cannot_tell",
+  "reason": "date_unclear"
+ },
+ "yellowstone-2026": {
+  "label": "contradicted",
+  "outcome": "cannot_tell",
+  "reason": "size_unclear"
+ },
+ "tuz-2021": {
+  "label": "cannot_tell",
+  "outcome": "cannot_tell",
+  "reason": "date_unclear"
+ },
+ "san-carlos-2026": {
+  "label": "supported",
+  "outcome": "partly_checked",
+  "reason": "change_found",
+  "confidence": null,
+  "claim": {
+   "type": "water_loss",
+   "place": "San Carlos Reservoir, Arizona",
+   "start": "2026-05-01",
+   "end": "2026-05-31",
+   "claimed": null,
+   "claimed_unit": "ha",
+   "comparison": null,
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false,
+   "region": false
+  },
+  "place": {
+   "name": "San Carlos Reservoir, Gila County, Arizona, United States",
+   "bbox": [
+    -110.5289138,
+    33.1717597,
+    -110.3435195,
+    33.2290359
+   ],
+   "kind": "reservoir",
+   "source": "way/73101803"
+  },
+  "measurement": {
+   "bbox": [
+    -110.53428,
+    33.16727,
+    -110.33815,
+    33.23353
+   ],
+   "collection": "sentinel-2-l2a",
+   "stored_offset": 0,
+   "resolution_m": 20,
+   "before": {
+    "day": "2025-05-28",
+    "ids": [
+     "S2B_12SWB_20250528_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_12SWB_20250528_0_L2A"
+    ],
+    "visible_share": 0.9983
+   },
+   "after": {
+    "day": "2026-05-23",
+    "ids": [
+     "S2B_12SWB_20260523_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_12SWB_20260523_0_L2A"
+    ],
+    "visible_share": 1.0
+   },
+   "unit": "ha",
+   "best": 1345.83,
+   "low": 1076.66,
+   "high": 1615.0,
+   "visible_share": 0.9983,
+   "method": {
+    "name": "MNDWI or SCL",
+    "water": 0.0
+   },
+   "water": {
+    "before_ha": 1754.61,
+    "after_ha": 408.78,
+    "loss_ha": 1345.83,
+    "low_ha": 1076.66,
+    "high_ha": 1615.0,
+    "loss_percent": 76.7,
+    "low_percent": 61.36,
+    "high_percent": 92.04,
+    "visible_share": 1.0
+   },
+   "code_version": "0.1.0+5e98328"
+  }
+ },
+ "djorf-torba-2026": {
+  "label": "contradicted",
+  "outcome": "contradicted",
+  "reason": "no_change_found",
+  "confidence": "high",
+  "claim": {
+   "type": "water_loss",
+   "place": "Djorf Torba reservoir, Algeria",
+   "start": "2026-12-01",
+   "end": "2026-12-28",
+   "claimed": null,
+   "claimed_unit": "percent",
+   "comparison": null,
+   "dried_up": true,
+   "lasted_days": null,
+   "names_cause": false,
+   "region": false
+  },
+  "place": {
+   "name": "Djorf Torba Dam, Kenadsa, Kénadsa District, Bechar Province, 08011, Algeria",
+   "bbox": [
+    -2.8106399,
+    31.5075835,
+    -2.70105,
+    31.5820594
+   ],
+   "kind": "reservoir",
+   "source": "relation/5357257"
+  },
+  "measurement": {
+   "bbox": [
+    -2.81591,
+    31.50309,
+    -2.69578,
+    31.58655
+   ],
+   "collection": "sentinel-2-l2a",
+   "stored_offset": 0,
+   "resolution_m": 20,
+   "before": {
+    "day": "2025-12-22",
+    "ids": [
+     "S2A_30RWV_20251222_1_L2A",
+     "S2A_30SWA_20251222_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_30RWV_20251222_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_30SWA_20251222_0_L2A"
+    ],
+    "visible_share": 1.0
+   },
+   "after": {
+    "day": "2026-12-25",
+    "ids": [
+     "S2C_30RWV_20261225_0_L2A",
+     "S2C_30SWA_20261225_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_30RWV_20261225_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_30SWA_20261225_0_L2A"
+    ],
+    "visible_share": 1.0
+   },
+   "unit": "percent",
+   "best": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "visible_share": 1.0,
+   "method": {
+    "name": "MNDWI or SCL",
+    "water": 0.0
+   },
+   "water": {
+    "before_ha": 2978.91,
+    "after_ha": 4348.62,
+    "loss_ha": 0.0,
+    "low_ha": 0.0,
+    "high_ha": 0.0,
+    "loss_percent": 0.0,
+    "low_percent": 0.0,
+    "high_percent": 0.0,
+    "visible_share": 1.0
+   },
+   "code_version": "0.1.0+5e98328"
+  }
+ },
+ "evros-2023": {
+  "label": "contradicted",
+  "outcome": "cannot_tell",
+  "reason": "part_of_region",
+  "confidence": null,
+  "claim": {
+   "type": "wildfire",
+   "place": "Evros, Greece",
+   "start": "2023-08-01",
+   "end": "2023-08-31",
+   "claimed": 800000.0,
+   "claimed_unit": "ha",
+   "comparison": "more_than",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false,
+   "region": true
+  },
+  "place": {
+   "name": "Municipality of Alexandroupoli, Evros Regional Unit, Eastern Macedonia and Thrace, Macedonia and Thrace, Greece",
+   "bbox": [
+    25.6180798,
+    40.7273629,
+    26.3596787,
+    41.1103122
+   ],
+   "kind": "municipality",
+   "source": "relation/2345112"
+  },
+  "measurement": {
+   "bbox": [
+    25.4992,
+    40.63753,
+    26.47856,
+    41.20014
+   ],
+   "collection": "sentinel-2-l2a",
+   "stored_offset": 0,
+   "resolution_m": 20,
+   "before": {
+    "day": "2023-07-29",
+    "ids": [
+     "S2B_35TLE_20230729_0_L2A",
+     "S2B_35TLF_20230729_0_L2A",
+     "S2B_35TME_20230729_0_L2A",
+     "S2B_35TMF_20230729_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_35TLE_20230729_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_35TLF_20230729_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_35TME_20230729_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_35TMF_20230729_0_L2A"
+    ],
+    "visible_share": 0.9995
+   },
+   "after": {
+    "day": "2023-09-02",
+    "ids": [
+     "S2A_35TLE_20230902_0_L2A",
+     "S2A_35TLF_20230902_0_L2A",
+     "S2A_35TME_20230902_0_L2A",
+     "S2A_35TMF_20230902_1_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_35TLE_20230902_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_35TLF_20230902_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_35TME_20230902_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_35TMF_20230902_1_L2A"
+    ],
+    "visible_share": 0.8575
+   },
+   "unit": "ha",
+   "best": 51265.53,
+   "low": 38300.36,
+   "high": 59514.14,
+   "visible_share": 0.8509,
+   "method": {
+    "name": "RdNBR",
+    "burnt": 0.63,
+    "low": 0.81,
+    "high": 0.39,
+    "relative": true
+   },
+   "cut_off": false,
+   "code_version": "0.1.0+5e98328"
+  }
+ },
+ "avila-2026": {
+  "label": "supported",
+  "outcome": "cannot_tell",
+  "reason": "date_unclear"
+ },
+ "arganil-2025": {
+  "label": "supported",
+  "outcome": "cannot_tell",
+  "reason": "cut_off",
+  "confidence": null,
+  "claim": {
+   "type": "wildfire",
+   "place": "Arganil, Portugal",
+   "start": "2025-08-01",
+   "end": "2025-08-31",
+   "claimed": 64000.0,
+   "claimed_unit": "ha",
+   "comparison": "about",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false,
+   "region": false
+  },
+  "place": {
+   "name": "Arganil, Coimbra, Portugal",
+   "bbox": [
+    -8.207357,
+    40.1363126,
+    -7.7823921,
+    40.3041309
+   ],
+   "kind": "municipality",
+   "source": "relation/5395069"
+  },
+  "measurement": {
+   "bbox": [
+    -8.325,
+    40.04648,
+    -7.66475,
+    40.39396
+   ],
+   "collection": "sentinel-2-l2a",
+   "stored_offset": 0,
+   "resolution_m": 20,
+   "before": {
+    "day": "2025-07-27",
+    "ids": [
+     "S2B_29TNE_20250727_0_L2A",
+     "S2B_29TPE_20250727_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_29TNE_20250727_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_29TPE_20250727_0_L2A"
+    ],
+    "visible_share": 1.0
+   },
+   "after": {
+    "day": "2025-09-05",
+    "ids": [
+     "S2B_29TNE_20250905_0_L2A",
+     "S2B_29TPE_20250905_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_29TNE_20250905_0_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_29TPE_20250905_0_L2A"
+    ],
+    "visible_share": 0.8579
+   },
+   "unit": "ha",
+   "best": 25712.7,
+   "low": 22799.4,
+   "high": 27406.23,
+   "visible_share": 0.8579,
+   "method": {
+    "name": "RdNBR",
+    "burnt": 0.63,
+    "low": 0.81,
+    "high": 0.39,
+    "relative": true
+   },
+   "cut_off": true,
+   "code_version": "0.1.0+5e98328"
+  }
+ },
+ "kangaroo-island-2020": {
+  "label": "supported",
+  "outcome": "cannot_tell",
+  "reason": "claim_unclear"
+ },
+ "canada-2023": {
+  "label": "cannot_tell",
+  "outcome": "cannot_tell",
+  "reason": "place_too_large"
+ },
+ "amazon-2020": {
+  "label": "contradicted",
+  "outcome": "cannot_tell",
+  "reason": "not_physical"
+ },
+ "akbelen-2023": {
+  "label": "cannot_tell",
+  "outcome": "cannot_tell",
+  "reason": "date_unclear"
+ },
+ "thanamalwila-2020": {
+  "label": "cannot_tell",
+  "outcome": "cannot_tell",
+  "reason": "too_small_to_see",
+  "confidence": null,
+  "claim": {
+   "type": "forest_loss",
+   "place": "Thanamalwila forest reserve, Sri Lanka",
+   "start": "2020-09-01",
+   "end": "2020-09-30",
+   "claimed": 16.18744,
+   "claimed_unit": "ha",
+   "comparison": "about",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false,
+   "region": false
+  },
+  "place": {
+   "name": "marked by hand",
+   "bbox": [
+    81.08,
+    6.39,
+    81.19,
+    6.49
+   ],
+   "kind": "marked",
+   "source": "user"
+  },
+  "measurement": {
+   "bbox": [
+    80.9896,
+    6.30017,
+    81.2804,
+    6.57983
+   ],
+   "collection": "sentinel-2-l2a",
+   "stored_offset": 0,
+   "resolution_m": 20,
+   "before": {
+    "day": "2020-02-17",
+    "ids": [
+     "S2B_44NMM_20200217_1_L2A",
+     "S2B_44NMN_20200217_1_L2A",
+     "S2B_44NNM_20200217_1_L2A",
+     "S2B_44NNN_20200217_1_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_44NMM_20200217_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_44NMN_20200217_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_44NNM_20200217_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_44NNN_20200217_1_L2A"
+    ],
+    "visible_share": 0.814
+   },
+   "after": {
+    "day": "2021-01-27",
+    "ids": [
+     "S2A_44NMM_20210127_1_L2A",
+     "S2A_44NMN_20210127_1_L2A",
+     "S2A_44NNM_20210127_1_L2A",
+     "S2A_44NNN_20210127_1_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_44NMM_20210127_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_44NMN_20210127_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_44NNM_20210127_1_L2A",
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_44NNN_20210127_1_L2A"
+    ],
+    "visible_share": 0.9951
+   },
+   "unit": "ha",
+   "best": 94.64,
+   "low": 4.38,
+   "high": 395.47,
+   "visible_share": 0.8094,
+   "method": {
+    "name": "NDMI, yearly",
+    "lost": 5.0,
+    "low": 6.0,
+    "high": 2.5,
+    "forest_map": "GFC-2025-v1.13"
+   },
+   "forest_ha": 29620.6,
+   "period_share": 0.08,
+   "between": [],
+   "code_version": "0.1.0+5e98328"
+  }
+ },
+ "merauke-2026": {
+  "label": "cannot_tell",
+  "outcome": "cannot_tell",
+  "reason": "date_unclear"
+ },
+ "hasdeo-2024": {
+  "label": "cannot_tell",
+  "outcome": "cannot_tell",
+  "reason": "date_unclear"
+ },
+ "kirazli-2019": {
+  "label": "cannot_tell",
+  "outcome": "cannot_tell",
+  "reason": "date_unclear"
+ },
+ "phnom-tamao-2022": {
+  "label": "supported",
+  "outcome": "contradicted",
+  "reason": "no_change_found",
+  "confidence": "medium",
+  "claim": {
+   "type": "forest_loss",
+   "place": "Phnom Tamao forest, Cambodia",
+   "start": "2022-08-01",
+   "end": "2022-08-07",
+   "claimed": 500.0,
+   "claimed_unit": "ha",
+   "comparison": "about",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false,
+   "region": false
+  },
+  "place": {
+   "name": "Phnom Tamao, Bati, Takeo, Cambodia",
+   "bbox": [
+    104.801478,
+    11.3017293,
+    104.801578,
+    11.3018293
+   ],
+   "kind": "peak",
+   "source": "node/4145982216"
+  },
+  "measurement": {
+   "bbox": [
+    104.70987,
+    11.2119,
+    104.89319,
+    11.39166
+   ],
+   "collection": "sentinel-2-l2a",
+   "stored_offset": 0,
+   "resolution_m": 20,
+   "before": {
+    "day": "2022-01-20",
+    "ids": [
+     "S2B_48PVT_20220120_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_48PVT_20220120_0_L2A"
+    ],
+    "visible_share": 0.9917
+   },
+   "after": {
+    "day": "2023-02-24",
+    "ids": [
+     "S2B_48PVT_20230224_0_L2A"
+    ],
+    "links": [
+     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_48PVT_20230224_0_L2A"
+    ],
+    "visible_share": 0.9238
+   },
+   "unit": "ha",
+   "best": 0.0,
+   "low": 0.0,
+   "high": 3.14,
+   "visible_share": 0.9165,
+   "method": {
+    "name": "NDMI, yearly",
+    "lost": 5.0,
+    "low": 6.0,
+    "high": 2.5,
+    "forest_map": "GFC-2025-v1.13"
+   },
+   "forest_ha": 334.7,
+   "period_share": 0.01,
+   "between": [],
+   "code_version": "0.1.0+5e98328"
+  }
+ }
+}

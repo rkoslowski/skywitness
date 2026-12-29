@@ -49,6 +49,7 @@ from skywitness.verdict.rules import (
     maybe_one_of_many,
     only_what_was_checked,
     ranges_agree,
+    refuted_by_map,
 )
 from skywitness.version import code_version
 
@@ -385,6 +386,7 @@ def judge(claim: Record, measurement: Record) -> Record:
         verdict = decide(claim["claimed"], claim["comparison"], measured, smallest)
         if claim.get("type") == "forest_loss":
             verdict = loss_without_size(maybe_one_of_many(verdict), measured.low, smallest)
+            verdict = refuted_by_map(verdict, claim["claimed"], measurement["forest_ha"])
     # An area at one place is a lower limit for the region. A share says nothing about the rest.
     share = measurement["unit"] == "percent" and verdict.outcome != "cannot_tell"
     if region and (share or verdict.reason == "cut_off"):

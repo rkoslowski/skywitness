@@ -1,0 +1,563 @@
+{
+ "como-2026": {
+  "read": {
+   "type": "water_loss",
+   "place": "Lake Como, northern Italy",
+   "start": "2026-08-01",
+   "end": "2026-08-31",
+   "claimed": null,
+   "claimed_unit": "percent",
+   "comparison": null,
+   "dried_up": true,
+   "lasted_days": null,
+   "names_cause": false
+  },
+  "answers": [
+   {
+    "search": "Lake Como"
+   },
+   {
+    "place": 0
+   }
+  ],
+  "why": "the lake in Italy"
+ },
+ "mosul-2025": {
+  "read": {
+   "type": "water_loss",
+   "place": "Mosul Dam, Iraq",
+   "start": "2025-08-01",
+   "end": "2025-08-31",
+   "claimed": null,
+   "claimed_unit": "percent",
+   "comparison": null,
+   "dried_up": true,
+   "lasted_days": null,
+   "names_cause": false
+  },
+  "answers": [
+   {
+    "search": "Mosul Dam Lake"
+   },
+   {
+    "place": 0
+   }
+  ],
+  "why": "the reservoir. The first search only gave the dam wall"
+ },
+ "lac-rouge-2025": {
+  "read": {
+   "type": "water_loss",
+   "place": "Lac Rouge, Quebec, Canada",
+   "start": "2025-03-01",
+   "end": "2025-05-31",
+   "claimed": null,
+   "claimed_unit": "ha",
+   "comparison": null,
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false
+  },
+  "answers": [
+   {
+    "search": "Lac Rouge, Eeyou Istchee"
+   },
+   {
+    "place": 0
+   }
+  ],
+  "why": "the lake in the NASA report, 10 km from Lac Doda. The map now lists it as sand"
+ },
+ "urmia-2025": {
+  "read": null,
+  "stop": {
+   "outcome": "cannot_tell",
+   "reason": "date_unclear",
+   "message": "The claim does not say when it happened."
+  }
+ },
+ "smokehouse-creek-2024": {
+  "read": null,
+  "stop": {
+   "outcome": "cannot_tell",
+   "reason": "claim_unclear",
+   "message": "The claim could not be read."
+  }
+ },
+ "uiseong-2025": {
+  "read": {
+   "type": "wildfire",
+   "place": "Uiseong, South Korea",
+   "start": "2025-03-01",
+   "end": "2025-03-31",
+   "claimed": 99300.0,
+   "claimed_unit": "ha",
+   "comparison": "about",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false
+  },
+  "answers": [
+   {
+    "place": 0
+   }
+  ],
+  "why": "listed, first match"
+ },
+ "tenerife-2023": {
+  "read": {
+   "type": "wildfire",
+   "place": "Tenerife",
+   "start": "2023-08-01",
+   "end": "2023-08-31",
+   "claimed": 14973.382,
+   "claimed_unit": "ha",
+   "comparison": "about",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false
+  },
+  "answers": [
+   {
+    "place": 0
+   }
+  ],
+  "why": "listed, first match"
+ },
+ "belem-road-2025": {
+  "read": null,
+  "stop": {
+   "outcome": "cannot_tell",
+   "reason": "size_unclear",
+   "message": "The size in the claim has no usable unit."
+  }
+ },
+ "reinhardswald-2025": {
+  "read": {
+   "type": "forest_loss",
+   "place": "Reinhardswald, Germany",
+   "start": "2025-02-01",
+   "end": "2025-02-28",
+   "claimed": null,
+   "claimed_unit": "ha",
+   "comparison": null,
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false
+  },
+  "answers": [
+   {
+    "place": 0
+   }
+  ],
+  "why": "listed, first match"
+ },
+ "gruenheide-2023": {
+  "read": {
+   "type": "forest_loss",
+   "place": "Grünheide, Germany",
+   "start": "2020-03-01",
+   "end": "2023-05-31",
+   "claimed": 329.0,
+   "claimed_unit": "ha",
+   "comparison": "about",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false
+  },
+  "answers": [
+   {
+    "place": 0
+   }
+  ],
+  "why": "listed, first match"
+ },
+ "lone-elk-2021": {
+  "read": {
+   "type": "water_loss",
+   "place": "Lone Elk Park, Missouri",
+   "start": "2021-05-01",
+   "end": "2021-05-31",
+   "claimed": null,
+   "claimed_unit": "ha",
+   "comparison": null,
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false
+  },
+  "answers": [
+   {
+    "place": 0
+   }
+  ],
+  "why": "listed, first match"
+ },
+ "euphrates-2023": {
+  "read": {
+   "type": "water_loss",
+   "place": "Euphrates river",
+   "start": "2023-07-01",
+   "end": "2023-07-31",
+   "claimed": null,
+   "claimed_unit": "percent",
+   "comparison": null,
+   "dried_up": true,
+   "lasted_days": null,
+   "names_cause": false
+  },
+  "answers": null,
+  "why": "too large to check as a whole, and the source names no place in it"
+ },
+ "hartwell-2026": {
+  "read": null,
+  "stop": {
+   "outcome": "cannot_tell",
+   "reason": "date_unclear",
+   "message": "The claim does not say when it happened."
+  }
+ },
+ "wyoming-2024": {
+  "read": null,
+  "stop": {
+   "outcome": "cannot_tell",
+   "reason": "claim_unclear",
+   "message": "The claim could not be read."
+  }
+ },
+ "solska-2026": {
+  "read": {
+   "type": "wildfire",
+   "place": "Solska Forest, eastern Poland",
+   "start": "2026-05-01",
+   "end": "2026-05-31",
+   "claimed": 1000.0,
+   "claimed_unit": "ha",
+   "comparison": "more_than",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false
+  },
+  "answers": [
+   {
+    "search": "Józefów, Biłgoraj County"
+   },
+   {
+    "place": 0
+   }
+  ],
+  "why": "a town that the fact-check names beside the fire"
+ },
+ "gohrischheide-2025": {
+  "read": {
+   "type": "wildfire",
+   "place": "Gohrischheide, Saxony, Germany",
+   "start": "2025-07-01",
+   "end": "2025-07-31",
+   "claimed": 2400.0,
+   "claimed_unit": "ha",
+   "comparison": "more_than",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false
+  },
+  "answers": [
+   {
+    "place": 0
+   }
+  ],
+  "why": "listed, first match"
+ },
+ "huertgenwald-2026": {
+  "read": {
+   "type": "wildfire",
+   "place": "Hürtgenwald, Germany",
+   "start": "2026-08-01",
+   "end": "2026-08-31",
+   "claimed": 300.0,
+   "claimed_unit": "ha",
+   "comparison": "about",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false
+  },
+  "answers": [
+   {
+    "place": 0
+   }
+  ],
+  "why": "listed, first match"
+ },
+ "leba-2017": {
+  "read": {
+   "type": "forest_loss",
+   "place": "Łeba, Poland",
+   "start": "2017-02-01",
+   "end": "2017-02-28",
+   "claimed": 4.0,
+   "claimed_unit": "ha",
+   "comparison": "about",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false
+  },
+  "answers": [
+   {
+    "place": 0
+   }
+  ],
+  "why": "listed, first match"
+ },
+ "kancha-gachibowli-2025": {
+  "read": {
+   "type": "forest_loss",
+   "place": "Kancha Gachibowli, Hyderabad, India",
+   "start": "2025-03-01",
+   "end": "2025-05-31",
+   "claimed": 161.8744,
+   "claimed_unit": "ha",
+   "comparison": "about",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false
+  },
+  "answers": [
+   {
+    "search": "Gachibowli, Hyderabad"
+   },
+   {
+    "place": 0
+   }
+  ],
+  "why": "the suburb around the site"
+ },
+ "gag-2025": {
+  "read": null,
+  "stop": {
+   "outcome": "cannot_tell",
+   "reason": "date_unclear",
+   "message": "The claim does not say when it happened."
+  }
+ },
+ "yellowstone-2026": {
+  "read": null,
+  "stop": {
+   "outcome": "cannot_tell",
+   "reason": "size_unclear",
+   "message": "The size in the claim has no usable unit."
+  }
+ },
+ "tuz-2021": {
+  "read": null,
+  "stop": {
+   "outcome": "cannot_tell",
+   "reason": "date_unclear",
+   "message": "The claim does not say when it happened."
+  }
+ },
+ "san-carlos-2026": {
+  "read": {
+   "type": "water_loss",
+   "place": "San Carlos Reservoir, Arizona",
+   "start": "2026-05-01",
+   "end": "2026-05-31",
+   "claimed": null,
+   "claimed_unit": "ha",
+   "comparison": null,
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false
+  },
+  "answers": [
+   {
+    "place": 0
+   }
+  ],
+  "why": "listed, first match"
+ },
+ "djorf-torba-2026": {
+  "read": {
+   "type": "water_loss",
+   "place": "Djorf Torba reservoir, Algeria",
+   "start": "2026-12-01",
+   "end": "2026-12-28",
+   "claimed": null,
+   "claimed_unit": "percent",
+   "comparison": null,
+   "dried_up": true,
+   "lasted_days": null,
+   "names_cause": false
+  },
+  "answers": [
+   {
+    "search": "Djorf Torba"
+   },
+   {
+    "place": 0
+   }
+  ],
+  "why": "the reservoir"
+ },
+ "evros-2023": {
+  "read": {
+   "type": "wildfire",
+   "place": "Evros, Greece",
+   "start": "2023-08-01",
+   "end": "2023-08-31",
+   "claimed": 800000.0,
+   "claimed_unit": "ha",
+   "comparison": "more_than",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false
+  },
+  "answers": [
+   {
+    "search": "Municipality of Alexandroupoli"
+   },
+   {
+    "place": 0
+   }
+  ],
+  "why": "the fire started here, says Copernicus. The whole region is too large to check"
+ },
+ "avila-2026": {
+  "read": null,
+  "stop": {
+   "outcome": "cannot_tell",
+   "reason": "date_unclear",
+   "message": "The claim does not say when it happened."
+  }
+ },
+ "arganil-2025": {
+  "read": {
+   "type": "wildfire",
+   "place": "Arganil, Portugal",
+   "start": "2025-08-01",
+   "end": "2025-08-31",
+   "claimed": 64000.0,
+   "claimed_unit": "ha",
+   "comparison": "about",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false
+  },
+  "answers": [
+   {
+    "place": 0
+   }
+  ],
+  "why": "listed, first match"
+ },
+ "kangaroo-island-2020": {
+  "read": null,
+  "stop": {
+   "outcome": "cannot_tell",
+   "reason": "claim_unclear",
+   "message": "The claim could not be read."
+  }
+ },
+ "canada-2023": {
+  "read": {
+   "type": "wildfire",
+   "place": "Canada",
+   "start": "2023-01-01",
+   "end": "2023-12-31",
+   "claimed": 18500000.0,
+   "claimed_unit": "ha",
+   "comparison": "about",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false
+  },
+  "answers": null,
+  "why": "too large to check as a whole, and the source names no place in it"
+ },
+ "amazon-2020": {
+  "read": null,
+  "stop": {
+   "outcome": "cannot_tell",
+   "reason": "not_physical",
+   "message": "This is not a change that satellite images can show."
+  }
+ },
+ "akbelen-2023": {
+  "read": null,
+  "stop": {
+   "outcome": "cannot_tell",
+   "reason": "date_unclear",
+   "message": "The claim does not say when it happened."
+  }
+ },
+ "thanamalwila-2020": {
+  "read": {
+   "type": "forest_loss",
+   "place": "Thanamalwila forest reserve, Sri Lanka",
+   "start": "2020-09-01",
+   "end": "2020-09-30",
+   "claimed": 16.18744,
+   "claimed_unit": "ha",
+   "comparison": "about",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false
+  },
+  "answers": [
+   {
+    "bbox": [
+     81.08,
+     6.39,
+     81.19,
+     6.49
+    ]
+   }
+  ],
+  "why": "no search result, so a box around the town, marked by hand"
+ },
+ "merauke-2026": {
+  "read": null,
+  "stop": {
+   "outcome": "cannot_tell",
+   "reason": "date_unclear",
+   "message": "The claim does not say when it happened."
+  }
+ },
+ "hasdeo-2024": {
+  "read": null,
+  "stop": {
+   "outcome": "cannot_tell",
+   "reason": "date_unclear",
+   "message": "The claim does not say when it happened."
+  }
+ },
+ "kirazli-2019": {
+  "read": null,
+  "stop": {
+   "outcome": "cannot_tell",
+   "reason": "date_unclear",
+   "message": "The claim does not say when it happened."
+  }
+ },
+ "phnom-tamao-2022": {
+  "read": {
+   "type": "forest_loss",
+   "place": "Phnom Tamao forest, Cambodia",
+   "start": "2022-08-01",
+   "end": "2022-08-07",
+   "claimed": 500.0,
+   "claimed_unit": "ha",
+   "comparison": "about",
+   "dried_up": false,
+   "lasted_days": null,
+   "names_cause": false
+  },
+  "answers": [
+   {
+    "search": "Phnom Tamao"
+   },
+   {
+    "place": 0
+   }
+  ],
+  "why": "the hill in the forest"
+ }
+}
