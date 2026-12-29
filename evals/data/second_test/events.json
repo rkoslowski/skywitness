@@ -1,0 +1,954 @@
+{
+ "fires": [
+  {
+   "code": "EMSR726-1",
+   "group": "EMSR726",
+   "place": "Douglas da Silva",
+   "country": "Belize",
+   "start": "2024-05-23",
+   "map_day": "2024-06-10",
+   "burnt_ha": 25979.1,
+   "bbox": [
+    -89.22505,
+    16.8074,
+    -88.77916,
+    17.10471
+   ],
+   "fire_years": [
+    2024
+   ]
+  },
+  {
+   "code": "EMSR726-3",
+   "group": "EMSR726",
+   "place": "Monkey River Town",
+   "country": "Belize",
+   "start": "2024-05-23",
+   "map_day": "2024-05-25",
+   "burnt_ha": 1618.8,
+   "bbox": [
+    -88.65029,
+    16.27735,
+    -88.46829,
+    16.39154
+   ],
+   "fire_years": []
+  },
+  {
+   "code": "EMSR726-4",
+   "group": "EMSR726",
+   "place": "Otoxha",
+   "country": "Belize",
+   "start": "2024-05-23",
+   "map_day": "2024-06-10",
+   "burnt_ha": 20996.9,
+   "bbox": [
+    -89.25192,
+    15.83099,
+    -88.99903,
+    16.1896
+   ],
+   "fire_years": []
+  },
+  {
+   "code": "EMSR727-8",
+   "group": "EMSR727",
+   "place": "Jacaltenango",
+   "country": "Guatemala",
+   "start": "2024-05-24",
+   "map_day": "2024-05-31",
+   "burnt_ha": 2486.8,
+   "bbox": [
+    -92.00155,
+    15.53235,
+    -91.60797,
+    15.93334
+   ],
+   "fire_years": []
+  },
+  {
+   "code": "EMSR733-2",
+   "group": "EMSR733",
+   "place": "Stamata",
+   "country": "Greece",
+   "start": "2024-06-29",
+   "map_day": "2024-07-02",
+   "burnt_ha": 130.0,
+   "bbox": [
+    23.87382,
+    38.1083,
+    23.91339,
+    38.14326
+   ],
+   "fire_years": [
+    2018,
+    2019,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ]
+  },
+  {
+   "code": "EMSR733-3",
+   "group": "EMSR733",
+   "place": "Keratea",
+   "country": "Greece",
+   "start": "2024-06-29",
+   "map_day": "2024-07-02",
+   "burnt_ha": 360.5,
+   "bbox": [
+    23.98022,
+    37.71846,
+    24.05464,
+    37.77543
+   ],
+   "fire_years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ]
+  },
+  {
+   "code": "EMSR740-2",
+   "group": "EMSR740",
+   "place": "Karpelevo",
+   "country": "Bulgaria",
+   "start": "2024-07-24",
+   "map_day": "2024-08-05",
+   "burnt_ha": 692.4,
+   "bbox": [
+    23.06147,
+    41.58437,
+    23.21352,
+    41.67154
+   ],
+   "fire_years": [
+    2022,
+    2024,
+    2025
+   ]
+  },
+  {
+   "code": "EMSR760-1",
+   "group": "EMSR760",
+   "place": "Sever do Vouga",
+   "country": "Portugal",
+   "start": "2024-09-15",
+   "map_day": "2024-09-23",
+   "burnt_ha": 21262.5,
+   "bbox": [
+    -8.67717,
+    40.50441,
+    -8.22284,
+    40.85899
+   ],
+   "fire_years": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2019,
+    2020,
+    2024
+   ]
+  },
+  {
+   "code": "EMSR806-1",
+   "group": "EMSR806",
+   "place": "Chios",
+   "country": "Greece",
+   "start": "2025-06-22",
+   "map_day": "2025-06-25",
+   "burnt_ha": 4776.5,
+   "bbox": [
+    25.98347,
+    38.27904,
+    26.14825,
+    38.44207
+   ],
+   "fire_years": [
+    2012,
+    2016,
+    2024,
+    2025
+   ]
+  },
+  {
+   "code": "EMSR810-1",
+   "group": "EMSR810",
+   "place": "Zeithain",
+   "country": "Germany",
+   "start": "2025-07-02",
+   "map_day": "2025-07-10",
+   "burnt_ha": 1932.2,
+   "bbox": [
+    13.24325,
+    51.34034,
+    13.40885,
+    51.44036
+   ],
+   "fire_years": [
+    2020,
+    2022,
+    2023,
+    2025
+   ]
+  },
+  {
+   "code": "EMSR816-2",
+   "group": "EMSR816",
+   "place": "Dukat",
+   "country": "Albania",
+   "start": "2025-07-23",
+   "map_day": "2025-07-26",
+   "burnt_ha": 1163.4,
+   "bbox": [
+    19.54337,
+    40.21663,
+    19.68424,
+    40.35048
+   ],
+   "fire_years": [
+    2017,
+    2023
+   ]
+  },
+  {
+   "code": "EMSR822-1",
+   "group": "EMSR822",
+   "place": "Rani lug",
+   "country": "Bulgaria",
+   "start": "2025-07-26",
+   "map_day": "2025-07-27",
+   "burnt_ha": 564.6,
+   "bbox": [
+    22.44282,
+    42.76056,
+    22.62183,
+    42.88213
+   ],
+   "fire_years": [
+    2019
+   ]
+  },
+  {
+   "code": "EMSR824-1",
+   "group": "EMSR824",
+   "place": "Arouca",
+   "country": "Portugal",
+   "start": "2025-07-26",
+   "map_day": "2025-08-01",
+   "burnt_ha": 7368.9,
+   "bbox": [
+    -8.36797,
+    40.89231,
+    -8.08445,
+    41.0997
+   ],
+   "fire_years": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2019,
+    2020,
+    2022,
+    2024,
+    2025
+   ]
+  },
+  {
+   "code": "EMSR824-2",
+   "group": "EMSR824",
+   "place": "Ponte da Barca",
+   "country": "Portugal",
+   "start": "2025-07-26",
+   "map_day": "2025-08-05",
+   "burnt_ha": 6941.2,
+   "bbox": [
+    -8.38517,
+    41.74087,
+    -8.13013,
+    41.89701
+   ],
+   "fire_years": [
+    2025
+   ]
+  },
+  {
+   "code": "EMSR824-3",
+   "group": "EMSR824",
+   "place": "Vila Real",
+   "country": "Portugal",
+   "start": "2025-07-26",
+   "map_day": "2025-08-07",
+   "burnt_ha": 2891.9,
+   "bbox": [
+    -7.92633,
+    41.26062,
+    -7.76814,
+    41.39368
+   ],
+   "fire_years": [
+    2015,
+    2016,
+    2022,
+    2025
+   ]
+  },
+  {
+   "code": "EMSR833-1",
+   "group": "EMSR833",
+   "place": "Agios Stefanos",
+   "country": "Greece",
+   "start": "2025-08-12",
+   "map_day": "2025-08-13",
+   "burnt_ha": 1905.3,
+   "bbox": [
+    21.53699,
+    38.06274,
+    21.76255,
+    38.17706
+   ],
+   "fire_years": [
+    2017,
+    2021,
+    2022,
+    2024,
+    2025,
+    2026
+   ]
+  },
+  {
+   "code": "EMSR836-5",
+   "group": "EMSR836",
+   "place": "Rastovac",
+   "country": "Montenegro",
+   "start": "2025-08-10",
+   "map_day": "2025-08-20",
+   "burnt_ha": 958.1,
+   "bbox": [
+    18.86693,
+    42.82035,
+    18.98191,
+    42.91159
+   ],
+   "fire_years": [
+    2025,
+    2026
+   ]
+  },
+  {
+   "code": "EMSR837-15",
+   "group": "EMSR837",
+   "place": "Garano",
+   "country": "Spain",
+   "start": "2025-08-15",
+   "map_day": "2025-08-28",
+   "burnt_ha": 907.3,
+   "bbox": [
+    -5.91367,
+    42.72888,
+    -5.66945,
+    42.87866
+   ],
+   "fire_years": [
+    2018,
+    2026
+   ]
+  },
+  {
+   "code": "EMSR837-7",
+   "group": "EMSR837",
+   "place": "Plasencia",
+   "country": "Spain",
+   "start": "2025-08-15",
+   "map_day": "2025-08-21",
+   "burnt_ha": 13338.4,
+   "bbox": [
+    -6.08845,
+    40.04666,
+    -5.67595,
+    40.32049
+   ],
+   "fire_years": [
+    2020,
+    2022,
+    2023
+   ]
+  },
+  {
+   "code": "EMSR837-9",
+   "group": "EMSR837",
+   "place": "Paradina",
+   "country": "Spain",
+   "start": "2025-08-15",
+   "map_day": "2025-08-23",
+   "burnt_ha": 455.0,
+   "bbox": [
+    -6.81085,
+    42.63355,
+    -6.69298,
+    42.69273
+   ],
+   "fire_years": [
+    2017,
+    2022,
+    2025,
+    2026
+   ]
+  }
+ ],
+ "reservoirs": [
+  {
+   "name": "Pantà de Rialb",
+   "country": "Spain",
+   "source": "relation/6911974",
+   "bbox": [
+    1.18162,
+    41.93471,
+    1.31469,
+    42.0644
+   ],
+   "cell": "0_20",
+   "split": "test",
+   "before": "2022-05",
+   "after": "2023-05",
+   "before_ha": 804.4,
+   "after_ha": 321.9,
+   "loss_ha": 482.5,
+   "loss_percent": 60.0,
+   "stable": [
+    "2022-05",
+    "2024-05"
+   ]
+  },
+  {
+   "name": "Pantà de Susqueda",
+   "country": "Spain",
+   "source": "relation/5231357",
+   "bbox": [
+    2.45378,
+    41.94851,
+    2.53561,
+    42.00818
+   ],
+   "cell": "1_20",
+   "split": "test",
+   "before": "2022-04",
+   "after": "2024-04",
+   "before_ha": 339.2,
+   "after_ha": 164.4,
+   "loss_ha": 174.8,
+   "loss_percent": 51.5,
+   "stable": [
+    "2023-07",
+    "2024-07"
+   ]
+  },
+  {
+   "name": "Pantà de la Baells",
+   "country": "Spain",
+   "source": "relation/4601520",
+   "bbox": [
+    1.85068,
+    42.11665,
+    1.94297,
+    42.18196
+   ],
+   "cell": "0_21",
+   "split": "test",
+   "before": "2022-04",
+   "after": "2024-04",
+   "before_ha": 226.6,
+   "after_ha": 118.7,
+   "loss_ha": 107.9,
+   "loss_percent": 47.6,
+   "stable": [
+    "2022-07",
+    "2024-07"
+   ]
+  },
+  {
+   "name": "Embalse de Bornos",
+   "country": "Spain",
+   "source": "way/150340015",
+   "bbox": [
+    -5.76705,
+    36.78561,
+    -5.6677,
+    36.84648
+   ],
+   "cell": "-3_18",
+   "split": "dev",
+   "before": "2023-03",
+   "after": "2024-03",
+   "before_ha": 882.3,
+   "after_ha": 624.5,
+   "loss_ha": 257.8,
+   "loss_percent": 29.2,
+   "stable": [
+    "2022-05",
+    "2023-05"
+   ]
+  },
+  {
+   "name": "Embalse de Guadalcacín",
+   "country": "Spain",
+   "source": "way/24468607",
+   "bbox": [
+    -5.79296,
+    36.60376,
+    -5.62665,
+    36.69374
+   ],
+   "cell": "-3_18",
+   "split": "dev",
+   "before": "2022-03",
+   "after": "2024-03",
+   "before_ha": 1623.8,
+   "after_ha": 1043.7,
+   "loss_ha": 580.1,
+   "loss_percent": 35.7,
+   "stable": [
+    "2023-10",
+    "2024-10"
+   ]
+  },
+  {
+   "name": "Embalse de Contreras",
+   "country": "Spain",
+   "source": "relation/3015325",
+   "bbox": [
+    -1.5989,
+    39.53529,
+    -1.45668,
+    39.67025
+   ],
+   "cell": "-1_19",
+   "split": "dev",
+   "before": "2022-09",
+   "after": "2024-09",
+   "before_ha": 1258.2,
+   "after_ha": 918.6,
+   "loss_ha": 339.6,
+   "loss_percent": 27.0,
+   "stable": [
+    "2022-06",
+    "2023-06"
+   ]
+  },
+  {
+   "name": "Lago di Ogliastro",
+   "country": "Italy",
+   "source": "relation/1086195",
+   "bbox": [
+    14.54149,
+    37.42328,
+    14.58158,
+    37.45796
+   ],
+   "cell": "7_18",
+   "split": "test",
+   "before": "2022-05",
+   "after": "2024-05",
+   "before_ha": 332.9,
+   "after_ha": 219.6,
+   "loss_ha": 113.3,
+   "loss_percent": 34.0,
+   "stable": [
+    "2023-10",
+    "2024-10"
+   ]
+  },
+  {
+   "name": "Lago di Occhito",
+   "country": "Italy",
+   "source": "relation/935986",
+   "bbox": [
+    14.91992,
+    41.51938,
+    14.98106,
+    41.63246
+   ],
+   "cell": "7_20",
+   "split": "test",
+   "before": "2023-08",
+   "after": "2024-08",
+   "before_ha": 1149.1,
+   "after_ha": 728.1,
+   "loss_ha": 421.0,
+   "loss_percent": 36.6,
+   "stable": [
+    "2022-05",
+    "2023-05"
+   ]
+  },
+  {
+   "name": "Barrage Ghrib",
+   "country": "Algeria",
+   "source": "relation/1302748",
+   "bbox": [
+    2.54647,
+    36.11033,
+    2.61026,
+    36.16812
+   ],
+   "cell": "1_18",
+   "split": "test",
+   "before": "2022-05",
+   "after": "2024-05",
+   "before_ha": 829.1,
+   "after_ha": 498.1,
+   "loss_ha": 331.0,
+   "loss_percent": 39.9,
+   "stable": null
+  },
+  {
+   "name": "Mosul Dam Lake",
+   "country": "Iraq",
+   "source": "relation/1225740",
+   "bbox": [
+    42.46287,
+    36.59791,
+    42.98916,
+    36.98652
+   ],
+   "cell": "21_18",
+   "split": "dev",
+   "before": "2022-02",
+   "after": "2023-02",
+   "before_ha": 23247.6,
+   "after_ha": 14846.9,
+   "loss_ha": 8400.7,
+   "loss_percent": 36.1,
+   "stable": [
+    "2022-04",
+    "2024-04"
+   ]
+  },
+  {
+   "name": "Lake Habbaniyah",
+   "country": "Iraq",
+   "source": "relation/8233700",
+   "bbox": [
+    43.27553,
+    33.17547,
+    43.59765,
+    33.43094
+   ],
+   "cell": "21_16",
+   "split": "test",
+   "before": "2022-03",
+   "after": "2024-03",
+   "before_ha": 30280.5,
+   "after_ha": 16080.4,
+   "loss_ha": 14200.1,
+   "loss_percent": 46.9,
+   "stable": [
+    "2023-05",
+    "2024-05"
+   ]
+  },
+  {
+   "name": "Embalse Río Hondo",
+   "country": "Argentina",
+   "source": "relation/7138909",
+   "bbox": [
+    -65.08967,
+    -27.63501,
+    -64.86487,
+    -27.44476
+   ],
+   "cell": "-33_-14",
+   "split": "test",
+   "before": "2022-03",
+   "after": "2023-03",
+   "before_ha": 24855.9,
+   "after_ha": 16615.9,
+   "loss_ha": 8240.0,
+   "loss_percent": 33.2,
+   "stable": [
+    "2022-01",
+    "2023-01"
+   ]
+  },
+  {
+   "name": "Embalse Cogotí",
+   "country": "Chile",
+   "source": "relation/13052426",
+   "bbox": [
+    -71.10086,
+    -31.08052,
+    -71.04764,
+    -31.0042
+   ],
+   "cell": "-36_-16",
+   "split": "test",
+   "before": "2023-02",
+   "after": "2024-02",
+   "before_ha": 220.5,
+   "after_ha": 63.6,
+   "loss_ha": 156.9,
+   "loss_percent": 71.2,
+   "stable": [
+    "2022-09",
+    "2024-09"
+   ]
+  },
+  {
+   "name": "Presa Las Vírgenes",
+   "country": "Mexico",
+   "source": "relation/7575262",
+   "bbox": [
+    -105.73536,
+    28.07549,
+    -105.62207,
+    28.18561
+   ],
+   "cell": "-53_14",
+   "split": "test",
+   "before": "2022-12",
+   "after": "2024-12",
+   "before_ha": 3243.0,
+   "after_ha": 716.6,
+   "loss_ha": 2526.4,
+   "loss_percent": 77.9,
+   "stable": [
+    "2022-01",
+    "2023-01"
+   ]
+  },
+  {
+   "name": "Presa Solís",
+   "country": "Mexico",
+   "source": "relation/10479018",
+   "bbox": [
+    -100.6762,
+    20.00551,
+    -100.4759,
+    20.12994
+   ],
+   "cell": "-51_10",
+   "split": "test",
+   "before": "2022-07",
+   "after": "2024-07",
+   "before_ha": 4427.6,
+   "after_ha": 2199.5,
+   "loss_ha": 2228.1,
+   "loss_percent": 50.3,
+   "stable": [
+    "2023-06",
+    "2024-06"
+   ]
+  },
+  {
+   "name": "O. H. Ivie Lake",
+   "country": "United States",
+   "source": "relation/2126578",
+   "bbox": [
+    -99.84275,
+    31.47092,
+    -99.59084,
+    31.62189
+   ],
+   "cell": "-50_15",
+   "split": "test",
+   "before": "2022-04",
+   "after": "2024-04",
+   "before_ha": 4733.7,
+   "after_ha": 2721.7,
+   "loss_ha": 2012.0,
+   "loss_percent": 42.5,
+   "stable": [
+    "2023-09",
+    "2024-09"
+   ]
+  },
+  {
+   "name": "Twin Buttes Reservoir",
+   "country": "United States",
+   "source": "relation/2126463",
+   "bbox": [
+    -100.61711,
+    31.32362,
+    -100.51627,
+    31.40241
+   ],
+   "cell": "-51_15",
+   "split": "test",
+   "before": "2022-03",
+   "after": "2024-03",
+   "before_ha": 1797.3,
+   "after_ha": 800.3,
+   "loss_ha": 997.0,
+   "loss_percent": 55.5,
+   "stable": null
+  },
+  {
+   "name": "Lake Buchanan",
+   "country": "United States",
+   "source": "relation/2126726",
+   "bbox": [
+    -98.48357,
+    30.73493,
+    -98.33159,
+    30.95687
+   ],
+   "cell": "-50_15",
+   "split": "test",
+   "before": "2022-02",
+   "after": "2024-02",
+   "before_ha": 8712.4,
+   "after_ha": 5998.9,
+   "loss_ha": 2713.5,
+   "loss_percent": 31.1,
+   "stable": [
+    "2022-07",
+    "2024-07"
+   ]
+  },
+  {
+   "name": "Caballo Lake",
+   "country": "United States",
+   "source": "way/44108887",
+   "bbox": [
+    -107.31585,
+    32.89202,
+    -107.28065,
+    32.97549
+   ],
+   "cell": "-54_16",
+   "split": "test",
+   "before": "2022-10",
+   "after": "2023-10",
+   "before_ha": 1236.3,
+   "after_ha": 644.1,
+   "loss_ha": 592.2,
+   "loss_percent": 47.9,
+   "stable": [
+    "2023-04",
+    "2024-04"
+   ]
+  },
+  {
+   "name": "Linganamakki Reservoir",
+   "country": "India",
+   "source": "relation/371834",
+   "bbox": [
+    74.72535,
+    13.80327,
+    75.13365,
+    14.20376
+   ],
+   "cell": "37_7",
+   "split": "dev",
+   "before": "2022-11",
+   "after": "2023-11",
+   "before_ha": 26348.9,
+   "after_ha": 14356.6,
+   "loss_ha": 11992.3,
+   "loss_percent": 45.5,
+   "stable": [
+    "2022-11",
+    "2024-11"
+   ]
+  },
+  {
+   "name": "Bhadra Reservoir",
+   "country": "India",
+   "source": "relation/371833",
+   "bbox": [
+    75.48408,
+    13.49567,
+    75.66584,
+    13.73348
+   ],
+   "cell": "37_6",
+   "split": "dev",
+   "before": "2022-03",
+   "after": "2024-03",
+   "before_ha": 9702.8,
+   "after_ha": 6678.1,
+   "loss_ha": 3024.7,
+   "loss_percent": 31.2,
+   "stable": [
+    "2022-01",
+    "2023-01"
+   ]
+  },
+  {
+   "name": "Srisailam Reservoir",
+   "country": "India",
+   "source": "relation/337152",
+   "bbox": [
+    77.92406,
+    15.8071,
+    78.49188,
+    16.17841
+   ],
+   "cell": "39_7",
+   "split": "test",
+   "before": "2022-11",
+   "after": "2023-11",
+   "before_ha": 43826.3,
+   "after_ha": 12613.7,
+   "loss_ha": 31212.6,
+   "loss_percent": 71.2,
+   "stable": [
+    "2022-03",
+    "2024-03"
+   ]
+  },
+  {
+   "name": "Masinga Reservoir",
+   "country": "Kenya",
+   "source": "relation/9044405",
+   "bbox": [
+    37.30506,
+    -0.97409,
+    37.60419,
+    -0.82239
+   ],
+   "cell": "18_-1",
+   "split": "test",
+   "before": "2022-01",
+   "after": "2023-01",
+   "before_ha": 7452.4,
+   "after_ha": 3112.2,
+   "loss_ha": 4340.2,
+   "loss_percent": 58.2,
+   "stable": [
+    "2022-08",
+    "2023-08"
+   ]
+  },
+  {
+   "name": "Lake Burrendong",
+   "country": "Australia",
+   "source": "relation/86431",
+   "bbox": [
+    149.08036,
+    -32.93514,
+    149.30852,
+    -32.53934
+   ],
+   "cell": "74_-17",
+   "split": "test",
+   "before": "2022-03",
+   "after": "2024-03",
+   "before_ha": 7421.5,
+   "after_ha": 4176.3,
+   "loss_ha": 3245.2,
+   "loss_percent": 43.7,
+   "stable": [
+    "2023-11",
+    "2024-11"
+   ]
+  }
+ ]
+}

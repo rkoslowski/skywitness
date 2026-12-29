@@ -12,6 +12,8 @@ import hashlib
 import json
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 from evals.claims import make_claims, make_forest_claims, make_water_claims
@@ -22,22 +24,53 @@ from evals.reservoirs import YEARS, largest_loss, read_month, stable_pair
 from evals.uncheckable import path as uncheckable
 from skywitness.claims.places import PlaceUnclear, find_places
 
-CLAIMS = DATA / "claims_all_test.json"
-PLACES = DATA / "places_all_test.json"
-FROZEN = DATA / "frozen_test.json"
-FILES = (CLAIMS, PLACES, uncheckable("test"))
-
 Json = dict[str, Any]
 
 
-def checksums() -> dict[str, str]:
-    return {file.name: hashlib.sha256(file.read_bytes()).hexdigest() for file in FILES}
+@dataclass(frozen=True)
+class FrozenSet:
+    claims: Path
+    places: Path
+    uncheckable: Path
+    checksums: Path
+    results: Path  # the folder of the single run
+    events: Path | None = None  # None: the events are in the lists of all events
+
+    @property
+    def files(self) -> list[Path]:
+        return [f for f in (self.claims, self.places, self.uncheckable, self.events) if f]
 
 
-def changed() -> list[str]:
+FIRST = FrozenSet(  # opened on 29 December 2026, ADR 0025
+    DATA / "claims_all_test.json",
+    DATA / "places_all_test.json",
+    uncheckable("test"),
+    DATA / "frozen_test.json",
+    DATA / "final_test",
+)
+_TWO = DATA / "second_test"
+SECOND = FrozenSet(
+    _TWO / "claims.json",
+    _TWO / "places.json",
+    _TWO / "uncheckable.json",
+    _TWO / "frozen.json",
+    _TWO / "result",
+    _TWO / "events.json",
+)
+
+
+def checksums(test: FrozenSet) -> dict[str, str]:
+    return {file.name: hashlib.sha256(file.read_bytes()).hexdigest() for file in test.files}
+
+
+def write_checksums(test: FrozenSet) -> None:
+    test.checksums.write_text(json.dumps(checksums(test), indent=1) + "\n")
+
+
+def changed(test: FrozenSet) -> list[str]:
     """The frozen files that no longer match."""
-    now = checksums()
-    return [name for name, known in json.loads(FROZEN.read_text()).items() if now[name] != known]
+    now, known = checksums(test), json.loads(test.checksums.read_text())
+    return [name for name in known if now[name] != known[name]]
 
 
 def test_part(file: str) -> list[Json]:
@@ -82,7 +115,7 @@ def forests() -> tuple[list[Json], dict[str, Json]]:
 
 
 def write() -> None:
-    if FROZEN.exists():
+    if FIRST.checksums.exists():
         sys.exit("The test set is frozen already. Changing it needs the owner's approval.")
     claims, places = [], {}
     for kind, make in (("wildfire", fires), ("water_loss", lakes), ("forest_loss", forests)):
@@ -90,9 +123,9 @@ def write() -> None:
         claims += [claim | {"type": kind} for claim in made]
         places[kind] = {event: at[event] for event in {c["event"]: None for c in made}}
         print(kind, len(made), "claims about", len(places[kind]), "events", flush=True)
-    CLAIMS.write_text(json.dumps(claims, indent=1, ensure_ascii=False) + "\n")
-    PLACES.write_text(json.dumps(places, indent=1, ensure_ascii=False) + "\n")
-    FROZEN.write_text(json.dumps(checksums(), indent=1) + "\n")
+    FIRST.claims.write_text(json.dumps(claims, indent=1, ensure_ascii=False) + "\n")
+    FIRST.places.write_text(json.dumps(places, indent=1, ensure_ascii=False) + "\n")
+    write_checksums(FIRST)
 
 
 def main() -> None:
@@ -100,9 +133,10 @@ def main() -> None:
     parser.add_argument("--write", action="store_true")
     if parser.parse_args().write:
         write()
-    if wrong := changed():
-        sys.exit(f"Changed since the freeze: {', '.join(wrong)}")
-    print("The test set is unchanged.")
+    for test in (FIRST, SECOND):
+        if wrong := changed(test):
+            sys.exit(f"Changed since the freeze: {', '.join(wrong)}")
+    print("Both test sets are unchanged.")
 
 
 if __name__ == "__main__":

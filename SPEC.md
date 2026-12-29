@@ -250,7 +250,7 @@ Rules for generating claims:
 
 ### Split
 
-Each event is assigned to development or test when it is generated, by event and region, half each. The same event never appears in both. The test set was frozen on 28 December 2026: 275 claims about 67 events, and the test half of Set B. `evals/data/frozen_test.json` has the checksums, and a test compares them. It is not looked at during tuning. The [plan for the single run](evals/reports/2026-12-29-test-plan.md) fixes beforehand what is run and reported. The run is done, and its [report](evals/reports/2026-12-29-frozen-test.md) is the official result. The claims are opened now, so they are used for development only, and the next version needs a test with new events, see [ADR 0025](docs/adr/0025-opened-test-set.md).
+Each event is assigned to development or test when it is generated, by event and region, half each. The same event never appears in both. The test set was frozen on 28 December 2026: 275 claims about 67 events, and the test half of Set B. `evals/data/frozen_test.json` has the checksums, and a test compares them. It is not looked at during tuning. The [plan for the single run](evals/reports/2026-12-29-test-plan.md) fixes beforehand what is run and reported. The run is done, and its [report](evals/reports/2026-12-29-frozen-test.md) is the official result. The claims are opened now, so they are used for development only, see [ADR 0025](docs/adr/0025-opened-test-set.md). A second set of 442 claims about new events is frozen in `evals/data/second_test/` and has not been run, see its [plan](evals/reports/2026-12-29-second-test-plan.md).
 
 ### Metrics
 
@@ -353,7 +353,7 @@ Done when:
 - [x] The map, slider and evidence card work on a phone and a desktop.
 - [x] The replay demo works as static files, with no server and no model calls. It is at https://rkoslowski.github.io/skywitness/.
 - [x] The frozen test set has been run once, and that result is reported, good or bad. None of the three goals was reached, see the [report](evals/reports/2026-12-29-frozen-test.md).
-- [ ] The benchmark is published under CC BY 4.0, with Set C labels finished.
+- [ ] The benchmark is published under CC BY 4.0, with Set C labels finished. It is ready in [benchmark](benchmark/README.md), and waits for the owner.
 - [ ] The write-up is done.
 
 The trial by someone else and the video moved to milestone 11 on 29 December 2026.

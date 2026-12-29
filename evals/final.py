@@ -6,6 +6,8 @@ uv run python -m evals.final rehearse             a real run on a few developmen
 uv run python -m evals.final test --approved      THE run, about 1.5 hours, with the owner's yes
 uv run python -m evals.final report               print the finished test result again
 
+`test` and `report` are about the second test set. `report --set first` shows the opened one.
+
 Both runs need the model server with its image reader. A stopped run continues where it was. While
 it runs, it prints counts only.
 """
@@ -23,6 +25,7 @@ from statistics import median
 from typing import Any
 
 from evals import baselines, freeze, gate, pipeline, run
+from evals.freeze import FrozenSet
 from evals.images import CACHE, DATA, dev_boxes, image_key, make_pair
 from evals.score import METRICS, VERDICTS, Scored, interval
 from evals.uncheckable import path as uncheckable
@@ -33,7 +36,8 @@ from skywitness.version import code_version
 Json = dict[str, Any]
 Item = tuple[Json, Json]  # a claim with its `type`, and the place that a user would confirm
 
-TEST = DATA / "final_test"
+TEST = freeze.FIRST.results
+SETS = {"first": freeze.FIRST, "second": freeze.SECOND}
 REHEARSAL = CACHE / "rehearsal"
 KINDS = ("wildfire", "water_loss", "forest_loss")
 WITH_BASELINES = ("wildfire", "water_loss")
@@ -50,15 +54,15 @@ GOALS = {
 # --- The claims
 
 
-def set_b(split: str) -> list[Item]:
-    claims = json.loads(uncheckable(split).read_text())
+def set_b(file: Path) -> list[Item]:
+    claims = json.loads(file.read_text())
     return [(claim | {"type": UNCHECKABLE}, claim["place"]) for claim in claims]
 
 
-def test_items() -> list[Item]:
-    places = json.loads(freeze.PLACES.read_text())
-    claims = json.loads(freeze.CLAIMS.read_text())
-    return [(c, places[c["type"]][c["event"]]) for c in claims] + set_b("test")
+def test_items(test: FrozenSet = freeze.FIRST) -> list[Item]:
+    places = json.loads(test.places.read_text())
+    claims = json.loads(test.claims.read_text())
+    return [(c, places[c["type"]][c["event"]]) for c in claims] + set_b(test.uncheckable)
 
 
 def dev_items(events: int | None = None) -> list[Item]:
@@ -69,16 +73,21 @@ def dev_items(events: int | None = None) -> list[Item]:
         claims = json.loads((DATA / f"claims{pipeline.SUFFIX[kind]}_dev.json").read_text())
         chosen = list(dict.fromkeys(c["event"] for c in claims))[:events]
         items += [(c | {"type": kind}, places[c["event"]]) for c in claims if c["event"] in chosen]
-    return items + set_b("dev")[:: 1 if events is None else 8]
+    return items + set_b(uncheckable("dev"))[:: 1 if events is None else 8]
 
 
-def image_boxes(split: str) -> dict[str, dict[str, list[float]]]:
+def image_boxes(split: str, test: FrozenSet) -> dict[str, dict[str, list[float]]]:
     """What the vision baseline sees: the mapped area of the fire, or the lake."""
     if split == "dev":
         return {kind: dev_boxes(kind) for kind in WITH_BASELINES}
+    if test.events:
+        events = json.loads(test.events.read_text())
+        fires, lakes = events["fires"], events["reservoirs"]
+    else:
+        fires, lakes = (freeze.test_part(f) for f in ("fires.json", "reservoirs.json"))
     return {
-        "wildfire": {e["code"]: e["bbox"] for e in freeze.test_part("fires.json")},
-        "water_loss": {e["name"]: e["bbox"] for e in freeze.test_part("reservoirs.json")},
+        "wildfire": {e["code"]: e["bbox"] for e in fires},
+        "water_loss": {e["name"]: e["bbox"] for e in lakes},
     }
 
 
@@ -152,11 +161,11 @@ def run_pipeline(items: list[Item], folder: Path, stop_trying: bool = False) -> 
         ]
 
 
-def run_baselines(items: list[Item], split: str, folder: Path) -> dict[str, Json]:
+def run_baselines(items: list[Item], split: str, folder: Path, test: FrozenSet) -> dict[str, Json]:
     """What the model says from memory, and from looking at two images. Fires and lakes only."""
     claims = [claim for claim, _ in items if claim["type"] in WITH_BASELINES]
-    boxes = image_boxes(split)
-    pictures = CACHE / f"final_{split}"  # too large for the repository
+    boxes = image_boxes(split, test)
+    pictures = CACHE / f"final_{split}_{folder.parent.name}"  # too large for the repository
     pictures.mkdir(parents=True, exist_ok=True)
 
     def pair_of(claim: Json) -> Json:
@@ -190,6 +199,7 @@ def result_row(claim: Json, state: Json, others: Json) -> Json:
     end = gate.end_of(state)
     row = {
         **{name: claim[name] for name in ("id", "type", "event", "variant")},
+        "group": claim.get("group", claim["event"]),
         "about": claim.get("topic", claim["type"]),
         "want": claim["verdict"],
         "got": end["outcome"],
@@ -210,22 +220,28 @@ def result_row(claim: Json, state: Json, others: Json) -> Json:
     return row
 
 
-def run_all(items: list[Item], split: str, folder: Path, stop_trying: bool = False) -> list[Json]:
+def run_all(
+    items: list[Item],
+    split: str,
+    folder: Path,
+    stop_trying: bool = False,
+    test: FrozenSet = freeze.FIRST,
+) -> list[Json]:
     folder.mkdir(parents=True, exist_ok=True)
     states = run_pipeline(items, folder, stop_trying)
-    others = run_baselines(items, split, folder)
+    others = run_baselines(items, split, folder, test)
     return [
         result_row(claim, state, others) for (claim, _), state in zip(items, states, strict=True)
     ]
 
 
-def may_start(approved: bool, folder: Path = TEST) -> None:
+def may_start(approved: bool, folder: Path = TEST, test: FrozenSet = freeze.FIRST) -> None:
     """Refuse a run that would break the plan."""
     if not approved:
         sys.exit("The frozen test runs only once. It needs the owner's yes, then --approved.")
     if (folder / "results.json").exists():
         sys.exit("The frozen test has been run. It is not run again.")
-    if wrong := freeze.changed():
+    if wrong := freeze.changed(test):
         sys.exit(f"Changed since the freeze: {', '.join(wrong)}")
     version = code_version()
     if version.endswith("-dirty") or "+" not in version:
@@ -245,7 +261,10 @@ def may_start(approved: bool, folder: Path = TEST) -> None:
 
 def scored(rows: Sequence[Json], system: str = "got") -> list[Scored]:
     """Uncheckable claims count under the same event as the other claims about that place."""
-    return [Scored(f"{r['about']} {r['event']}", r["want"], r.get(system, system)) for r in rows]
+    return [
+        Scored(f"{r['about']} {r.get('group', r['event'])}", r["want"], r.get(system, system))
+        for r in rows
+    ]
 
 
 def cell(rows: Sequence[Scored], metric: str) -> str:
@@ -275,6 +294,8 @@ def reference(row: Json, burnt_ha: dict[str, float]) -> float:
 
 def print_sizes(rows: Sequence[Json]) -> None:
     fires = json.loads((DATA / "fires.json").read_text())
+    if freeze.SECOND.events and freeze.SECOND.events.exists():
+        fires += json.loads(freeze.SECOND.events.read_text())["fires"]
     burnt_ha = {e["code"]: e["burnt_ha"] for e in fires}
     print("\n## Measured sizes, true claims\n")
     print("| Type | True claims | Measured | Median error | Within 25% |\n|---|---|---|---|---|")
@@ -292,6 +313,10 @@ def print_report(rows: Sequence[Json]) -> None:
     simple = {"always contradicted": "contradicted", "always cannot_tell": "cannot_tell"}
     table(rows, {"Skywitness": "got"} | simple)
     print("\nGoals reached:", goals_reached(rows))
+    # Forest claims get no verdict on their size, so the main result says little about the rest.
+    print("\n## fires and lakes together\n")
+    judged = [r for r in rows if r["type"] in WITH_BASELINES]
+    table(judged, {"Skywitness": "got", "memory": "memory", "vision": "vision"} | simple)
     for kind in KINDS:
         part = [r for r in rows if r["type"] == kind]
         print(f"\n## {kind}: {len(part)} claims about {len({r['event'] for r in part})} events\n")
@@ -340,21 +365,25 @@ def recorded_dev() -> list[Json]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("what", choices=("expect", "rehearse", "test", "report"))
+    parser.add_argument("--set", choices=SETS, default="second", help="test, report: which one")
     parser.add_argument("--events", type=int, default=2, help="rehearse: events of each type")
     parser.add_argument("--approved", action="store_true", help="test: the owner said yes")
     parser.add_argument("--give-up", action="store_true", help="test: see the plan")
     args = parser.parse_args()
+    test = SETS[args.set]
     if args.what == "expect":
         rows = recorded_dev()
     elif args.what == "rehearse":
         rows = run_all(dev_items(args.events), "dev", REHEARSAL)
         (REHEARSAL / "results.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False))
     elif args.what == "test":
-        may_start(args.approved)
-        rows = run_all(test_items(), "test", TEST, args.give_up)
-        (TEST / "results.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n")
+        may_start(args.approved, test.results, test)
+        rows = run_all(test_items(test), "test", test.results, args.give_up, test)
+        (test.results / "results.json").write_text(
+            json.dumps(rows, indent=1, ensure_ascii=False) + "\n"
+        )
     else:
-        rows = json.loads((TEST / "results.json").read_text())
+        rows = json.loads((test.results / "results.json").read_text())
     print_report(rows)
 
 
