@@ -15,7 +15,9 @@ SUPPORTED_TYPES = ("wildfire", "water_loss", "forest_loss")
 _OUT_OF_SCOPE = re.compile(
     r"\b(?:militar(?:y|ily)|army|armies|troops?|soldiers?|battalions?|brigades?|barracks|"
     r"air ?strikes?|missiles?|rockets?|shell(?:ed|ing)|bomb(?:s|ed|ing|ings)?|warships?|warplanes?|"
-    r"drone (?:strikes?|attacks?)|attack(?:s|ed)?|artillery|munitions?|ammunition|invasion|"
+    r"drone (?:strikes?|attacks?)|artillery|munitions?|ammunition|invasion|"
+    # A beetle attack on a forest is no military one. Only the word right before it counts.
+    r"(?<!beetle )(?<!beetles )(?<!insect )(?<!insects )(?<!pest )(?<!pests )attack(?:s|ed)?|"
     r"insurgents?|insurgency|rebels?|militants?|militias?|paramilitar(?:y|ies)|guerrillas?|"
     r"terrorists?|separatists?|gunmen|smugglers?|asylum[ -]seekers?|"
     r"war ?zones?|wartime|(?:in|during) (?:the )?(?:war|combat)|combat (?!the\b)\w+|"
