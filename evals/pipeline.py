@@ -121,12 +121,14 @@ def key_of(claim: Json, place: Json) -> str:
     return " ".join([*(claim[n] for n in names), *map(str, place["bbox"])])
 
 
-def measure_place(claim: Json, place: Json) -> Json:
+def measure_place(claim: Json, place: Json, compare: bool = True) -> Json:
+    """With `compare`, fires are also measured with the index that is no longer used."""
     try:
         images = pipeline.find_images(claim, place)
     except NoClearPass as error:
         return {"error": pipeline.no_image(error)["stop"]}
-    methods = METHODS if claim["type"] == "wildfire" else {"pipeline": wildfire.METHOD}
+    both = compare and claim["type"] == "wildfire"
+    methods = METHODS if both else {"pipeline": wildfire.METHOD}
     found = {name: pipeline.measure_change(claim, images, m)[0] for name, m in methods.items()}
     if claim["type"] in pipeline.LOOK_AGAIN_TYPES:
         # For every claim, because the same measurement is open for one size and not for another.

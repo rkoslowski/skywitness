@@ -249,7 +249,7 @@ Rules for generating claims:
 
 ### Split
 
-Each event is assigned to development or test when it is generated, by event and region, half each. The same event never appears in both. The test set was frozen on 28 December 2026: 275 claims about 67 events, and the test half of Set B. `evals/data/frozen_test.json` has the checksums, and a test compares them. It is not looked at during tuning.
+Each event is assigned to development or test when it is generated, by event and region, half each. The same event never appears in both. The test set was frozen on 28 December 2026: 275 claims about 67 events, and the test half of Set B. `evals/data/frozen_test.json` has the checksums, and a test compares them. It is not looked at during tuning. The [plan for the single run](evals/reports/2026-12-29-test-plan.md) fixes beforehand what is run and reported.
 
 ### Metrics
 
