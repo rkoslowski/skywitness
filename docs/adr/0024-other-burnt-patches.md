@@ -1,6 +1,6 @@
 # 0024: Do not contradict a fire claim if other burnt patches could explain it
 
-Date: 29 December 2026. Status: proposed.
+Date: 29 December 2026. Status: accepted by the owner.
 
 ## Context
 
