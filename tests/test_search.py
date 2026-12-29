@@ -1,7 +1,11 @@
-from datetime import UTC, datetime
+import socket
+import threading
+from datetime import UTC, date, datetime
 
+import pytest
 from pystac import Item
 
+from skywitness.imagery import search
 from skywitness.imagery.search import group_passes
 
 
@@ -25,6 +29,21 @@ def test_one_pass_processed_twice_keeps_the_newest_processing() -> None:
     old = item("old", "29TNE", "GS2B_20210807T112119_023086", "03.01")
     new = item("new", "29TNE", "GS2B_20210807T112119_023086", "05.00")
     assert ids(group_passes([old, new])) == ids(group_passes([new, old])) == [["new"]]
+
+
+def test_a_silent_image_search_is_a_service_that_did_not_answer(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(search, "TIMEOUT_S", 0.1)
+    with socket.create_server(("127.0.0.1", 0)) as silent:
+        monkeypatch.setattr(
+            search, "EARTH_SEARCH_URL", f"http://127.0.0.1:{silent.getsockname()[1]}"
+        )
+        end = threading.Timer(2, silent.close)  # without a time limit, this would never end
+        end.start()
+        with pytest.raises(ConnectionError):
+            search.search_items("any", (0, 0, 1, 1), date(2025, 1, 1), date(2025, 1, 2))
+        end.cancel()
 
 
 def test_same_version_keeps_the_latest_file() -> None:
