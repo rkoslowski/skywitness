@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from skywitness.claims.numbers import detect_language, size_in_claim
+from skywitness.claims.numbers import all_sizes, detect_language, size_in_claim
 
 
 @pytest.mark.parametrize(
@@ -44,6 +44,18 @@ def test_uses_the_number_in_the_claim(answer: str, claim: str, expected: float) 
 )
 def test_reads_the_unit_after_the_number(claim: str, unit: str | None) -> None:
     assert size_in_claim("5", claim)[1] == unit
+
+
+@pytest.mark.parametrize(
+    ("claim", "sizes"),
+    [
+        ("The fire near Paüls on 12.07.2025 burned 3,000 hectares.", {(3000, "ha")}),
+        ("Das Feuer bei Paüls hat am 2.5.2025 rund 300 Hektar verbrannt.", {(300, "ha")}),
+        ("A fire burned 1.200.000 hectares in Spain in 2025.", {(1_200_000, "ha")}),
+    ],
+)
+def test_a_date_with_points_is_not_a_size(claim: str, sizes: set[tuple[float, str]]) -> None:
+    assert all_sizes(claim) == sizes
 
 
 def test_refuses_a_number_that_appears_twice_with_different_units() -> None:

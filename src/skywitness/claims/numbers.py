@@ -52,15 +52,15 @@ def _digits(text: str) -> str:
     return re.sub(r"\D", "", text)
 
 
-def _value(digits: str, language: str) -> float:
+def _value(digits: str, language: str) -> float | None:
+    """None if this is no number, such as the date 12.07.2025."""
     digits = re.sub(r"\s", "", digits)
-    decimal, thousands = (",", ".") if language == "de" else (".", ",")
     # 12,5 in an English text can only be a decimal comma: thousands come in threes.
-    if thousands in digits and not re.fullmatch(
-        rf"\d{{1,3}}({re.escape(thousands)}\d{{3}})+({re.escape(decimal)}\d+)?", digits
-    ):
-        decimal, thousands = thousands, decimal
-    return float(digits.replace(thousands, "").replace(decimal, "."))
+    for decimal, thousands in ((",", "."), (".", ","))[:: 1 if language == "de" else -1]:
+        point, group = re.escape(decimal), re.escape(thousands)
+        if re.fullmatch(rf"(\d+|\d{{1,3}}({group}\d{{3}})+)({point}\d+)?", digits):
+            return float(digits.replace(thousands, "").replace(decimal, "."))
+    return None
 
 
 def _sizes(claim: str, digits: str | None = None) -> set[tuple[float, str | None]]:
@@ -71,8 +71,9 @@ def _sizes(claim: str, digits: str | None = None) -> set[tuple[float, str | None
             continue
         factor = _FACTORS.get((match[2] or "").lower())
         after = claim[match.end(2 if factor else 1) :]
-        value = _value(match[1], detect_language(claim)) * (factor or 1)
-        sizes.add((value, _unit_at(after)))
+        value = _value(match[1], detect_language(claim))
+        if value is not None:
+            sizes.add((value * (factor or 1), _unit_at(after)))
     return sizes
 
 
