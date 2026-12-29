@@ -12,6 +12,7 @@ from skywitness.claims.scope import (
     check_blame,
     check_claim,
     check_text,
+    names_only_the_end,
 )
 
 TODAY = date(2026, 12, 27)
@@ -78,6 +79,8 @@ def test_german_gets_its_own_message() -> None:
         ({"start": None, "end": None}, "date_unclear"),
         ({"start": date(2016, 12, 31)}, "before_archive"),
         ({"start": date(2027, 1, 1), "end": None}, "no_scenes"),
+        ({"start": None, "end": date(2016, 12, 31)}, "before_archive"),
+        ({"start": None, "end": date(2040, 12, 31)}, "no_scenes"),  # "will have dried up by 2040"
     ],
 )
 def test_reasons_to_stop(changes: dict[str, object], reason: str) -> None:
@@ -164,3 +167,43 @@ def test_a_second_size_is_stopped() -> None:
 )
 def test_normal_sentences_are_not_taken_for_instructions(text: str) -> None:
     assert check_text(text, "en") is None
+
+
+def test_a_claim_that_names_only_the_end_goes_on() -> None:
+    """The user gives the start when confirming the place."""
+    assert check_claim(claim(start=None), TODAY) is None
+    # "By this month" ends later than today, but it is not about the future.
+    assert check_claim(claim(start=None, end=date(2026, 12, 31)), TODAY) is None
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "By the end of 2023, 200 hectares of forest had been cleared near Arauco, Chile.",
+        "By June 2022, loggers had cut down 40 hectares of forest near Gympie.",
+        "The fire near Paüls had burned 3,000 hectares by 10 July 2025.",
+        "The fire near Paüls had burned 3,000 hectares by July 10, 2025.",
+        "Medina Lake had dried up by summer 2021.",
+        "Medina Lake had dried up by mid-August 2023.",
+        "Until October 2024, 60 hectares of trees were felled near Sabie.",
+        "As of May 2023, Sau Reservoir had lost 60% of its water.",
+    ],
+)
+def test_only_the_end_is_named(text: str) -> None:
+    assert names_only_the_end(text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Between July 2019 and July 2020, the lake shrank by 2 hectares.",
+        "The lake shrank by 2000 hectares in June 2023.",
+        "The lake shrank by 40% in June 2023.",
+        "From March 2020 until May 2023, 329 hectares of forest were cut down near Grünheide.",
+        "Since May 2019, the forest near Sabie has lost 60 hectares, and all of it by May 2020.",
+        "The forest was cleared by May Lumber in June 2023.",
+        "The fire near Paüls burned 5,000 hectares in July 2025.",
+    ],
+)
+def test_the_start_is_named_or_no_date_follows(text: str) -> None:
+    assert not names_only_the_end(text)

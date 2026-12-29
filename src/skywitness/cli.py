@@ -91,7 +91,7 @@ def show(check: Record) -> None:
     claim = question["claim"]
     size = claim["claimed"] and explain.amount(claim["claimed"], claim["claimed_unit"])
     print(f"Claim: {claim['type'].replace('_', ' ')}, {size or 'no size'}")
-    print(f"Dates: {claim['start']} to {claim['end']}")
+    print(f"Dates: {claim['start'] or 'start not named'} to {claim['end']}")
     if question["problem"]:
         print(f"Problem: {question['problem']}")
     print(f"Place in the claim: {claim['place']}. Which one is meant?")
@@ -99,6 +99,8 @@ def show(check: Record) -> None:
         west, south, east, north = place["bbox"]
         center = f"{(south + north) / 2:.3f}, {(west + east) / 2:.3f}"
         print(f"  {number}  {place['name']} ({place['kind']}, at {center})")
+    if not claim["start"]:
+        print("The claim does not say when it began, so add --start YYYY-MM-DD.")
     print(f"""
 Nothing is measured before you confirm. Choose one:
   skywitness confirm {check["id"]} --place 1

@@ -30,6 +30,7 @@ from skywitness.claims.scope import (
     check_claim,
     check_text,
     names_cause,
+    names_only_the_end,
 )
 from skywitness.imagery.forest_map import VERSION, read_grid
 from skywitness.imagery.offset import STORED_OFFSET
@@ -114,6 +115,8 @@ def read_claim(
     except ValueError:
         return _stop(Stop("cannot_tell", "claim_unclear", "The claim could not be read."))
     calls = {"model_calls": [_model_call("parse", reply)]}
+    if names_only_the_end(text):
+        claim = replace(claim, start=None, end=claim.end or claim.start)
     if stop := check_claim(claim, today):
         return calls | _stop(stop)
     size = claimed_size(claim, text)
@@ -121,12 +124,11 @@ def read_claim(
         return calls | _stop(size)
     if stop := check_blame(text, has_size=size != (None, "ha")):
         return calls | _stop(stop)
-    assert claim.start is not None
     return calls | {
         "claim": {
             "type": claim.type,
             "place": claim.place,
-            "start": claim.start.isoformat(),
+            "start": claim.start and claim.start.isoformat(),  # None: the user is asked
             "end": min(claim.end or today, today).isoformat(),
             "claimed": size[0],
             "claimed_unit": size[1],
@@ -161,6 +163,8 @@ def read_confirmation(answer: Any, places: list[Record], claim: Record, today: d
         if type(position) is not int or not 0 <= position < len(places):
             raise ValueError("Choose one of the listed places, search again, or give a box.")
         place = places[position]
+    if not (answer.get("start") or claim["start"]):
+        raise ValueError("The claim does not say when it began. Give the first day.")
     try:
         start, end = (date.fromisoformat(answer.get(n) or claim[n]) for n in ("start", "end"))
     except (TypeError, ValueError):
@@ -169,7 +173,11 @@ def read_confirmation(answer: Any, places: list[Record], claim: Record, today: d
         raise ValueError("The start is after the end.")
     if start < ARCHIVE_START or end > today:
         raise ValueError(f"The dates must lie between {ARCHIVE_START} and today.")
-    dates = {"start": start.isoformat(), "end": end.isoformat()}
+    dates = {
+        "start": start.isoformat(),
+        "end": end.isoformat(),
+        "start_given": claim["start"] is None,
+    }
     return {"place": place | {"bbox": list(place["bbox"])}, "claim": claim | dates}
 
 

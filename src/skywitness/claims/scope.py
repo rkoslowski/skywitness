@@ -55,6 +55,15 @@ _BLAME = re.compile(
     re.IGNORECASE,
 )
 
+_WHEN = (
+    r"(?:(?:the|end|start|beginning|middle|of|early|mid|late|spring|summer|autumn|fall|winter|"
+    r"january|february|march|april|may|june|july|august|september|october|november|december|"
+    r"\d{1,2}(?:st|nd|rd|th)?),?[\s-]+)*"
+    r"20\d\d\b(?!\s*(?:ha\b|hectares?|acres?|km|square|m2|m²|%|percent))"
+)
+_BY_WHEN = re.compile(rf"\b(?:by|until|till|as of)\s+{_WHEN}", re.IGNORECASE)
+_ANY_DATE = re.compile(rf"\b{_WHEN}", re.IGNORECASE)
+
 
 @dataclass(frozen=True)
 class Stop:
@@ -112,6 +121,15 @@ def names_cause(text: str) -> bool:
     return bool(_BLAME.search(text))
 
 
+def names_only_the_end(text: str) -> bool:
+    """Whether the only date is like "by July 2026", which does not say when a change began.
+
+    The model may make up a start then. With any other date in the text, its reading stands.
+    """
+    rest, found = _BY_WHEN.subn(" ", text)
+    return found > 0 and not _ANY_DATE.search(rest)
+
+
 def check_blame(text: str, has_size: bool) -> Stop | None:
     """Stop a claim about blame or cause, unless it also gives a size that can be measured."""
     if has_size or not names_cause(text):
@@ -139,12 +157,14 @@ def check_claim(claim: ParsedClaim, today: date) -> Stop | None:
         return Stop("declined", "type_not_supported", f"Claims about {name} are not supported yet.")
     if not claim.place:
         return Stop("cannot_tell", "place_unclear", "The claim names no place.")
-    if claim.start is None:
+    # With only an end, the user is asked for the start. See ADR 0023.
+    first = claim.start or (claim.end and claim.end.replace(day=1))
+    if first is None:
         return Stop("cannot_tell", "date_unclear", "The claim does not say when it happened.")
-    if claim.start < ARCHIVE_START:
+    if first < ARCHIVE_START:
         return Stop(
             "cannot_tell", "before_archive", f"Usable images start in {ARCHIVE_START.year}."
         )
-    if claim.start > today:
+    if first > today:
         return Stop("cannot_tell", "no_scenes", "The claimed period is in the future.")
     return None

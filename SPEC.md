@@ -62,7 +62,7 @@ claim -> parse (LLM) -> scope gate -> resolve place and dates -> USER CONFIRMS
 | Parse | LLM | Turns the text into typed fields. Nothing else from the text goes further. |
 | Scope gate | Rules and LLM label | If either says out of scope, the claim is declined. |
 | Resolve place | Code | Looks up the place and lists the alternatives. |
-| Confirm | User | Confirms or corrects the place and dates. No verdict before this. |
+| Confirm | User | Confirms or corrects the place and dates. Gives the start if the claim names only the end, see [ADR 0023](docs/adr/0023-ask-for-the-start.md). No verdict before this. |
 | Checkability gate | Code | Stops claims about changes that are too small, too brief or too old for the images. Has its own eval. Cloud is found out by the next step, see [ADR 0013](docs/adr/0013-checkability-gate.md). |
 | Find scenes | Code | Picks comparable before and after scenes and removes duplicates. |
 | Measure | Code | Returns an area with a low and high bound, and the visible share. Takes a second look if the claim stays open. |
