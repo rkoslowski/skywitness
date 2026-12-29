@@ -4,7 +4,9 @@ Date: 29 December 2026. Status: proposed.
 
 ## Context
 
-Only the largest burnt patch around a place is measured, because a wide window also holds harvested fields that look a little like burnt ground. A fire can leave several patches. In the [run on real claims](../../evals/reports/2026-12-28-set-c.md), the Solska Forest fire was contradicted that way: more than 1,000 ha claimed, 110 ha measured, and the image shows several patches close together.
+Only the largest burnt patch around a place is measured, because a wide window also holds harvested fields that look a little like burnt ground. A fire can leave several patches, and a claim may count them all. Then "the claimed size is much larger than what the images show" would be wrong, although the program saw the other patches.
+
+The reason to look at this was the Solska Forest fire in the [run on real claims](../../evals/reports/2026-12-28-set-c.md): more than 1,000 ha claimed, 110 ha measured, and several patches in the image.
 
 ## Decision
 
@@ -26,8 +28,8 @@ On the 16 development fires, with the same images as before:
 ## Consequences
 
 - Where many fields were harvested, a gross exaggeration can end as `cannot_tell`.
-- The development fires do not show that the rule helps, only that it costs little. None of them was wrongly contradicted before.
-- **The rule was written after we had seen the mistake.** So the first result on the real claims stays the official one.
+- **The rule does not solve Solska.** Measured once more after the rule was finished, the other patches there add only 106 ha, so the claim is still contradicted. Most of the missing area must be burnt ground that the index does not count.
+- **So there is no example yet in which the rule helps.** The development fires show only that it costs little. None of them was wrongly contradicted before. It stays because it follows from what the program itself has seen.
 
 ## Alternatives
 
@@ -40,4 +42,4 @@ On the 16 development fires, with the same images as before:
 | 1 km | 3.6% | 214% | 12 of 16 | 1 |
 | 2 km | 3.4% | 516% | 12 of 16 | 1 |
 
-It helps Keratea, where a road or a strip of unburnt land splits the fire. But it adds fields to Paggaio, and distance alone cannot tell the two apart. Telling fields from forest needs a land cover map, which would be a new data source. That belongs to milestone 7.
+It helps Keratea, where a patch of 362 ha lies 0.4 km from the largest one. But it adds fields to Paggaio, and distance alone cannot tell the two apart. Telling fields from forest needs a land cover map, which would be a new data source. That belongs to milestone 7.
