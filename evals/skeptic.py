@@ -66,7 +66,7 @@ def extra_images(claim: Json, place: Json, check: str, first: Json) -> pipeline.
     if check == "wider_area":
         wide = widen(tuple(place["bbox"]), WIDER_KM[claim["type"]])
         return pipeline.find_images(claim, place | {"bbox": list(wide)})
-    bbox = pipeline.searched_box(place)
+    bbox = pipeline.searched_box(place, claim["type"])
     bands = pipeline.PICTURE_BANDS[claim["type"]]
     grid = make_grid(bbox, pipeline.RESOLUTION_M)
     before, after = (date.fromisoformat(first[n]["day"]) for n in ("before", "after"))

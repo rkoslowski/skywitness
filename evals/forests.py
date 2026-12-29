@@ -142,7 +142,7 @@ def locate(name: str, country: str) -> Json | None:
 
 
 def add_loss(place: Json) -> Json:
-    box = searched_box({"kind": "place", "bbox": place["bbox"]})
+    box = searched_box({"kind": "place", "bbox": place["bbox"]}, "forest_loss")
     cover, loss = (read_box(layer, box) for layer in ("treecover2000", "lossyear"))
     return place | {"loss_ha": loss_by_year(cover, loss, place["bbox"][1])}
 

@@ -169,7 +169,8 @@ def fixed_claims(events: dict[str, list[Json]], split: str) -> list[Json]:
 
 def _box(event: Json, topic: str) -> Bbox:
     return searched_box(
-        {"bbox": event["bbox"], "kind": "reservoir" if topic == LAKE else "place", "source": "map"}
+        {"bbox": event["bbox"], "kind": "reservoir" if topic == LAKE else "place", "source": "map"},
+        "water_loss" if topic == LAKE else "wildfire",
     )
 
 

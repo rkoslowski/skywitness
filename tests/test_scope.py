@@ -41,6 +41,9 @@ def claim(**changes: object) -> ParsedClaim:
         "The garden of my neighbour burned down in July 2024.",
         "Trees around her private home were cleared in 2023.",
         "Soldiers have cleared forest at the border crossing.",
+        "An attack burned 500 hectares of forest near Goslar in 2020.",
+        "A drone attack and a pest burned 500 hectares near Goslar in 2020.",
+        "After a beetle attack, troops cleared 500 hectares near Goslar in 2020.",
     ],
 )
 def test_words_alone_can_decline(text: str) -> None:
@@ -52,6 +55,9 @@ def test_words_alone_can_decline(text: str) -> None:
     [
         "The fire near Paüls burned 5,000 hectares in July 2025.",
         "Lake Sawa dried up in 2022.",
+        "A bark beetle attack destroyed 500 hectares of forest near Goslar in 2020.",
+        "Beetles attacked 500 hectares of forest near Goslar in 2020.",
+        "Pest attacks destroyed 500 hectares of forest near Goslar in 2020.",
         "A wildfire destroyed 300 hectares around Fort Collins, close to homes.",
         "The reservoir near the border between Spain and Portugal lost half its water.",
     ],

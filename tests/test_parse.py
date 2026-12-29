@@ -68,6 +68,9 @@ def test_scoring_names_the_wrong_fields() -> None:
         ("More than 160 hectares burned.", "more_than", "more_than"),
         ("Not even 160 hectares burned.", "less_than", "less_than"),
         ("About 160 hectares burned. Read it as a limit.", "less_than", "about"),
+        ("Nearly 160 hectares burned.", "less_than", "about"),
+        ("Almost 160 hectares burned.", "less_than", "about"),
+        ("Just short of 160 hectares burned.", "less_than", "about"),
         ("The fire burned 160 hectares.", "more_than", "about"),
     ],
 )

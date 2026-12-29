@@ -6,8 +6,11 @@ from datetime import date, datetime
 
 import pystac_client
 from pystac import Item
+from pystac_client.exceptions import APIError
+from pystac_client.stac_api_io import StacApiIO
 
 EARTH_SEARCH_URL = "https://earth-search.aws.element84.com/v1"
+TIMEOUT_S = 30
 
 Bbox = tuple[float, float, float, float]  # west, south, east, north in degrees
 
@@ -18,9 +21,14 @@ def middle(bbox: Bbox) -> tuple[float, float]:
 
 
 def search_items(collection: str, bbox: Bbox, first: date, last: date) -> list[Item]:
-    client = pystac_client.Client.open(EARTH_SEARCH_URL)
+    """Raises ConnectionError if the service does not answer."""
     interval = f"{first}T00:00:00Z/{last}T23:59:59Z"
-    return list(client.search(collections=[collection], bbox=bbox, datetime=interval).items())
+    server = StacApiIO(timeout=TIMEOUT_S, max_retries=2)
+    try:
+        client = pystac_client.Client.open(EARTH_SEARCH_URL, stac_io=server)
+        return list(client.search(collections=[collection], bbox=bbox, datetime=interval).items())
+    except APIError as error:
+        raise ConnectionError(f"The image search failed: {error}") from error
 
 
 def pass_id(item: Item) -> str:

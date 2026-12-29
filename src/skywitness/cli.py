@@ -7,6 +7,7 @@ from dataclasses import asdict, dataclass
 from datetime import date
 from typing import Any
 
+import psycopg
 from pystac import Item
 
 from skywitness import graph
@@ -84,6 +85,9 @@ def show(check: Record) -> None:
     if check["status"] == "done":
         print(as_text(check))
         return
+    if check["status"] == "running":
+        print(f"This check is still running. Look again with: skywitness show {check['id']}")
+        return
     if check["status"] == "stopped":
         print(f"This check was interrupted. Go on with: skywitness resume {check['id']}")
         return
@@ -110,6 +114,13 @@ Add --start and --end to correct the dates.""")
 
 
 def run_check(args: argparse.Namespace) -> None:
+    try:
+        _run_check(args)
+    except psycopg.OperationalError as error:
+        sys.exit(f"The database did not answer: {error}\nStart it with: deploy/dev_db.sh")
+
+
+def _run_check(args: argparse.Namespace) -> None:
     with graph.open_checks() as checks:
         try:
             if args.command == "check":
@@ -120,7 +131,7 @@ def run_check(args: argparse.Namespace) -> None:
                 show(checks.resume(args.id))
             else:
                 answer = {k: getattr(args, k) for k in ("search", "bbox", "start", "end")}
-                answer["place"] = args.place and args.place - 1
+                answer["place"] = None if args.place is None else args.place - 1
                 given = {k: v for k, v in answer.items() if v is not None}
                 show(checks.confirm(args.id, given))
         except KeyError:

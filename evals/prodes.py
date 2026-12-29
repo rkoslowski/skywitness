@@ -49,7 +49,7 @@ def clearings(bbox: tuple[float, ...]) -> list[Json]:
 
 
 def compare(place: Json) -> Json:
-    box = searched_box({"kind": "place", "bbox": place["bbox"]})
+    box = searched_box({"kind": "place", "bbox": place["bbox"]}, "forest_loss")
     grid = make_grid(box, RESOLUTION_M)
     images = find_images(CLAIM, {"kind": "place", "bbox": place["bbox"]})
     windows: list[Window] = [images.before, *(w for _, w in images.between), images.after]

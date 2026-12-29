@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -58,6 +59,22 @@ def test_each_name_is_asked_once(tmp_path: Path, monkeypatch: pytest.MonkeyPatch
         with pytest.raises(places.PlaceUnclear, match="Nowhere"):
             places.find_places("Nowhere")
     assert asked == ["Paüls, Spain", "Nowhere"]
+
+
+def test_a_broken_or_old_empty_answer_is_asked_again(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    answers: list[list[dict[str, object]]] = [[], [PAULS], [PAULS]]
+    monkeypatch.setenv("SKYWITNESS_CACHE", str(tmp_path))
+    monkeypatch.setattr(places, "_ask", lambda query, folder: answers.pop(0))
+    assert places.look_up("Paüls") == []
+    (stored,) = (tmp_path / "places").glob("*.json")
+    os.utime(stored, (0, 0))  # asked long ago: the place may be on the map now
+    assert places.look_up("Paüls") == [PAULS]
+    os.utime(stored, (0, 0))
+    assert places.look_up("Paüls") == [PAULS] and len(answers) == 1  # a found place is kept
+    stored.write_text('[{"display_na')  # the program was stopped while it saved
+    assert places.look_up("Paüls") == [PAULS] and not answers
 
 
 def test_requests_keep_their_distance(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

@@ -138,6 +138,8 @@ The low bound counts only visible pixels above the strict threshold. The high bo
 
 **Only the largest fire counts.** The place is widened by 10 km, because a fire "near" a village rarely starts in it. Such a large window also holds harvested fields, which look a little like burnt ground. So the window is divided into cells of 200 m. Cells with at least a quarter burnt pixels that touch each other form one patch, and only the largest patch is measured. Two separate fires in the same period are therefore not added up. The other patches are counted, so that a larger claim is not contradicted because of them, see [ADR 0024](docs/adr/0024-other-burnt-patches.md).
 
+**A lake is searched only 0.5 km around its outline,** which comes from the map or from the user's own box. Fires and forest at a lake still get the 10 km.
+
 **All forest loss around the place counts,** because clearings are often scattered. The place is widened by 10 km here too. Three things make forest sizes rough:
 
 - **Forest varies.** A dry year changes the index of a whole forest. So the usual change of the forest at that place is taken off, and a fall is measured in *spreads*: how much the forest there normally varies between two images.
@@ -249,7 +251,7 @@ Rules for generating claims:
 
 ### Split
 
-Each event is assigned to development or test when it is generated, by event and region, half each. The same event never appears in both. The test set was frozen on 28 December 2026: 275 claims about 67 events, and the test half of Set B. `evals/data/frozen_test.json` has the checksums, and a test compares them. It is not looked at during tuning. The [plan for the single run](evals/reports/2026-12-29-test-plan.md) fixes beforehand what is run and reported.
+Each event is assigned to development or test when it is generated, by event and region, half each. The same event never appears in both. The test set was frozen on 28 December 2026: 275 claims about 67 events, and the test half of Set B. `evals/data/frozen_test.json` has the checksums, and a test compares them. It is not looked at during tuning. The [plan for the single run](evals/reports/2026-12-29-test-plan.md) fixes beforehand what is run and reported. The run is done, and its [report](evals/reports/2026-12-29-frozen-test.md) is the official result. The claims are opened now, so they are used for development only, and the next version needs a test with new events, see [ADR 0025](docs/adr/0025-opened-test-set.md).
 
 ### Metrics
 
@@ -352,7 +354,7 @@ Done when:
 - [x] The map, slider and evidence card work on a phone and a desktop.
 - [x] The replay demo works as static files, with no server and no model calls. It is at https://rkoslowski.github.io/skywitness/.
 - [ ] Someone else can self-host by following the README.
-- [ ] The frozen test set has been run once, and that result is reported, good or bad.
+- [x] The frozen test set has been run once, and that result is reported, good or bad. None of the three goals was reached, see the [report](evals/reports/2026-12-29-frozen-test.md).
 - [ ] The benchmark is published under CC BY 4.0, with Set C labels finished.
 - [ ] The write-up and a 90-second video are done.
 

@@ -12,7 +12,7 @@ dependencies = [
     "langgraph-checkpoint-postgres>=3.3.0",
     "numpy",
     "odc-stac",
-    "psycopg[binary]>=3.3.11",
+    "psycopg[binary,pool]>=3.3.11",
     "pystac-client",
     "rasterio",
     "uvicorn>=0.58.0",

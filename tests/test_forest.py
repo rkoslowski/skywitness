@@ -3,6 +3,7 @@ from datetime import date
 import numpy as np
 import pytest
 
+from skywitness import pipeline
 from skywitness.imagery.forest_map import tile_name, tiles
 from skywitness.imagery.window import Window
 from skywitness.measure.forest import (
@@ -164,3 +165,20 @@ def test_a_box_across_tiles_is_read_in_parts() -> None:
     parts = dict(tiles((-60.1, -0.1, -59.9, 0.1)))
     assert set(parts) == {"10N_070W", "10N_060W", "00N_070W", "00N_060W"}
     assert parts["00N_060W"] == (-60, -0.1, -59.9, 0)
+
+
+def test_the_images_in_between_load_only_what_is_measured(monkeypatch: pytest.MonkeyPatch) -> None:
+    loaded: dict[date, tuple[str, ...]] = {}
+
+    def closest(collection: str, bbox: object, grid: object, bands: tuple[str, ...], day: date):
+        loaded[day] = bands
+        return [], None
+
+    monkeypatch.setattr(pipeline, "closest_clear_pass", closest)
+    monkeypatch.setattr(pipeline, "read_grid", lambda *_: None)
+    claim = {"type": "forest_loss", "start": "2020-01-01", "end": "2022-12-31"}
+    place = {"kind": "town", "bbox": [10.0, 50.0, 10.1, 50.1], "source": "node/1"}
+    pipeline.find_images(claim, place)
+    first, *between, last = (loaded[day] for day in sorted(loaded))
+    assert first == last == (SWIR, NIR, "red")  # these two are also shown as pictures
+    assert between and set(between) == {(SWIR, NIR)}
