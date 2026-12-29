@@ -82,3 +82,16 @@ def test_measure_takes_the_next_clear_image(monkeypatch: pytest.MonkeyPatch, cle
         check = {"claim": CLAIM, "place": place, "measurement": measured | extra}
         check |= {"verdict": {}, "explanation": {"text": ""}}
         assert card(check)["first_look"]["low"] == 348
+
+
+def test_other_fires_do_not_keep_a_claim_from_its_second_look() -> None:
+    claim = CLAIM | {"claimed": 1000.0}
+    several = found(400, 450, 500) | {"others_ha": 400.0, "others_high_ha": 400.0}
+    verdict = pipeline.judge(claim, pipeline.add_other_fires(claim, several))["verdict"]
+    assert verdict["reason"] == "other_fires_nearby"  # without them, it would be contradicted
+    assert pipeline.may_look_again(claim, several)
+
+
+def test_small_patches_nearby_are_not_blamed_for_an_open_claim() -> None:
+    few = pipeline.add_other_fires(CLAIM, OPEN | {"others_ha": 6.0, "others_high_ha": 6.0})
+    assert pipeline.judge(CLAIM, few)["verdict"]["reason"] == "uncertain_measurement"

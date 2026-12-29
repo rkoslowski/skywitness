@@ -22,6 +22,7 @@ from evals.images import DATA
 from evals.score import CONFIDENT, Scored, macro_f1, right, wrong_confident
 from skywitness import llm, pipeline
 from skywitness.claims.places import widen
+from skywitness.imagery.search import SENTINEL_2
 from skywitness.imagery.select import NoClearPass, nearest_clear_pass
 from skywitness.imagery.window import make_grid
 
@@ -73,9 +74,7 @@ def extra_images(claim: Json, place: Json, check: str, first: Json) -> pipeline.
     steps = [(before, -1), (after, 1)]
     moved = check == "later_after"
     steps[moved] = (steps[moved][0] + timedelta(days=steps[moved][1]), steps[moved][1])
-    found = [
-        nearest_clear_pass(pipeline.COLLECTION, bbox, grid, bands, day, step) for day, step in steps
-    ]
+    found = [nearest_clear_pass(SENTINEL_2, bbox, grid, bands, day, step) for day, step in steps]
     return pipeline.Images(bbox, bands, *found[0], *found[1])
 
 

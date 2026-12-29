@@ -12,6 +12,7 @@ from skywitness.claims.scope import (
     check_blame,
     check_claim,
     check_text,
+    names_a_span,
     names_only_the_end,
 )
 
@@ -83,9 +84,10 @@ def test_german_gets_its_own_message() -> None:
         ({"type": "flood"}, "type_not_supported"),
         ({"place": None}, "place_unclear"),
         ({"start": None, "end": None}, "date_unclear"),
-        ({"start": date(2016, 12, 31)}, "before_archive"),
+        ({"start": date(1984, 12, 31)}, "before_archive"),
+        ({"start": date(2016, 12, 31), "type": "forest_loss"}, "before_archive"),
         ({"start": date(2027, 1, 1), "end": None}, "no_scenes"),
-        ({"start": None, "end": date(2016, 12, 31)}, "before_archive"),
+        ({"start": None, "end": date(1984, 12, 31)}, "before_archive"),
         ({"start": None, "end": date(2040, 12, 31)}, "no_scenes"),  # "will have dried up by 2040"
     ],
 )
@@ -213,3 +215,10 @@ def test_only_the_end_is_named(text: str) -> None:
 )
 def test_the_start_is_named_or_no_date_follows(text: str) -> None:
     assert not names_only_the_end(text)
+
+
+def test_years_before_2000_are_dates_too() -> None:
+    assert names_only_the_end("Lake Powell had lost 5,000 hectares by August 1995.")
+    assert not names_only_the_end("Between 1993 and August 1995 it lost 5,000 hectares.")
+    assert names_a_span("It lost 500 hectares between May and October 1995.")
+    assert not names_only_the_end("The lake shrank by 1995 hectares.")

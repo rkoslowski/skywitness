@@ -26,9 +26,10 @@ from urllib3 import Retry
 
 from evals.claims import DATA, month_end, period
 from skywitness.imagery.search import EARTH_SEARCH_URL, Bbox, group_passes, search_items
+from skywitness.imagery.search import SENTINEL_2 as COLLECTION
 from skywitness.imagery.select import SEARCH_DAYS
 from skywitness.imagery.window import MIN_VISIBLE_SHARE, make_grid, read_window
-from skywitness.pipeline import COLLECTION, searched_box
+from skywitness.pipeline import searched_box
 from skywitness.version import cache_folder
 
 Json = dict[str, Any]

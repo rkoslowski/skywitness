@@ -9,6 +9,9 @@ from skywitness.claims.parse import ParsedClaim
 
 # Sentinel-2 covers the whole world with both satellites from here on. SPEC section 2.
 ARCHIVE_START = date(2017, 1, 1)
+# Older fires and lakes are measured with Landsat, see ADR 0030. Its images with short-wave infrared
+# begin in 1984. Forest was never tested with it.
+LANDSAT_START = date(1985, 1, 1)
 SUPPORTED_TYPES = ("wildfire", "water_loss", "forest_loss")
 
 # The model's label can miss these, so words decide too. Either one is enough to decline.
@@ -61,7 +64,18 @@ _WHEN = (
     r"(?:(?:the|end|start|beginning|middle|of|early|mid|late|spring|summer|autumn|fall|winter|"
     r"january|february|march|april|may|june|july|august|september|october|november|december|"
     r"\d{1,2}(?:st|nd|rd|th)?),?[\s-]+)*"
-    r"20\d\d\b(?!\s*(?:ha\b|hectares?|acres?|km|square|m2|m²|%|percent))"
+    r"(?:19|20)\d\d\b(?!\s*(?:ha\b|hectares?|acres?|km|square|m2|m²|%|percent))"
+)
+_NEAR_DATE = (
+    r"[^.;]{0,20}?\b(?:january|february|march|april|may|june|july|august|september|october|"
+    r"november|december|(?:19|20)\d\d)\b"
+)
+_SPAN = re.compile(
+    rf"\b(?:between|from){_NEAR_DATE}[^.;]{{0,15}}?\b(?:and|to|until|till){_NEAR_DATE}|"
+    rf"\bsince{_NEAR_DATE}|"
+    r"\b(?:with)?in (?:(?:only|just|about|less than|under|the (?:space|course) of) )*"
+    r"(?:a few|a|one|two|three|four|five|six|seven|eight|nine|ten|\d+) (?:days?|weeks?|months?)\b",
+    re.IGNORECASE,
 )
 _BY_WHEN = re.compile(rf"\b(?:by|until|till|as of)\s+{_WHEN}", re.IGNORECASE)
 _ANY_DATE = re.compile(rf"\b{_WHEN}", re.IGNORECASE)
@@ -123,6 +137,19 @@ def names_cause(text: str) -> bool:
     return bool(_BLAME.search(text))
 
 
+def names_a_span(text: str) -> bool:
+    """Whether the text says how long the change took, or when it began and ended.
+
+    "In July 2025, the lake had shrunk by 40%" does not. It compares with a normal year.
+    """
+    return bool(_SPAN.search(text))
+
+
+def first_day(change: str) -> date:
+    """The first day that a claim of this type may start on."""
+    return ARCHIVE_START if change == "forest_loss" else LANDSAT_START
+
+
 def names_only_the_end(text: str) -> bool:
     """Whether the only date is like "by July 2026", which does not say when a change began.
 
@@ -163,10 +190,8 @@ def check_claim(claim: ParsedClaim, today: date) -> Stop | None:
     first = claim.start or (claim.end and claim.end.replace(day=1))
     if first is None:
         return Stop("cannot_tell", "date_unclear", "The claim does not say when it happened.")
-    if first < ARCHIVE_START:
-        return Stop(
-            "cannot_tell", "before_archive", f"Usable images start in {ARCHIVE_START.year}."
-        )
+    if first < (archive := first_day(claim.type)):
+        return Stop("cannot_tell", "before_archive", f"Usable images start in {archive.year}.")
     if first > today:
         return Stop("cannot_tell", "no_scenes", "The claimed period is in the future.")
     return None

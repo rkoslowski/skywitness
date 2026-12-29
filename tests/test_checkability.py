@@ -91,9 +91,9 @@ def test_checks_saved_before_the_gate_still_go_on() -> None:
 @pytest.mark.parametrize(
     ("start", "end", "expected"),
     [
-        ("2017-08-01", "2017-08-31", "before_archive"),  # compared with August 2016
-        ("2018-08-01", "2018-08-31", None),
-        ("2017-08-01", "2018-08-31", None),
+        ("1985-08-01", "1985-08-31", "before_archive"),  # compared with August 1984
+        ("1986-08-01", "1986-08-31", None),
+        ("1985-08-01", "1986-08-31", None),
     ],
 )
 def test_the_image_before_must_be_in_the_archive(

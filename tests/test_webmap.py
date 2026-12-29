@@ -25,13 +25,13 @@ def images(monkeypatch) -> list[tuple[str, ...]]:
     """Pretend images, and which bands were asked for."""
     asked: list[tuple[str, ...]] = []
 
-    def read(items: Any, bands: tuple[str, ...], grid: Any) -> Window:
+    def read(items: Any, bands: tuple[str, ...], grid: Any, step: int) -> Window:
         asked.append(bands)
         value = np.full(grid.shape, 0.2)
         ones = np.ones(grid.shape, dtype=bool)
         return Window({band: value for band in bands}, ones, ~ones)
 
-    monkeypatch.setattr(webmap, "read_window", read)
+    monkeypatch.setattr(webmap, "together", read)
     monkeypatch.setattr(webmap, "LONGEST_SIDE_PX", 200)
     monkeypatch.setattr(webmap, "find_items", lambda collection, ids: ids)
     return asked

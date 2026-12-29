@@ -53,9 +53,9 @@ REASONS = {
     "the claimed size.",
     "no_clear_loss": "We see no clear loss of forest. The images can miss one, so this is no "
     "proof against the claim.",
-    "other_fires_nearby": "We measured only the largest burnt patch. There are other patches "
-    "nearby that look burnt, and the claim may count them too.",
-    "cut_off": "The fire goes on outside the area we searched, so we do not know its full size.",
+    "other_fires_nearby": "We found several burnt patches, and the claim may mean all of them or "
+    "only one.",
+    "cut_off": "The change goes on outside the area we searched, so we do not know its full size.",
     "part_of_region": "The claim is about a larger region, and we checked only one place in it.",
     "cloud_cover": "Clouds hide too much of the place.",
     "too_small_to_see": "The claimed change is too small for these images.",
@@ -78,7 +78,7 @@ def amount(value: float, unit: str) -> str:
 
 
 def is_cut_off(measurement: Record) -> bool:
-    """False for lakes, and for checks saved before this was looked at."""
+    """False for forest, and for checks saved before this was looked at."""
     return measurement.get("cut_off", False)
 
 
@@ -108,6 +108,11 @@ def measured_sentence(claim: Record, measurement: Record) -> str:
     best, low, high = (amount(measurement[k], measurement["unit"]) for k in ("best", "low", "high"))
     first, second = measurement["before"]["day"], measurement["after"]["day"]
     rest = " This is only the part inside the area we searched." if is_cut_off(measurement) else ""
+    if largest_ha := measurement.get("largest_ha"):
+        largest = amount(largest_ha, "ha")
+        rest += f" This adds up all burnt patches we found. The largest has {largest}."
+    if measurement.get("whole_region"):
+        rest = " This adds up all burnt patches inside the region, without those on farm fields."
     return (
         f"Between the images of {first} and {second}, we measured a {CHANGES[claim['type']]} of "
         f"{best}, with a likely range of {low} to {high}.{rest}{first_look_sentence(measurement)}"
@@ -173,6 +178,9 @@ def problems(text: str, known: dict[str, str]) -> list[str]:
     said = _numbers(text)
     found = [f"number {n}" for n in sorted(set(said) - allowed)]
     found += [f"number {n} more than once" for n in sorted(set(said)) if said.count(n) > 1]
+    # The only size it knows is the claimed one, so it must not say that the images show it.
+    if (first := _NUMBER.search(text)) and "claim" not in text[: first.start()].lower():
+        found.append("the claimed size as a finding")
     found += [f"word {word.lower()!r}" for word in _FORBIDDEN.findall(text)]
     return found + [f"a verdict: {word.lower()}" for word in _VERDICT.findall(text)]
 

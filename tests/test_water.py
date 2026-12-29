@@ -99,3 +99,35 @@ def test_a_growing_or_missing_lake_has_no_loss() -> None:
 )
 def test_both_days_are_in_the_same_season(start: date, end: date, expected: date) -> None:
     assert comparison_days(start, end) == (expected, end)
+
+
+def test_a_cloud_over_the_lake_counts_more_than_one_over_the_hills() -> None:
+    index, dry = np.full((100, 100), -0.5), np.full((100, 100), -0.5)
+    index[20:60, 20:60] = 0.8
+    dry[20:40, 20:60] = 0.8
+
+    def seen(values: np.ndarray, hidden: tuple[slice, slice]) -> Window:
+        clear = np.ones(values.shape, bool)
+        clear[hidden] = False
+        bands = {GREEN: 0.1 * (1 + values), NIR: 0.1 * (1 - values)}
+        return Window(bands, clear, np.zeros(values.shape, bool))
+
+    hills = measure_water_loss(seen(index, np.s_[80:, :]), seen(dry, np.s_[80:, :]), 1)
+    assert (hills.loss_ha, hills.visible_share) == (800, 0.8)
+    lake = measure_water_loss(seen(index, np.s_[:, 40:60]), seen(dry, np.s_[80:80, :]), 1)
+    # A third of the lake and its shore is hidden, but only a fifth of the window.
+    assert lake.visible_share == pytest.approx(0.6875)
+    assert lake.loss_ha == pytest.approx(400 / 0.6875)
+
+
+def test_a_lake_that_is_never_seen_twice_counts_as_hidden() -> None:
+    """The hills are clear in both images, so the search takes them."""
+    index = np.full((100, 100), -0.5)
+    index[40:60, 40:60] = 0.8
+    clear = np.ones(index.shape, bool)
+    clear[30:70, 30:70] = False
+    bands = {GREEN: 0.1 * (1 + index), NIR: 0.1 * (1 - index)}
+    water = np.zeros(index.shape, bool)
+    seen, hidden = Window(bands, clear | True, water), Window(bands, clear, water)
+    found = measure_water_loss(seen, hidden, 1)
+    assert (found.loss_ha, found.high_percent, found.visible_share) == (0, 100, 0)

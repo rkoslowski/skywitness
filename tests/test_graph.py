@@ -42,6 +42,7 @@ SCENE = {"ids": ["S2"], "links": ["https://example.org/S2"], "visible_share": 1.
 MEASURED = {
     "bbox": [0.2, 40.7, 0.6, 41.1],
     "resolution_m": 20,
+    "collection": "sentinel-2-l2a",
     "before": SCENE | {"day": "2025-06-28"},
     "after": SCENE | {"day": "2025-08-02"},
     "unit": "ha",
@@ -65,7 +66,7 @@ def outside_world(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dict[str, 
         text = "not json" if "explain" in system else json.dumps(PARSED)
         return llm.Reply(text, "test", 0.1, 1, 1, {})
 
-    def find(name: str) -> list[Place]:
+    def find(name: str, _: float) -> list[Place]:
         if name == "Nowhere":
             raise PlaceUnclear("No usable place was found for 'Nowhere'.")
         return [PAULS]
@@ -127,7 +128,7 @@ def test_a_cut_off_fire_never_contradicts_a_larger_claim(monkeypatch: pytest.Mon
     done = checks.confirm(checks.start(CLAIM)["id"], {"place": 0})
     assert (done["result"]["outcome"], done["result"]["reason"]) == ("cannot_tell", "cut_off")
     assert "only the part inside the area we searched" in done["result"]["text"]
-    assert "so it is larger" in as_text(done)
+    assert "the change may be larger" in as_text(done)
 
 
 @pytest.mark.parametrize(
@@ -230,7 +231,7 @@ def test_wrong_answers_ask_again_and_never_measure(outside_world: dict[str, int]
         ({"bbox": [0, 0, 9, 9]}, "wider"),
         ({"place": 0, "end": "soon"}, "Dates"),
         ({"place": 0, "start": "2025-08-05"}, "after the end"),
-        ({"place": 0, "start": "2012-01-01"}, "between"),
+        ({"place": 0, "start": "1982-01-01"}, "between"),
         ({"search": "Nowhere"}, "Nowhere"),
     ):
         again = checks.confirm(run, answer)
@@ -446,6 +447,7 @@ def test_the_api_says_which_step_a_check_is_at(
     monkeypatch.setattr(pipeline, "measure", measure)
     done = client.post(f"{url}/confirm", json={"place": 0}).json()
     assert (seen["status"], seen["step"]) == ("running", "finding images")
+    assert seen["area"] == list(PAULS.bbox)  # so that a reloaded page can show the place again
     assert done["status"] == "done" and "step" not in done
 
 

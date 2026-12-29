@@ -2,6 +2,7 @@
 
 from typing import Any
 
+from skywitness.imagery.search import LANDSAT
 from skywitness.verdict.explain import CHANGES, LIMITS, amount, is_cut_off
 from skywitness.version import shown_path
 
@@ -18,14 +19,39 @@ WHAT_IS_MEASURED = {
 }
 
 
+_FARM_FIELDS = "without unburnt islands and without patches that lie mostly on farm fields."
+ALL_PATCHES = f"Burnt ground in all patches we found around the place, {_FARM_FIELDS}"
+WHOLE_REGION = f"Burnt ground in all patches inside the border of the region, {_FARM_FIELDS}"
+
+# For a lake claim about a change within less than a year.
+WITHIN_THE_PERIOD = (
+    "Open water surface in two images from inside the claimed period. Many lakes rise and fall "
+    "every year, and we did not compare with a normal year."
+)
+
+
+def what_is_measured(claim: Record, measurement: Record) -> str:
+    if measurement.get("whole_region"):
+        return WHOLE_REGION
+    if "largest_ha" in measurement:
+        return ALL_PATCHES
+    return WITHIN_THE_PERIOD if claim.get("within") else WHAT_IS_MEASURED[claim["type"]]
+
+
 def credits(measurement: Record, place: Record) -> list[str]:
     scenes = [measurement["before"], measurement["after"], *measurement.get("between", [])]
     if look := measurement.get("first_look"):
         scenes.append(look["after"])
     years = sorted({scene["day"][:4] for scene in scenes})
-    lines = [f"Contains modified Copernicus Sentinel data {', '.join(years)}"]
+    lines = [
+        f"Landsat images of {', '.join(years)} courtesy of the U.S. Geological Survey"
+        if measurement.get("collection") == LANDSAT
+        else f"Contains modified Copernicus Sentinel data {', '.join(years)}"
+    ]
     if "forest_ha" in measurement:
         lines.append("Source: Hansen/UMD/Google/USGS/NASA (forest map), CC BY 4.0")
+    if "others_ha" in measurement or "whole_region" in measurement:
+        lines.append("Farm fields: © ESA WorldCover project 2021, CC BY 4.0")
     if place["source"] != "user":
         lines.append("Place data © OpenStreetMap contributors, ODbL")
     return lines
@@ -42,7 +68,7 @@ def card(check: Record) -> Record:
         "measured": amount(measured["best"], unit),
         "range": [amount(measured["low"], unit), amount(measured["high"], unit)],
         "cut_off": is_cut_off(measured),
-        "what_is_measured": WHAT_IS_MEASURED[claim["type"]],
+        "what_is_measured": what_is_measured(claim, measured),
         "limit": LIMITS[claim["type"]],
         "visible_share": measured["visible_share"],
         "resolution_m": measured["resolution_m"],
@@ -51,6 +77,7 @@ def card(check: Record) -> Record:
         "between": measured.get("between", []),
         "first_look": measured.get("first_look"),
         "place": {"name": place["name"], "source": place["source"], "searched": measured["bbox"]},
+        "whole_region": measured.get("whole_region", False),
         "region": claim["place"] if claim.get("region") else None,
         "method": measured["method"],
         "code_version": measured["code_version"],
@@ -76,7 +103,9 @@ def as_text(check: Record) -> str:
         f"          {shown['what_is_measured']}",
     ]
     if shown["cut_off"]:
-        lines.append("          The fire goes on outside the area we searched, so it is larger.")
+        lines.append(
+            "          It goes on outside the area we searched, so the change may be larger."
+        )
     if days := [scene["day"] for scene in shown["between"]]:
         lines.append(f"          also compared with the images of {', '.join(days)}")
     if look := shown["first_look"]:
@@ -84,8 +113,9 @@ def as_text(check: Record) -> str:
         lines += [f"          {link}" for link in look["after"]["links"]]
     for name in ("before", "after"):
         scene = shown[name]
+        days = ", ".join(scene.get("days", [scene["day"]]))
         lines.append(
-            f"{name.capitalize():<10}{scene['day']}, {shown['resolution_m']} m, "
+            f"{name.capitalize():<10}{days}, {shown['resolution_m']} m, "
             f"{scene['visible_share']:.0%} visible"
         )
         lines += [f"          {link}" for link in scene["links"]]
